@@ -4,6 +4,11 @@ signal exited
 
 const Course = preload("res://scripts/prep/dasher_course.gd")
 const UiFont = preload("res://scripts/ui_font.gd")
+const MILESTONE := 100
+
+var store_state: RefCounted
+var _pending_completion := false
+var _reward: AcceptDialog
 
 var course: Course
 var _held := {}
@@ -94,6 +99,12 @@ func _build_ui() -> void:
 	_details.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_details.custom_minimum_size.x = 410
 	_start = _button(column, _reset)
+	_reward = AcceptDialog.new()
+	var dialog_theme := Theme.new()
+	dialog_theme.default_font = UiFont.font()
+	dialog_theme.default_font_size = UiFont.SIZE_BODY_SM
+	_reward.theme = dialog_theme
+	add_child(_reward)
 
 
 func _label(parent: Control, size_px: int) -> Label:
@@ -135,16 +146,27 @@ func _localize(_locale: String = "") -> void:
 	_back.text = Loc.t("prep.back")
 	_restart.text = Loc.t("prep.dasher.restart")
 	_start.text = Loc.t("prep.dasher.start" if not _started else "prep.dasher.restart")
+	_reward.title = Loc.t("skill.addiction_of_dasher.name")
+	_reward.dialog_text = Loc.t("prep.dasher.milestone_reward", [_reward.title])
+	_reward.ok_button_text = Loc.t("prep.bun_duel.ok")
 	if not _started:
 		_heading.text = Loc.t("skill.dasher.name")
 		_details.text = Loc.t("prep.dasher.rules", [Course.LIFE_LIMIT, Course.DASH_LIMIT])
 	elif not course.running:
 		_heading.text = Loc.t("prep.dasher.win" if course.won else "prep.dasher.game_over")
 		_details.text = Loc.t("prep.dasher.result", [course.elapsed, course.dashes, Course.DASH_LIMIT])
+		if store_state != null:
+			_details.text += "\n" + Loc.t("prep.dasher.milestone_progress", [store_state.dasher_completions, MILESTONE])
+		if _pending_completion:
+			_details.text += "\n" + Loc.t("prep.dasher.milestone_save_failed")
+			_start.text = Loc.t("prep.light_quiz.save")
 	_update_hud()
 
 
 func _reset() -> void:
+	if _pending_completion:
+		_save_completion()
+		return
 	_started = true
 	_jump = false
 	_dash = false
@@ -175,7 +197,26 @@ func _physics_process(delta: float) -> void:
 	_update_hud()
 	if not course.running:
 		_cover.show()
-		_localize()
+		if course.won and store_state != null and store_state.dasher_completions < MILESTONE:
+			_pending_completion = true
+			_save_completion()
+		else:
+			_localize()
+
+
+func _save_completion() -> void:
+	if not _pending_completion:
+		return
+	var previous: int = store_state.dasher_completions
+	store_state.dasher_completions = mini(MILESTONE, previous + 1)
+	var saved: bool = store_state.save_to_disk().is_empty()
+	if not saved:
+		store_state.dasher_completions = previous
+	else:
+		_pending_completion = false
+	_localize()
+	if saved and previous == MILESTONE - 1:
+		_reward.popup_centered()
 
 
 func _update_hud() -> void:

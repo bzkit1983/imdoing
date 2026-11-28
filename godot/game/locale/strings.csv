@@ -953,6 +953,9 @@ prep.dasher.enemy_hit,撞到敵人　−1 條命,Enemy hit · −1 life,撞到�
 prep.dasher.win,到咗超市！,You made it to the store!,到达超市！,お店に到着！
 prep.dasher.game_over,冇晒命,Out of lives,生命用尽,残機切れ
 prep.dasher.result,用時 %.1f 秒｜剩餘 Dash %d/%d,Time %.1f s · Dashes left %d/%d,用时 %.1f 秒｜剩余 Dash %d/%d,タイム %.1f秒｜残りダッシュ %d/%d
+prep.dasher.milestone_progress,通關次數 %d／%d,Clears %d/%d,通关次数 %d／%d,クリア回数 %d/%d
+prep.dasher.milestone_reward,獲得技能：%s,Skill earned: %s,获得技能：%s,スキル獲得：%s
+prep.dasher.milestone_save_failed,未能記錄今次通關。請重試存檔。,Could not record this clear. Retry saving.,无法记录本次通关。请重试存档。,クリア回数を記録できませんでした。保存をやり直してください。
 prep.light_quiz.continue,按確認或點擊繼續,Confirm or click to continue,按确认或点击继续,決定ボタンかクリックで進む
 prep.light_quiz.progress,第 %d／%d 題,Question %d of %d,第 %d／%d 题,第%d問／全%d問
 prep.light_quiz.score,答對 %d／%d 題,%d of %d correct,答对 %d／%d 题,正解 %d／%d 問

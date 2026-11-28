@@ -1258,6 +1258,7 @@ func _activate() -> void:
 		"dasher_trial":
 			if can_access_cultivation():
 				var trial := DasherTrial.instantiate()
+				trial.store_state = state
 				trial.exited.connect(_return_from_dasher)
 				hide()
 				add_child(trial)

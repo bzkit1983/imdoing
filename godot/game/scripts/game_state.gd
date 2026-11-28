@@ -185,6 +185,7 @@ var day_index: int = 0
 var merchant := Merchant.new()
 var cultivation: Dictionary = {}
 var light_quiz_passed := false
+var dasher_completions := 0
 ## seat id string → Array of task runtime rows (see session/task_tracker.gd).
 var active_tasks_by_seat: Dictionary = {}
 ## Prep「測試任務」: off | pack | random
@@ -236,6 +237,7 @@ func apply_scenario(id: int) -> void:
 	cultivation.clear()
 	merchant.load_save(null)
 	light_quiz_passed = false
+	dasher_completions = 0
 	active_tasks_by_seat.clear()
 	task_test_mode = "off"
 	task_test_pack_id = "OP-TUT-001"
@@ -2465,6 +2467,7 @@ func to_dict() -> Dictionary:
 		"cultivation": cultivation.duplicate(true),
 		"merchant": merchant.to_save(),
 		"light_quiz_passed": light_quiz_passed,
+		"dasher_completions": dasher_completions,
 		"owned": owned.duplicate(true),
 		"placed": placed_list,
 		"shop_scale": shop_scale,
@@ -2660,6 +2663,8 @@ func from_dict(data: Dictionary) -> String:
 	support_rating = int(data.get("support_rating", 0))
 	day_index = maxi(0, int(data.get("day_index", 0)))
 	light_quiz_passed = ver >= 6 and data.get("light_quiz_passed", false) == true
+	var dasher_count = data.get("dasher_completions", 0)
+	dasher_completions = clampi(int(dasher_count), 0, 100) if dasher_count is float or dasher_count is int else 0
 	merchant.load_save(data.get("merchant"))
 	cultivation = {}
 	var batch = data.get("cultivation", {})
