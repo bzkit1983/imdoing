@@ -24,6 +24,11 @@ const COL_STAMINA_BG := Color(0.08, 0.10, 0.10, 0.75)
 ## Runtime must not clobber scene font／outline. Meta marks labels for CJK skip only.
 const PILL_FONT_SIZE := 24
 const COL_PILL_OUTLINE := Color(0.3862129, 0.37503615, 0.3750433, 1.0) ## LabelSettings outline
+## Tasks plaque only. Intentional deviation from body-sm 22: heading 16 / body 14.
+## Cocoa Ink stays local so closeout, boss, and skills keep their own colors.
+const TASKS_HEADING_PX := 16
+const TASKS_BODY_PX := 14
+const COL_TASKS_INK := Color(0.3607843137, 0.2862745098, 0.2196078431, 1.0) ## #5C4938
 
 var game: Node
 var player: CharacterBody2D
@@ -49,7 +54,9 @@ var _panes: Array = []
 @onready var _money: Label = $Root/LeftStatusRow/PillMoney/Row/MoneyLabel
 @onready var _rating: Label = $Root/LeftStatusRow/PillRating/Row/RatingLabel
 @onready var _tasks_panel: PanelContainer = $Root/TasksPanel
-@onready var _tasks: Label = $Root/TasksPanel/Margin/Tasks
+@onready var _tasks_col: VBoxContainer = $Root/TasksPanel/TasksCol
+@onready var _tasks_heading: Label = $Root/TasksPanel/TasksCol/Heading
+@onready var _tasks: Label = $Root/TasksPanel/TasksCol/Tasks
 var _stamina_std: ProgressBar
 var _carry_std: Label
 var _carry_icons_std: HBoxContainer
@@ -285,8 +292,12 @@ func _fit_left_status_panel() -> void:
 
 
 func _restyle_ops_labels() -> void:
-	## Tasks／carry keep dark-plate CJK; capsule labels use Zen Maru (see _style_pill_labels).
-	_style_label(_tasks, COL_TEXT, UiFont.WORLD, 5)
+	## Tasks plaque: Noto via UiFont, Cocoa Ink, no outline. Carry stays on the dark plate.
+	## Capsule labels use Zen Maru (see _style_pill_labels).
+	_style_tasks_label(_tasks_heading, TASKS_HEADING_PX)
+	_style_tasks_label(_tasks, TASKS_BODY_PX)
+	if _tasks_panel:
+		_tasks_panel.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_style_label(_carry_std, COL_TEXT, UiFont.WORLD, 5)
 
 
@@ -309,6 +320,17 @@ func _style_pill_label(lab: Label) -> void:
 	lab.remove_theme_color_override("font_color")
 	lab.remove_theme_color_override("font_outline_color")
 	lab.remove_theme_constant_override("outline_size")
+
+
+func _style_tasks_label(lab: Label, size: int) -> void:
+	if lab == null:
+		return
+	lab.set_meta("cjk_design", size)
+	UiFont.apply_label(lab, size)
+	lab.add_theme_color_override("font_color", COL_TASKS_INK)
+	lab.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0))
+	lab.add_theme_constant_override("outline_size", 0)
+	lab.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 
 func _style_label(lab: Label, color: Color, size: int = UiFont.BODY, outline: int = 5) -> void:
@@ -415,6 +437,87 @@ func _make_hud_label(name: String) -> Label:
 	return lab
 
 
+func _tasks_content_pad() -> Vector2:
+	## Match StyleBoxTexture content margins so the plate hugs the text.
+	var pad := Vector2(32.0, 24.0)
+	if _tasks_panel == null:
+		return pad
+	var sb := _tasks_panel.get_theme_stylebox("panel")
+	if sb == null:
+		return pad
+	var left := sb.get_content_margin(SIDE_LEFT)
+	var right := sb.get_content_margin(SIDE_RIGHT)
+	var top := sb.get_content_margin(SIDE_TOP)
+	var bottom := sb.get_content_margin(SIDE_BOTTOM)
+	if left >= 0.0 and right >= 0.0:
+		pad.x = left + right
+	if top >= 0.0 and bottom >= 0.0:
+		pad.y = top + bottom
+	return pad
+
+
+func _tasks_font(lab: Label) -> Font:
+	var font: Font = null
+	if lab != null:
+		font = lab.get_theme_font("font")
+	if font == null:
+		font = UiFont.font()
+	if font == null:
+		font = ThemeDB.fallback_font
+	return font
+
+
+func _tasks_font_size(lab: Label, fallback_size: int) -> int:
+	var font_size := 0
+	if lab != null:
+		font_size = lab.get_theme_font_size("font_size")
+	if font_size <= 0:
+		font_size = UiFont.px(fallback_size)
+	return font_size
+
+
+func _tasks_text_width(lab: Label, text: String, fallback_size: int) -> float:
+	if text.strip_edges() == "":
+		return 0.0
+	var font := _tasks_font(lab)
+	var font_size := _tasks_font_size(lab, fallback_size)
+	var width := 0.0
+	for line in text.split("\n"):
+		width = maxf(width, font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x)
+	return width
+
+
+func _tasks_text_height(lab: Label, text: String, fallback_size: int) -> float:
+	if text.strip_edges() == "":
+		return 0.0
+	var font := _tasks_font(lab)
+	var font_size := _tasks_font_size(lab, fallback_size)
+	var lines := text.count("\n") + 1
+	var gap := 0
+	if lab != null:
+		gap = lab.get_theme_constant("line_spacing")
+	return font.get_height(font_size) * float(lines) + float(gap) * float(lines - 1)
+
+
+func _apply_tasks_block(block: String) -> void:
+	## Formatter still owns the copy. First line is the locale header; the rest is the body.
+	var heading := ""
+	var body := ""
+	if block != "":
+		var nl := block.find("\n")
+		if nl < 0:
+			heading = block
+		else:
+			heading = block.substr(0, nl)
+			body = block.substr(nl + 1)
+	if _tasks_heading:
+		_tasks_heading.text = heading
+		_tasks_heading.visible = heading != ""
+	if _tasks:
+		_tasks.text = body
+		_tasks.visible = body != ""
+
+
 func _dock_tasks_under_left() -> void:
 	## Keep TasksPanel as a separate plate just below LeftStatusRow; width fits task text.
 	## Uses LeftStatusRow.position from the scene so editor moves stick.
@@ -423,28 +526,26 @@ func _dock_tasks_under_left() -> void:
 	const GAP := 8.0
 	const MIN_H := 52.0
 	const MIN_W := 120.0
-	const H_PAD := 28.0 ## panel content margins L+R (~14 each)
 	_fit_left_status_panel()
 	var left_pos := _left_panel.position
 	var left_sz := _left_panel.size
-	var task_lines := 1
-	var text_w := 0.0
-	if _tasks != null and _tasks.text.strip_edges() != "":
-		var txt := _tasks.text
-		task_lines = txt.count("\n") + 1
-		var font: Font = _tasks.get_theme_font("font")
-		var font_size := _tasks.get_theme_font_size("font_size")
-		if font == null:
-			font = ThemeDB.fallback_font
-		if font_size <= 0:
-			font_size = UiFont.WORLD
-		for line in txt.split("\n"):
-			text_w = maxf(text_w, font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x)
-	var width := maxf(text_w + H_PAD, MIN_W)
+	var heading_txt := _tasks_heading.text if _tasks_heading != null else ""
+	var body_txt := _tasks.text if _tasks != null else ""
+	var text_w := maxf(
+		_tasks_text_width(_tasks_heading, heading_txt, TASKS_HEADING_PX),
+		_tasks_text_width(_tasks, body_txt, TASKS_BODY_PX)
+	)
+	var text_h := _tasks_text_height(_tasks_heading, heading_txt, TASKS_HEADING_PX)
+	text_h += _tasks_text_height(_tasks, body_txt, TASKS_BODY_PX)
+	if heading_txt.strip_edges() != "" and body_txt.strip_edges() != "" and _tasks_col != null:
+		text_h += float(_tasks_col.get_theme_constant("separation"))
+	var pad := _tasks_content_pad()
+	var width := maxf(ceilf(text_w) + pad.x, MIN_W)
 	var max_w: float = get_viewport().get_visible_rect().size.x - left_pos.x - 12.0
 	if max_w > MIN_W:
 		width = minf(width, max_w)
-	var height := maxf(28.0 + float(task_lines) * 24.0, MIN_H)
+	## 9-slice corners are 24px; MIN_H keeps them from folding on a one-line plate.
+	var height := maxf(ceilf(text_h) + pad.y, MIN_H)
 	var top := left_pos.y + left_sz.y + GAP
 	_tasks_panel.offset_left = left_pos.x
 	_tasks_panel.offset_right = left_pos.x + width
@@ -873,8 +974,7 @@ func _sync_left() -> void:
 		_money.text = money_txt
 	if _rating:
 		_rating.text = rating_txt
-	if _tasks:
-		_tasks.text = tasks_txt
+	_apply_tasks_block(tasks_txt)
 	_fit_left_status_panel()
 	if _tasks_panel:
 		_tasks_panel.visible = tasks_txt != "" and not _close.visible
