@@ -313,7 +313,6 @@ func _refresh_for_tutorial_gate() -> void:
 
 
 func _on_lobby_changed() -> void:
-	_ops_loadout.reconcile_seats(self)
 	if _page in ["lobby", "ops_loadout"] and visible:
 		_refresh()
 
@@ -1193,7 +1192,7 @@ func _activate() -> void:
 		return
 	match action:
 		"ops_loadout_change":
-			_ops_loadout.change(self, arg)
+			_ops_loadout.change(self, String(arg))
 		"ops_loadout_clear":
 			_ops_loadout.selection.clear()
 			_refresh()
@@ -1544,7 +1543,6 @@ func _activate() -> void:
 				else:
 					_ensure_guest_store()
 					_auto_pick_guest_slot()
-			_ops_loadout.reconcile_seats(self)
 			_refresh()
 		"pick_guest_slot":
 			_ensure_guest_store()

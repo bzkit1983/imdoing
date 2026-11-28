@@ -153,7 +153,8 @@ func begin_day() -> void:
 			SeatTable.guest_stats = stats_src
 		var spawn: Vector2 = spawn0 + Vector2(40.0 * float(seat), 0.0)
 		var player: CharacterBody2D = host._spawn_seated_player(seat, stats_src, nodes, spawn)
-		player.apply_ops_bag(bags.get(seat, []))
+		if seat == 0:
+			player.apply_ops_bag(bags.get(0, []))
 	host._player = host._players[0] if not host._players.is_empty() else null
 	## Soft collision exceptions between all seated players.
 	for i in host._players.size():

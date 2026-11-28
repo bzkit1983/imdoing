@@ -6,7 +6,7 @@ const OVERTIME := "overtime_soda"
 const NO_ELITE := "no_elite_soda"
 const SODAS := [OVERTIME, NO_ELITE]
 
-var bags: Dictionary = {}
+var bag: Array[String] = []
 var sodas: Dictionary = {}
 
 
@@ -44,53 +44,43 @@ static func grant(stock: Dictionary, id: String, qty: Variant) -> void:
 
 
 func clear() -> void:
-	bags.clear()
+	bag.clear()
 	sodas.clear()
-
-
-func keep_seats(seats: Array) -> void:
-	for seat in bags.keys():
-		if seat not in seats:
-			bags.erase(seat)
 
 
 func selected(id: String) -> int:
 	if id in SODAS:
 		return int(bool(sodas.get(id, false)))
-	var count := 0
-	for bag in bags.values():
-		count += bag.count(id)
-	return count
+	return int(bag.has(id))
 
 
-func change(id: String, seat: int, delta: int, stock: Dictionary) -> void:
-	if not known(id):
-		return
-	if delta > 0 and selected(id) >= int(stock.get(id, 0)):
+func can_toggle(id: String, stock: Dictionary) -> bool:
+	return known(id) and (
+		selected(id) == 1
+		or (int(stock.get(id, 0)) > 0 and (id in SODAS or bag.size() < Items.unlocked_count()))
+	)
+
+
+func toggle(id: String, stock: Dictionary) -> void:
+	if not can_toggle(id, stock):
 		return
 	if id in SODAS:
-		if delta > 0:
-			sodas[id] = true
-		else:
+		if sodas.has(id):
 			sodas.erase(id)
-		return
-	var bag: Array = bags.get(seat, [])
-	if delta > 0 and bag.size() < Items.unlocked_count():
-		bag.append(id)
-	elif delta < 0:
+		else:
+			sodas[id] = true
+	elif bag.has(id):
 		bag.erase(id)
-	if bag.is_empty():
-		bags.erase(seat)
 	else:
-		bags[seat] = bag
+		bag.append(id)
 
 
 func snapshot() -> Dictionary:
-	return {"bags": bags.duplicate(true), "sodas": sodas.duplicate()}
+	return {"bags": {} if bag.is_empty() else {0: bag.duplicate()}, "sodas": sodas.duplicate()}
 
 
 func commit(state, allow_loadout: bool, allow_no_elite: bool) -> String:
-	if not allow_loadout and (not bags.is_empty() or not sodas.is_empty()):
+	if not allow_loadout and (not bag.is_empty() or not sodas.is_empty()):
 		return Loc.t("prep.ops_loadout.unavailable")
 	if not allow_no_elite and sodas.has(NO_ELITE):
 		return Loc.t("prep.ops_loadout.no_elite_unavailable")
