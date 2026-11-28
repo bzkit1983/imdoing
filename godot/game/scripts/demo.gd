@@ -2882,7 +2882,7 @@ func _finish_day() -> void:
 	var guest_ups: int = int(guest_pack["guest_ups"])
 	if int(result.get("ups", 0)) > 0 or guest_ups > 0:
 		SfxBus.play("sfx_ui_level_up")
-	var save_err := state.save_to_disk()
+	var save_err := DaySettle.save_closeout(state, _skip_xp == 0 and not elite_test_active)
 	if SessionService.is_networked() and SessionService.is_server():
 		var per_seat := {}
 		for s in range(seat_n):

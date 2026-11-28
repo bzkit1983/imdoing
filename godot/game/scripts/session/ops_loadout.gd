@@ -10,6 +10,10 @@ var bags: Dictionary = {}
 var sodas: Dictionary = {}
 
 
+static func catalog_ids() -> Array:
+	return Items.IDS + SODAS
+
+
 static func known(id: String) -> bool:
 	return Items.is_known(id) or id in SODAS
 
@@ -91,7 +95,7 @@ func commit(state, allow_loadout: bool, allow_no_elite: bool) -> String:
 	if not allow_no_elite and sodas.has(NO_ELITE):
 		return Loc.t("prep.ops_loadout.no_elite_unavailable")
 	var stock: Dictionary = state.ops_item_stock.duplicate()
-	for id in Items.IDS + SODAS:
+	for id in catalog_ids():
 		var qty := selected(id)
 		if qty == 0:
 			continue

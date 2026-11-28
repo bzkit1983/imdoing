@@ -127,6 +127,8 @@ skill.quick_swallow.name,快吞轟,Quick Swallow,快吞轰,クイックスワロ
 skill.quick_swallow.blurb,短按補貨點／貨架一次取 2／3／5 件（LV1／2／3）,Tap a restock point or shelf to take 2/3/5 pieces at once (LV1/2/3),短按补货点／货架一次取 2／3／5 件（LV1／2／3）,補充棚／棚を短押しして一度に2／3／5個取得（LV1／2／3）
 skill.source_waste.name,源頭減廢,Source Reduction,源头减废,発生源でごみ削減
 skill.source_waste.blurb,玩家完成收銀後，客人離店前會清除全店距離客人最近的一件垃圾、水漬或嘔吐物,"After a player-attributed checkout, remove the nearest trash, puddle, or vomit to the guest before they leave.",玩家完成收银后，顾客离店前会清除全店距离顾客最近的一件垃圾、水渍或呕吐物,プレイヤーの会計後、客が退店する前に店内で客に最も近いゴミ・水たまり・嘔吐物を1つ除去します。
+skill.addiction_of_dasher.name,衝刺狂,Addiction of Dasher,冲刺狂,ダッシュ狂
+skill.addiction_of_dasher.blurb,衝刺不消耗氣力，氣力為 0 時仍可衝刺；奔跑及其他氣力效果維持原狀,Dashing costs no stamina and remains available at 0 stamina; running and other stamina effects are unchanged,冲刺不消耗气力，气力为 0 时仍可冲刺；奔跑及其他气力效果维持原状,ダッシュでスタミナを消費せず、スタミナ0でも使用可能。走行やその他のスタミナ効果は変わりません
 skill.polite_dash.name,禮貌衝撞,Polite Dash,礼貌冲撞,丁寧ダッシュ
 skill.polite_dash.blurb,衝刺撞客人不滿不增加,Dashing into guests does not raise dissatisfaction,冲刺撞客人不满不增加,ダッシュで客にぶつかっても不満が増えない
 skill.wave_step.name,凌波微步,Wave Step,凌波微步,凌波微歩
@@ -571,3 +573,27 @@ err.elite_clerk_no_money,資金不足（需要 $%d）,Not enough money (need $%d
 err.elite_clerk_role_blocked,此店員不能擔任該崗位,This elite cannot take that post,此店员不能担任该岗位,その役割には就けない
 err.elite_clerk_need_one_role,至少保留一個崗位,Keep at least one post,至少保留一个岗位,役割は最低1つ必要
 err.elite_clerk_max_posts,同時崗位已達上限（%d）,Post cap reached (%d),同时岗位已达上限（%d）,役割上限（%d）
+merchant.theme.origin,"原初","Origin","原初","原初"
+merchant.theme.theme_break,"破局","Rift","破局","裂け目"
+merchant.theme.theme_historic,"安桃山","Antoyama","安桃山","安桃山"
+merchant.theme.theme_ritual,"儀式","Ritual","仪式","儀式"
+merchant.theme.theme_fantasy,"奇幻","Fantasy","奇幻","幻想"
+merchant.theme.theme_tech,"科技","Technology","科技","テクノロジー"
+merchant.theme.theme_climate,"極端氣候","Extreme Climate","极端气候","極端気候"
+merchant.theme.theme_mirror,"鏡子","Mirror","镜子","鏡の世界"
+merchant.item.origin.common,"街市鹹檸檬","Market Salted Lemon","街市咸柠檬","市場の塩レモン"
+merchant.item.origin.rare,"百年陳皮","Century-Aged Citrus Peel","百年陈皮","百年ものの陳皮"
+merchant.item.theme_break.common,"裂縫砂","Rift Sand","裂缝砂","裂け目の砂"
+merchant.item.theme_break.rare,"穩界琥珀","Worldbinding Amber","稳界琥珀","世界を繋ぐ琥珀"
+merchant.item.theme_historic.common,"柚子味噌","Yuzu Miso","柚子味噌","柚子味噌"
+merchant.item.theme_historic.rare,"金箔柚子","Gilded Yuzu","金箔柚子","金箔柚子"
+merchant.item.theme_ritual.common,"祭壇岩鹽","Altar Rock Salt","祭坛岩盐","祭壇の岩塩"
+merchant.item.theme_ritual.rare,"月祭黑鹽","Moon Rite Black Salt","月祭黑盐","月祭の黒塩"
+merchant.item.theme_fantasy.common,"星露莓","Stardew Berry","星露莓","星露ベリー"
+merchant.item.theme_fantasy.rare,"龍焰果","Dragonfire Fruit","龙焰果","竜炎の実"
+merchant.item.theme_tech.common,"培養藻片","Cultured Algae Flakes","培养藻片","培養藻フレーク"
+merchant.item.theme_tech.rare,"晶核藻種","Crystal-Core Algae Seed","晶核藻种","結晶核の藻の種"
+merchant.item.theme_climate.common,"霜地薯","Frostfield Potato","霜地薯","霜原ジャガイモ"
+merchant.item.theme_climate.rare,"極光雪蓮","Aurora Snow Lotus","极光雪莲","オーロラ雪蓮"
+merchant.item.theme_mirror.common,"反光豆","Reflective Bean","反光豆","反射豆"
+merchant.item.theme_mirror.rare,"無影果","Shadowless Fruit","无影果","影なしの実"

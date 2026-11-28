@@ -124,6 +124,8 @@ var _size_side: int = 1
 var _on_size_btns: bool = false
 var _qty_panel: VBoxContainer
 var _hub_cols: int = 3
+const PrepMerchant = preload("res://scripts/prep/prep_merchant.gd")
+var _merchant := PrepMerchant.new()
 var _cultivation_slots: Array[String] = ["", "", ""]
 var _cultivation_slot: int = 0
 const LightQuizIntro = preload("res://scripts/prep/light_quiz_intro.gd")
@@ -500,6 +502,8 @@ func can_access_cultivation() -> bool:
 
 
 func _show_page(page: String) -> void:
+	if page.begins_with("merchant") and not PrepMerchant.allowed(self):
+		page = "home"
 	var branch_mp_blocked: bool = PrepPages.is_branch_page(page) and PrepPages.branch_entry_blocked()
 	if branch_mp_blocked:
 		page = "home"
@@ -1184,6 +1188,9 @@ func _activate() -> void:
 		return
 	var action := String(row["action"])
 	var arg = row["arg"]
+	if action.begins_with("merchant_"):
+		_merchant.activate(self, action, arg)
+		return
 	match action:
 		"ops_loadout_change":
 			_ops_loadout.change(self, arg)
@@ -1326,7 +1333,7 @@ func _activate() -> void:
 				message = harvest["error"]
 			else:
 				var key := "prep.cultivate.harvest_new" if harvest["is_new"] else "prep.cultivate.harvest_done"
-				message = Loc.t(key, [Tuning.sku_name(harvest["sku"])])
+				message = Loc.t("merchant.received", [Tuning.sku_name(harvest["sku"]), harvest["qty"]]) if int(harvest["qty"]) > 1 else Loc.t(key, [Tuning.sku_name(harvest["sku"])])
 			_popup_info(Loc.t("prep.cultivate.title"), message)
 		"reset":
 			var fee := state.reset_stats_cost()

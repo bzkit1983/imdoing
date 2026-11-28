@@ -335,6 +335,8 @@ func spawn_clerks() -> void:
 	elif host.get("_boss_world") != null and host._boss_world.has_method("should_skip_cashier_clerks"):
 		skip_cashier = bool(host._boss_world.should_skip_cashier_clerks())
 	for c in host.state.clerks:
+		if host.state.merchant.away("clerk", String(c.get("merchant_id", ""))):
+			continue
 		var role := String(c["role"])
 		## Boss day: stow cashier clerks (config kept in prep／save).
 		if skip_cashier and role == "cashier":

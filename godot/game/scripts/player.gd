@@ -1169,7 +1169,7 @@ func _try_dash() -> void:
 	if _cooked_craft_stall != null:
 		return
 	_dash_guest_done = false
-	var free_stam := _dasher_active()
+	var free_stam := _dasher_active() or _has_flag("dash_no_stamina")
 	if not free_stam and stamina < Tuning.DASH_STAMINA_COST:
 		SfxBus.play("sfx_move_stamina_empty")
 		return

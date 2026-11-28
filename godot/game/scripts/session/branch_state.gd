@@ -64,6 +64,8 @@ static func assign_elite_to_branch(state, elite_id: String, theme_id: String, po
 			pass
 		else:
 			return Loc.t("err.branch_store_missing", [tid])
+	if "merchant" in state and state.merchant.away("elite", elite_id):
+		return Loc.t("merchant.away")
 	## Clear previous assignment / posts for this elite.
 	clear_elite_from_branch_posts(state, String(state.elite_clerks[i].get("id", "")))
 	state.elite_clerks[i]["on_duty"] = false
@@ -118,6 +120,18 @@ static func set_branch_post(state, theme_id: String, post: String, ref: Variant)
 		state.theme_stores[tid] = snap
 
 
+## Branch post references use roster indices, so firing a clerk shifts later references.
+static func reindex_clerk_posts(posts: Dictionary, removed_index: int) -> void:
+	for post in posts:
+		var ref = posts[post]
+		if ref is Dictionary and ref.get("kind") == "clerk":
+			var index := int(ref.get("id", -1))
+			if index == removed_index:
+				posts[post] = null
+			elif index > removed_index:
+				posts[post] = {"kind": "clerk", "id": index - 1}
+
+
 ## Assign a regular clerk index from that store's clerks[] to a branch post.
 static func assign_clerk_to_branch(state, theme_id: String, post: String, clerk_index: int) -> String:
 	var tid := String(theme_id)
@@ -132,6 +146,8 @@ static func assign_clerk_to_branch(state, theme_id: String, post: String, clerk_
 	var clerks_arr = snap.get("clerks", [])
 	if not (clerks_arr is Array) or clerk_index < 0 or clerk_index >= clerks_arr.size():
 		return Loc.t("err.branch_bad_clerk")
+	if "merchant" in state and state.merchant.away("clerk", String(clerks_arr[clerk_index].get("merchant_id", ""))):
+		return Loc.t("merchant.away")
 	## Clear this clerk from other posts in the same store.
 	var posts: Dictionary = BranchRules.normalize_posts(snap.get("branch_posts", null))
 	for op in BranchRules.POST_IDS:

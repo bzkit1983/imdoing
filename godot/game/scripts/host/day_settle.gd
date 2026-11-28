@@ -4,6 +4,16 @@ extends RefCounted
 const StateScript = preload("res://scripts/game_state.gd")
 
 
+static func save_closeout(state, formal_day: bool) -> String:
+	var advance: bool = formal_day and state.Merchant.unlocked(state) and String(state.task_test_mode) == "off"
+	if advance:
+		state.merchant.day += 1
+	var err: String = state.save_to_disk()
+	if advance and not err.is_empty():
+		state.merchant.day -= 1
+	return err
+
+
 static func shared_xp_for_seats(
 	seat_served: Array,
 	seat_caught: Array,

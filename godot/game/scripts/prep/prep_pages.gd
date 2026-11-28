@@ -1,6 +1,8 @@
 extends RefCounted
 ## Prep menu page fillers — one match arm per page id.
 
+const Merchant = preload("res://scripts/session/merchant.gd")
+const PrepMerchant = preload("res://scripts/prep/prep_merchant.gd")
 const Tuning = preload("res://scripts/tuning.gd")
 const Skills = preload("res://scripts/skills.gd")
 const UiFont = preload("res://scripts/ui_font.gd")
@@ -19,6 +21,8 @@ static func is_hub_page(page: String) -> bool:
 
 
 static func parent_page(page: String) -> String:
+	if page.begins_with("merchant"):
+		return PrepMerchant.parent(page)
 	## Between-day／in-room lobby: hub roots return to lobby (§12.10).
 	var in_room_lobby := (
 		SessionService.active
@@ -134,7 +138,7 @@ static func apply_panel_layout(menu: CanvasLayer) -> void:
 		menu._qty_panel.size = Vector2(1000, content_bottom - content_top)
 	elif hub:
 		pass
-	elif menu._page == "confirm":
+	elif menu._page in ["confirm", "merchant_confirm"]:
 		var tall := 232.0
 		_lock_info(menu, PrepWidgets.INFO_W, tall)
 		var list_top := info_top + tall + 8.0
@@ -210,6 +214,9 @@ static func _branch_mp_blocked(menu: CanvasLayer) -> void:
 
 
 static func fill(menu: CanvasLayer, page: String) -> void:
+	if page.begins_with("merchant"):
+		menu._merchant.fill(menu, page)
+		return
 	if page == "ops_loadout":
 		menu._ops_loadout.fill(menu)
 		return
@@ -477,6 +484,8 @@ static func _home(menu: CanvasLayer) -> void:
 			Loc.t("prep.hub.branch"), "go", "branches", "branch",
 			branch_locked or menu.tutorial_home_hub_locked("branches")
 		)
+		if PrepMerchant.allowed(menu):
+			menu._add_hub(Loc.t("merchant.title"), "go", "merchant", "goods")
 		if menu.can_access_cultivation():
 			menu._hub_cols = 4
 			menu._add_hub(Loc.t("prep.minigames"), "go", "hub_minigames", "goods")
@@ -1036,7 +1045,7 @@ static func _cultivate(menu: CanvasLayer) -> void:
 			menu._info.text = menu._pair(menu._info.text, Loc.t("prep.cultivate.wait", [menu.state.CULTIVATION_WAIT[count]]))
 		for index in range(3):
 			var sku: String = menu._cultivation_slots[index]
-			var name := Loc.t("prep.cultivate.empty") if sku == "" else Tuning.sku_name(sku)
+			var name := Loc.t("prep.cultivate.empty") if sku == "" else Merchant.material_name(sku)
 			menu._add(Loc.t("prep.cultivate.slot", [index + 1, name]), "cultivate_pick", index, SkuIcons.row_texture(sku) if sku != "" else null)
 		if count > 0:
 			menu._add(Loc.t("prep.cultivate.start"), "cultivate_start")
@@ -1044,7 +1053,7 @@ static func _cultivate(menu: CanvasLayer) -> void:
 	else:
 		var names := PackedStringArray()
 		for sku in batch["inputs"]:
-			names.append(Tuning.sku_name(sku))
+			names.append(Merchant.material_name(sku))
 		var remaining: int = menu.state.cultivation_remaining()
 		var status := Loc.t("prep.cultivate.remaining", [remaining]) if remaining > 0 else Loc.t("prep.cultivate.ready")
 		menu._info.text = menu._pair(status, Loc.t("prep.cultivate.inputs", [", ".join(names)]))
@@ -1082,6 +1091,10 @@ static func _cultivate_pick(menu: CanvasLayer) -> void:
 		var action := "cultivate_material" if stock > reserved else "noop"
 		var key := "prep.cultivate.stock" if stock > reserved else "prep.cultivate.stock_unavailable"
 		menu._add(Loc.t(key, [Tuning.sku_name(sku), stock]), action, sku, SkuIcons.row_texture(sku))
+	for id in menu.state.merchant.stock:
+		var held := int(menu.state.merchant.stock[id])
+		if held > 0 and (id == current or not id in menu._cultivation_slots):
+			menu._add(Loc.t("prep.cultivate.stock", [Merchant.item_name(id), held]), "cultivate_material", id)
 	menu._add(Loc.t("prep.back"), "go", "cultivate")
 
 
@@ -1433,6 +1446,9 @@ static func _clerks(menu: CanvasLayer) -> void:
 		var c: Dictionary = menu.state.clerks[i]
 		var role_id := String(c["role"])
 		var role := _role_label(role_id)
+		if menu.state.merchant.away("clerk", String(c.get("merchant_id", ""))):
+			menu._add(Loc.t("merchant.clerk", [i + 1, Loc.t("merchant.away")]), "noop")
+			continue
 		menu._add(
 			Loc.t("prep.hire.clerk_row_place", [
 				i + 1,
@@ -2017,6 +2033,8 @@ static func _branch_post_pick(menu: CanvasLayer) -> void:
 		if clerks_arr.is_empty():
 			menu._add(Loc.t("prep.staff.branch_clerk_empty"), "noop", null)
 		for i in clerks_arr.size():
+			if menu.state.merchant.away("clerk", String(clerks_arr[i].get("merchant_id", ""))):
+				continue
 			var occupied := _branch_post_of_ref(posts, "clerk", str(i))
 			var mark := "○ "
 			if cur is Dictionary and String(cur.get("kind", "")) == "clerk" and int(cur.get("id", -1)) == i:
@@ -2041,7 +2059,7 @@ static func _branch_post_pick(menu: CanvasLayer) -> void:
 		menu._add(Loc.t("prep.elite_clerks.empty"), "noop", null)
 	for erow in menu.state.elite_clerks:
 		var eid := String(erow.get("id", ""))
-		if eid == "":
+		if eid == "" or menu.state.merchant.away("elite", eid):
 			continue
 		var mark_e := "○ "
 		if cur is Dictionary and String(cur.get("kind", "")) == "elite" and String(cur.get("id", "")) == eid:

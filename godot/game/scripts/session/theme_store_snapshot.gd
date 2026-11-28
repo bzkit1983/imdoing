@@ -1,6 +1,7 @@
 extends RefCounted
 ## Pack / hydrate ThemeStoreDict ↔ live GameState shop fields (branchstore.md).
 
+const Merchant = preload("res://scripts/session/merchant.gd")
 const BranchRules = preload("res://scripts/session/branch_rules.gd")
 const RatingRules = preload("res://scripts/session/rating_rules.gd")
 
@@ -233,6 +234,7 @@ static func _dup_clerks(clerks) -> Array:
 			out.append({
 				"role": String(c.get("role", "restock")),
 				"register": int(c.get("register", 0)),
+				"merchant_id": String(c.get("merchant_id", "")),
 			})
 	return out
 
@@ -258,7 +260,8 @@ static func _parse_clerks(raw) -> Array[Dictionary]:
 		var role := String(c.get("role", "restock"))
 		if role != "cashier" and role != "restock" and role != "security" and role != "cleaner":
 			role = "restock"
-		out.append({"role": role, "register": maxi(0, int(c.get("register", 0)))})
+		out.append({"role": role, "register": maxi(0, int(c.get("register", 0))), "merchant_id": String(c.get("merchant_id", ""))})
+	Merchant.ensure_ids(out)
 	return out
 
 

@@ -23,6 +23,7 @@ GODOT_REQUIRED = {
     "test_dark_side.py",
     "test_difficulty.py",
     "test_elite_clerk_ops.py",
+    "test_merchant.py",
     "test_guest_sniper.py",
     "test_interact_glow.py",
     "test_ops_fishing.py",

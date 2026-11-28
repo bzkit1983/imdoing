@@ -23,6 +23,7 @@ const BranchRules = preload("res://scripts/session/branch_rules.gd")
 const ThemeStoreSnapshot = preload("res://scripts/session/theme_store_snapshot.gd")
 const BranchState = preload("res://scripts/session/branch_state.gd")
 const StoryState = preload("res://scripts/story/story_state.gd")
+const Merchant = preload("res://scripts/session/merchant.gd")
 const StoryRules = preload("res://scripts/story/story_rules.gd")
 const LIGHT_ULTIMATE := "let_there_be_light"
 const RatingRules = preload("res://scripts/session/rating_rules.gd")
@@ -181,6 +182,7 @@ var difficulty_prompt_acked: String = ""
 var support_rating: int = 0
 ## Closed ops days (increments on every close including early close).
 var day_index: int = 0
+var merchant := Merchant.new()
 var cultivation: Dictionary = {}
 var light_quiz_passed := false
 ## seat id string → Array of task runtime rows (see session/task_tracker.gd).
@@ -232,6 +234,7 @@ func apply_scenario(id: int) -> void:
 	last_grade = 0
 	day_index = 0
 	cultivation.clear()
+	merchant.load_save(null)
 	light_quiz_passed = false
 	active_tasks_by_seat.clear()
 	task_test_mode = "off"
@@ -1130,6 +1133,8 @@ func develop(sku: String) -> String:
 
 
 func start_cultivation(inputs: Array[String]) -> String:
+	if inputs.any(Merchant.is_specialty):
+		return merchant.start_cultivation(self, inputs)
 	if not cultivation.is_empty() or inputs.is_empty() or inputs.size() >= CULTIVATION_WAIT.size():
 		return Loc.t("prep.cultivate.unavailable")
 	var required := {}
@@ -1162,7 +1167,7 @@ func start_cultivation(inputs: Array[String]) -> String:
 
 
 func cultivation_remaining() -> int:
-	return maxi(0, int(cultivation.get("ready_day", day_index)) - day_index)
+	return maxi(0, int(cultivation["merchant_ready"]) - merchant.day) if cultivation.has("merchant_ready") else maxi(0, int(cultivation.get("ready_day", day_index)) - day_index)
 
 
 func harvest_cultivation() -> Dictionary:
@@ -1178,7 +1183,7 @@ func harvest_cultivation() -> Dictionary:
 		developed[sku] = true
 		for_sale[sku] = true
 		granted_unlock = unlock_sku(sku)
-	stock[sku] = int(stock.get(sku, 0)) + 1
+	stock[sku] = int(stock.get(sku, 0)) + int(batch.get("qty", 1))
 	cultivation = {}
 	var err := save_to_disk()
 	if err != "":
@@ -1197,7 +1202,7 @@ func harvest_cultivation() -> Dictionary:
 				for_sale[sku] = previous_for_sale
 		return {"error": err}
 	warehouse_changed.emit()
-	return {"sku": sku, "is_new": is_new}
+	return {"sku": sku, "is_new": is_new, "qty": int(batch.get("qty", 1))}
 
 
 func buy_stock(sku: String, pieces: int) -> String:
@@ -1685,12 +1690,13 @@ func hire() -> String:
 
 
 func fire(index: int) -> void:
-	if index >= 0 and index < clerks.size():
+	if index >= 0 and index < clerks.size() and not merchant.away("clerk", String(clerks[index].get("merchant_id", ""))):
 		clerks.remove_at(index)
+		BranchState.reindex_clerk_posts(branch_posts, index)
 
 
 func cycle_role(index: int) -> void:
-	if index < 0 or index >= clerks.size():
+	if index < 0 or index >= clerks.size() or merchant.away("clerk", String(clerks[index].get("merchant_id", ""))):
 		return
 	## restock → cashier → security → cleaner → restock
 	match String(clerks[index]["role"]):
@@ -1705,7 +1711,7 @@ func cycle_role(index: int) -> void:
 
 
 func cycle_register(index: int) -> void:
-	if index < 0 or index >= clerks.size():
+	if index < 0 or index >= clerks.size() or merchant.away("clerk", String(clerks[index].get("merchant_id", ""))):
 		return
 	var n := maxi(1, cashier_count())
 	clerks[index]["register"] = (int(clerks[index]["register"]) + 1) % n
@@ -1773,7 +1779,7 @@ func upgrade_elite_clerk(elite_id: String) -> String:
 
 func set_elite_on_duty(elite_id: String, on: bool) -> void:
 	var i := _elite_index(elite_id)
-	if i < 0:
+	if i < 0 or merchant.away("elite", elite_id):
 		return
 	if on and _elite_assignment(elite_clerks[i]) != null:
 		## Mutual exclusion: clear branch assignment when reporting to HQ.
@@ -1835,6 +1841,8 @@ func toggle_elite_role(elite_id: String, role: String) -> String:
 	var i := _elite_index(elite_id)
 	if i < 0:
 		return Loc.t("err.elite_clerk_not_owned")
+	if merchant.away("elite", elite_id):
+		return Loc.t("merchant.away")
 	var id := String(elite_clerks[i].get("id", ""))
 	var r := String(role)
 	var allowed := EliteClerkCatalog.allowed_roles(id)
@@ -1860,7 +1868,7 @@ func toggle_elite_role(elite_id: String, role: String) -> String:
 
 func cycle_elite_register(elite_id: String) -> void:
 	var i := _elite_index(elite_id)
-	if i < 0:
+	if i < 0 or merchant.away("elite", elite_id):
 		return
 	var n := maxi(1, cashier_count())
 	elite_clerks[i]["register"] = (int(elite_clerks[i].get("register", 0)) + 1) % n
@@ -1876,7 +1884,7 @@ func elite_stats(elite_id: String) -> Dictionary:
 func on_duty_elite_clerks() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for row in elite_clerks:
-		if not bool(row.get("on_duty", true)):
+		if not bool(row.get("on_duty", true)) or merchant.away("elite", String(row.get("id", ""))):
 			continue
 		## Assigned elites stay off the HQ floor even if on_duty was left true.
 		if _elite_assignment(row) != null:
@@ -2391,11 +2399,13 @@ func to_dict() -> Dictionary:
 			if pid != "":
 				row["pair_id"] = pid
 		placed_list.append(row)
+	Merchant.ensure_ids(clerks)
 	var clerk_list: Array = []
 	for c in clerks:
 		clerk_list.append({
 			"role": String(c.get("role", "restock")),
 			"register": int(c.get("register", 0)),
+			"merchant_id": String(c.get("merchant_id", "")),
 		})
 	var elite_list: Array = []
 	for e in elite_clerks:
@@ -2453,6 +2463,7 @@ func to_dict() -> Dictionary:
 		"fish_stock": fish_stock.duplicate(true),
 		"fishing_taro_played": fishing_taro_played,
 		"cultivation": cultivation.duplicate(true),
+		"merchant": merchant.to_save(),
 		"light_quiz_passed": light_quiz_passed,
 		"owned": owned.duplicate(true),
 		"placed": placed_list,
@@ -2589,7 +2600,8 @@ func from_dict(data: Dictionary) -> String:
 			var role := String(c.get("role", "restock"))
 			if role != "cashier" and role != "restock" and role != "security" and role != "cleaner":
 				role = "restock"
-			clerks.append({"role": role, "register": maxi(0, int(c.get("register", 0)))})
+			clerks.append({"role": role, "register": maxi(0, int(c.get("register", 0))), "merchant_id": String(c.get("merchant_id", ""))})
+	Merchant.ensure_ids(clerks)
 	elite_clerks.clear()
 	var raw_elites = data.get("elite_clerks", [])
 	if raw_elites is Array:
@@ -2648,6 +2660,7 @@ func from_dict(data: Dictionary) -> String:
 	support_rating = int(data.get("support_rating", 0))
 	day_index = maxi(0, int(data.get("day_index", 0)))
 	light_quiz_passed = ver >= 6 and data.get("light_quiz_passed", false) == true
+	merchant.load_save(data.get("merchant"))
 	cultivation = {}
 	var batch = data.get("cultivation", {})
 	if batch is Dictionary:
@@ -2656,7 +2669,9 @@ func from_dict(data: Dictionary) -> String:
 		var ready_day = batch.get("ready_day")
 		var valid_inputs: bool = inputs is Array and inputs.size() in [1, 2, 3]
 		var valid_result: bool = result is String and Tuning.SELLABLE_SKUS.has(result)
-		if valid_inputs and valid_result and (ready_day is int or ready_day is float):
+		if valid_inputs and valid_result and Merchant.is_specialty_batch(batch):
+			cultivation = batch.duplicate(true)
+		elif valid_inputs and valid_result and (ready_day is int or ready_day is float):
 			if inputs.all(func(sku): return sku is String and Tuning.SELLABLE_SKUS.has(sku)) and int(ready_day) > 0:
 				cultivation = {"inputs": inputs.duplicate(), "result": result, "ready_day": int(ready_day)}
 	active_tasks_by_seat = {}
