@@ -62,7 +62,7 @@ static func parent_page(page: String) -> String:
 			return "hub_goods"
 		"furn", "expand", "layout":
 			return "hub_shop"
-		"sfx", "test_tasks":
+		"sfx", "test_tasks", "test_story":
 			return "hub_sys"
 		"locale":
 			return "settings"
@@ -307,6 +307,8 @@ static func fill(menu: CanvasLayer, page: String) -> void:
 			_tasks(menu)
 		"test_tasks":
 			_test_tasks(menu)
+		"test_story":
+			_test_story(menu)
 		"branches":
 			_branches(menu)
 		"branch":
@@ -619,6 +621,29 @@ static func _tasks(menu: CanvasLayer) -> void:
 	menu._add(Loc.t("prep.back"), "go", parent_page("tasks"))
 
 
+static func _test_story(menu: CanvasLayer) -> void:
+	const StoryRules = preload("res://scripts/story/story_rules.gd")
+	menu._title.text = Loc.t("prep.story.title")
+	var slot := String(menu.state.story_slot) if "story_slot" in menu.state else ""
+	var blocked := bool(menu.state.story_blocked) if "story_blocked" in menu.state else false
+	var slot_label := slot if slot != "" else Loc.t("prep.story.slot_none")
+	var info := Loc.t("prep.story.info", [slot_label, "1" if blocked else "0"])
+	if menu._msg != "":
+		info = menu._pair(info, menu._msg)
+	menu._info.text = info
+	menu._add(Loc.t("prep.story.mark_prologue_boss"), "story_mark_clear", StoryRules.SLOT_PROLOGUE)
+	menu._add(Loc.t("prep.story.mark_ch01"), "story_mark_clear", StoryRules.SLOT_CHAPTER_01)
+	menu._add(Loc.t("prep.story.mark_ch02"), "story_mark_clear", StoryRules.SLOT_CHAPTER_02)
+	menu._add(Loc.t("prep.story.force_advance"), "story_force_advance", null)
+	menu._add(Loc.t("prep.story.bind_historic"), "story_bind_historic", null)
+	menu._add(
+		Loc.t("prep.story.toggle_blocked"),
+		"story_toggle_blocked",
+		null
+	)
+	menu._add(Loc.t("prep.back"), "go", "hub_sys")
+
+
 static func _test_tasks(menu: CanvasLayer) -> void:
 	const TaskCatalog = preload("res://scripts/session/task_catalog.gd")
 	menu._title.text = Loc.t("prep.test_tasks.title")
@@ -781,6 +806,7 @@ static func _hub_sys(menu: CanvasLayer) -> void:
 	if ProductVersion.test_tools_enabled():
 		menu._add_hub(Loc.t("prep.home.test_money"), "test_money", null, "money")
 		menu._add_hub(Loc.t("prep.home.test_tasks"), "go", "test_tasks", "tasks")
+		menu._add_hub(Loc.t("prep.home.test_story"), "go", "test_story", "story")
 		menu._add_hub(Loc.t("prep.home.sfx_test"), "go", "sfx", "sfx")
 	menu._add_hub(Loc.t("prep.home.wipe"), "wipe_save", null, "wipe")
 	menu._rebuild_hub_tiles()

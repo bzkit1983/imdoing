@@ -48,6 +48,8 @@ const EarlyCloseScript = preload("res://scripts/host/early_close.gd")
 const NetPresentationScript = preload("res://scripts/session/net_presentation.gd")
 const TaskCatalog = preload("res://scripts/session/task_catalog.gd")
 const TaskTrackerScript = preload("res://scripts/session/task_tracker.gd")
+const StoryState = preload("res://scripts/story/story_state.gd")
+const StoryRules = preload("res://scripts/story/story_rules.gd")
 const ThreeVolleyVisualScript = preload("res://scripts/three_volley_visual.gd")
 const TutorialDirectorScript = preload("res://scripts/tutorial/tutorial_director.gd")
 
@@ -2719,6 +2721,10 @@ func _setup_day_tasks() -> void:
 	_tasks.reset_seats(SeatTable.seat_count)
 	_tasks.day_index = int(state.day_index) if state != null else 0
 	var mode := String(state.task_test_mode) if state != null else "off"
+	## Story slot pack when not using TEST task override.
+	var story_pack_id := ""
+	if state != null and StoryRules.is_story_active(String(state.story_slot)) and mode != "pack" and mode != "random":
+		story_pack_id = StoryRules.pack_id_for_slot(String(state.story_slot))
 	## Test packs replace the bag; do not carry leftover accumulate／in-progress rows.
 	if mode == "pack" or mode == "random":
 		if state != null:
@@ -2739,7 +2745,10 @@ func _setup_day_tasks() -> void:
 			var seed := int(state.task_test_seed) if state != null else 1
 			pack = TaskCatalog.generate_ops(seed, 3, int(state.day_index), int(state.level))
 		_:
-			pack = {}
+			if story_pack_id != "":
+				pack = TaskCatalog.pack_by_id(story_pack_id)
+			else:
+				pack = {}
 	if not pack.is_empty():
 		_tasks.attach_pack(pack, seats, int(state.day_index))
 	if not _tasks.changed.is_connected(_on_tasks_changed):
@@ -2863,6 +2872,8 @@ func _finish_day() -> void:
 		if state.has_method("sync_prologue_progress_grants"):
 			state.sync_prologue_progress_grants()
 		state.active_tasks_by_seat = _tasks.to_save()
+		## Story slot advance after rewards／prologue sync; never blocks settle.
+		StoryState.try_advance_after_settle(state, state.active_tasks_by_seat)
 	var result: Dictionary = state.settle(
 		revenue, served, thieves_caught, cleaned, _skip_xp, elite_served, shared_xp, ops_rating
 	)

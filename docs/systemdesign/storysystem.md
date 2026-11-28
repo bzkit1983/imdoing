@@ -15,7 +15,7 @@
 | 框架結構（本章） | **產品規格開檔（設計）** — 選章＋破局 |
 | 各章／主題內容／事件／劇本 | 開檔 stub，詳情後補 |
 | 期望 EXP／資金／技能／開發規模等數字 | 產品建議見 `story/growth-*.md`；實作前可再調 |
-| 活線實作 | **部分已接（測試入口）：** 劇本 8 序章內容閘／經濟（`SAVE_VERSION` ≥7；`ST-PROLOGUE-MONEY`）、劇本 6 頭目戰測試、劇本 9／10 安桃山玩法沙盒。**未做（現屬 EA 要做）：** 官方開局（無劇本選擇）＋體驗式教學、`story_slot` 狀態機、第1／2章內容與事件系統、顯示六主題但僅安桃山可選的選章畫面、選章存檔欄、打完安桃山後的分店與續日循環。**仍暫緩：** 其餘五主題活線正文、終章／後日談 |
+| 活線實作 | **部分已接（測試入口）：** 劇本 8 序章內容閘／經濟（`SAVE_VERSION` ≥7；`ST-PROLOGUE-MONEY`）、劇本 6 頭目戰測試、劇本 9／10 安桃山玩法沙盒。**`story_slot` 狀態機＋存檔欄（`SAVE_VERSION` 11）已接（#161／#165）：** 進程／佔位完成／`theme_select`＋綁安桃山 API／日循環態；TEST_TOOLS「劇情進程」可強制推進。**未做（現屬 EA 要做）：** 官方開局（無劇本選擇）＋體驗式教學、第1／2章正式內容與事件系統、選章畫面（#164）、打完安桃山後的分店正式銜接。**仍暫緩：** 其餘五主題活線正文、終章／後日談 |
 
 # 進程模型（slot × theme）
 
@@ -175,7 +175,7 @@
 | `theme_stores`／`origin_store` | 可選主題店／起源店完整快照；見 [`branchstore.md`](branchstore.md) |
 | `money`（頂層共用） | 本店與分店共用資金；分店不另設資金欄 |
 
-EA 落地 `story_slot` runtime 時須升 `SAVE_VERSION` 並在 `savesystem.md` 補官方劇情欄（序章內容閘欄位已在 `SAVE_VERSION` 7，不足涵蓋選章）。**已決（2026-11-27，Jackson）：** 開發／測試／劇本存檔不轉入正式發行版。分店欄位細節見 `branchstore.md`（EA 打完安桃山後可開，由分店專職 issue 落地）。
+`SAVE_VERSION` **11** 已含官方劇情欄（`story_slot`／`story_flags`／`theme_run_flags`／`story_blocked`／`completed_story_packs`）；序章內容閘欄位仍在 `SAVE_VERSION` 7。**已決（2026-11-27，Jackson）：** 開發／測試／劇本存檔不轉入正式發行版。分店欄位細節見 `branchstore.md`（EA 打完安桃山後可開，由分店專職 issue 落地）。
 
 # 開放問題（交負責人，2026-11-27）
 

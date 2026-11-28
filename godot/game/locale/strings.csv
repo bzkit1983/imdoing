@@ -852,6 +852,23 @@ err.branch_store_missing,找不到分店快照：%s,Branch store missing: %s,找
 err.branch_bad_post,無效崗位。,Invalid post.,无效岗位。,無効な配置です。
 err.branch_bad_clerk,無效雇員編號。,Invalid clerk index.,无效雇员编号。,無効な店員番号です。
 prep.home.test_tasks,測試任務,Test tasks,测试任务,テストタスク
+prep.home.test_story,劇情進程（測試）,Story progress (test),剧情进程（测试）,ストーリー進行（テスト）
+prep.story.title,劇情進程（測試）,Story progress (test),剧情进程（测试）,ストーリー進行（テスト）
+prep.story.info,目前槽：%s　擋推進：%s,Slot: %s · blocked: %s,当前槽：%s　挡推进：%s,現在スロット：%s　進行ブロック：%s
+prep.story.slot_none,（無／沙盒）,（none／sandbox）,(无／沙盒),（なし／サンドボックス）
+prep.story.mark_prologue_boss,標記序章頭目通關（佔位）,Mark prologue boss clear (placeholder),标记序章头目通关（占位）,プロローグボスクリアを記録（仮）
+prep.story.mark_ch01,標記第1章完成（佔位）,Mark chapter 1 clear (placeholder),标记第1章完成（占位）,第1章クリアを記録（仮）
+prep.story.mark_ch02,標記第2章完成（佔位）,Mark chapter 2 clear (placeholder),标记第2章完成（占位）,第2章クリアを記録（仮）
+prep.story.force_advance,強制推進一格,Force advance one slot,强制推进一格,強制で1スロット進める
+prep.story.bind_historic,綁定安桃山（選章）,Bind Historic (theme select),绑定安桃山（选章）,安桃山を紐づけ（選章）
+prep.story.toggle_blocked,切換擋推進旗標,Toggle story_blocked,切换挡推进旗标,進行ブロックを切替
+prep.story.mark_ok,已標記完成旗：%s,Marked clear flag: %s,已标记完成旗：%s,クリア旗を記録：%s
+prep.story.advance_ok,已推進至 %s,Advanced to %s,已推进至 %s,%s へ進行
+prep.story.advance_fail,無法推進（%s）,Could not advance (%s),无法推进（%s）,進行できません（%s）
+prep.story.bind_ok,已綁 %s → %s,Bound %s → %s,已绑 %s → %s,%s を紐づけ → %s
+prep.story.bind_fail,無法綁定（%s）,Could not bind (%s),无法绑定（%s）,紐づけできません（%s）
+prep.story.blocked_on,已開啟擋推進（不擋日結）,story_blocked on (settle still runs),已开启挡推进（不挡日结）,進行ブロック ON（日次精算は続行）
+prep.story.blocked_off,已關閉擋推進,story_blocked off,已关闭挡推进,進行ブロック OFF
 prep.tasks.title,任務,Tasks,任务,タスク
 prep.tasks.info,營業日 %d　掛載：%s,Ops day %d · attach: %s,营业日 %d　挂载：%s,営業日 %d　設定：%s
 prep.tasks.mode_off,（無測試包）,（no test pack）,(无测试包),（テストパックなし）

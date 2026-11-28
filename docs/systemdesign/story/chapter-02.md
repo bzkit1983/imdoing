@@ -5,7 +5,8 @@
 - 劇情 pack：槽側 `ST-CH02-###`；主題側 `ST-BREAK-###`
 - 框架總則：[`../storysystem.md`](../storysystem.md)
 - **狀態：** 概念開檔；劇本／事件／數字詳情後補（**TBD**，不在本檔發明內容）
-- **EA（2026-11-27）：** 第2章（破局）列入 EA 進程。通關後 EA 選章畫面**顯示六主題，只能選安桃山**（`theme_historic`；其餘可見但鎖定）。本章**需要事件系統**；章末頭目 TBD（劇本 6 純測試，不要原樣复用）
+- **完成條件（暫）：** 佔位旗 `story_flags["chapter_02.placeholder_clear"]`（TEST_TOOLS／`StoryState.mark_placeholder_clear`）。正式條件見 #163，勿在狀態機發明數值。
+- **EA（2026-11-27）：** 第2章（破局）列入 EA 進程。通關後 EA 選章畫面**顯示六主題，只能選安桃山**（`theme_historic`；其餘可見但鎖定）。本章**需要事件系統**；章末頭目 TBD（劇本 6 純測試，不要原樣复用）。`story_slot` 狀態機已接（#161）；破局內容仍未實作
 
 # 概念（框架）
 

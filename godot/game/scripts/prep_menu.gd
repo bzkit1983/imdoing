@@ -24,6 +24,7 @@ const CharacterSheet = preload("res://scripts/session/character_sheet.gd")
 const Vox = preload("res://scripts/voxel_sprite.gd")
 const RatingRules = preload("res://scripts/session/rating_rules.gd")
 const SettingsActions = preload("res://scripts/ui/settings_actions.gd")
+const StoryDebug = preload("res://scripts/prep/story_debug.gd")
 
 const PREP_TITLE := PrepWidgets.PREP_TITLE
 const PREP_INFO := PrepWidgets.PREP_INFO
@@ -1635,6 +1636,8 @@ func _activate() -> void:
 			SfxBus.play(String(arg))
 		"noop":
 			pass
+		"story_mark_clear", "story_force_advance", "story_bind_historic", "story_toggle_blocked":
+			StoryDebug.apply(self, action, arg)
 		_:
 			pass
 

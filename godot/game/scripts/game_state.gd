@@ -15,11 +15,14 @@ const XpRules = preload("res://scripts/session/xp_rules.gd")
 ## 8+: fish_stock / fishing_taro_played (theme_historic fish tank).
 ## 9+: elite_clerks (named upgradeable staff; see eliteclerk.md).
 ## 10+: branch / theme stores (active_theme_id, theme_stores, origin_store, elite assignment).
-const SAVE_VERSION := 10
+## 11+: official story progression (story_slot, story_flags, theme_run_flags, story_blocked, completed_story_packs).
+const SAVE_VERSION := 11
 const EliteClerkCatalog = preload("res://scripts/session/elite_clerk_catalog.gd")
 const BranchRules = preload("res://scripts/session/branch_rules.gd")
 const ThemeStoreSnapshot = preload("res://scripts/session/theme_store_snapshot.gd")
 const BranchState = preload("res://scripts/session/branch_state.gd")
+const StoryState = preload("res://scripts/story/story_state.gd")
+const StoryRules = preload("res://scripts/story/story_rules.gd")
 const LIGHT_ULTIMATE := "let_there_be_light"
 const RatingRules = preload("res://scripts/session/rating_rules.gd")
 
@@ -193,6 +196,12 @@ var unlocked_skus: Dictionary = {}
 var unlocked_furniture: Dictionary = {}
 ## Prologue money_goal_3 cleared → boss ops day eligible.
 var prologue_boss_unlocked: bool = false
+## Official story progression (#161／#165). Empty story_slot ⇒ test／sandbox scenario.
+var story_slot: String = ""
+var story_flags: Dictionary = {}
+var theme_run_flags: Dictionary = {}
+var story_blocked: bool = false
+var completed_story_packs: Array = []
 
 
 func _init() -> void:
@@ -238,6 +247,7 @@ func apply_scenario(id: int) -> void:
 	origin_store.clear()
 	policy = BranchRules.POLICY_BALANCED
 	branch_posts = BranchRules.empty_posts()
+	StoryState.clear_story(self)
 	_install_new_game_sets()
 	match id:
 		2:
@@ -284,7 +294,7 @@ func is_boss_test_scenario() -> bool:
 
 
 func is_prologue_story_scenario() -> bool:
-	return scenario == SCENARIO_PROLOGUE
+	return scenario == SCENARIO_PROLOGUE or String(story_slot) == StoryRules.SLOT_PROLOGUE
 
 
 ## 安桃山 place shell／熟食閘（劇本9、10、11）。
@@ -312,7 +322,12 @@ func _grant_initial_goods() -> void:
 
 ## Intro／序章-like scenarios use gated unlocks; demo sandboxes unlock everything.
 func uses_prologue_content_gates() -> bool:
-	return scenario == 1 or scenario == 5 or scenario == SCENARIO_PROLOGUE
+	return (
+		scenario == 1
+		or scenario == 5
+		or scenario == SCENARIO_PROLOGUE
+		or String(story_slot) == StoryRules.SLOT_PROLOGUE
+	)
 
 
 func _seed_content_unlocks_for_scenario() -> void:
@@ -490,6 +505,7 @@ func _scenario_prologue() -> void:
 	task_test_mode = "pack"
 	task_test_pack_id = "ST-PROLOGUE-MONEY"
 	task_test_seed = 1
+	StoryState.begin_story(self)
 
 
 ## ALPHA／測試：非序章閘劇本可擁有最多 4 端傳送門以便店舖設計配置。序章／教學不加。
@@ -512,7 +528,12 @@ func _clear_portals_for_tutorial() -> void:
 
 
 func is_intro_scenario() -> bool:
-	return scenario == 1 or scenario == 5 or scenario == SCENARIO_PROLOGUE
+	return (
+		scenario == 1
+		or scenario == 5
+		or scenario == SCENARIO_PROLOGUE
+		or String(story_slot) == StoryRules.SLOT_PROLOGUE
+	)
 
 
 func tutorial_status(lesson_id: String) -> String:
@@ -2398,6 +2419,9 @@ func to_dict() -> Dictionary:
 	var theme_stores_out: Dictionary = {}
 	for tid in theme_stores.keys():
 		theme_stores_out[String(tid)] = ThemeStoreSnapshot.normalize_theme_store(theme_stores[tid])
+	var completed_packs_out: Array = []
+	for p in completed_story_packs:
+		completed_packs_out.append(String(p))
 	return {
 		"version": SAVE_VERSION,
 		"scenario": scenario,
@@ -2458,6 +2482,11 @@ func to_dict() -> Dictionary:
 		"origin_store": ThemeStoreSnapshot.normalize_theme_store(origin_store) if not origin_store.is_empty() else {},
 		"policy": BranchRules.normalize_policy(policy),
 		"branch_posts": BranchRules.normalize_posts(branch_posts),
+		"story_slot": String(story_slot),
+		"story_flags": story_flags.duplicate(true) if story_flags is Dictionary else {},
+		"theme_run_flags": theme_run_flags.duplicate(true) if theme_run_flags is Dictionary else {},
+		"story_blocked": bool(story_blocked),
+		"completed_story_packs": completed_packs_out,
 	}
 
 
@@ -2670,6 +2699,26 @@ func from_dict(data: Dictionary) -> String:
 		origin_store = {}
 	policy = BranchRules.normalize_policy(String(data.get("policy", BranchRules.POLICY_BALANCED)))
 	branch_posts = BranchRules.normalize_posts(data.get("branch_posts", null))
+	## v11+ official story fields (missing ⇒ sandbox／empty; never invent progress for old test saves).
+	story_slot = String(data.get("story_slot", ""))
+	story_blocked = bool(data.get("story_blocked", false))
+	story_flags.clear()
+	var raw_sflags = data.get("story_flags", {})
+	if raw_sflags is Dictionary:
+		for fk in raw_sflags.keys():
+			story_flags[String(fk)] = raw_sflags[fk]
+	theme_run_flags.clear()
+	var raw_tflags = data.get("theme_run_flags", {})
+	if raw_tflags is Dictionary:
+		for tk in raw_tflags.keys():
+			theme_run_flags[String(tk)] = raw_tflags[tk]
+	completed_story_packs.clear()
+	var raw_packs = data.get("completed_story_packs", [])
+	if raw_packs is Array:
+		for p in raw_packs:
+			var ps := String(p)
+			if ps != "" and not completed_story_packs.has(ps):
+				completed_story_packs.append(ps)
 	_grant_initial_goods()
 	_ensure_one_for_sale()
 	return ""

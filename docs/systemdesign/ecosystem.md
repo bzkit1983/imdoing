@@ -45,7 +45,7 @@
 - 現在劇情進度
 - 已完成劇情
 - **劇情模式框架**（選章＋破局：`story_slot` × `theme_id`；六主題全清→終章→後日談）：見 `storysystem.md`、`story/`
-- 設計欄位意圖（未實作）：`story_slot`／`story_chapter_id`、`active_theme_id`、`themes_cleared[]`、`theme_run_flags`、`story_flags`、`story_blocked`、`completed_story_packs`、`theme_stores`／`origin_store`（分店／主題店快照，見 [`branchstore.md`](branchstore.md)）
+- 存檔欄：`active_theme_id`／`themes_cleared`／`theme_stores`／`origin_store`（`SAVE_VERSION` ≥10）；`story_slot`／`story_flags`／`theme_run_flags`／`story_blocked`／`completed_story_packs`（`SAVE_VERSION` ≥11；見 [`storysystem.md`](storysystem.md)、[`savesystem.md`](savesystem.md)）
 - 劇情任務（一次性、失敗擋推進）見 `tasksystem.md`、`taskcontent-story-stub.md`
 - 精英店員進度見 `eliteclerk.md`
 - 分店系統見 [`branchstore.md`](branchstore.md)

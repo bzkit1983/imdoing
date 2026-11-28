@@ -71,8 +71,8 @@
 | 12 | 再買凍櫃 | `owned shelf_frozen_4≥2` | — |
 | 13 | 再買凍櫃補貨架 | `owned restock_frozen≥2` | — |
 | 14 | 資金達標 3 | `shop_money ≥ 5500` | 解鎖序章頭目日 |
-| 15 | 頭目戰回合 | 頭目營運日通關（形狀：尖峰流量／達標服務；**不含劇情文案**） | 頭目獎 $2000；奧義節奏見 [`growth-skills.md`](growth-skills.md) |
-| 16 | 序章完 | `advance` → `chapter_01` | — |
+| 15 | 頭目戰回合 | 頭目營運日通關（形狀：尖峰流量／達標服務；**不含劇情文案**）。**暫：** 佔位旗 `story_flags["prologue.boss_cleared"]`（TEST_TOOLS） | 頭目獎 $2000；奧義節奏見 [`growth-skills.md`](growth-skills.md) |
+| 16 | 序章完 | pack `ST-PROLOGUE-MONEY` 完＋佔位頭目旗 → `advance` → `chapter_01`（#161） | — |
 
 貨束：`can` → `snack` → `drink` → `milk`。杯麵／汽水／冰櫃線延至 [`chapter-01.md`](chapter-01.md) 或之後。
 
