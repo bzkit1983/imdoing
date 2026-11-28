@@ -238,6 +238,7 @@ func _ready() -> void:
 	_day_begin.bind(self)
 	_early_close.bind(self)
 	_net.connect_session()
+	SessionService.ops_bag_use_requested.connect(_ops_world.on_ops_bag_use_requested)
 	_day_chrome.connect_session()
 	if not SessionService.carry_state_received.is_connected(_on_carry_state_received):
 		SessionService.carry_state_received.connect(_on_carry_state_received)
@@ -308,6 +309,7 @@ func _begin_day() -> void:
 
 
 func _clear_world() -> void:
+	_day_begin.sodas.clear()
 	_clear_self_service_operation()
 	_clear_three_volley()
 	## TutorialDirector owns the explain modal — must survive day rebuild
@@ -1436,7 +1438,7 @@ func _process(delta: float) -> void:
 		return
 	real_time += world_delta(delta)
 	var prev_phase := phase
-	var tick: Dictionary = DayPhase.advance(real_time)
+	var tick: Dictionary = DayPhase.advance(real_time, -1.0, _day_begin.open_seconds(), _day_begin.close_hour())
 	phase = String(tick["phase"])
 	game_hours = float(tick["game_hours"])
 	if bool(tick["finished"]):
@@ -1448,9 +1450,9 @@ func _process(delta: float) -> void:
 			_day_chrome.broadcast_day_clock_state(true)
 		## Avoid end-of-day spin while a forced ops tutorial still blocks settle.
 		if _tutorial != null and _tutorial.blocks_settle():
-			real_time = maxf(0.0, Tuning.RESTOCK_REAL_SEC + Tuning.OPEN_REAL_SEC - 0.35)
+			real_time = maxf(0.0, Tuning.RESTOCK_REAL_SEC + _day_begin.open_seconds() - 0.35)
 			phase = "open"
-			game_hours = maxf(game_hours, Tuning.CLOSE_HOUR - 0.05)
+			game_hours = maxf(game_hours, _day_begin.close_hour() - 0.05)
 			return
 		if _boss_world != null and _boss_world.is_active() and _boss_world.on_day_time_up():
 			return
@@ -1514,9 +1516,7 @@ func _net_client_send_intents() -> void:
 		var hotkey := -1
 		if p.has_method("take_pending_skill_hotkey"):
 			hotkey = int(p.call("take_pending_skill_hotkey"))
-		var bag_slot := -1
-		if p.has_method("take_pending_ops_bag_slot"):
-			bag_slot = int(p.call("take_pending_ops_bag_slot"))
+
 		var ult_cast := false
 		if p.has_method("take_pending_ult_cast"):
 			ult_cast = bool(p.call("take_pending_ult_cast"))
@@ -1551,7 +1551,6 @@ func _net_client_send_intents() -> void:
 			"bag_menu": p.get("_bag_held") == true,
 			"ult": p.get("_u_held") == true,
 			"hotkey": hotkey,
-			"bag_slot": bag_slot,
 			"ult_cast": ult_cast,
 			"aim_confirm": aim_confirm,
 			"toss_dx": toss_dx,
@@ -1676,9 +1675,7 @@ func _net_host_apply_intents() -> void:
 			p.call("_try_skill_hotkey", hotkey)
 		if intent.get("aim_confirm", false) == true and p.has_method("apply_aim_confirm_intent"):
 			p.call("apply_aim_confirm_intent")
-		var bag_slot := int(intent.get("bag_slot", -1))
-		if bag_slot >= 0:
-			use_ops_item(sid3, bag_slot)
+
 		## Client finished ult sequence locally — Host must fire world effect／net visual.
 		if ult_cast and p.has_method("_cast_ultimate"):
 			p.call("_cast_ultimate")
@@ -2798,7 +2795,7 @@ func skip_operate() -> void:
 		_hide_early_dialog()
 	_skip_xp = 400
 	phase = "closed"
-	game_hours = Tuning.CLOSE_HOUR
+	game_hours = _day_begin.close_hour()
 	_finish_day()
 
 
@@ -2814,7 +2811,7 @@ func _finish_day() -> void:
 		## Keep day running until forced tutorial step is done.
 		if phase == "closed":
 			phase = "open"
-			game_hours = maxf(game_hours, Tuning.CLOSE_HOUR - 0.05)
+			game_hours = maxf(game_hours, _day_begin.close_hour() - 0.05)
 		return
 	_clear_self_service_operation()
 	## Closeout owns INTERACT／CANCEL → prep. Boss win／fail call us mid-open without DayPhase.
@@ -3366,6 +3363,7 @@ func _spawn_seated_player(seat: int, stats_src, nodes: Array[Node2D], spawn: Vec
 	if seat == 0:
 		_player = p
 	_hook_player_carry(p)
+	p.ops_bag_changed.connect(_on_player_inventory_changed)
 	return p
 
 
@@ -3404,7 +3402,7 @@ func _broadcast_seat_carry(seat_id: int) -> void:
 	if inv.has_method("focused_sku"):
 		focus_sku = String(inv.call("focused_sku"))
 	SessionService.broadcast_carry_state({
-		"seats": [{"seat": seat_id, "items": items, "focus": focus_sku, "focus_index": int(inv.get("focus_index"))}],
+		"seats": [{"seat": seat_id, "items": items, "focus": focus_sku, "focus_index": int(inv.get("focus_index")), "ops_bag": p.ops_bag_ids()}],
 	})
 
 
@@ -3429,6 +3427,7 @@ func _dump_all_carry() -> void:
 			"items": items,
 			"focus": focus_sku,
 			"focus_index": int(inv.get("focus_index")),
+			"ops_bag": p.ops_bag_ids(),
 		})
 	if rows.is_empty():
 		return
@@ -3566,6 +3565,8 @@ func _apply_carry_state_payload(payload: Dictionary) -> void:
 		var focus = row.get("focus", row.get("focus_index", null))
 		## Absolute Host snapshot: puppets always; owned seats soft-reconcile (skip if equal).
 		inv.call("apply_net_items", items, focus)
+		if row.get("ops_bag") is Array:
+			p.apply_ops_bag(row["ops_bag"], SeatTable.seat_owned_locally(sid))
 
 
 func _solid(r: Rect2) -> void:

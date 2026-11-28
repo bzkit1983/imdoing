@@ -180,7 +180,7 @@ func confirm_early_close() -> void:
 	host._early_closed = true
 	host.clear_guest_dusk()
 	host.phase = "closed"
-	host.game_hours = Tuning.CLOSE_HOUR
+	host.game_hours = host._day_begin.close_hour()
 	host._day_chrome.broadcast_day_clock_state(true)
 	host._finish_day()
 

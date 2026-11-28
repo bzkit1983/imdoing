@@ -37,6 +37,7 @@ static func advance(
 	real_time: float,
 	restock_sec: float = -1.0,
 	open_sec: float = -1.0,
+	close_hour: float = Tuning.CLOSE_HOUR,
 ) -> Dictionary:
 	## Returns {phase, game_hours, open_sfx: bool, finished: bool}.
 	var rs := restock_sec if restock_sec > 0.0 else Tuning.RESTOCK_REAL_SEC
@@ -50,16 +51,23 @@ static func advance(
 			"finished": false,
 		}
 	if real_time < rs + os:
-		var t2 := (real_time - rs) / os
+		var elapsed := real_time - rs
+		var hour := lerpf(Tuning.OPEN_HOUR, Tuning.CLOSE_HOUR, elapsed / os)
+		if close_hour > Tuning.CLOSE_HOUR and os > Tuning.OPEN_REAL_SEC:
+			if elapsed < Tuning.OPEN_REAL_SEC:
+				hour = lerpf(Tuning.OPEN_HOUR, Tuning.CLOSE_HOUR, elapsed / Tuning.OPEN_REAL_SEC)
+			else:
+				hour = lerpf(Tuning.CLOSE_HOUR, close_hour,
+					(elapsed - Tuning.OPEN_REAL_SEC) / (os - Tuning.OPEN_REAL_SEC))
 		return {
 			"phase": "open",
-			"game_hours": lerpf(Tuning.OPEN_HOUR, Tuning.CLOSE_HOUR, t2),
+			"game_hours": hour,
 			"open_sfx": true,
 			"finished": false,
 		}
 	return {
 		"phase": "closed",
-		"game_hours": Tuning.CLOSE_HOUR,
+		"game_hours": close_hour,
 		"open_sfx": false,
 		"finished": true,
 	}

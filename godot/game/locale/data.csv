@@ -541,6 +541,10 @@ ops_item.clean_bomb.name,清潔炸彈,Clean Bomb,清洁炸弹,清掃爆弾
 ops_item.clean_bomb.blurb,全店污物清除（每團結算清潔評價）,Clear all dirt (each pile grants clean rating),全店污物清除（每团结算清洁评价）,店内の汚れを全消去（1つごとに清掃評価）
 ops_item.villain_bomb.name,壞人炸彈,Villain Bomb,坏人炸弹,悪人爆弾
 ops_item.villain_bomb.blurb,全店小偷趕走（每名算抓住）,Blow away all thieves (each counts as a catch),全店小偷赶走（每名算抓住）,店内の泥棒を吹き飛ばす（1人ごとに捕獲扱い）
+ops_item.overtime_soda.name,加時汽水,Overtime Soda,加时汽水,延長ソーダ
+ops_item.overtime_soda.blurb,營業加 30 秒，23:00 收舖。,Add 30 seconds of business time. Close at 23:00.,营业加 30 秒，23:00 关店。,営業時間が30秒延びます。閉店は23:00です。
+ops_item.no_elite_soda.name,冇西客汽水,No-Elite Soda,无麻烦客汽水,厄介客お休みソーダ
+ops_item.no_elite_soda.blurb,今日本來會出嘅西客改為普通客。,Regular guests take the place of elite guests today.,今天的麻烦客会换成普通顾客。,今日は厄介客の代わりに普通のお客さんが来ます。
 mood.ops_happy,開心！,Happy!,开心！,うれしい！
 elite_clerk.alan.name,阿蘭,Alan,阿兰,アラン
 elite_clerk.alan.bio,原對面連鎖離職員工；懂企業話術，擅安撫與識破假促銷客。,Ex-rival chain staff; reads corporate spin and calms guests.,原对面连锁离职员工；懂企业话术，擅安抚与识破假促销客。,向かいのチェーン元店員。企業話術と客なだめが得意。

@@ -24,6 +24,7 @@ signal flight_received(payload: Dictionary)
 signal stock_state_received(payload: Dictionary)
 ## M2.6: Host → client seat carry stack absolute presentation.
 signal carry_state_received(payload: Dictionary)
+signal ops_bag_use_requested(seat: int, slot: int, item_id: String)
 ## M2.9: Host → client seat checkout prompt chrome (arrows／hold).
 signal prompt_state_received(payload: Dictionary)
 ## Host → client day HUD economy (ops_rating／revenue／stolen) absolute snapshot.
@@ -438,6 +439,20 @@ func send_intent(seat_id: int, payload: Dictionary) -> void:
 	if not body.has("seq"):
 		body["seq"] = next_intent_seq()
 	_rpc_intent.rpc_id(1, seat_id, body)
+
+
+func request_ops_bag_use(seat: int, slot: int, item_id: String) -> void:
+	if is_client() and day_started and SeatTable.owner_peer_of(seat) == local_peer_id:
+		_rpc_use_ops_bag.rpc_id(1, seat, slot, item_id)
+
+
+@rpc("any_peer", "reliable")
+func _rpc_use_ops_bag(seat: int, slot: int, item_id: String) -> void:
+	if not is_server() or not day_started:
+		return
+	if SeatTable.owner_peer_of(seat) != multiplayer.get_remote_sender_id() or SeatTable.is_frozen(seat):
+		return
+	ops_bag_use_requested.emit(seat, slot, item_id)
 
 
 func broadcast_player_transforms(transforms: Array) -> void:

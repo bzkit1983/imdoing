@@ -32,6 +32,7 @@ const CustomerScript = preload("res://scripts/customer.gd")
 const OpsItems = preload("res://scripts/ops_items.gd")
 
 signal stats_changed
+signal ops_bag_changed(seat: int)
 
 ## Last HUD right-panel fingerprint; emit stats_changed only when it changes.
 var _hud_fp: String = ""
@@ -92,8 +93,6 @@ var remote_cancel: bool = false
 var remote_dash: bool = false
 ## Client→Host: one-shot skill hotkey slot (−1 = none). Cleared when intent is built.
 var pending_skill_hotkey: int = -1
-## Client→Host: one-shot ops bag slot (−1 = none). Cleared when intent is built.
-var pending_ops_bag_slot: int = -1
 ## Client→Host: ultimate completed locally; Host must authority-cast (world FX／agents).
 var pending_ult_cast: bool = false
 ## Client→Host: aim confirm／toss release／restock pick edges (§8.2).
@@ -2308,7 +2307,7 @@ func _tick_drop() -> void:
 
 
 func _tick_ops_item() -> void:
-	if _pickup_used:
+	if _pickup_used or SessionService.is_client():
 		return
 	_pickup_used = true
 	if not is_instance_valid(target) or _obj_str(target, "kind") != "ops_item":
@@ -2328,9 +2327,14 @@ func _tick_ops_item() -> void:
 		return
 	_ensure_ops_bag()
 	ops_bag[slot] = id
+	ops_bag_changed.emit(seat_id)
+	_notify_ops_pickup(id)
+	stats_changed.emit()
+
+
+func _notify_ops_pickup(id: String) -> void:
 	SfxBus.play("sfx_box_pickup_floor")
 	log_line.emit(Loc.t("log.player.ops_item_pickup", [OpsItems.display_name(id)]))
-	stats_changed.emit()
 
 
 func _ensure_ops_bag() -> void:
@@ -2345,6 +2349,23 @@ func ops_bag_ids() -> Array[String]:
 	for i in OpsItems.unlocked_count():
 		out.append(String(ops_bag[i]) if i < ops_bag.size() else "")
 	return out
+
+
+func apply_ops_bag(raw: Array, notify_pickup: bool = false) -> void:
+	var next := OpsItems.empty_bag()
+	for i in mini(raw.size(), OpsItems.unlocked_count()):
+		var id := String(raw[i])
+		if OpsItems.is_known(id):
+			next[i] = id
+	if ops_bag == next:
+		return
+	if notify_pickup:
+		for i in next.size():
+			if not next[i].is_empty() and OpsItems.slot_item(ops_bag, i).is_empty():
+				_notify_ops_pickup(next[i])
+	ops_bag = next
+	stats_changed.emit()
+	_pulse_bag_diamond_if_empty()
 
 
 func clear_ops_bag() -> void:
@@ -2404,12 +2425,7 @@ func _try_use_ops_bag_slot(slot: int) -> bool:
 	if game == null:
 		return true
 	if SessionService.is_networked() and SessionService.is_client():
-		pending_ops_bag_slot = slot
-		## Optimistic clear for HUD; Host is authority for world effects.
-		_ensure_ops_bag()
-		ops_bag[slot] = ""
-		stats_changed.emit()
-		_pulse_bag_diamond_if_empty()
+		SessionService.request_ops_bag_use(seat_id, slot, id)
 		return true
 	if bool(game.use_ops_item(seat_id, slot)):
 		stats_changed.emit()
@@ -2528,10 +2544,7 @@ func take_pending_skill_hotkey() -> int:
 	return slot
 
 
-func take_pending_ops_bag_slot() -> int:
-	var slot := pending_ops_bag_slot
-	pending_ops_bag_slot = -1
-	return slot
+
 
 
 func take_pending_ult_cast() -> bool:

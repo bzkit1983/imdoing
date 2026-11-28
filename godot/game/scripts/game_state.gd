@@ -4,6 +4,7 @@ extends RefCounted
 const Tuning = preload("res://scripts/tuning.gd")
 const Skills = preload("res://scripts/skills.gd")
 const XpRules = preload("res://scripts/session/xp_rules.gd")
+const OpsLoadout = preload("res://scripts/session/ops_loadout.gd")
 
 ## Bump when the save schema changes; from_dict must migrate or reject.
 ## 2+: stock is pieces. v1 saves store boxes and are multiplied by BOX_SIZE on load.
@@ -115,6 +116,7 @@ signal warehouse_changed()
 
 var scenario: int = 1
 var money: int = 10000
+var ops_item_stock: Dictionary = {}
 var xp: int = 0
 var level: int = 1
 var unspent: int = 0
@@ -209,6 +211,7 @@ func _init() -> void:
 
 
 func apply_scenario(id: int) -> void:
+	ops_item_stock.clear()
 	scenario = id
 	developed.clear()
 	for_sale.clear()
@@ -384,7 +387,7 @@ func unlock_prologue_boss() -> bool:
 	return true
 
 
-## Apply task／story reward rows: {type, id?} — unlock_sku｜unlock_furniture｜unlock_prologue_boss.
+## Apply task／story unlocks and consumable grants.
 func apply_content_rewards(rewards: Array) -> void:
 	for raw in rewards:
 		if not (raw is Dictionary):
@@ -396,6 +399,8 @@ func apply_content_rewards(rewards: Array) -> void:
 				unlock_sku(String(row.get("id", "")))
 			"unlock_furniture":
 				unlock_furniture(String(row.get("id", "")))
+			"grant_ops_item":
+				OpsLoadout.grant(ops_item_stock, String(row.get("id", "")), row.get("qty"))
 			"unlock_prologue_boss":
 				unlock_prologue_boss()
 			_:
@@ -2424,6 +2429,7 @@ func to_dict() -> Dictionary:
 		completed_packs_out.append(String(p))
 	return {
 		"version": SAVE_VERSION,
+		"ops_item_stock": ops_item_stock.duplicate(),
 		"scenario": scenario,
 		"money": money,
 		"xp": xp,
@@ -2501,6 +2507,7 @@ func from_dict(data: Dictionary) -> String:
 		return Loc.t("err.save_bad_version")
 	if ver > SAVE_VERSION:
 		return Loc.t("err.save_too_new", [ver, SAVE_VERSION])
+	ops_item_stock = OpsLoadout.read_stock(data.get("ops_item_stock", {}))
 	scenario = int(data.get("scenario", 1))
 	money = int(data.get("money", 0))
 	xp = int(data.get("xp", 0))

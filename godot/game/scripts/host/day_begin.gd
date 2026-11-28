@@ -5,10 +5,29 @@ const Tuning = preload("res://scripts/tuning.gd")
 const StateScript = preload("res://scripts/game_state.gd")
 const PathfinderScript = preload("res://scripts/pathfinder.gd")
 const OpsItems = preload("res://scripts/ops_items.gd")
+const Loadout = preload("res://scripts/session/ops_loadout.gd")
 const RatingRules = preload("res://scripts/session/rating_rules.gd")
 const BgmBusScript = preload("res://scripts/bgm_bus.gd")
 
 var host: Node
+var pending_loadout: Dictionary = {}
+var sodas: Dictionary = {}
+
+
+func overtime() -> bool:
+	return bool(sodas.get(Loadout.OVERTIME, false))
+
+
+func no_elite() -> bool:
+	return bool(sodas.get(Loadout.NO_ELITE, false))
+
+
+func close_hour() -> float:
+	return Tuning.CLOSE_HOUR + (1.0 if overtime() else 0.0)
+
+
+func open_seconds() -> float:
+	return Tuning.OPEN_REAL_SEC + (30.0 if overtime() else 0.0)
 
 
 func bind(day_host: Node) -> void:
@@ -16,6 +35,8 @@ func bind(day_host: Node) -> void:
 
 
 func begin_day() -> void:
+	var loadout := pending_loadout
+	pending_loadout = {}
 	host._clear_self_service_operation()
 	if host._prep:
 		host._prep.set_process_unhandled_input(false)
@@ -30,12 +51,15 @@ func begin_day() -> void:
 		if host.state != null:
 			SessionService.stash_client_home_save(host.state.to_dict())
 		var snap: Dictionary = SessionService.take_pending_day_snapshot()
+		loadout = snap.get("ops_loadout", {})
 		var world = snap.get("world", {})
 		if world is Dictionary and not world.is_empty():
 			var err: String = host.state.from_dict(world)
 			if err != "":
 				push_warning("client day snapshot failed: %s" % err)
 	host._clear_world()
+	sodas = loadout.get("sodas", {})
+	var bags: Dictionary = loadout.get("bags", {})
 	host._early_closed = false
 	host._skip_xp = 0
 	host.revenue = 0
@@ -128,7 +152,8 @@ func begin_day() -> void:
 		if SeatTable.seat_owned_locally(seat) and SeatTable.local_index_of(seat) == 1 and SeatTable.guest_stats == null:
 			SeatTable.guest_stats = stats_src
 		var spawn: Vector2 = spawn0 + Vector2(40.0 * float(seat), 0.0)
-		host._spawn_seated_player(seat, stats_src, nodes, spawn)
+		var player: CharacterBody2D = host._spawn_seated_player(seat, stats_src, nodes, spawn)
+		player.apply_ops_bag(bags.get(seat, []))
 	host._player = host._players[0] if not host._players.is_empty() else null
 	## Soft collision exceptions between all seated players.
 	for i in host._players.size():

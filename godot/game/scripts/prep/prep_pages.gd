@@ -28,7 +28,7 @@ static func parent_page(page: String) -> String:
 	match page:
 		"light_outro":
 			return "light_quiz"
-		"hub_minigames":
+		"hub_minigames", "ops_loadout":
 			return "home"
 		"cultivate", "light_intro", "light_quiz", "fish_tank_gallery":
 			return "hub_minigames"
@@ -210,6 +210,9 @@ static func _branch_mp_blocked(menu: CanvasLayer) -> void:
 
 
 static func fill(menu: CanvasLayer, page: String) -> void:
+	if page == "ops_loadout":
+		menu._ops_loadout.fill(menu)
+		return
 	if is_branch_page(page) and branch_entry_blocked():
 		_branch_mp_blocked(menu)
 		return
@@ -464,6 +467,8 @@ static func _home(menu: CanvasLayer) -> void:
 			Loc.t("prep.hub.tasks"), "go", "tasks", "tasks",
 			menu.tutorial_home_hub_locked("tasks")
 		)
+		menu._add_hub(Loc.t("prep.ops_loadout.title"), "go", "ops_loadout", "goods",
+			menu.tutorial_home_hub_locked("ops_loadout"))
 		var branch_locked: bool = (
 			not bool(menu.state.branch_system_unlocked())
 			or branch_entry_blocked()

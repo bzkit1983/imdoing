@@ -34,6 +34,7 @@ const PREP_HINT := PrepWidgets.PREP_HINT
 signal start_day
 
 var demo: Node
+var _ops_loadout = preload("res://scripts/prep/prep_ops_loadout.gd").new()
 var state: StateScript
 
 ## LAN join address draft (M2).
@@ -310,7 +311,8 @@ func _refresh_for_tutorial_gate() -> void:
 
 
 func _on_lobby_changed() -> void:
-	if _page == "lobby" and visible:
+	_ops_loadout.reconcile_seats(self)
+	if _page in ["lobby", "ops_loadout"] and visible:
 		_refresh()
 
 
@@ -607,6 +609,7 @@ func _refresh() -> void:
 	if _hub_panel:
 		PrepWidgets.clear(_hub_panel)
 	PrepPages.apply_panel_layout(self)
+	_ops_loadout.style_list(_list, _page == "ops_loadout")
 	PrepPages.fill(self, _page)
 	if _rows.size() > 0 and _list.visible:
 		_index = clampi(_index, 0, _rows.size() - 1)
@@ -1182,6 +1185,11 @@ func _activate() -> void:
 	var action := String(row["action"])
 	var arg = row["arg"]
 	match action:
+		"ops_loadout_change":
+			_ops_loadout.change(self, arg)
+		"ops_loadout_clear":
+			_ops_loadout.selection.clear()
+			_refresh()
 		"sc_tutorial":
 			_apply_scenario_choice(5, false)
 		"sc_skip_tutorial":
@@ -1193,6 +1201,7 @@ func _activate() -> void:
 			var tut_wipe := _tutorial()
 			if tut_wipe != null and tut_wipe.has_method("reset_runtime"):
 				tut_wipe.reset_runtime()
+			_ops_loadout.selection.clear()
 			state.delete_save()
 			_guest_store = null
 			_guest_slot_index = -1
@@ -1527,6 +1536,7 @@ func _activate() -> void:
 				else:
 					_ensure_guest_store()
 					_auto_pick_guest_slot()
+			_ops_loadout.reconcile_seats(self)
 			_refresh()
 		"pick_guest_slot":
 			_ensure_guest_store()
@@ -1565,21 +1575,7 @@ func _activate() -> void:
 			## Host tint lives on Look page; keep action as no-op fallback.
 			_cycle_look_tint()
 		"open":
-			if _tutorial_blocks_open():
-				_popup_info(Loc.t("tut.gate.title"), Loc.t("tut.gate.prep"))
-				return
-			var open_msg := state.begin_day()
-			if open_msg != "":
-				_popup_info(Loc.t("prep.msg.cant_open"), open_msg)
-				return
-			var save_err := state.save_to_disk()
-			if save_err != "":
-				push_warning("prep end save failed: %s" % save_err)
-			if not _configure_local_seats_for_day():
-				return
-			visible = false
-			set_process_unhandled_input(false)
-			start_day.emit()
+			_ops_loadout.request_open(self, false)
 		"lan_host":
 			_start_lan_host()
 		"lan_join_do":
@@ -1604,6 +1600,7 @@ func _activate() -> void:
 		"lobby_start":
 			_lobby_start_day()
 		"lobby_close":
+			_ops_loadout.selection.clear()
 			SessionService.close()
 			_show_page("confirm")
 		"test_money":
@@ -1647,6 +1644,7 @@ func _apply_scenario_choice(scenario_id: int, skip_tutorial: bool) -> void:
 	var tut_sc := _tutorial()
 	if tut_sc != null and tut_sc.has_method("reset_runtime"):
 		tut_sc.reset_runtime()
+	_ops_loadout.selection.clear()
 	state.apply_scenario(scenario_id)
 	if skip_tutorial:
 		state.mark_tutorial_skipped()
@@ -1959,31 +1957,7 @@ func refresh_room_sheets_from_state() -> void:
 
 
 func _lobby_start_day() -> void:
-	if not SessionService.is_server():
-		return
-	if not SessionService.all_ready():
-		return
-	if _tutorial_blocks_open():
-		_popup_info(Loc.t("tut.gate.title"), Loc.t("tut.gate.prep"))
-		return
-	refresh_room_sheets_from_state()
-	var open_msg := state.begin_day()
-	if open_msg != "":
-		_popup_info(Loc.t("prep.msg.cant_open"), open_msg)
-		return
-	var save_err := state.save_to_disk()
-	if save_err != "":
-		push_warning("prep end save failed: %s" % save_err)
-	var snap := {
-		"world": state.to_dict(),
-		"seed": int(Time.get_ticks_msec()),
-	}
-	visible = false
-	set_process_unhandled_input(false)
-	SessionService.start_run(snap)
-	## start_run emits SessionService.start_day → _on_session_start_day may no-op (hidden);
-	## still emit prep signal for demo if demo listens to prep only.
-	start_day.emit()
+	_ops_loadout.request_open(self, true)
 
 
 func _try_elite_open(lv: int) -> void:
@@ -1994,6 +1968,7 @@ func _try_elite_open(lv: int) -> void:
 	if not blocks.is_empty():
 		_popup_info(Loc.t("prep.msg.cant_open"), "\n".join(blocks))
 		return
+	_ops_loadout.selection.clear()
 	if demo != null and demo.has_method("configure_elite_test"):
 		demo.call("configure_elite_test", lv)
 	_show_page("confirm")
@@ -2296,6 +2271,8 @@ func _try_hire() -> void:
 
 func _run_pending(pending: Dictionary) -> void:
 	match String(pending.get("action", "")):
+		"ops_loadout_open":
+			_ops_loadout.open_confirmed(self, pending)
 		"dev":
 			var sku := String(pending["sku"])
 			tutorial_subsidize_for_cost(int(Tuning.SKU_DEVELOP.get(sku, 0)))
@@ -2470,6 +2447,8 @@ func _paint_dialog() -> void:
 
 
 func _close_dialog() -> void:
+	if _dlg_open and _pending.get("action") == "ops_loadout_open":
+		_dlg_body.add_theme_font_size_override("font_size", UiFont.px(PREP_INFO))
 	_dlg_open = false
 	_dlg_gate = 0
 	_dlg_wait = 0

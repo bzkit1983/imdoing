@@ -50,7 +50,7 @@ func _spawn_customer(ignore_cap: bool = false) -> bool:
 	## EliteCustomer only during open host.phase (not restock).
 	var make_elite := false
 	var elite_lv := 1
-	if host.phase == "open":
+	if host.phase == "open" and not host._day_begin.no_elite():
 		if host.elite_test_active and host.elite_test_need_one:
 			make_elite = true
 			host.elite_test_need_one = false

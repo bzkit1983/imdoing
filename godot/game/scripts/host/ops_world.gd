@@ -179,6 +179,15 @@ func clear_ops_items_world() -> void:
 
 ## Host: consume bag slot and apply bomb. Returns true if consumed.
 
+func on_ops_bag_use_requested(seat: int, slot: int, item_id: String) -> void:
+	var actor: Node2D = host._player_for_seat(seat)
+	if actor != null and not actor._bag_use_suppressed():
+		if OpsItems.is_known(item_id) and OpsItems.slot_item(actor.ops_bag_ids(), slot) == item_id:
+			if use_ops_item(seat, slot):
+				return
+	host._broadcast_seat_carry(seat)
+
+
 func use_ops_item(seat: int, slot: int) -> bool:
 	if SessionService.is_networked() and SessionService.is_client():
 		return false
@@ -204,6 +213,7 @@ func use_ops_item(seat: int, slot: int) -> bool:
 		actor.ops_bag[slot] = ""
 	if actor.has_signal("stats_changed"):
 		actor.stats_changed.emit()
+	host._broadcast_seat_carry(seat)
 	return true
 
 func _use_comfort_bomb(_seat: int, actor: Node2D) -> void:
