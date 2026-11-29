@@ -23,6 +23,14 @@ Canonical skills live under [`agents/skills/`](agents/skills/). Index: [`agents/
 | [`agents/skills/pause-ui-chrome/SKILL.md`](agents/skills/pause-ui-chrome/SKILL.md) | **全遊戲 UI chrome 母本**（動森暖系 Cozy）；Gemini／Canva: [`imdoing-pause-ui-chrome.md`](agents/skills/pause-ui-chrome/imdoing-pause-ui-chrome.md)。Pause／HUD／Prep 色票一律對齊此檔。 |
 | [`agents/skills/game-ui-ux-architect/SKILL.md`](agents/skills/game-ui-ux-architect/SKILL.md) | 遊戲 UI／UX 4 階段：資訊架構 → 線框 → 掛風格 Skill → 素材清單／生圖（唔跳步）；本專案階段 3＝`imdoing-pause-ui-chrome.md`。 |
 | [`agents/skills/ops-hud-chrome/SKILL.md`](agents/skills/ops-hud-chrome/SKILL.md) | 營運 HUD；Gemini／生圖貼 [`imdoing-ops-hud-chrome.md`](agents/skills/ops-hud-chrome/imdoing-ops-hud-chrome.md)。 |
+| [`agents/skills/imdoing-char-pipeline/SKILL.md`](agents/skills/imdoing-char-pipeline/SKILL.md) | 角色美術總流程入口：設計圖 → VOX → 驗收 → rig → 烘焙 → 套用到遊戲；先讀這份再進各步驟 skill。 |
+| [`agents/skills/imdoing-char-sheet/SKILL.md`](agents/skills/imdoing-char-sheet/SKILL.md) | 角色設計圖收件／改窄 A-pose／修圖，產出 1152×864 轉面圖後直推 main。 |
+| [`agents/skills/imdoing-char-vox/SKILL.md`](agents/skills/imdoing-char-vox/SKILL.md) | 用 voxkit（**不在 repo**，目前只在 bot 的 box）把定稿設計圖建成 VOX，並跑暴露、色差、側面與回歸檢查。 |
+| [`agents/skills/imdoing-char-review/SKILL.md`](agents/skills/imdoing-char-review/SKILL.md) | 把 VOX／烘焙結果交給 Jackson 驗收；「收貨」才算過，「不收貨」回建模修。 |
+| [`agents/skills/imdoing-char-rig/SKILL.md`](agents/skills/imdoing-char-rig/SKILL.md) | 為已收貨 VOX 定義 `rig/<id>.rig.json` 分件（手臂斜切、尾巴／道具 box）。輔助腳本 `gen_rigs.py` 不在 repo。 |
+| [`agents/skills/imdoing-char-bake/SKILL.md`](agents/skills/imdoing-char-bake/SKILL.md) | 用 `tools/voxel_rig_bake.py` 全解析烘焙精靈（disp 0.542）；不用舊區域平移腳本。`lineup.py` 等對照腳本不在 repo。 |
+| [`agents/skills/imdoing-char-apply/SKILL.md`](agents/skills/imdoing-char-apply/SKILL.md) | 把烘焙角色接進 catalog、精英 `model_id`、Look skin；換現役模型需明確同意。 |
+| [`agents/skills/imdoing-char-git/SKILL.md`](agents/skills/imdoing-char-git/SKILL.md) | 角色美術的 git／PR 規則：設計圖與文件直推 main；VOX／烘焙／程式走 PR 待審；合併只在明確指示後。 |
 | UI 字級／間距 | [`docs/systemdesign/uitypography.md`](docs/systemdesign/uitypography.md)（Type Scale＋Spacing；色票只引用 pause-ui-chrome 母本）。 |
 
 ## i18n quick pointers
