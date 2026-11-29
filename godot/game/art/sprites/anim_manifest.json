@@ -518,6 +518,542 @@
         "fps": 6,
         "source": "rig_vox"
       }
+    },
+    "alan": {
+      "idle": {
+        "frames": 2,
+        "fps": 2,
+        "source": "rig_vox"
+      },
+      "walk": {
+        "frames": 4,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "run": {
+        "frames": 6,
+        "fps": 12,
+        "source": "rig_vox"
+      },
+      "dash": {
+        "frames": 3,
+        "fps": 14,
+        "source": "rig_vox"
+      },
+      "clean": {
+        "frames": 4,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "fight": {
+        "frames": 4,
+        "fps": 12,
+        "source": "rig_vox"
+      },
+      "checkout": {
+        "frames": 3,
+        "fps": 6,
+        "source": "rig_vox"
+      },
+      "slip": {
+        "frames": 2,
+        "fps": 6,
+        "source": "rig_vox"
+      },
+      "down": {
+        "frames": 1,
+        "fps": 1,
+        "source": "rig_vox"
+      },
+      "restock": {
+        "frames": 3,
+        "fps": 6,
+        "source": "rig_vox"
+      },
+      "walk_carry": {
+        "frames": 4,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "cast": {
+        "frames": 3,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "deliver": {
+        "frames": 2,
+        "fps": 6,
+        "source": "rig_vox"
+      }
+    },
+    "sumi": {
+      "idle": {
+        "frames": 2,
+        "fps": 2,
+        "source": "rig_vox"
+      },
+      "walk": {
+        "frames": 4,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "run": {
+        "frames": 6,
+        "fps": 12,
+        "source": "rig_vox"
+      },
+      "dash": {
+        "frames": 3,
+        "fps": 14,
+        "source": "rig_vox"
+      },
+      "clean": {
+        "frames": 4,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "fight": {
+        "frames": 4,
+        "fps": 12,
+        "source": "rig_vox"
+      },
+      "checkout": {
+        "frames": 3,
+        "fps": 6,
+        "source": "rig_vox"
+      },
+      "slip": {
+        "frames": 2,
+        "fps": 6,
+        "source": "rig_vox"
+      },
+      "down": {
+        "frames": 1,
+        "fps": 1,
+        "source": "rig_vox"
+      },
+      "restock": {
+        "frames": 3,
+        "fps": 6,
+        "source": "rig_vox"
+      },
+      "walk_carry": {
+        "frames": 4,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "cast": {
+        "frames": 3,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "deliver": {
+        "frames": 2,
+        "fps": 6,
+        "source": "rig_vox"
+      }
+    },
+    "griffin": {
+      "idle": {
+        "frames": 2,
+        "fps": 2,
+        "source": "rig_vox"
+      },
+      "walk": {
+        "frames": 4,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "run": {
+        "frames": 6,
+        "fps": 12,
+        "source": "rig_vox"
+      },
+      "dash": {
+        "frames": 3,
+        "fps": 14,
+        "source": "rig_vox"
+      },
+      "clean": {
+        "frames": 4,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "fight": {
+        "frames": 4,
+        "fps": 12,
+        "source": "rig_vox"
+      },
+      "checkout": {
+        "frames": 3,
+        "fps": 6,
+        "source": "rig_vox"
+      },
+      "slip": {
+        "frames": 2,
+        "fps": 6,
+        "source": "rig_vox"
+      },
+      "down": {
+        "frames": 1,
+        "fps": 1,
+        "source": "rig_vox"
+      },
+      "restock": {
+        "frames": 3,
+        "fps": 6,
+        "source": "rig_vox"
+      },
+      "walk_carry": {
+        "frames": 4,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "cast": {
+        "frames": 3,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "deliver": {
+        "frames": 2,
+        "fps": 6,
+        "source": "rig_vox"
+      }
+    },
+    "nul": {
+      "idle": {
+        "frames": 2,
+        "fps": 2,
+        "source": "rig_vox"
+      },
+      "walk": {
+        "frames": 4,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "run": {
+        "frames": 6,
+        "fps": 12,
+        "source": "rig_vox"
+      },
+      "dash": {
+        "frames": 3,
+        "fps": 14,
+        "source": "rig_vox"
+      },
+      "clean": {
+        "frames": 4,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "fight": {
+        "frames": 4,
+        "fps": 12,
+        "source": "rig_vox"
+      },
+      "checkout": {
+        "frames": 3,
+        "fps": 6,
+        "source": "rig_vox"
+      },
+      "slip": {
+        "frames": 2,
+        "fps": 6,
+        "source": "rig_vox"
+      },
+      "down": {
+        "frames": 1,
+        "fps": 1,
+        "source": "rig_vox"
+      },
+      "restock": {
+        "frames": 3,
+        "fps": 6,
+        "source": "rig_vox"
+      },
+      "walk_carry": {
+        "frames": 4,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "cast": {
+        "frames": 3,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "deliver": {
+        "frames": 2,
+        "fps": 6,
+        "source": "rig_vox"
+      }
+    },
+    "ran": {
+      "idle": {
+        "frames": 2,
+        "fps": 2,
+        "source": "rig_vox"
+      },
+      "walk": {
+        "frames": 4,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "run": {
+        "frames": 6,
+        "fps": 12,
+        "source": "rig_vox"
+      },
+      "dash": {
+        "frames": 3,
+        "fps": 14,
+        "source": "rig_vox"
+      },
+      "clean": {
+        "frames": 4,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "fight": {
+        "frames": 4,
+        "fps": 12,
+        "source": "rig_vox"
+      },
+      "checkout": {
+        "frames": 3,
+        "fps": 6,
+        "source": "rig_vox"
+      },
+      "slip": {
+        "frames": 2,
+        "fps": 6,
+        "source": "rig_vox"
+      },
+      "down": {
+        "frames": 1,
+        "fps": 1,
+        "source": "rig_vox"
+      },
+      "restock": {
+        "frames": 3,
+        "fps": 6,
+        "source": "rig_vox"
+      },
+      "walk_carry": {
+        "frames": 4,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "cast": {
+        "frames": 3,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "deliver": {
+        "frames": 2,
+        "fps": 6,
+        "source": "rig_vox"
+      }
+    },
+    "mirror_you": {
+      "idle": {
+        "frames": 2,
+        "fps": 2,
+        "source": "rig_vox"
+      },
+      "walk": {
+        "frames": 4,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "run": {
+        "frames": 6,
+        "fps": 12,
+        "source": "rig_vox"
+      },
+      "dash": {
+        "frames": 3,
+        "fps": 14,
+        "source": "rig_vox"
+      },
+      "clean": {
+        "frames": 4,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "fight": {
+        "frames": 4,
+        "fps": 12,
+        "source": "rig_vox"
+      },
+      "checkout": {
+        "frames": 3,
+        "fps": 6,
+        "source": "rig_vox"
+      },
+      "slip": {
+        "frames": 2,
+        "fps": 6,
+        "source": "rig_vox"
+      },
+      "down": {
+        "frames": 1,
+        "fps": 1,
+        "source": "rig_vox"
+      },
+      "restock": {
+        "frames": 3,
+        "fps": 6,
+        "source": "rig_vox"
+      },
+      "walk_carry": {
+        "frames": 4,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "cast": {
+        "frames": 3,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "deliver": {
+        "frames": 2,
+        "fps": 6,
+        "source": "rig_vox"
+      }
+    },
+    "kiko": {
+      "idle": {
+        "frames": 2,
+        "fps": 2,
+        "source": "rig_vox"
+      },
+      "walk": {
+        "frames": 4,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "run": {
+        "frames": 6,
+        "fps": 12,
+        "source": "rig_vox"
+      },
+      "dash": {
+        "frames": 3,
+        "fps": 14,
+        "source": "rig_vox"
+      },
+      "clean": {
+        "frames": 4,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "fight": {
+        "frames": 4,
+        "fps": 12,
+        "source": "rig_vox"
+      },
+      "checkout": {
+        "frames": 3,
+        "fps": 6,
+        "source": "rig_vox"
+      },
+      "slip": {
+        "frames": 2,
+        "fps": 6,
+        "source": "rig_vox"
+      },
+      "down": {
+        "frames": 1,
+        "fps": 1,
+        "source": "rig_vox"
+      },
+      "restock": {
+        "frames": 3,
+        "fps": 6,
+        "source": "rig_vox"
+      },
+      "walk_carry": {
+        "frames": 4,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "cast": {
+        "frames": 3,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "deliver": {
+        "frames": 2,
+        "fps": 6,
+        "source": "rig_vox"
+      }
+    },
+    "player_alt3_remake": {
+      "idle": {
+        "frames": 2,
+        "fps": 2,
+        "source": "rig_vox"
+      },
+      "walk": {
+        "frames": 4,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "run": {
+        "frames": 6,
+        "fps": 12,
+        "source": "rig_vox"
+      },
+      "dash": {
+        "frames": 3,
+        "fps": 14,
+        "source": "rig_vox"
+      },
+      "clean": {
+        "frames": 4,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "fight": {
+        "frames": 4,
+        "fps": 12,
+        "source": "rig_vox"
+      },
+      "checkout": {
+        "frames": 3,
+        "fps": 6,
+        "source": "rig_vox"
+      },
+      "slip": {
+        "frames": 2,
+        "fps": 6,
+        "source": "rig_vox"
+      },
+      "down": {
+        "frames": 1,
+        "fps": 1,
+        "source": "rig_vox"
+      },
+      "restock": {
+        "frames": 3,
+        "fps": 6,
+        "source": "rig_vox"
+      },
+      "walk_carry": {
+        "frames": 4,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "cast": {
+        "frames": 3,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "deliver": {
+        "frames": 2,
+        "fps": 6,
+        "source": "rig_vox"
+      }
     }
   },
   "sources": {
@@ -537,6 +1073,14 @@
     "clerk_restock": "designer_vox",
     "clerk_security": "designer_vox",
     "clerk_cleaner": "designer_vox",
-    "player_yayoi": "rig_vox"
+    "player_yayoi": "rig_vox",
+    "alan": "rig_vox",
+    "sumi": "rig_vox",
+    "griffin": "rig_vox",
+    "nul": "rig_vox",
+    "ran": "rig_vox",
+    "mirror_you": "rig_vox",
+    "kiko": "rig_vox",
+    "player_alt3_remake": "rig_vox"
   }
 }

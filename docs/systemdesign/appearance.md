@@ -17,7 +17,7 @@
 | `player` | `skin.player` | 標準 |
 | `player_alt1` | `skin.player_alt1` | 外星人 |
 | `player_alt2` | `skin.player_alt2` | 維京人 |
-| `player_alt3` | `skin.player_alt3` | 學生（現役仍是舊 90×40×130 來源；**窄 A-pose 設計圖已定稿／重做 VOX 待審**；[預覽](../concepts/elite-apose/previews/15_student_front.jpg)／[轉面圖](../concepts/elite-apose/15_student_apose.jpg)／[設計圖 vs 模型](../concepts/elite-apose/15_student_comparison.png)／[側面頭部檢查](../concepts/elite-apose/15_student_side_head_check.png)／[頭後／後頸檢查](../concepts/elite-apose/15_student_back_head_check.png)／[頸後白色修正](../concepts/elite-apose/15_student_nape_check.png)）。新模型為 60×48×117，檔案 `godot/game/art/src/player_alt3_remake.vox`，尚未替換現役 `player_alt3.vox`，亦未 bake。 |
+| `player_alt3` | `skin.player_alt3` | 學生（現役仍是舊 90×40×130 來源；**窄 A-pose 設計圖已定稿／重做 VOX 待審**；[預覽](../concepts/elite-apose/previews/15_student_front.jpg)／[轉面圖](../concepts/elite-apose/15_student_apose.jpg)／[設計圖 vs 模型](../concepts/elite-apose/15_student_comparison.png)／[側面頭部檢查](../concepts/elite-apose/15_student_side_head_check.png)／[頭後／後頸檢查](../concepts/elite-apose/15_student_back_head_check.png)／[頸後白色修正](../concepts/elite-apose/15_student_nape_check.png)）。新模型為 60×48×117，檔案 `godot/game/art/src/player_alt3_remake.vox`，已用新 id `player_alt3_remake` rig 烘焙作預覽（`disp` 0.542，約 63px；不在 Look 目錄），尚未替換現役 `player_alt3.vox`／`player_alt3` 精靈（需 Jackson 同意）。 |
 | `player_yayoi` | `skin.player_yayoi` | 彌生（全解析 1 voxel＝1px 分件 rig 烘焙；遊戲內 `disp` 0.542，與學生同高約 65px；無描線、AO 柔光） |
 | `player_sengoku` | `skin.player_sengoku` | 安桃山半纏（`theme_historic` 解鎖；**設計定稿／未 bake，未列入 `ENTRIES`**；[預覽](../concepts/elite-apose/previews/14_protagonist_sengoku_front.jpg)／[轉面圖](../concepts/elite-apose/14_protagonist_sengoku_apose.jpg)） |
 
@@ -25,7 +25,10 @@
 
 - 目錄模組：`godot/game/scripts/session/skin_catalog.gd`
 - Bake：`tools/voxel_sprites.py`（`CHAR_WAY`）、`tools/voxel_character_anims.py`（`CHARS`）、`godot/game/art/catalog.json`
-- 分件 rig 烘焙（`player_yayoi`）：`tools/voxel_rig_bake.py`，來源 `godot/game/art/src/rig/{id}.vox`＋`{id}.rig.json`；manifest `sources` 標 `rig_vox`（`voxel_character_anims.py` 重跑時保留）
+- 分件 rig 烘焙（`player_yayoi`、七位精英、`player_alt3_remake`）：`tools/voxel_rig_bake.py`，來源 `godot/game/art/src/rig/{id}.vox`＋`{id}.rig.json`；manifest `sources` 標 `rig_vox`（`voxel_character_anims.py` 重跑時保留）
+  - `rig.json`：`mirror_y`（voxkit 來源臉朝 −Y，烘焙時翻成遊戲的 +Y）、`arm_cut_profile`（隨 A-pose 斜切手臂）、`body_boxes`／`part_boxes`（例：Griffin 尾巴留在身體、Ran 急救箱跟右手）；`source` 可指向 `art/src` 其他檔（學生重做用 `../player_alt3_remake.vox`，不複製）
+  - 共用 `disp` 0.542：1 voxel 高 ≈ 0.542 邏輯 px，保留角色間身高差
+  - `tools/voxel_sprites.py` 會跳過有 `rig/{id}.rig.json` 的 `art/src/{id}.vox`，避免覆蓋 rig 烘焙的靜態圖
 - 顯示倍率：`anchors.json` 可帶 `disp`（預設 1.0）；`ax`／`ay` 以貼圖像素計，`fw`／`fh` 為邏輯 px。`Vox` 套用 `scale × disp`；`Vox.fit` 亦乘 `disp`（Look 預覽放大時用全解析細節）
 - 執行期經 `Vox.animated(skin_id)`／`anim_manifest`；缺 idle／未 bake → fallback `player`
 
@@ -38,13 +41,13 @@
 
 [![主角與精英員工正面預覽](../concepts/elite-apose/previews/preview_elites.jpg)](../concepts/elite-apose/README.md)
 
-新主角設計圖尚未編成 Look 造型（現役 `player` 仍是標準款）。彌生可選造型 `player_yayoi` 已入目錄（全解析分件 rig 烘焙，遊戲內 `disp` 0.542）。
+新主角設計圖尚未編成 Look 造型（現役 `player` 仍是標準款）。彌生可選造型 `player_yayoi` 已入目錄（全解析分件 rig 烘焙，遊戲內 `disp` 0.542）；彌生當精英店員時也用 `player_yayoi`。七位精英店員已用同一方式烘焙（精靈 id＝精英 id，不在 Look 目錄），見 [`eliteclerk.md`](eliteclerk.md)。
 
 ## 一般店員、客人與安桃山外觀
 
 [![店員、客人與主題外觀正面預覽](../concepts/elite-apose/previews/preview_npcs.jpg)](../concepts/elite-apose/README.md)
 
-`player_sengoku` 與三種安桃山客人（`customer_sengoku_samurai`／`_civilian`／`_merchant`）已有設計定稿，尚未 bake。學生造型 `player_alt3` 的窄 A-pose 轉面圖已定稿（由 Jackson 的 T-pose 設計圖改姿勢），**重做 VOX 待審**（`godot/game/art/src/player_alt3_remake.vox`，60×48×117）；現役仍是舊模型，尚未替換、亦未 bake。主題進行中的覆寫規則見 [`story/themes/theme-historic.md`](story/themes/theme-historic.md)。
+`player_sengoku` 與三種安桃山客人（`customer_sengoku_samurai`／`_civilian`／`_merchant`）已有設計定稿，尚未 bake。學生造型 `player_alt3` 的窄 A-pose 轉面圖已定稿（由 Jackson 的 T-pose 設計圖改姿勢），重做 VOX 已收貨（`godot/game/art/src/player_alt3_remake.vox`，60×48×117），並以 `player_alt3_remake` 烘焙作預覽；現役仍是舊模型，替換要等 Jackson 同意。主題進行中的覆寫規則見 [`story/themes/theme-historic.md`](story/themes/theme-historic.md)。
 
 # 存檔
 

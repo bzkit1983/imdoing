@@ -23,7 +23,7 @@ Lighting: MagicaVoxel-like vertex AO + one soft key light. No ink outline.
 Facing / yaw convention == voxel_sprites.rotate_facing (16-way, E/W biased 20 deg to south).
 
 Requires numpy + Pillow (offline art tool; not part of CI).
-Usage:  python3 tools/voxel_rig_bake.py [player_yayoi] [--jobs 4] [--only idle,walk] [--preview DIR]
+Usage:  python3 tools/voxel_rig_bake.py [player_yayoi alan ...] [--jobs 4] [--only idle,walk] [--preview DIR]
 """
 from __future__ import annotations
 
@@ -47,9 +47,9 @@ FACINGS = 16
 LIGHT = np.array([-0.25, 0.55, 0.80])
 LIGHT = LIGHT / np.linalg.norm(LIGHT)
 VIEW = np.array([0.0, -1.0, -1.0]) / math.sqrt(2.0)  # camera ray direction (world)
-CANVAS_R = 72      # horizontal half-width / max forward reach (texels)
-CANVAS_TOP = 165   # head-top room above the feet line (texels)
-RIG_IDS = ["player_yayoi"]
+CANVAS_R = 96      # horizontal half-width / max forward reach (texels); 72 clipped Kiko "down" side views
+CANVAS_TOP = 185   # head-top room above the feet line (texels); 165 clipped Ran "down"
+RIG_IDS = ["player_yayoi", "alan", "sumi", "griffin", "nul", "ran", "mirror_you", "kiko", "player_alt3_remake"]
 
 # --------------------------------------------------------------------------- poses
 # Angles in degrees. Limb pitch > 0 swings the limb forward (+Y). abd = arm out sideways.
@@ -171,6 +171,9 @@ class Rig:
         g = np.zeros(size, np.int16)
         for (x, y, z), i in cells.items():
             g[x, y, z] = i
+        if self.cfg.get("mirror_y", False):
+            # voxkit sources face -Y; the game convention is face +Y (rig.json coords are post-mirror).
+            g = g[:, ::-1, :].copy()
         self.grid = g
         self.pal = np.array([(0, 0, 0)] + [tuple(p[:3]) for p in palette], float)
         self.disp = float(self.cfg.get("display_scale", 1.0))
@@ -188,16 +191,42 @@ class Rig:
         az0, az1 = c["arm_z"]
         cl, cr = c["arm_cut_x"]
         arm_z = (zs >= az0) & (zs <= az1)
-        lab[occ & arm_z & (xs < cl)] = 2
-        lab[occ & arm_z & (xs > cr)] = 3
+        prof = c.get("arm_cut_profile")
+        if prof:
+            # [[z, cut_l, cut_r], ...] linearly interpolated: a slanted cut that follows A-pose arms.
+            pz = [float(p[0]) for p in prof]
+            zl = np.arange(Z, dtype=float)
+            cut_l = np.interp(zl, pz, [float(p[1]) for p in prof])[zs]
+            cut_r = np.interp(zl, pz, [float(p[2]) for p in prof])[zs]
+        else:
+            cut_l, cut_r = cl, cr
+        lab[occ & arm_z & (xs < cut_l)] = 2
+        lab[occ & arm_z & (xs > cut_r)] = 3
         legs = occ & (zs < c["hip_z"]) & (xs >= cl) & (xs <= cr)
         lab[legs & (xs < c["leg_split_x"])] = 4
         lab[legs & (xs >= c["leg_split_x"])] = 5
         rgb = self.pal[g]
-        navy = (rgb[..., 2] > rgb[..., 0] + 12)          # robe / trousers are blue-dominant
-        for x0, x1, y0, y1, z0, z1 in c["props_boxes"]:
+        if c.get("props_exclude_blue", True):
+            navy = (rgb[..., 2] > rgb[..., 0] + 12)      # player_yayoi: robe / trousers are blue-dominant
+        else:
+            navy = np.zeros(occ.shape, bool)
+        for x0, x1, y0, y1, z0, z1 in c.get("props_boxes", []):
             box = (xs >= x0) & (xs <= x1) & (ys >= y0) & (ys <= y1) & (zs >= z0) & (zs <= z1)
             lab[occ & box & ~navy] = 6
+        # body_boxes: force voxels back to the body/head part (e.g. hair or a tail that the
+        # vertical arm / leg cuts would otherwise grab). Applied last.
+        for x0, x1, y0, y1, z0, z1 in c.get("body_boxes", []):
+            box = (xs >= x0) & (xs <= x1) & (ys >= y0) & (ys <= y1) & (zs >= z0) & (zs <= z1)
+            lab[occ & box] = 1
+        # part_boxes: [part, x0, x1, y0, y1, z0, z1] (part = body|arm_l|arm_r|leg_l|leg_r|props),
+        # e.g. a held item that must follow the hand. Applied last.
+        names = {"body": 1, "arm_l": 2, "arm_r": 3, "leg_l": 4, "leg_r": 5, "props": 6}
+        lum = rgb.mean(-1)
+        for pb in c.get("part_boxes", []):
+            part, x0, x1, y0, y1, z0, z1 = pb[:7]
+            min_lum = float(pb[7]) if len(pb) > 7 else -1.0   # optional: only voxels brighter than this
+            box = (xs >= x0) & (xs <= x1) & (ys >= y0) & (ys <= y1) & (zs >= z0) & (zs <= z1)
+            lab[occ & box & (lum > min_lum)] = names[part]
         return lab
 
     # world-from-grid 4x4 for each part, given pose + facing
@@ -406,6 +435,8 @@ def _save_group(char_id: str, anim: str, k: int, frames: dict[int, Image.Image],
     any_im = next(iter(frames.values()))
     x1 = min(any_im.width, max(b[2] for b in boxes) + 1)
     y1 = min(any_im.height, max(b[3] for b in boxes) + 1)
+    if x0 == 0 or y0 == 0 or x1 == any_im.width or y1 == any_im.height:
+        print(f"  WARNING {char_id} {anim} k{k}: touches the fixed canvas edge (possible clipping)", flush=True)
     for fi, im in frames.items():
         name = f"{char_id}_{anim}_{k}_{fi}"
         im.crop((x0, y0, x1, y1)).save(OUT / f"{name}.png", optimize=True)

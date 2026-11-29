@@ -429,6 +429,9 @@ def main():
     for path in sorted(SRC.glob("*.vox")):
         if id_filter is not None and path.stem not in id_filter:
             continue
+        if (SRC / "rig" / f"{path.stem}.rig.json").exists():
+            # Rig-baked id (tools/voxel_rig_bake.py, e.g. player_alt3_remake): do not overwrite its statics.
+            continue
         size, cells, palette = read_vox(path)
         px_use = bake_px_for_size(size)
         dscale = display_scale_for_size(size)

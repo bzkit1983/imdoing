@@ -40,4 +40,12 @@
 | 14 | 主角戰國外觀 | `player_sengoku` | [![主角戰國](previews/14_protagonist_sengoku_front.jpg)](14_protagonist_sengoku_apose.jpg) | [14_protagonist_sengoku_apose.jpg](14_protagonist_sengoku_apose.jpg) |
 | 15 | 學生 | `player_alt3` | [![學生](previews/15_student_front.jpg)](15_student_apose.jpg) | [15_student_apose.jpg](15_student_apose.jpg) |
 
-註：AI 生成概念圖（2026-11-28／29）。彌生已據此做出 VOX v4（75×60×120）；烘焙成可選造型見 [PR #181](https://github.com/bzkit1983/imdoing/pull/181)。學生轉面圖由 Jackson 提供的 T-pose 設計圖改為窄 A-pose（2026-11-29）。重做 VOX（60×48×117）與對照圖見 [15_student_comparison.png](15_student_comparison.png)、[15_student_side_head_check.png](15_student_side_head_check.png)、[15_student_back_head_check.png](15_student_back_head_check.png)、[15_student_nape_check.png](15_student_nape_check.png) 與 `godot/game/art/src/player_alt3_remake.vox`（尚未替換現役 `player_alt3.vox`，亦未 bake）。
+註：AI 生成概念圖（2026-11-28／29）。彌生已據此做出 VOX v4（75×60×120）；烘焙成可選造型見 [PR #181](https://github.com/bzkit1983/imdoing/pull/181)。學生轉面圖由 Jackson 提供的 T-pose 設計圖改為窄 A-pose（2026-11-29）。重做 VOX（60×48×117）與對照圖見 [15_student_comparison.png](15_student_comparison.png)、[15_student_side_head_check.png](15_student_side_head_check.png)、[15_student_back_head_check.png](15_student_back_head_check.png)、[15_student_nape_check.png](15_student_nape_check.png) 與 `godot/game/art/src/player_alt3_remake.vox`（尚未替換現役 `player_alt3.vox`；已用新 id `player_alt3_remake` 烘焙作預覽）。
+
+## 烘焙檢查圖（rig bake，待審）
+
+七位精英與學生重做預覽用 `tools/voxel_rig_bake.py` 烘焙，共用 `disp` 0.542，保留相對身高。
+
+- [bake_lineup.png](bake_lineup.png)：遊戲比例並排（正面 k=0），含彌生、現役學生、一般店員；[bake_lineup_k2.png](bake_lineup_k2.png) 為斜前方 k=2
+- [bake_godot_lineup.png](bake_godot_lineup.png)：Godot 4.7.2 用遊戲的 `Vox` 載入器實際顯示（上排 idle，下排各種崗位動作）
+- 各角色動作表（idle／walk／checkout／walk_carry／restock／fight／clean × 面向 0／4／8／12，全解析 1 voxel＝1px）：[Alan](bake_alan_anims.png)、[Sumi](bake_sumi_anims.png)、[Griffin](bake_griffin_anims.png)、[NUL](bake_nul_anims.png)、[Ran](bake_ran_anims.png)、[Mirror You](bake_mirror_you_anims.png)、[Kiko](bake_kiko_anims.png)、[學生重做](bake_player_alt3_remake_anims.png)
