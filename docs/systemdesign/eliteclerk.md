@@ -8,7 +8,11 @@
 
 # 概念設計圖
 
-八位精英員工的窄 A-pose 轉面圖已定稿，見 [`docs/concepts/elite-apose/`](../concepts/elite-apose/README.md)。世界模型 `model_id` 仍可暫用 `clerk_*`，直到各角色 VOX 完成並接入。
+八位精英員工的窄 A-pose 轉面圖已定稿，見 [`docs/concepts/elite-apose/`](../concepts/elite-apose/README.md)。八位都已有自己的世界模型：七位精英用 `godot/game/art/src/rig/{id}.vox` 分件 rig 烘焙（`tools/voxel_rig_bake.py`），精靈 id＝目錄 id；彌生用玩家造型 `player_yayoi`。不再暫用 `clerk_*`（`clerk_*` 精靈保留給一般雇員，未改動）。
+
+- 顯示倍率：全部共用 `disp` 0.542（與彌生相同），保留角色間相對身高：NUL 最矮約 49px、Ran 最高約 68px，彌生約 65px。
+- 動作：每位都有玩家同款 13 個動作 × 16 向（含崗位動作 checkout／restock／fight／clean／walk_carry）。
+- 檢查圖：[並排對照](../concepts/elite-apose/bake_lineup.png)、各角色動作表 `../concepts/elite-apose/bake_*_anims.png`。
 
 [![精英員工正面預覽](../concepts/elite-apose/previews/preview_elites.jpg)](../concepts/elite-apose/README.md)
 
@@ -23,7 +27,7 @@
 | `mirror_you` | Mirror You | [![Mirror You](../concepts/elite-apose/previews/7_mirror_you_front.jpg)](../concepts/elite-apose/7_mirror_you_apose.jpg) | [圖](../concepts/elite-apose/7_mirror_you_apose.jpg) |
 | `kiko` | Kiko | [![Kiko](../concepts/elite-apose/previews/8_kiko_front.jpg)](../concepts/elite-apose/8_kiko_apose.jpg) | [圖](../concepts/elite-apose/8_kiko_apose.jpg) |
 
-目錄 id 對齊 `elite_clerk_catalog.gd`。世界模型目前仍多為 `clerk_*` 暫代。
+目錄 id 對齊 `elite_clerk_catalog.gd`。`model_id`：七位精英＝自己的 id（`alan`／`sumi`／`griffin`／`nul`／`ran`／`mirror_you`／`kiko`），彌生＝`player_yayoi`。
 
 # 與一般雇員的差異
 
@@ -126,7 +130,7 @@
 | `theme_id` | 主題主導則填；非劇情可空 |
 | `source_hint` | 設計用主要來源：`theme_clear`／`minigame`／`event` |
 | `name_key`／`bio_key` | locale |
-| `model_id` | 世界模型（暫可複用 `clerk_*`） |
+| `model_id` | 世界模型精靈 id（精英＝自己的 rig 烘焙 id；彌生＝`player_yayoi`；新角色未有模型前可暫用 `clerk_*`） |
 | `allowed_roles` | 可指派崗位子集 |
 | `max_posts` | 同時最多幾個崗位 |
 | `default_roles` | 首次解鎖預設指派 |

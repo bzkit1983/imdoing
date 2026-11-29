@@ -1,0 +1,115 @@
+{
+  "id": "mirror_you",
+  "source": "mirror_you.vox",
+  "mirror_y": true,
+  "type": "chibi_biped",
+  "note": "Elite clerk mirror_you (60x48x108, voxkit, PR #183). Source faces -Y; mirror_y flips it to the game convention (+Y). Coordinates are post-mirror grid coords.",
+  "display_scale": 0.542,
+  "supersample": 3,
+  "lighting": "ao",
+  "outline": false,
+  "feet_center": [
+    30.0,
+    25.5
+  ],
+  "hip_z": 22,
+  "leg_split_x": 30.0,
+  "arm_cut_x": [
+    13,
+    46
+  ],
+  "arm_z": [
+    32,
+    64
+  ],
+  "arm_cut_profile": [
+    [
+      32,
+      13.0,
+      46.0
+    ],
+    [
+      35,
+      18.0,
+      41.0
+    ],
+    [
+      38,
+      18.0,
+      41.0
+    ],
+    [
+      41,
+      18.0,
+      41.0
+    ],
+    [
+      44,
+      18.0,
+      41.0
+    ],
+    [
+      47,
+      18.0,
+      41.0
+    ],
+    [
+      50,
+      18.0,
+      41.0
+    ],
+    [
+      53,
+      18.0,
+      41.0
+    ],
+    [
+      56,
+      19.0,
+      40.0
+    ],
+    [
+      59,
+      19.0,
+      40.0
+    ],
+    [
+      62,
+      20.0,
+      39.0
+    ],
+    [
+      64,
+      20.0,
+      39.0
+    ]
+  ],
+  "shoulder_l": [
+    19.333333333333332,
+    24.0,
+    60.0
+  ],
+  "shoulder_r": [
+    39.666666666666664,
+    24.0,
+    60.0
+  ],
+  "hip_l": [
+    22.0,
+    24.0,
+    22.0
+  ],
+  "hip_r": [
+    37.5,
+    24.0,
+    22.0
+  ],
+  "waist": [
+    30.0,
+    24.0,
+    24.0
+  ],
+  "props_exclude_blue": false,
+  "props_boxes": [],
+  "body_boxes": []
+}

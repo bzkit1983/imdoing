@@ -501,6 +501,102 @@
           "note": "全解析（1 voxel = 1px）分件 rig 烘焙，tools/voxel_rig_bake.py；遊戲內顯示倍率 disp 0.542（與學生同高約 65px）；無描線、AO 柔光。"
         },
         {
+          "id": "alan",
+          "name": "精英·阿蘭",
+          "file": "rig/alan.vox",
+          "size": [
+            60,
+            48,
+            117
+          ],
+          "voxels": 99806,
+          "note": "精英員工（elite_clerk_catalog model_id）。全解析分件 rig 烘焙 tools/voxel_rig_bake.py（rig.json mirror_y）；共用顯示倍率 disp 0.542，保留角色間相對身高；無描線、AO 柔光。"
+        },
+        {
+          "id": "sumi",
+          "name": "精英·墨",
+          "file": "rig/sumi.vox",
+          "size": [
+            66,
+            60,
+            111
+          ],
+          "voxels": 94733,
+          "note": "精英員工（elite_clerk_catalog model_id）。全解析分件 rig 烘焙 tools/voxel_rig_bake.py（rig.json mirror_y）；共用顯示倍率 disp 0.542，保留角色間相對身高；無描線、AO 柔光。"
+        },
+        {
+          "id": "griffin",
+          "name": "精英·格里芬",
+          "file": "rig/griffin.vox",
+          "size": [
+            72,
+            63,
+            105
+          ],
+          "voxels": 96397,
+          "note": "精英員工（elite_clerk_catalog model_id）。全解析分件 rig 烘焙 tools/voxel_rig_bake.py（rig.json mirror_y）；共用顯示倍率 disp 0.542，保留角色間相對身高；無描線、AO 柔光。"
+        },
+        {
+          "id": "nul",
+          "name": "精英·NUL",
+          "file": "rig/nul.vox",
+          "size": [
+            60,
+            36,
+            90
+          ],
+          "voxels": 83645,
+          "note": "精英員工（elite_clerk_catalog model_id）。全解析分件 rig 烘焙 tools/voxel_rig_bake.py（rig.json mirror_y）；共用顯示倍率 disp 0.542，保留角色間相對身高；無描線、AO 柔光。"
+        },
+        {
+          "id": "ran",
+          "name": "精英·嵐",
+          "file": "rig/ran.vox",
+          "size": [
+            66,
+            57,
+            126
+          ],
+          "voxels": 171643,
+          "note": "精英員工（elite_clerk_catalog model_id）。全解析分件 rig 烘焙 tools/voxel_rig_bake.py（rig.json mirror_y）；共用顯示倍率 disp 0.542，保留角色間相對身高；無描線、AO 柔光。"
+        },
+        {
+          "id": "mirror_you",
+          "name": "精英·你？",
+          "file": "rig/mirror_you.vox",
+          "size": [
+            60,
+            48,
+            108
+          ],
+          "voxels": 77794,
+          "note": "精英員工（elite_clerk_catalog model_id）。全解析分件 rig 烘焙 tools/voxel_rig_bake.py（rig.json mirror_y）；共用顯示倍率 disp 0.542，保留角色間相對身高；無描線、AO 柔光。"
+        },
+        {
+          "id": "kiko",
+          "name": "精英·紀子",
+          "file": "rig/kiko.vox",
+          "size": [
+            66,
+            60,
+            114
+          ],
+          "voxels": 97518,
+          "note": "精英員工（elite_clerk_catalog model_id）。全解析分件 rig 烘焙 tools/voxel_rig_bake.py（rig.json mirror_y）；共用顯示倍率 disp 0.542，保留角色間相對身高；無描線、AO 柔光。"
+        },
+        {
+          "id": "player_alt3_remake",
+          "name": "玩家·學生（重做預覽）",
+          "file": "player_alt3_remake.vox",
+          "size": [
+            60,
+            48,
+            117
+          ],
+          "voxels": 66638,
+          "note": "學生重做（PR #182）預覽用 rig 烘焙，rig/player_alt3_remake.rig.json 指向本檔；disp 0.542。尚未取代現役 player_alt3（需 Jackson 同意）。"
+        },
+        {
           "id": "customer",
           "name": "客人",
           "file": "customer.vox",

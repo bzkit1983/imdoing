@@ -3,7 +3,11 @@
 此資料夾放全解析角色 VOX（1 voxel = 1px），供 `tools/voxel_rig_bake.py` 使用。
 `tools/voxel_sprites.py` 只掃描 `art/src/*.vox`，不會把這裡的模型當普通素材重烘。
 
-彌生 `player_yayoi`（含 `.rig.json`）已由 [PR #181](https://github.com/bzkit1983/imdoing/pull/181) 合併進 main。其餘七位精英員工目前僅有來源模型，尚無切件設定，也尚未烘焙進遊戲。
+彌生 `player_yayoi`（含 `.rig.json`）已由 [PR #181](https://github.com/bzkit1983/imdoing/pull/181) 合併進 main。七位精英員工與學生重做預覽 `player_alt3_remake` 也已有 `{id}.rig.json` 並已烘焙（共用 `disp` 0.542，保留相對身高）。
+
+- voxkit 來源臉朝 −Y，`rig.json` 設 `mirror_y: true`，座標以翻轉後為準。
+- `player_alt3_remake.rig.json` 的 `source` 指向 `../player_alt3_remake.vox`，模型不複製到這裡。
+- 重烘：`python3 tools/voxel_rig_bake.py alan sumi griffin nul ran mirror_you kiko player_alt3_remake --jobs 8`（需 numpy＋Pillow；同一時間只跑一個，因為會寫同一份 anchors／manifest）。
 
 | 檔案 | 角色（`elite_clerk` id） | 尺寸 | 體素 | 正面色差 | 備註 |
 |---|---|---|---|---|---|
@@ -15,5 +19,7 @@
 | `mirror_you.vox` | Mirror You | 60×48×108 | 77,794 | 8.6 | |
 | `kiko.vox` | Kiko | 66×60×114 | 97,518 | 8.7 | |
 | `player_yayoi.vox` | 彌生（player skin） | 75×60×120 | — | — | 已有 `player_yayoi.rig.json`，已烘焙 |
+
+烘焙後遊戲內身高（`disp` 0.542）：Alan 63px、Sumi 60px、Griffin 57px（含角）、NUL 49px、Ran 68px、Mirror You 59px、Kiko 60px、學生重做 63px、彌生 65px。
 
 設計圖對照見 [`docs/concepts/elite-apose/`](../../../../../docs/concepts/elite-apose/)。
