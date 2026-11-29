@@ -39,8 +39,10 @@
 | 13 | 安桃山客人：商人 | `customer_sengoku_merchant` | [![商人](previews/13_sengoku_merchant_front.jpg)](13_sengoku_merchant_apose.jpg) | [13_sengoku_merchant_apose.jpg](13_sengoku_merchant_apose.jpg) |
 | 14 | 主角戰國外觀 | `player_sengoku` | [![主角戰國](previews/14_protagonist_sengoku_front.jpg)](14_protagonist_sengoku_apose.jpg) | [14_protagonist_sengoku_apose.jpg](14_protagonist_sengoku_apose.jpg) |
 | 15 | 學生 | `player_alt3` | [![學生](previews/15_student_front.jpg)](15_student_apose.jpg) | [15_student_apose.jpg](15_student_apose.jpg) |
+| 16 | 小偷 | `thief` | [![小偷](previews/16_thief_front.jpg)](16_thief_apose.jpg) | [16_thief_apose.jpg](16_thief_apose.jpg) |
+| 17 | 安桃山小偷 | `thief_sengoku` | [![戰國小偷](previews/17_thief_sengoku_front.jpg)](17_thief_sengoku_apose.jpg) | [17_thief_sengoku_apose.jpg](17_thief_sengoku_apose.jpg) |
 
-註：AI 生成概念圖（2026-11-28／29）。彌生已據此做出 VOX v4（75×60×120）；烘焙成可選造型見 [PR #181](https://github.com/bzkit1983/imdoing/pull/181)。學生轉面圖由 Jackson 提供的 T-pose 設計圖改為窄 A-pose（2026-11-29）。重做 VOX（60×48×117）與對照圖見 [15_student_comparison.png](15_student_comparison.png)、[15_student_side_head_check.png](15_student_side_head_check.png)、[15_student_back_head_check.png](15_student_back_head_check.png)、[15_student_nape_check.png](15_student_nape_check.png) 與 `godot/game/art/src/player_alt3_remake.vox`（尚未替換現役 `player_alt3.vox`；已用新 id `player_alt3_remake` 烘焙作預覽）。
+註：AI 生成概念圖（2026-11-28／29）。彌生已據此做出 VOX v4（75×60×120）；烘焙成可選造型見 [PR #181](https://github.com/bzkit1983/imdoing/pull/181)。學生轉面圖由 Jackson 提供的 T-pose 設計圖改為窄 A-pose（2026-11-29）。小偷與戰國小偷轉面圖（2026-11-29）依遊戲內舊 `thief`／`thief_sengoku` 外觀重新設計，尚未建 VOX。麻煩客人不另出圖：測試版用該主題客人模型改色（見 [elitecustomer.md](../../systemdesign/elitecustomer.md) §造型）。重做 VOX（60×48×117）與對照圖見 [15_student_comparison.png](15_student_comparison.png)、[15_student_side_head_check.png](15_student_side_head_check.png)、[15_student_back_head_check.png](15_student_back_head_check.png)、[15_student_nape_check.png](15_student_nape_check.png) 與 `godot/game/art/src/player_alt3_remake.vox`（尚未替換現役 `player_alt3.vox`；已用新 id `player_alt3_remake` 烘焙作預覽）。
 
 ## 烘焙檢查圖（rig bake，待審）
 
