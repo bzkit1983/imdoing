@@ -16,14 +16,14 @@
 |---------|------|------|--------|
 | `alan` | Alan | [![Alan](../concepts/elite-apose/previews/1_alan_front.jpg)](../concepts/elite-apose/1_alan_apose.jpg) | [圖](../concepts/elite-apose/1_alan_apose.jpg) |
 | `yayoi` | 彌生 | [![彌生](../concepts/elite-apose/previews/2_yayoi_front.jpg)](../concepts/elite-apose/2_yayoi_apose.jpg) | [圖](../concepts/elite-apose/2_yayoi_apose.jpg) |
-| （後補） | Sumi | [![Sumi](../concepts/elite-apose/previews/3_sumi_front.jpg)](../concepts/elite-apose/3_sumi_apose.jpg) | [圖](../concepts/elite-apose/3_sumi_apose.jpg) |
-| （後補） | Griffin | [![Griffin](../concepts/elite-apose/previews/4_griffin_front.jpg)](../concepts/elite-apose/4_griffin_apose.jpg) | [圖](../concepts/elite-apose/4_griffin_apose.jpg) |
-| （後補） | NUL | [![NUL](../concepts/elite-apose/previews/5_nul_front.jpg)](../concepts/elite-apose/5_nul_apose.jpg) | [圖](../concepts/elite-apose/5_nul_apose.jpg) |
-| （後補） | Ran | [![Ran](../concepts/elite-apose/previews/6_ran_front.jpg)](../concepts/elite-apose/6_ran_apose.jpg) | [圖](../concepts/elite-apose/6_ran_apose.jpg) |
-| （後補） | Mirror You | [![Mirror You](../concepts/elite-apose/previews/7_mirror_you_front.jpg)](../concepts/elite-apose/7_mirror_you_apose.jpg) | [圖](../concepts/elite-apose/7_mirror_you_apose.jpg) |
-| （後補） | Kiko | [![Kiko](../concepts/elite-apose/previews/8_kiko_front.jpg)](../concepts/elite-apose/8_kiko_apose.jpg) | [圖](../concepts/elite-apose/8_kiko_apose.jpg) |
+| `sumi` | Sumi | [![Sumi](../concepts/elite-apose/previews/3_sumi_front.jpg)](../concepts/elite-apose/3_sumi_apose.jpg) | [圖](../concepts/elite-apose/3_sumi_apose.jpg) |
+| `griffin` | Griffin | [![Griffin](../concepts/elite-apose/previews/4_griffin_front.jpg)](../concepts/elite-apose/4_griffin_apose.jpg) | [圖](../concepts/elite-apose/4_griffin_apose.jpg) |
+| `nul` | NUL | [![NUL](../concepts/elite-apose/previews/5_nul_front.jpg)](../concepts/elite-apose/5_nul_apose.jpg) | [圖](../concepts/elite-apose/5_nul_apose.jpg) |
+| `ran` | Ran | [![Ran](../concepts/elite-apose/previews/6_ran_front.jpg)](../concepts/elite-apose/6_ran_apose.jpg) | [圖](../concepts/elite-apose/6_ran_apose.jpg) |
+| `mirror_you` | Mirror You | [![Mirror You](../concepts/elite-apose/previews/7_mirror_you_front.jpg)](../concepts/elite-apose/7_mirror_you_apose.jpg) | [圖](../concepts/elite-apose/7_mirror_you_apose.jpg) |
+| `kiko` | Kiko | [![Kiko](../concepts/elite-apose/previews/8_kiko_front.jpg)](../concepts/elite-apose/8_kiko_apose.jpg) | [圖](../concepts/elite-apose/8_kiko_apose.jpg) |
 
-目錄已預留的 id 以本檔／`elite_clerk_catalog.gd` 為準；尚未入目錄的角色標「後補」。
+目錄 id 對齊 `elite_clerk_catalog.gd`。世界模型目前仍多為 `clerk_*` 暫代。
 
 # 與一般雇員的差異
 
