@@ -153,25 +153,23 @@ func claim(state) -> Dictionary:
 	return result
 
 
-func exchange(state, id: String, task: bool) -> String:
+func deliver(state, id: String) -> String:
 	if not is_specialty(id) or not unlocked(state):
 		return Loc.t("merchant.unavailable")
 	var rare := id.ends_with(".rare")
-	var qty := 2 if task and not rare else 1
-	var price := (300 if rare else 150) if task else (200 if rare else 50)
+	var qty := 1 if rare else 2
+	var price := 300 if rare else 150
 	var owned := int(stock.get(id, 0))
-	if owned < qty or (task and delivered.has(id)):
+	if owned < qty or delivered.has(id):
 		return Loc.t("merchant.unavailable")
 	stock[id] = owned - qty
 	state.money += price
-	if task:
-		delivered[id] = true
+	delivered[id] = true
 	var err: String = state.save_to_disk()
 	if not err.is_empty():
 		stock[id] = owned
 		state.money -= price
-		if task:
-			delivered.erase(id)
+		delivered.erase(id)
 	return err
 
 

@@ -1331,6 +1331,8 @@ func _activate() -> void:
 			var message: String
 			if harvest.has("error"):
 				message = harvest["error"]
+			elif harvest.has("message"):
+				message = harvest["message"]
 			else:
 				var key := "prep.cultivate.harvest_new" if harvest["is_new"] else "prep.cultivate.harvest_done"
 				message = Loc.t("merchant.received", [Tuning.sku_name(harvest["sku"]), harvest["qty"]]) if int(harvest["qty"]) > 1 else Loc.t(key, [Tuning.sku_name(harvest["sku"])])
