@@ -1083,7 +1083,7 @@ static func _cultivate_pick(menu: CanvasLayer) -> void:
 	if current != "":
 		menu._add(Loc.t("prep.cultivate.remove"), "cultivate_material", "")
 	for sku in Tuning.SELLABLE_SKUS:
-		if Tuning.is_craft_only(sku):
+		if Tuning.is_craft_only(sku) or not menu.state.developed.has(sku):
 			continue
 		var stock: int = menu.state.stock.get(sku, 0)
 		var reserved: int = menu._cultivation_slots.count(sku)
@@ -1094,7 +1094,10 @@ static func _cultivate_pick(menu: CanvasLayer) -> void:
 		menu._add(Loc.t(key, [Tuning.sku_name(sku), stock]), action, sku, SkuIcons.row_texture(sku))
 	for id in menu.state.merchant.stock:
 		var held := int(menu.state.merchant.stock[id])
-		if held > 0 and (id == current or not id in menu._cultivation_slots):
+		var reserved: int = menu._cultivation_slots.count(id)
+		if id == current:
+			reserved -= 1
+		if held > reserved:
 			menu._add(Loc.t("prep.cultivate.stock", [Merchant.item_name(id), held]), "cultivate_material", id)
 	menu._add(Loc.t("prep.back"), "go", "cultivate")
 
