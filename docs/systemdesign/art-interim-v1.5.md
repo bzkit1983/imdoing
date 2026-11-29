@@ -86,3 +86,11 @@
 - [ ] 用 `scenes/preview.tscn` 或 `art/preview/` 對過大小與腳底
 - [ ] 九種貨在約 28px、去色後兩兩可分
 - [ ] 客人／小偷／收銀員／補貨員靠服裝剪影可分（不只靠改色）
+
+## 其後：BETA 美術提升（進行中）
+
+以上是 v1.5.0 當時的中期錨點與凍結範圍。其後角色概念圖已定稿，見 [`docs/concepts/elite-apose/`](../concepts/elite-apose/README.md)。
+
+[![角色概念設計圖正面預覽](../concepts/elite-apose/previews/preview_all.jpg)](../concepts/elite-apose/README.md)
+
+新角色 VOX 規範見 [`character-vox-spec.md`](character-vox-spec.md)。玩家造型不再維持「四套不動」：新主角設計、`player_sengoku`，以及彌生可選造型（[PR #181](https://github.com/bzkit1983/imdoing/pull/181)）正在推進。`GameState.CELL = 64` 與碰撞契約暫時維持。

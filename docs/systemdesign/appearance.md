@@ -17,9 +17,9 @@
 | `player` | `skin.player` | 標準 |
 | `player_alt1` | `skin.player_alt1` | 外星人 |
 | `player_alt2` | `skin.player_alt2` | 維京人 |
-| `player_alt3` | `skin.player_alt3` | 學生（高解析角色標準，90×40×130） |
+| `player_alt3` | `skin.player_alt3` | 學生（現役仍是舊密度／剪影基準；**窄 A-pose 設計圖已定稿／VOX 重做進行中**；[預覽](../concepts/elite-apose/previews/15_student_front.jpg)／[轉面圖](../concepts/elite-apose/15_student_apose.jpg)） |
 | `player_yayoi` | `skin.player_yayoi` | 彌生（全解析 1 voxel＝1px 分件 rig 烘焙；遊戲內 `disp` 0.542，與學生同高約 65px；無描線、AO 柔光） |
-| `player_sengoku` | `skin.player_sengoku` | 安桃山半纏（`theme_historic` 解鎖；**設計定稿／未 bake，未列入 `ENTRIES`**） |
+| `player_sengoku` | `skin.player_sengoku` | 安桃山半纏（`theme_historic` 解鎖；**設計定稿／未 bake，未列入 `ENTRIES`**；[預覽](../concepts/elite-apose/previews/14_protagonist_sengoku_front.jpg)／[轉面圖](../concepts/elite-apose/14_protagonist_sengoku_apose.jpg)） |
 
 **客人／場所（非 Look 頁；主題進行中覆寫）：** `customer_sengoku_samurai`／`customer_sengoku_civilian`／`customer_sengoku_merchant`；`thief_sengoku`；`floor_tile_sengoku`／`wall_sengoku` — 見 [`story/themes/theme-historic.md`](story/themes/theme-historic.md)。急／慢只改行速。
 
@@ -28,6 +28,23 @@
 - 分件 rig 烘焙（`player_yayoi`）：`tools/voxel_rig_bake.py`，來源 `godot/game/art/src/rig/{id}.vox`＋`{id}.rig.json`；manifest `sources` 標 `rig_vox`（`voxel_character_anims.py` 重跑時保留）
 - 顯示倍率：`anchors.json` 可帶 `disp`（預設 1.0）；`ax`／`ay` 以貼圖像素計，`fw`／`fh` 為邏輯 px。`Vox` 套用 `scale × disp`；`Vox.fit` 亦乘 `disp`（Look 預覽放大時用全解析細節）
 - 執行期經 `Vox.animated(skin_id)`／`anim_manifest`；缺 idle／未 bake → fallback `player`
+
+
+# 概念設計圖（BETA 美術提升）
+
+完整轉面圖（FRONT／BACK／SIDE／TOP，窄 A-pose）在 [`docs/concepts/elite-apose/`](../concepts/elite-apose/README.md)。以下為正面預覽。VOX 製作規範見 [`character-vox-spec.md`](character-vox-spec.md)。
+
+## 主角與精英員工
+
+[![主角與精英員工正面預覽](../concepts/elite-apose/previews/preview_elites.jpg)](../concepts/elite-apose/README.md)
+
+新主角設計圖尚未編成 Look 造型（現役 `player` 仍是標準款）。彌生可選造型 `player_yayoi` 已入目錄（全解析分件 rig 烘焙，遊戲內 `disp` 0.542）。
+
+## 一般店員、客人與安桃山外觀
+
+[![店員、客人與主題外觀正面預覽](../concepts/elite-apose/previews/preview_npcs.jpg)](../concepts/elite-apose/README.md)
+
+`player_sengoku` 與三種安桃山客人（`customer_sengoku_samurai`／`_civilian`／`_merchant`）已有設計定稿，尚未 bake。學生造型 `player_alt3` 的窄 A-pose 轉面圖已定稿（由 Jackson 的 T-pose 設計圖改姿勢），VOX 重做進行中；現役仍是舊模型。主題進行中的覆寫規則見 [`story/themes/theme-historic.md`](story/themes/theme-historic.md)。
 
 # 存檔
 

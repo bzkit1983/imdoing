@@ -32,9 +32,9 @@ static func parent_page(page: String) -> String:
 	match page:
 		"light_outro":
 			return "light_quiz"
-		"hub_minigames", "ops_loadout":
+		"hub_minigames", "ops_loadout", "cultivate":
 			return "home"
-		"cultivate", "light_intro", "light_quiz", "fish_tank_gallery":
+		"light_intro", "light_quiz", "fish_tank_gallery":
 			return "hub_minigames"
 		"cultivate_pick", "cultivate_rewards":
 			return "cultivate"
@@ -237,7 +237,6 @@ static func fill(menu: CanvasLayer, page: String) -> void:
 			menu._hub_cols = 3
 			menu._title.text = Loc.t("prep.minigames")
 			menu._info.text = menu._header()
-			menu._add_hub(Loc.t("prep.cultivate.title"), "go", "cultivate", "goods")
 			menu._add_hub(Loc.t("prep.swiss_lung.title"), "swiss_lung_trial", null, "skills")
 			menu._add_hub(Loc.t("skill.let_there_be_light.name"), "go", "light_intro", "skills")
 			menu._add_hub(Loc.t("skill.dasher.name"), "dasher_trial", null, "skills")
@@ -456,6 +455,8 @@ static func _home(menu: CanvasLayer) -> void:
 			Loc.t("prep.hub.goods"), "go", "hub_goods", "goods",
 			menu.tutorial_home_hub_locked("hub_goods")
 		)
+		if menu.can_access_cultivation():
+			menu._add_hub(Loc.t("prep.cultivate.title"), "go", "cultivate", "goods")
 		menu._add_hub(
 			Loc.t("prep.hub.shop"), "go", "hub_shop", "shop",
 			menu.tutorial_home_hub_locked("hub_shop")
@@ -1059,7 +1060,7 @@ static func _cultivate(menu: CanvasLayer) -> void:
 		menu._info.text = menu._pair(status, Loc.t("prep.cultivate.inputs", [", ".join(names)]))
 		if remaining == 0:
 			menu._add(Loc.t("prep.cultivate.harvest"), "cultivate_harvest")
-	menu._add(Loc.t("prep.back"), "go", "hub_minigames")
+	menu._add(Loc.t("prep.back"), "go", parent_page("cultivate"))
 
 
 static func _cultivate_rewards(menu: CanvasLayer) -> void:
@@ -1082,7 +1083,7 @@ static func _cultivate_pick(menu: CanvasLayer) -> void:
 	if current != "":
 		menu._add(Loc.t("prep.cultivate.remove"), "cultivate_material", "")
 	for sku in Tuning.SELLABLE_SKUS:
-		if Tuning.is_craft_only(sku):
+		if Tuning.is_craft_only(sku) or not menu.state.developed.has(sku):
 			continue
 		var stock: int = menu.state.stock.get(sku, 0)
 		var reserved: int = menu._cultivation_slots.count(sku)
@@ -1093,7 +1094,10 @@ static func _cultivate_pick(menu: CanvasLayer) -> void:
 		menu._add(Loc.t(key, [Tuning.sku_name(sku), stock]), action, sku, SkuIcons.row_texture(sku))
 	for id in menu.state.merchant.stock:
 		var held := int(menu.state.merchant.stock[id])
-		if held > 0 and (id == current or not id in menu._cultivation_slots):
+		var reserved: int = menu._cultivation_slots.count(id)
+		if id == current:
+			reserved -= 1
+		if held > reserved:
 			menu._add(Loc.t("prep.cultivate.stock", [Merchant.item_name(id), held]), "cultivate_material", id)
 	menu._add(Loc.t("prep.back"), "go", "cultivate")
 

@@ -795,24 +795,7 @@ func random_shelf_stand() -> Vector2:
 
 
 func spawn_dirt_at(at: Vector2, dtype: String) -> bool:
-	if _tutorial_blocks_dirt_spawn():
-		return false
-	if _dirts.size() >= Tuning.DIRT_CAP:
-		return false
-	var size := Tuning.DIRT_SIZE
-	var origin := at - size * 0.5
-	var r := Rect2(origin, size)
-	if _blocked_rect(r):
-		## Nudge a few times for open floor near the elite.
-		for _i in 6:
-			origin = at + Vector2(randf_range(-36, 36), randf_range(-36, 36)) - size * 0.5
-			r = Rect2(origin, size)
-			if not _blocked_rect(r):
-				_spawn_dirt(r, dtype)
-				return true
-		return false
-	_spawn_dirt(r, dtype)
-	return true
+	return _ops_world.spawn_dirt_at(at, dtype)
 
 
 func restock_for(cat: String) -> Node2D:
@@ -3090,20 +3073,11 @@ func _mark_dirt_rect_cells(r: Rect2, blocked: bool) -> void:
 func _rebuild_dirt_block_cells() -> void:
 	_ops_world._rebuild_dirt_block_cells()
 
-func _tutorial_blocks_dirt_spawn() -> bool:
-	return _ops_world._tutorial_blocks_dirt_spawn()
-
 func seed_dirt_if_tutorial_allows() -> void:
 	_ops_world.seed_dirt_if_tutorial_allows()
 
 func _try_spawn_dirt() -> void:
 	_ops_world._try_spawn_dirt()
-
-func _blocked_rect(r: Rect2) -> bool:
-	return _ops_world._blocked_rect(r)
-
-func _spawn_dirt(r: Rect2, dtype: String) -> void:
-	_ops_world._spawn_dirt(r, dtype)
 
 func _on_dirt_gone(area: Node2D) -> void:
 	_ops_world._on_dirt_gone(area)
