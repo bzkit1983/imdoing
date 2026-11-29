@@ -17,7 +17,7 @@
 | `player` | `skin.player` | 標準 |
 | `player_alt1` | `skin.player_alt1` | 外星人 |
 | `player_alt2` | `skin.player_alt2` | 維京人 |
-| `player_alt3` | `skin.player_alt3` | 學生（現役仍是舊密度／剪影基準；**窄 A-pose 設計圖已定稿／VOX 重做進行中**；[預覽](../concepts/elite-apose/previews/15_student_front.jpg)／[轉面圖](../concepts/elite-apose/15_student_apose.jpg)） |
+| `player_alt3` | `skin.player_alt3` | 學生（現役仍是舊 90×40×130 來源；**窄 A-pose 設計圖已定稿／重做 VOX 待審**；[預覽](../concepts/elite-apose/previews/15_student_front.jpg)／[轉面圖](../concepts/elite-apose/15_student_apose.jpg)／[設計圖 vs 模型](../concepts/elite-apose/15_student_comparison.png)／[側面頭部檢查](../concepts/elite-apose/15_student_side_head_check.png)／[頭後／後頸檢查](../concepts/elite-apose/15_student_back_head_check.png)／[頸後白色修正](../concepts/elite-apose/15_student_nape_check.png)）。新模型為 60×48×117，檔案 `godot/game/art/src/player_alt3_remake.vox`，尚未替換現役 `player_alt3.vox`，亦未 bake。 |
 | `player_yayoi` | `skin.player_yayoi` | 彌生（全解析 1 voxel＝1px 分件 rig 烘焙；遊戲內 `disp` 0.542，與學生同高約 65px；無描線、AO 柔光） |
 | `player_sengoku` | `skin.player_sengoku` | 安桃山半纏（`theme_historic` 解鎖；**設計定稿／未 bake，未列入 `ENTRIES`**；[預覽](../concepts/elite-apose/previews/14_protagonist_sengoku_front.jpg)／[轉面圖](../concepts/elite-apose/14_protagonist_sengoku_apose.jpg)） |
 
@@ -44,7 +44,7 @@
 
 [![店員、客人與主題外觀正面預覽](../concepts/elite-apose/previews/preview_npcs.jpg)](../concepts/elite-apose/README.md)
 
-`player_sengoku` 與三種安桃山客人（`customer_sengoku_samurai`／`_civilian`／`_merchant`）已有設計定稿，尚未 bake。學生造型 `player_alt3` 的窄 A-pose 轉面圖已定稿（由 Jackson 的 T-pose 設計圖改姿勢），VOX 重做進行中；現役仍是舊模型。主題進行中的覆寫規則見 [`story/themes/theme-historic.md`](story/themes/theme-historic.md)。
+`player_sengoku` 與三種安桃山客人（`customer_sengoku_samurai`／`_civilian`／`_merchant`）已有設計定稿，尚未 bake。學生造型 `player_alt3` 的窄 A-pose 轉面圖已定稿（由 Jackson 的 T-pose 設計圖改姿勢），**重做 VOX 待審**（`godot/game/art/src/player_alt3_remake.vox`，60×48×117）；現役仍是舊模型，尚未替換、亦未 bake。主題進行中的覆寫規則見 [`story/themes/theme-historic.md`](story/themes/theme-historic.md)。
 
 # 存檔
 
