@@ -129,9 +129,9 @@ func check_specialties(state: TestState) -> void:
 	var merchant := state.merchant
 	merchant.stock["origin.common"] = 4
 	merchant.stock["origin.rare"] = 1
-	check(merchant.exchange(state, "origin.common", true) == "", "deliver common goods")
-	check(merchant.exchange(state, "origin.common", true) != "", "delivery is one-shot")
-	check(merchant.exchange(state, "origin.common", false) == "", "sell common good")
+	check(merchant.deliver(state, "origin.common") == "", "deliver common goods")
+	check(merchant.deliver(state, "origin.common") != "", "delivery is one-shot")
+	check(merchant.stock.get("origin.common") == 2, "delivery only consumes the requested quantity")
 	for rarity in ["common", "rare"]:
 		var before := int(state.stock.get("can", 0))
 		if before == 0:
@@ -183,6 +183,14 @@ func check_prep(state: TestState) -> void:
 	prep._confirm_latch = false
 	prep._unhandled_input(confirm)
 	check(prep._page == "merchant_confirm", "keyboard confirms destination")
+	prep._show_page("merchant_storage")
+	state.merchant.stock["origin.common"] = 1
+	prep._refresh()
+	check(prep._rows[0]["label"] == Loc.t("prep.cultivate.stock", [Merchant.item_name("origin.common"), 1]), "inventory lists the held quantity")
+	check(choose_prep_row(prep, "noop"), "inventory has a read-only specialty row")
+	check(prep._page == "merchant_storage" and prep._cultivation_slots[0].is_empty(), "inventory stays open without preselecting cultivation")
+	check(state.merchant.stock.get("origin.common") == 1, "selecting a specialty leaves inventory intact")
+	state.merchant.stock.erase("origin.common")
 	host.free()
 
 
