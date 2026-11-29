@@ -38,5 +38,6 @@
 | 12 | 安桃山客人：平民 | `customer_sengoku_civilian` | [![平民](previews/12_sengoku_civilian_front.jpg)](12_sengoku_civilian_apose.jpg) | [12_sengoku_civilian_apose.jpg](12_sengoku_civilian_apose.jpg) |
 | 13 | 安桃山客人：商人 | `customer_sengoku_merchant` | [![商人](previews/13_sengoku_merchant_front.jpg)](13_sengoku_merchant_apose.jpg) | [13_sengoku_merchant_apose.jpg](13_sengoku_merchant_apose.jpg) |
 | 14 | 主角戰國外觀 | `player_sengoku` | [![主角戰國](previews/14_protagonist_sengoku_front.jpg)](14_protagonist_sengoku_apose.jpg) | [14_protagonist_sengoku_apose.jpg](14_protagonist_sengoku_apose.jpg) |
+| 15 | 學生 | `player_alt3` | [![學生](previews/15_student_front.jpg)](15_student_apose.jpg) | [15_student_apose.jpg](15_student_apose.jpg) |
 
-註：AI 生成概念圖（2026-11-28／29）。彌生已據此做出 VOX v4（75×60×120）；烘焙成可選造型見 [PR #181](https://github.com/bzkit1983/imdoing/pull/181)。
+註：AI 生成概念圖（2026-11-28／29）。彌生已據此做出 VOX v4（75×60×120）；烘焙成可選造型見 [PR #181](https://github.com/bzkit1983/imdoing/pull/181)。學生轉面圖由 Jackson 提供的 T-pose 設計圖改為窄 A-pose（2026-11-29），VOX 重做進行中。
