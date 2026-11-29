@@ -9,6 +9,8 @@
 
 ---
 
+概念設計圖（含正面預覽）見 [`docs/concepts/elite-apose/`](../concepts/elite-apose/README.md)。
+
 ## 0. 一句話流程
 
 設計圖（FRONT／BACK／SIDE 三視圖，A pose）→ 量格線求比例 → 三視圖剪影相交成 visual hull →

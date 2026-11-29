@@ -6,6 +6,25 @@
 - 劇情框架／主題通關來源：[`storysystem.md`](storysystem.md)、[`story/themes/`](story/themes/)
 - 工程活線：`godot/game`（目錄 `scripts/session/elite_clerk_catalog.gd`；狀態／存檔 `game_state.gd`；Prep UI `prep/prep_pages.gd`；營運 AI `clerk.gd`）
 
+# 概念設計圖
+
+八位精英員工的窄 A-pose 轉面圖已定稿，見 [`docs/concepts/elite-apose/`](../concepts/elite-apose/README.md)。世界模型 `model_id` 仍可暫用 `clerk_*`，直到各角色 VOX 完成並接入。
+
+[![精英員工正面預覽](../concepts/elite-apose/previews/preview_elites.jpg)](../concepts/elite-apose/README.md)
+
+| 目錄 id | 角色 | 預覽 | 轉面圖 |
+|---------|------|------|--------|
+| `alan` | Alan | [![Alan](../concepts/elite-apose/previews/1_alan_front.jpg)](../concepts/elite-apose/1_alan_apose.jpg) | [圖](../concepts/elite-apose/1_alan_apose.jpg) |
+| `yayoi` | 彌生 | [![彌生](../concepts/elite-apose/previews/2_yayoi_front.jpg)](../concepts/elite-apose/2_yayoi_apose.jpg) | [圖](../concepts/elite-apose/2_yayoi_apose.jpg) |
+| （後補） | Sumi | [![Sumi](../concepts/elite-apose/previews/3_sumi_front.jpg)](../concepts/elite-apose/3_sumi_apose.jpg) | [圖](../concepts/elite-apose/3_sumi_apose.jpg) |
+| （後補） | Griffin | [![Griffin](../concepts/elite-apose/previews/4_griffin_front.jpg)](../concepts/elite-apose/4_griffin_apose.jpg) | [圖](../concepts/elite-apose/4_griffin_apose.jpg) |
+| （後補） | NUL | [![NUL](../concepts/elite-apose/previews/5_nul_front.jpg)](../concepts/elite-apose/5_nul_apose.jpg) | [圖](../concepts/elite-apose/5_nul_apose.jpg) |
+| （後補） | Ran | [![Ran](../concepts/elite-apose/previews/6_ran_front.jpg)](../concepts/elite-apose/6_ran_apose.jpg) | [圖](../concepts/elite-apose/6_ran_apose.jpg) |
+| （後補） | Mirror You | [![Mirror You](../concepts/elite-apose/previews/7_mirror_you_front.jpg)](../concepts/elite-apose/7_mirror_you_apose.jpg) | [圖](../concepts/elite-apose/7_mirror_you_apose.jpg) |
+| （後補） | Kiko | [![Kiko](../concepts/elite-apose/previews/8_kiko_front.jpg)](../concepts/elite-apose/8_kiko_apose.jpg) | [圖](../concepts/elite-apose/8_kiko_apose.jpg) |
+
+目錄已預留的 id 以本檔／`elite_clerk_catalog.gd` 為準；尚未入目錄的角色標「後補」。
+
 # 與一般雇員的差異
 
 | 項目 | 一般雇員（`clerksystem`） | 精英店員 |
