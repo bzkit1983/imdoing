@@ -17,7 +17,7 @@
 | `player` | `skin.player` | 標準 |
 | `player_alt1` | `skin.player_alt1` | 外星人 |
 | `player_alt2` | `skin.player_alt2` | 維京人 |
-| `player_alt3` | `skin.player_alt3` | 學生（現役仍是舊密度／剪影基準；**窄 A-pose 設計圖已定稿／VOX 重做進行中**；[預覽](../concepts/elite-apose/previews/15_student_front.jpg)／[轉面圖](../concepts/elite-apose/15_student_apose.jpg)） |
+| `player_alt3` | `skin.player_alt3` | 學生（現役仍是舊 90×40×130 來源；**窄 A-pose 設計圖已定稿／重做 VOX 待審**；[預覽](../concepts/elite-apose/previews/15_student_front.jpg)／[轉面圖](../concepts/elite-apose/15_student_apose.jpg)／[設計圖 vs 模型](../concepts/elite-apose/15_student_comparison.png)）。新模型為 60×48×117，檔案 `godot/game/art/src/player_alt3_remake.vox`，尚未替換現役 `player_alt3.vox`，亦未 bake。 |
 | `player_sengoku` | `skin.player_sengoku` | 安桃山半纏（`theme_historic` 解鎖；**設計定稿／未 bake**；[預覽](../concepts/elite-apose/previews/14_protagonist_sengoku_front.jpg)／[轉面圖](../concepts/elite-apose/14_protagonist_sengoku_apose.jpg)） |
 
 **客人／場所（非 Look 頁；主題進行中覆寫）：** `customer_sengoku_samurai`／`customer_sengoku_civilian`／`customer_sengoku_merchant`；`thief_sengoku`；`floor_tile_sengoku`／`wall_sengoku` — 見 [`story/themes/theme-historic.md`](story/themes/theme-historic.md)。急／慢只改行速。

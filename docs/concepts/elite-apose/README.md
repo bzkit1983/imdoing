@@ -40,4 +40,4 @@
 | 14 | 主角戰國外觀 | `player_sengoku` | [![主角戰國](previews/14_protagonist_sengoku_front.jpg)](14_protagonist_sengoku_apose.jpg) | [14_protagonist_sengoku_apose.jpg](14_protagonist_sengoku_apose.jpg) |
 | 15 | 學生 | `player_alt3` | [![學生](previews/15_student_front.jpg)](15_student_apose.jpg) | [15_student_apose.jpg](15_student_apose.jpg) |
 
-註：AI 生成概念圖（2026-11-28／29）。彌生已據此做出 VOX v4（75×60×120）；烘焙成可選造型見 [PR #181](https://github.com/bzkit1983/imdoing/pull/181)。學生轉面圖由 Jackson 提供的 T-pose 設計圖改為窄 A-pose（2026-11-29），VOX 重做進行中。
+註：AI 生成概念圖（2026-11-28／29）。彌生已據此做出 VOX v4（75×60×120）；烘焙成可選造型見 [PR #181](https://github.com/bzkit1983/imdoing/pull/181)。學生轉面圖由 Jackson 提供的 T-pose 設計圖改為窄 A-pose（2026-11-29）。重做 VOX（60×48×117）與對照圖見 [15_student_comparison.png](15_student_comparison.png) 與 `godot/game/art/src/player_alt3_remake.vox`（尚未替換現役 `player_alt3.vox`，亦未 bake）。
