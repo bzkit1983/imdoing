@@ -13,7 +13,7 @@ description: >-
 
 - 輸入：已收貨的 `.vox`。精英放 `godot/game/art/src/rig/<id>.vox`；例外：學生重做留在 `art/src/player_alt3_remake.vox`，rig 的 `source` 寫 `../player_alt3_remake.vox`（不複製模型）。
 - 產出：`godot/game/art/src/rig/<id>.rig.json`。
-- 輔助工具（**不在 repo**，目前只在 bot 的 box `/workspace/imdoing-art/bake/`；不要把這些腳本加進 repo）：`gen_rigs.py`（由幾個手選數字算出 rig）、`rig_overrides.json`（逐角色覆寫）、`preview.py`／`parts_all.sh`（分件色塊圖）。repo 內的烘焙程式是 `tools/voxel_rig_bake.py`。
+- 輔助工具在 `tools/bake/`：`gen_rigs.py`（由幾個手選數字算出 rig）、`rig_overrides.json`（逐角色覆寫）、`preview.py`／`parts_all.sh`（分件色塊圖）。烘焙程式是 `tools/voxel_rig_bake.py`。這些輔助腳本尚未從 repo 這個位置完整試跑；第一次實際跑會用下一個新角色來驗證。
 
 ## 座標約定（最容易錯）
 
@@ -43,13 +43,22 @@ description: >-
 1. 在 `gen_rigs.py` 的 `M` 加一行：`'<id>': ('<id>.vox', split_x, hip_z, cut_l, cut_r, arm_z0, arm_z1, {})`。
    數字從 FRONT 渲染讀：腿分線在兩腿中間、`hip_z` 在褲／裙開叉處、手臂切線在手臂和身體之間的空隙、`arm_z` 從手到肩。
 2. 特殊角色在 `rig_overrides.json` 加覆寫：`arm_w`（手臂寬）、`arm_cut_x`、`arm_z`、`body_boxes`、`part_boxes`、`note`、必要時直接給 `arm_cut_profile`。
-3. 產生 rig：`/workspace/imdoing-art/voxenv/bin/python /workspace/imdoing-art/bake/gen_rigs.py <id>`
-   （`gen_rigs.py` 不在 repo。腳本裡的 `RIG`、`sys.path` 可能寫死某個烘焙 worktree；換成這次的 `$BAKE_WORKTREE` 實際路徑後再跑，不要假設一定是歷史目錄）。會印出站高 px。
+3. 產生 rig（在這次 worktree 的 repo 根目錄執行，會印出站高 px）：
+   ```bash
+   python3 tools/bake/gen_rigs.py <id> --out out/bake
+   # 一次產生表格裡所有角色：
+   python3 tools/bake/gen_rigs.py --all --out out/bake
+   # 確認無誤後才寫回正式 rig 目錄：
+   python3 tools/bake/gen_rigs.py <id> --write-in-place
+   ```
+   必須指定角色 id，或加 `--all`。預設寫到 `--out` 或 `$BAKE_OUT`（都沒設則為 `out/bake`），不會覆寫 `godot/game/art/src/rig/`；要寫回正式目錄必須加 `--write-in-place`。來源 `.vox` 仍從 `--rig-dir`／`$RIG_DIR`（預設 `godot/game/art/src/rig`）讀取。覆寫讀 `tools/bake/rig_overrides.json`。
 4. 看分件圖：
    ```bash
    python3 tools/voxel_rig_bake.py <id> --parts /tmp/<id>_parts.png
+   # 或
+   BAKE_OUT=/tmp bash tools/bake/parts_all.sh <id>
    ```
-   或 `cd /workspace/imdoing-art/bake && bash parts_all.sh <id>`。每個部件不同顏色。
+   每個部件不同顏色。
 
 ## 分件檢查清單
 

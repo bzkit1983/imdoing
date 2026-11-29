@@ -34,7 +34,7 @@ PR #181／#182／#183／#184 實際做過的步驟整理出來的。每一步都
 1. 回覆 Jackson 一律用繁體中文。
 2. 美術工作（含為美術改 code）由 Grok Bot 自己做，不派 Cursor（t45u）；Cloud agent 只用在他點名的 issue。
 3. 設計圖、文件 → 直接進 main（worktree，push `HEAD:main`）。VOX、烘焙、遊戲 code → 開 PR，標「請勿合併，待審」。
-4. 永不自行合併 PR、永不 force-push、不碰有未提交改動的 `/workspace/imdoing` 主 clone。
+4. 永不自行合併 PR、永不 force-push、不碰有未提交改動的主 clone（此 bot 上是 `/workspace/imdoing`）。
 5. 每次重建都要做回歸：其他角色的 `.vox` 位元組完全相同（`cmp`），既有精靈 PNG 位元組完全相同。
 6. 現役來源（如 `player_alt3.vox`）不覆蓋；先用新 id（如 `player_alt3_remake`）做預覽，等他同意才換。
 7. 交付前自己看過每一張檢查圖，誠實列出仍和設計圖不同的地方。
@@ -42,29 +42,31 @@ PR #181／#182／#183／#184 實際做過的步驟整理出來的。每一步都
 
 ## 品質基準（Jackson 已定）
 
-- 彌生 Yayoi v4 是目標品質（`/workspace/imdoing-art/vox/yayoi_v4.vox`，md5 `392af0dffdd76debf521488fe677914f`）。
+- 彌生 Yayoi v4 是目標品質（repo 來源：`godot/game/art/src/rig/player_yayoi.vox`）。
 - 正面色差 ≤ 約 9（verify 門檻是 12，但 9 才是交付標準）。
 - 頭髮 3×3×3 方塊；側面只看到半張臉，不畫側面眼睛。
 - 格子高度由每張設計圖的臉部 texel 重估（1 voxel ≈ 臉部 1 texel ≈ 3.88 sheet px）。
 
 ## 主要位置
 
+voxkit 和烘焙輔助腳本已在 repo（`tools/voxkit/`、`tools/bake/`）。它們尚未從這個位置完整試跑；第一次實際跑會用下一個新角色來驗證。依賴與指令見各目錄的 `README.md`。
+
 | 東西 | 路徑 |
 |---|---|
-| voxkit（建模工具，**不在 repo**，目前只在 bot 的 box） | `/workspace/imdoing-art/vox/voxkit/`，Python：`/workspace/imdoing-art/voxenv/bin/python`。沒有這份工具就無法在其他機器上跑建模指令。 |
-| 角色設定（隨 voxkit，**不在 repo**） | `/workspace/imdoing-art/vox/voxkit/characters/<id>.py` |
-| 工作設計圖（box 工作檔） | `/workspace/imdoing-art/apose/NN_<id>_apose_narrow.jpg` |
-| 建模輸出／檢查圖（box 工作檔） | `/workspace/imdoing-art/vox/<id>/` |
-| 進度筆記（box 工作檔） | `/workspace/imdoing-art/vox/PROGRESS.md`（每完成一段就追加，時間標 Europe/London） |
-| 烘焙輔助腳本（**不在 repo**，目前只在 bot 的 box；不要把這些腳本加進 repo） | `/workspace/imdoing-art/bake/`（`gen_rigs.py`、`rig_overrides.json`、`lineup.py`、`preview.py`）。腳本內部可能寫死某個烘焙 worktree 路徑；換 worktree 時先改成實際路徑 `$BAKE_WORKTREE`，不要假設一定是歷史目錄。 |
+| voxkit（建模工具） | `tools/voxkit/`。用專案的 Python 3，套件見 `tools/voxkit/README.md`（numpy、pillow、scipy；verify 可選 py-vox-io）。 |
+| 角色設定 | `tools/voxkit/characters/<id>.py` |
+| 設計圖（定稿，voxkit 預設讀這個） | `docs/concepts/elite-apose/NN_<id>_apose.jpg`。若要改用其他目錄，設 `VOXKIT_SHEET_ROOT`。 |
+| 建模輸出／檢查圖 | `--out` 指定的工作目錄（例如 `out/<id>/`）。不要把試做輸出提交進 repo。 |
+| 進度筆記 | 本地工作筆記可選；重要紀錄寫進 PR 描述。時間標 Europe/London。 |
+| 烘焙輔助腳本 | `tools/bake/`（`gen_rigs.py`、`rig_overrides.json`、`lineup.py`、`preview.py`、`contact.py`、`sheet2.py`、`parts_all.sh`、`pr_body.example.md`）。路徑相對 repo 根目錄，也可用命令列或環境變數覆寫（見該目錄 README）。 |
 | VOX 規範 | `docs/systemdesign/character-vox-spec.md` |
 | rig 來源 | `godot/game/art/src/rig/<id>.vox`＋`<id>.rig.json`，說明 `rig/README.md` |
-| 烘焙工具（在 repo） | `tools/voxel_rig_bake.py` |
-| Godot（box 本機安裝，**不在 repo**） | `/tmp/godot-setup/Godot_v4.7.2-stable_linux.x86_64` |
+| 烘焙工具 | `tools/voxel_rig_bake.py` |
+| Godot（本機安裝，不在 repo） | 設環境變數 `GODOT` 指向可執行檔。未設定時，`tools/_godot_headless.py` 會依序找 `/tmp/godot-setup/Godot_v4.7.2-stable_linux.x86_64` 和 PATH 裡的 `godot`。 |
 
 ## 開工前
 
-1. 讀 `PROGRESS.md` 最後幾段，確認上一個代理停在哪。
+1. 讀上一份進度筆記或相關 PR／issue，確認上一個代理停在哪。
 2. `git fetch origin`，所有工作從 `origin/main` 開 worktree（見 `imdoing-char-git`）。
 3. 記下目前所有角色 `.vox` 的 md5 做回歸基準。
 4. 每次給 Jackson 的訊息：做了什麼、原因、沒動到什麼、數字（體素、色差）、回歸結果、PR 連結（未合併）、還差什麼、要他決定什麼。

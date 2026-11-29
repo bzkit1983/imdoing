@@ -56,6 +56,6 @@ description: >-
 ## 收貨之後
 
 1. 更新 PR 描述和 `rig/README.md`／`appearance.md` 的狀態（「待審」→「已收貨」）。
-2. 在 `PROGRESS.md` 記下收貨時間和最終 md5。
+2. 在 PR 描述記下收貨時間和最終 md5。
 3. 問他要不要合併（不要自己合併），或照他指定的次序等其他角色。
 4. 全部角色收貨後才進 `imdoing-char-rig` → `imdoing-char-bake`。
