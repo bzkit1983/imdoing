@@ -54,7 +54,7 @@ Prompt 在 `/workspace/imdoing-art/npc/`：`prompt_a5_*`（純文字窄姿勢初
 
 ## 15 學生 `15_student_apose.jpg`（`player_alt3`）
 - **對應：** `appearance.md` 的 Look 造型 `player_alt3`（學生）。現役仍是舊 90×40×130 的 `godot/game/art/src/player_alt3.vox`。
-- **重做 VOX（待審）：** `godot/game/art/src/player_alt3_remake.vox`（60×48×117，66,638 體素）。曝光檢查通過（非正面特徵色為 0）。正面色差 mean 9.2/255、median 8.0（verify 門檻 12；目標 9，殘差主要來自設計圖髮緣抗鋸齒）。已依設計圖修正側面臉與耳朵，並把後腦／後頸改成圓弧（頭髮向後鼓出再收進衣領上方的短後頸，不再是垂直髮牆）。對照圖：[15_student_comparison.png](15_student_comparison.png)、[15_student_face_compare.png](15_student_face_compare.png)、[15_student_side_head_check.png](15_student_side_head_check.png)、[15_student_back_head_check.png](15_student_back_head_check.png)。尚未替換現役來源，亦未 bake。
+- **重做 VOX（待審）：** `godot/game/art/src/player_alt3_remake.vox`（60×48×117，66,638 體素）。曝光檢查通過（非正面特徵色為 0）。正面色差 mean 9.2/255、median 8.0（verify 門檻 12；目標 9，殘差主要來自設計圖髮緣抗鋸齒）。已依設計圖修正側面臉與耳朵，並把後腦／後頸改成圓弧（頭髮向後鼓出再收進衣領上方的短後頸，不再是垂直髮牆）。其後修正頸後白帶：髮沿與紅領之間的襯衫色體素改為膚色後頸／頭髮（體素數仍為 66,638）。對照圖：[15_student_comparison.png](15_student_comparison.png)、[15_student_face_compare.png](15_student_face_compare.png)、[15_student_side_head_check.png](15_student_side_head_check.png)、[15_student_back_head_check.png](15_student_back_head_check.png)、[15_student_nape_check.png](15_student_nape_check.png)。尚未替換現役來源，亦未 bake。
 - **來源：** Jackson 提供的 T-pose 轉面圖（FRONT／BACK／SIDE／TOP，手臂平舉）。只改姿勢：手臂降到約 20° 窄 A-pose，其餘外觀保持原設計，沒有重新發明造型。
 - **設計：** 黑色凌亂方塊髮（大顆 3×3 立方體、不規則輪廓）；淺膚色；簡單臉（小點眼、淺頰紅、極小的嘴；SIDE 為乾淨側臉，沒有側眼）。白短袖襯衫、紅領、胸前紅蝴蝶結／領結、紅袖口；橙紅證件掛繩，胸前彩色識別證（綠／橙／黃條紋，有小字 PASS）；海軍藍短褲；偏高的白襪與白色運動鞋。
 - **一致性：** FRONT／BACK／SIDE／TOP 的頭髮、服裝與掛繩一致。TOP 手臂改為貼在頭／肩兩側的短塊（白袖＋紅袖口＋膚色手），不再是 T-pose 的長橫臂。
