@@ -24,6 +24,7 @@ const ThemeStoreSnapshot = preload("res://scripts/session/theme_store_snapshot.g
 const BranchState = preload("res://scripts/session/branch_state.gd")
 const StoryState = preload("res://scripts/story/story_state.gd")
 const Merchant = preload("res://scripts/session/merchant.gd")
+const Cultivation = preload("res://scripts/session/cultivation.gd")
 const StoryRules = preload("res://scripts/story/story_rules.gd")
 const LIGHT_ULTIMATE := "let_there_be_light"
 const RatingRules = preload("res://scripts/session/rating_rules.gd")
@@ -1135,37 +1136,7 @@ func develop(sku: String) -> String:
 
 
 func start_cultivation(inputs: Array[String]) -> String:
-	if inputs.any(Merchant.is_specialty):
-		return merchant.start_cultivation(self, inputs)
-	if not cultivation.is_empty() or inputs.is_empty() or inputs.size() >= CULTIVATION_WAIT.size():
-		return Loc.t("prep.cultivate.unavailable")
-	var required := {}
-	for sku in inputs:
-		required[sku] = int(required.get(sku, 0)) + 1
-		if (
-			not Tuning.SELLABLE_SKUS.has(sku)
-			or Tuning.is_craft_only(sku)
-			or int(stock.get(sku, 0)) < int(required[sku])
-		):
-			return Loc.t("prep.cultivate.stock_short")
-	var sorted_inputs := inputs.duplicate()
-	sorted_inputs.sort()
-	var choices: Array = CULTIVATION_RECIPES.get(",".join(sorted_inputs), sorted_inputs)
-	cultivation = {
-		"inputs": inputs.duplicate(),
-		"result": choices.pick_random(),
-		"ready_day": day_index + CULTIVATION_WAIT[inputs.size()],
-	}
-	for sku in required:
-		stock[sku] -= required[sku]
-	var err := save_to_disk()
-	if err != "":
-		for sku in required:
-			stock[sku] += required[sku]
-		cultivation.clear()
-		return err
-	warehouse_changed.emit()
-	return ""
+	return Cultivation.start(self, inputs)
 
 
 func cultivation_remaining() -> int:
@@ -1177,6 +1148,8 @@ func harvest_cultivation() -> Dictionary:
 		return {"error": Loc.t("prep.cultivate.unavailable")}
 	var batch := cultivation
 	var sku := String(batch["result"])
+	if Merchant.is_specialty(sku) or OpsLoadout.known(sku):
+		return Cultivation.harvest_special(self, batch)
 	var is_new := not developed.has(sku)
 	var previous_stock = stock.get(sku)
 	var previous_for_sale = for_sale.get(sku)
@@ -2676,8 +2649,9 @@ func from_dict(data: Dictionary) -> String:
 		var valid_result: bool = result is String and Tuning.SELLABLE_SKUS.has(result)
 		if valid_inputs and valid_result and Merchant.is_specialty_batch(batch):
 			cultivation = batch.duplicate(true)
-		elif valid_inputs and valid_result and (ready_day is int or ready_day is float):
-			if inputs.all(func(sku): return sku is String and Tuning.SELLABLE_SKUS.has(sku)) and int(ready_day) > 0:
+		elif valid_inputs and result is String and (ready_day is int or ready_day is float):
+			var valid_reward := valid_result or Merchant.is_specialty(result) or OpsLoadout.known(result)
+			if valid_reward and inputs.all(func(sku): return sku is String and (Tuning.SELLABLE_SKUS.has(sku) or Merchant.is_specialty(sku))) and int(ready_day) > 0:
 				cultivation = {"inputs": inputs.duplicate(), "result": result, "ready_day": int(ready_day)}
 	active_tasks_by_seat = {}
 	var raw_tasks = data.get("active_tasks_by_seat", {})

@@ -453,6 +453,7 @@ skin.player,標準,Standard,标准,スタンダード
 skin.player_alt1,外星人,Alien,外星人,エイリアン
 skin.player_alt2,維京人,Viking,维京人,バイキング
 skin.player_alt3,學生,Schoolboy,学生,学生
+skin.player_yayoi,彌生,Yayoi,弥生,弥生
 prep.confirm.host_look,店主外觀：%s　色調 %d,Host look: %s · tint %d,店主外观：%s　色调 %d,店主の外見：%s　色調 %d
 prep.confirm.guest_look,訪客外觀：%s　色調 %d,Guest look: %s · tint %d,访客外观：%s　色调 %d,ゲストの外見：%s　色調 %d
 prep.stats.title,角色能力,Stats,角色能力,キャラ能力
@@ -902,8 +903,8 @@ log.player.ops_bag_full,道具袋已滿,Item bag is full,道具袋已满,アイ�
 log.player.ops_item_busy,這件道具有人在撿,Someone is picking up that item,这件道具有人在捡,そのアイテムは拾い中です
 log.ops_item.used,使用了%s,Used %s,使用了%s,%sを使った
 prep.minigames,小遊戲,Minigames,小游戏,ミニゲーム
-prep.cultivate.title,貨品培育,Goods cultivation,货品培育,商品栽培
-prep.cultivate.choose,揀 1 至 3 件倉庫貨品做材料。,Choose 1 to 3 items from your warehouse.,选 1 至 3 件仓库货品做材料。,倉庫から材料を1〜3個選んでください。
+prep.cultivate.title,貨品苗圃,Goods Nursery,货品苗圃,商品苗園
+prep.cultivate.choose,揀 1 至 3 件特產或已開發貨品。,Choose 1 to 3 specialties or developed goods.,选 1 至 3 件特产或已开发货品。,特産品や開発済みの商品を1〜3個選んでください。
 prep.cultivate.slot,投料格 %d　%s,Slot %d · %s,投料格 %d　%s,材料枠 %d　%s
 prep.cultivate.empty,空,Empty,空,空き
 prep.cultivate.wait,所需回合：%d,Days to harvest: %d,所需回合：%d,収穫まで：%d 日
@@ -1202,7 +1203,6 @@ merchant.more,"增加本金 $100","Increase stake by $100","增加本金 $100","
 merchant.dispatch,"確認派遣","Dispatch clerk","确认派遣","派遣する"
 merchant.done,"已交付・%s","Delivered · %s","已交付・%s","納品済み・%s"
 merchant.delivery,"交付 %s　庫存 %d / 需 %d　獎金 $%d","Deliver %s · Have %d / Need %d · Reward $%d","交付 %s　库存 %d / 需 %d　奖金 $%d","%s を納品・所持 %d / 必要 %d・報酬 $%d"
-merchant.sell,"賣出 %s　庫存 %d　售價 $%d","Sell %s · Stock %d · Price $%d","卖出 %s　库存 %d　售价 $%d","%s を売却・在庫 %d・価格 $%d"
 merchant.cash,"收回 $%d（盈虧 %+d）","Returned $%d (net %+d)","收回 $%d（盈亏 %+d）","回収額 $%d（損益 %+d）"
 merchant.received,"%s ×%d","%s ×%d","%s ×%d","%s ×%d"
 merchant.bonus_found,"汽水機額外獎勵・%s","Vending machine bonus · %s","汽水机额外奖励・%s","自販機の追加報酬・%s"

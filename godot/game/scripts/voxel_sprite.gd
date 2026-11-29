@@ -209,6 +209,7 @@ static func apply(spr: Sprite2D, id: String, k: int) -> void:
 	spr.offset = Vector2(-float(info.get("ax", 0)), -float(info.get("ay", 0)))
 	spr.set_meta("fw", float(info.get("fw", 64)))
 	spr.set_meta("fh", float(info.get("fh", 64)))
+	_apply_disp(spr, info)
 	spr.set_meta("vox_id", id)
 	spr.set_meta("vox_k", k)
 
@@ -216,8 +217,28 @@ static func apply(spr: Sprite2D, id: String, k: int) -> void:
 static func fit(spr: CanvasItem, target: Vector2) -> void:
 	var fw := maxf(float(spr.get_meta("fw", 64.0)), 1.0)
 	var fh := maxf(float(spr.get_meta("fh", 64.0)), 1.0)
-	var s := minf(target.x / fw, target.y / fh)
+	var disp := float(spr.get_meta("vox_disp", 1.0))
+	var s := minf(target.x / fw, target.y / fh) * disp
 	spr.scale = Vector2(s, s)
+	if disp < 0.999:
+		## Full-res texels magnified (Look preview / portrait): keep crisp voxels.
+		spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST if s >= 1.0 else CanvasItem.TEXTURE_FILTER_LINEAR
+
+
+## Full-res bakes (anchors "disp" < 1, e.g. player_yayoi 1 voxel = 1 texel) are shown at
+## `disp` so on-screen size matches the logical px of other sprites (fw/fh stay logical).
+## Only rescales when disp changes, so sprites without "disp" (all legacy packs) are untouched.
+static func _apply_disp(spr: Node2D, info: Dictionary) -> void:
+	var d := float(info.get("disp", 1.0))
+	if d <= 0.0:
+		d = 1.0
+	var old := float(spr.get_meta("vox_disp", 1.0))
+	if is_equal_approx(d, old):
+		return
+	spr.scale = spr.scale / old * d
+	spr.set_meta("vox_disp", d)
+	## Downscaled full-res texels: bilinear keeps face detail instead of dropping rows.
+	spr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR if d < 0.999 else CanvasItem.TEXTURE_FILTER_NEAREST
 
 
 ## Anchor dict for a static sprite key `{id}_{k}` (ax/ay/fw/fh; may include hires).
@@ -381,6 +402,7 @@ static func _apply_anchor(spr: AnimatedSprite2D, id: String, anim: String, facin
 	spr.offset = Vector2(-float(info.get("ax", 0)), -float(info.get("ay", 0)))
 	spr.set_meta("fw", float(info.get("fw", 64)))
 	spr.set_meta("fh", float(info.get("fh", 64)))
+	_apply_disp(spr, info)
 	spr.set_meta("vox_id", id)
 
 

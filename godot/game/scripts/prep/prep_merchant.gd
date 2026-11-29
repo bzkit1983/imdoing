@@ -82,7 +82,7 @@ func fill(menu, page: String) -> void:
 						var label := Loc.t("merchant.done", [Merchant.item_name(item)]) if done else Loc.t("merchant.delivery", [Merchant.item_name(item), held, needed, 300 if rare else 150])
 						menu._add(label, "merchant_deliver" if not done and held >= needed else "noop", item)
 					elif held > 0:
-						menu._add(Loc.t("merchant.sell", [Merchant.item_name(item), held, 200 if rare else 50]), "merchant_sell", item)
+						menu._add(Loc.t("prep.cultivate.stock", [Merchant.item_name(item), held]), "noop")
 	menu._add(Loc.t("prep.back"), "go", parent(page))
 
 
@@ -114,8 +114,8 @@ func activate(menu, action: String, arg: Variant) -> void:
 			if err.is_empty():
 				menu._refresh()
 				menu._popup_info(Loc.t("merchant.claim"), format_result(result))
-		"merchant_sell", "merchant_deliver":
-			err = menu.state.merchant.exchange(menu.state, String(arg), action == "merchant_deliver")
+		"merchant_deliver":
+			err = menu.state.merchant.deliver(menu.state, String(arg))
 			if err.is_empty():
 				menu._refresh()
 	if not err.is_empty():
