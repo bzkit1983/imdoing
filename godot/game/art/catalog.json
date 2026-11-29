@@ -489,6 +489,18 @@
           "note": "高解析角色標準（A-pose；見 voxel-hires-scale-plan.md）。"
         },
         {
+          "id": "player_yayoi",
+          "name": "玩家·彌生",
+          "file": "rig/player_yayoi.vox",
+          "size": [
+            75,
+            60,
+            120
+          ],
+          "voxels": 105456,
+          "note": "全解析（1 voxel = 1px）分件 rig 烘焙，tools/voxel_rig_bake.py；遊戲內顯示倍率 disp 0.542（與學生同高約 65px）；無描線、AO 柔光。"
+        },
+        {
           "id": "customer",
           "name": "客人",
           "file": "customer.vox",

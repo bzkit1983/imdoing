@@ -1,0 +1,22 @@
+{
+  "id": "player_yayoi",
+  "source": "player_yayoi.vox",
+  "type": "chibi_biped",
+  "note": "Yayoi v4 (75x60x120). Already Y-mirrored so the face is +Y (game convention) and the on-screen front view matches the design sheet. Coordinates below are voxel grid coords of this file.",
+  "display_scale": 0.542,
+  "supersample": 3,
+  "lighting": "ao",
+  "outline": false,
+  "feet_center": [37.5, 36.5],
+  "hip_z": 38,
+  "leg_split_x": 37.5,
+  "arm_cut_x": [21, 54],
+  "arm_z": [32, 79],
+  "shoulder_l": [21.0, 35.0, 74.0],
+  "shoulder_r": [54.0, 35.0, 74.0],
+  "hip_l": [30.0, 36.5, 38.0],
+  "hip_r": [45.0, 36.5, 38.0],
+  "waist": [37.5, 36.5, 40.0],
+  "props_boxes": [[17, 31, 47, 55, 37, 57], [44, 54, 47, 55, 36, 52], [45, 51, 53, 56, 39, 63]],
+  "props_hidden_in": ["walk_carry"]
+}
