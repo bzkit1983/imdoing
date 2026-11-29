@@ -9,6 +9,7 @@ const ENTRIES: Array[Dictionary] = [
 	{"id": "player_alt1", "name_key": "skin.player_alt1"},
 	{"id": "player_alt2", "name_key": "skin.player_alt2"},
 	{"id": "player_alt3", "name_key": "skin.player_alt3"},
+	{"id": "player_yayoi", "name_key": "skin.player_yayoi"},
 ]
 
 
@@ -45,6 +46,8 @@ static func id_fallback_label(skin_id: String) -> String:
 			return Loc.t("skin.player_alt2")
 		"player_alt3":
 			return Loc.t("skin.player_alt3")
+		"player_yayoi":
+			return Loc.t("skin.player_yayoi")
 		"player", "":
 			return Loc.t("skin.player")
 		_:

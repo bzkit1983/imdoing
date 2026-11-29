@@ -587,6 +587,15 @@ def bake() -> dict:
                     written += 1
         manifest["characters"][char_id] = char_anims
 
+    # Rig-baked characters (tools/voxel_rig_bake.py, source "rig_vox") are not in CHARS;
+    # keep their manifest entries so a re-run here does not drop them.
+    for cid, src in (prev_manifest.get("sources", {}) or {}).items():
+        if src == "rig_vox" and cid not in manifest["sources"]:
+            manifest["sources"][cid] = src
+            prev_ch = prev_manifest.get("characters", {}).get(cid)
+            if isinstance(prev_ch, dict):
+                manifest["characters"][cid] = prev_ch
+
     if id_filter is not None:
         for key in ("characters", "sources"):
             prev = prev_manifest.get(key, {})
