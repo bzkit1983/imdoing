@@ -1,0 +1,4 @@
+# Local tool output and Python caches
+out/
+__pycache__/
+*.pyc

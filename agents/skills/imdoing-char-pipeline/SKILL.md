@@ -58,7 +58,7 @@ voxkit 和烘焙輔助腳本已在 repo（`tools/voxkit/`、`tools/bake/`）。�
 | 設計圖（定稿，voxkit 預設讀這個） | `docs/concepts/elite-apose/NN_<id>_apose.jpg`。若要改用其他目錄，設 `VOXKIT_SHEET_ROOT`。 |
 | 建模輸出／檢查圖 | `--out` 指定的工作目錄（例如 `out/<id>/`）。不要把試做輸出提交進 repo。 |
 | 進度筆記 | 本地工作筆記可選；重要紀錄寫進 PR 描述。時間標 Europe/London。 |
-| 烘焙輔助腳本 | `tools/bake/`（`gen_rigs.py`、`rig_overrides.json`、`lineup.py`、`preview.py`、`contact.py`、`sheet2.py`、`parts_all.sh`、`pr_body.md`）。路徑相對 repo 根目錄，也可用命令列或環境變數覆寫（見該目錄 README）。 |
+| 烘焙輔助腳本 | `tools/bake/`（`gen_rigs.py`、`rig_overrides.json`、`lineup.py`、`preview.py`、`contact.py`、`sheet2.py`、`parts_all.sh`、`pr_body.example.md`）。路徑相對 repo 根目錄，也可用命令列或環境變數覆寫（見該目錄 README）。 |
 | VOX 規範 | `docs/systemdesign/character-vox-spec.md` |
 | rig 來源 | `godot/game/art/src/rig/<id>.vox`＋`<id>.rig.json`，說明 `rig/README.md` |
 | 烘焙工具 | `tools/voxel_rig_bake.py` |

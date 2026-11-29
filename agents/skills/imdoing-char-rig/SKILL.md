@@ -45,9 +45,13 @@ description: >-
 2. 特殊角色在 `rig_overrides.json` 加覆寫：`arm_w`（手臂寬）、`arm_cut_x`、`arm_z`、`body_boxes`、`part_boxes`、`note`、必要時直接給 `arm_cut_profile`。
 3. 產生 rig（在這次 worktree 的 repo 根目錄執行，會印出站高 px）：
    ```bash
-   python3 tools/bake/gen_rigs.py <id>
+   python3 tools/bake/gen_rigs.py <id> --out out/bake
+   # 一次產生表格裡所有角色：
+   python3 tools/bake/gen_rigs.py --all --out out/bake
+   # 確認無誤後才寫回正式 rig 目錄：
+   python3 tools/bake/gen_rigs.py <id> --write-in-place
    ```
-   預設寫入 `godot/game/art/src/rig/`，覆寫讀 `tools/bake/rig_overrides.json`。可用 `--rig-dir`、`--overrides` 或環境變數 `RIG_DIR`／`RIG_OVERRIDES` 改路徑。
+   必須指定角色 id，或加 `--all`。預設寫到 `--out` 或 `$BAKE_OUT`（都沒設則為 `out/bake`），不會覆寫 `godot/game/art/src/rig/`；要寫回正式目錄必須加 `--write-in-place`。來源 `.vox` 仍從 `--rig-dir`／`$RIG_DIR`（預設 `godot/game/art/src/rig`）讀取。覆寫讀 `tools/bake/rig_overrides.json`。
 4. 看分件圖：
    ```bash
    python3 tools/voxel_rig_bake.py <id> --parts /tmp/<id>_parts.png

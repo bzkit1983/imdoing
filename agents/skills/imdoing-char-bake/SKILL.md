@@ -87,4 +87,4 @@ git status --short
 ## 產出與交付
 
 - 檢查圖放 `docs/concepts/elite-apose/bake_lineup.png`、`bake_lineup_k2.png`、`bake_godot_lineup.png`、`bake_<id>_anims.png`；中間工作檔放 `--out`／`BAKE_OUT` 指定的目錄，不要把試做輸出提交進 repo。
-- 和 `imdoing-char-apply` 的改動放同一個 PR（#184 的做法），標「請勿合併，待審」，PR 描述可參考 `tools/bake/pr_body.md`（#184 範本，開新 PR 時要改寫數字與連結）：身高表、動作、各角色備註、改動、檢查。
+- 和 `imdoing-char-apply` 的改動放同一個 PR（#184 的做法），標「請勿合併，待審」，PR 描述可參考 `tools/bake/pr_body.example.md`（佔位符範本，開新 PR 時換成這一次的數字與連結）：身高表、動作、各角色備註、改動、檢查。

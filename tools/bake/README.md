@@ -28,8 +28,11 @@ $GODOT --headless --path godot/game --import
 在 **repo 根目錄**（或烘焙用的 worktree 根目錄）執行：
 
 ```bash
-# 由手選切線產生 rig/<id>.rig.json（可覆寫 --rig-dir、--overrides）
-python3 tools/bake/gen_rigs.py <id>
+# 由手選切線產生 <id>.rig.json（預設寫到 --out 或 $BAKE_OUT，沒設則為 out/bake）
+python3 tools/bake/gen_rigs.py <id> --out out/bake
+python3 tools/bake/gen_rigs.py --all --out out/bake
+# 確認無誤後才寫回正式 rig 目錄
+python3 tools/bake/gen_rigs.py <id> --write-in-place
 
 # 分件色塊圖、八向靜態、動作預覽（輸出目錄預設目前目錄，或 $BAKE_OUT / --out）
 python3 tools/bake/preview.py <id> parts --out out/bake
@@ -54,10 +57,10 @@ BAKE_OUT=out/bake bash tools/bake/parts_all.sh <id> [<id2> ...]
 
 | 變數 | 用途 | 預設 |
 |---|---|---|
-| `RIG_DIR` | `.vox` 與 `.rig.json` 目錄 | `godot/game/art/src/rig` |
+| `RIG_DIR` | `gen_rigs.py` 讀取來源 `.vox` 的目錄；加 `--write-in-place` 時也是 `.rig.json` 的寫入位置 | `godot/game/art/src/rig` |
 | `RIG_OVERRIDES` | `gen_rigs.py` 覆寫檔 | `tools/bake/rig_overrides.json` |
 | `SPRITES_DIR` | 已烘焙精靈與 `anchors.json` | `godot/game/art/sprites` |
-| `BAKE_OUT` | 預覽圖輸出目錄 | 目前工作目錄 |
+| `BAKE_OUT` | `gen_rigs.py` 與預覽圖的輸出目錄（未加 `--write-in-place` 時） | `gen_rigs.py` 為 `out/bake`；其他預覽腳本為目前工作目錄 |
 | `PYTHON` | `parts_all.sh` 使用的解譯器 | `python3` |
 | `GODOT` | Godot 可執行檔 | 見上文 |
 
@@ -67,4 +70,4 @@ BAKE_OUT=out/bake bash tools/bake/parts_all.sh <id> [<id2> ...]
 python3 tools/voxel_rig_bake.py <id> [<id2> ...] --jobs 8
 ```
 
-同一時間只跑一個烘焙 process。PR 描述可參考 `pr_body.md`（#184 範本，開新 PR 時要改寫數字與連結）。完整流程見 `agents/skills/imdoing-char-rig/SKILL.md` 與 `imdoing-char-bake/SKILL.md`。
+同一時間只跑一個烘焙 process。PR 描述可參考 `pr_body.example.md`（佔位符範本，開新 PR 時換成這一次的數字與連結）。完整流程見 `agents/skills/imdoing-char-rig/SKILL.md` 與 `imdoing-char-bake/SKILL.md`。

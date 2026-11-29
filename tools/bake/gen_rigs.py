@@ -2,8 +2,9 @@
 """Generate rig.json for elites + student from a few hand-picked cut numbers
 (x/z are source coords; y is computed after the Y mirror).
 
-  python3 tools/bake/gen_rigs.py [<id> ...]
-  python3 tools/bake/gen_rigs.py --rig-dir PATH --overrides PATH <id>
+  python3 tools/bake/gen_rigs.py <id> [--out DIR]
+  python3 tools/bake/gen_rigs.py --all --out DIR
+  python3 tools/bake/gen_rigs.py <id> --write-in-place
 """
 from __future__ import annotations
 
@@ -39,16 +40,33 @@ NOTE = {
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument('ids', nargs='*', help='character ids (default: all in the table)')
+    ap.add_argument('ids', nargs='*', help='character ids (required unless --all)')
+    ap.add_argument('--all', action='store_true', help='generate every id in the table')
+    ap.add_argument('--out', type=Path, default=None,
+                    help='directory for .rig.json (default: $BAKE_OUT or ./out/bake); ignored if --write-in-place')
+    ap.add_argument('--write-in-place', action='store_true',
+                    help='write .rig.json into --rig-dir (the live rig folder) instead of --out')
     ap.add_argument('--rig-dir', type=Path, default=None,
-                    help='directory of <id>.vox and <id>.rig.json (default: $RIG_DIR or godot/game/art/src/rig)')
+                    help='directory of source .vox files (default: $RIG_DIR or godot/game/art/src/rig)')
     ap.add_argument('--overrides', type=Path, default=None,
                     help='rig_overrides.json (default: $RIG_OVERRIDES or tools/bake/rig_overrides.json)')
     a = ap.parse_args(argv)
+    if a.all and a.ids:
+        raise SystemExit('pass either character id(s) or --all, not both')
+    if a.all:
+        selected = list(M)
+    elif a.ids:
+        selected = a.ids
+    else:
+        raise SystemExit('specify at least one character id, or pass --all')
     rig = a.rig_dir or Path(os.environ.get('RIG_DIR', REPO / 'godot' / 'game' / 'art' / 'src' / 'rig'))
+    if a.write_in_place:
+        dest = rig
+    else:
+        dest = a.out or Path(os.environ.get('BAKE_OUT', 'out/bake'))
+        dest.mkdir(parents=True, exist_ok=True)
     over_path = a.overrides or Path(os.environ.get('RIG_OVERRIDES', Path(__file__).resolve().parent / 'rig_overrides.json'))
     over = json.loads(over_path.read_text()) if over_path.exists() else {}
-    selected = a.ids or list(M)
     for cid in selected:
         if cid not in M:
             raise SystemExit(f'unknown id {cid!r}; known: {", ".join(M)}')
@@ -134,9 +152,10 @@ def main(argv=None):
             if k in o:
                 cfg[k] = o[k]
         cfg.update(extra)
-        (rig / f'{cid}.rig.json').write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+        out_path = dest / f'{cid}.rig.json'
+        out_path.write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
         hz_top = int(zs.max()) + 1
-        print(cid, size, 'feet', fx, fy, 'height', hz_top, '->', round(hz_top * DISP, 1), 'px')
+        print(cid, size, 'feet', fx, fy, 'height', hz_top, '->', round(hz_top * DISP, 1), 'px', '->', out_path)
 
 
 if __name__ == '__main__':
