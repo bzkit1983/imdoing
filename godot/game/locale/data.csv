@@ -547,6 +547,8 @@ ops_item.overtime_soda.name,加時汽水,Overtime Soda,加时汽水,延長ソー
 ops_item.overtime_soda.blurb,營業加 30 秒，23:00 收舖。,Add 30 seconds of business time. Close at 23:00.,营业加 30 秒，23:00 关店。,営業時間が30秒延びます。閉店は23:00です。
 ops_item.no_elite_soda.name,冇西客汽水,No-Elite Soda,无麻烦客汽水,厄介客お休みソーダ
 ops_item.no_elite_soda.blurb,今日本來會出嘅西客改為普通客。,Regular guests take the place of elite guests today.,今天的麻烦客会换成普通顾客。,今日は厄介客の代わりに普通のお客さんが来ます。
+ops_item.clean_soda.name,清潔汽水,Clean Soda,清洁汽水,おそうじソーダ
+ops_item.clean_soda.blurb,當日由備貨到收舖都唔會出現水漬、垃圾或嘔吐物。,"Prevents puddles, trash, and vomit from stocking to closing.",当天从备货到关店都不会出现水渍、垃圾或呕吐物。,品出しから閉店まで水たまり・ゴミ・吐しゃ物が出ません。
 mood.ops_happy,開心！,Happy!,开心！,うれしい！
 elite_clerk.alan.name,阿蘭,Alan,阿兰,アラン
 elite_clerk.alan.bio,原對面連鎖離職員工；懂企業話術，擅安撫與識破假促銷客。,Ex-rival chain staff; reads corporate spin and calms guests.,原对面连锁离职员工；懂企业话术，擅安抚与识破假促销客。,向かいのチェーン元店員。企業話術と客なだめが得意。

@@ -4,7 +4,8 @@ extends RefCounted
 const Items = preload("res://scripts/ops_items.gd")
 const OVERTIME := "overtime_soda"
 const NO_ELITE := "no_elite_soda"
-const SODAS := [OVERTIME, NO_ELITE]
+const CLEAN := "clean_soda"
+const SODAS := [OVERTIME, NO_ELITE, CLEAN]
 
 var bag: Array[String] = []
 var sodas: Dictionary = {}

@@ -22,6 +22,10 @@ func no_elite() -> bool:
 	return bool(sodas.get(Loadout.NO_ELITE, false))
 
 
+func no_dirt() -> bool:
+	return bool(sodas.get(Loadout.CLEAN, false))
+
+
 func close_hour() -> float:
 	return Tuning.CLOSE_HOUR + (1.0 if overtime() else 0.0)
 

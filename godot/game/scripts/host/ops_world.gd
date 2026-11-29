@@ -63,9 +63,7 @@ func seed_dirt_if_tutorial_allows() -> void:
 		_try_spawn_dirt()
 
 func _try_spawn_dirt() -> void:
-	if _tutorial_blocks_dirt_spawn():
-		return
-	if host._dirts.size() >= Tuning.DIRT_CAP:
+	if not _can_spawn_dirt():
 		return
 	if host._dirt_block_cells.is_empty() and not host._obstacles.is_empty():
 		_rebuild_dirt_block_cells()
@@ -84,6 +82,33 @@ func _try_spawn_dirt() -> void:
 			continue
 		_spawn_dirt(r, Tuning.random_dirt_type())
 		return
+
+func _can_spawn_dirt() -> bool:
+	return (
+		not SessionService.is_client()
+		and not host._day_begin.no_dirt()
+		and not _tutorial_blocks_dirt_spawn()
+		and host._dirts.size() < Tuning.DIRT_CAP
+	)
+
+
+func spawn_dirt_at(at: Vector2, dtype: String) -> bool:
+	if not _can_spawn_dirt():
+		return false
+	var size := Tuning.DIRT_SIZE
+	var r := Rect2(at - size * 0.5, size)
+	if not _blocked_rect(r):
+		_spawn_dirt(r, dtype)
+		return true
+	## Try nearby free floor when the requested position is blocked.
+	for _i in 6:
+		var origin := at + Vector2(randf_range(-36, 36), randf_range(-36, 36)) - size * 0.5
+		r = Rect2(origin, size)
+		if not _blocked_rect(r):
+			_spawn_dirt(r, dtype)
+			return true
+	return false
+
 
 func _blocked_rect(r: Rect2) -> bool:
 	var grow := r.grow(18.0)
