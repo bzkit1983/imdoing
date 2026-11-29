@@ -1,0 +1,43 @@
+# 角色 A-pose 設計圖（Chibi + Voxel）
+
+最終版轉面設計圖：窄 A-pose（手臂貼近身體，約 20°）。
+每張包含 FRONT／BACK／SIDE（上排）與 TOP。用作角色 VOX 建模的參考，製作方法見
+[character-vox-spec.md](../../systemdesign/character-vox-spec.md)。
+
+逐張設計說明見 [npc_design_notes.md](npc_design_notes.md)。主角：婚戒在左手、打價槍位置以正面為準。
+
+## 正面預覽
+
+[![主角與精英員工正面預覽](previews/preview_elites.jpg)](previews/preview_elites.jpg)
+
+[![店員、客人與主題外觀正面預覽](previews/preview_npcs.jpg)](previews/preview_npcs.jpg)
+
+完整總覽：[preview_all.jpg](previews/preview_all.jpg)。點下面的縮圖可開該角色完整轉面圖。
+
+## 主角與精英員工
+
+| # | 角色 | 預覽 | 完整轉面圖 |
+|---|---|---|---|
+| 0 | 主角（獨立便利店店主） | [![主角](previews/0_protagonist_front.jpg)](0_protagonist_apose.jpg) | [0_protagonist_apose.jpg](0_protagonist_apose.jpg) |
+| 1 | Alan | [![Alan](previews/1_alan_front.jpg)](1_alan_apose.jpg) | [1_alan_apose.jpg](1_alan_apose.jpg) |
+| 2 | 彌生 Yayoi | [![彌生](previews/2_yayoi_front.jpg)](2_yayoi_apose.jpg) | [2_yayoi_apose.jpg](2_yayoi_apose.jpg) |
+| 3 | Sumi | [![Sumi](previews/3_sumi_front.jpg)](3_sumi_apose.jpg) | [3_sumi_apose.jpg](3_sumi_apose.jpg) |
+| 4 | Griffin | [![Griffin](previews/4_griffin_front.jpg)](4_griffin_apose.jpg) | [4_griffin_apose.jpg](4_griffin_apose.jpg) |
+| 5 | NUL | [![NUL](previews/5_nul_front.jpg)](5_nul_apose.jpg) | [5_nul_apose.jpg](5_nul_apose.jpg) |
+| 6 | Ran | [![Ran](previews/6_ran_front.jpg)](6_ran_apose.jpg) | [6_ran_apose.jpg](6_ran_apose.jpg) |
+| 7 | Mirror You | [![Mirror You](previews/7_mirror_you_front.jpg)](7_mirror_you_apose.jpg) | [7_mirror_you_apose.jpg](7_mirror_you_apose.jpg) |
+| 8 | Kiko | [![Kiko](previews/8_kiko_front.jpg)](8_kiko_apose.jpg) | [8_kiko_apose.jpg](8_kiko_apose.jpg) |
+
+## 一般角色與主題外觀
+
+| # | 角色 | id（若有） | 預覽 | 完整轉面圖 |
+|---|---|---|---|---|
+| 9 | 一般店員 | — | [![一般店員](previews/9_clerk_front.jpg)](9_clerk_apose.jpg) | [9_clerk_apose.jpg](9_clerk_apose.jpg) |
+| 10 | 普通客人 | — | [![普通客人](previews/10_customer_front.jpg)](10_customer_apose.jpg) | [10_customer_apose.jpg](10_customer_apose.jpg) |
+| 11 | 安桃山客人：武士 | `customer_sengoku_samurai` | [![武士](previews/11_sengoku_samurai_front.jpg)](11_sengoku_samurai_apose.jpg) | [11_sengoku_samurai_apose.jpg](11_sengoku_samurai_apose.jpg) |
+| 12 | 安桃山客人：平民 | `customer_sengoku_civilian` | [![平民](previews/12_sengoku_civilian_front.jpg)](12_sengoku_civilian_apose.jpg) | [12_sengoku_civilian_apose.jpg](12_sengoku_civilian_apose.jpg) |
+| 13 | 安桃山客人：商人 | `customer_sengoku_merchant` | [![商人](previews/13_sengoku_merchant_front.jpg)](13_sengoku_merchant_apose.jpg) | [13_sengoku_merchant_apose.jpg](13_sengoku_merchant_apose.jpg) |
+| 14 | 主角戰國外觀 | `player_sengoku` | [![主角戰國](previews/14_protagonist_sengoku_front.jpg)](14_protagonist_sengoku_apose.jpg) | [14_protagonist_sengoku_apose.jpg](14_protagonist_sengoku_apose.jpg) |
+| 15 | 學生 | `player_alt3` | [![學生](previews/15_student_front.jpg)](15_student_apose.jpg) | [15_student_apose.jpg](15_student_apose.jpg) |
+
+註：AI 生成概念圖（2026-11-28／29）。彌生已據此做出 VOX v4（75×60×120）；烘焙成可選造型見 [PR #181](https://github.com/bzkit1983/imdoing/pull/181)。學生轉面圖由 Jackson 提供的 T-pose 設計圖改為窄 A-pose（2026-11-29），VOX 重做進行中。

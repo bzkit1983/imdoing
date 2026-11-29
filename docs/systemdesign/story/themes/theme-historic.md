@@ -84,6 +84,17 @@
 | 地板／牆 | `floor_tile_sengoku`／`wall_sengoku` |
 | 主角外觀（首次通關或節點獎） | `player_sengoku`（半纏／短袴；tint＝藩色） |
 
+概念設計圖（窄 A-pose）已定稿，尚未 bake：
+
+[![安桃山主題外觀正面預覽](../../../concepts/elite-apose/previews/preview_sengoku.jpg)](../../../concepts/elite-apose/README.md)
+
+| 用途 | 預覽 | 轉面圖 |
+|------|------|--------|
+| `customer_sengoku_samurai` 武士 | [![武士](../../../concepts/elite-apose/previews/11_sengoku_samurai_front.jpg)](../../../concepts/elite-apose/11_sengoku_samurai_apose.jpg) | [圖](../../../concepts/elite-apose/11_sengoku_samurai_apose.jpg) |
+| `customer_sengoku_civilian` 平民 | [![平民](../../../concepts/elite-apose/previews/12_sengoku_civilian_front.jpg)](../../../concepts/elite-apose/12_sengoku_civilian_apose.jpg) | [圖](../../../concepts/elite-apose/12_sengoku_civilian_apose.jpg) |
+| `customer_sengoku_merchant` 商人 | [![商人](../../../concepts/elite-apose/previews/13_sengoku_merchant_front.jpg)](../../../concepts/elite-apose/13_sengoku_merchant_apose.jpg) | [圖](../../../concepts/elite-apose/13_sengoku_merchant_apose.jpg) |
+| `player_sengoku` 主角戰國 | [![主角戰國](../../../concepts/elite-apose/previews/14_protagonist_sengoku_front.jpg)](../../../concepts/elite-apose/14_protagonist_sengoku_apose.jpg) | [圖](../../../concepts/elite-apose/14_protagonist_sengoku_apose.jpg) |
+
 - 一般客人三外觀**隨機抽**；急／慢／常只改行速，**不**另 bake mesh。
 - 缺 bake／anim 時 fallback：`customer`／`thief`／`floor_tile`／`wall`。
 - 門沿用既有 `door`；SKU／傢俬造型不隨主題換。
