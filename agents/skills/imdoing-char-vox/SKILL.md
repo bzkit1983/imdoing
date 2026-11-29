@@ -9,25 +9,26 @@ description: >-
 
 # 步驟 2：VOX 建模（voxkit）
 
-**注意：** `voxkit` 與建模用的 Python 環境**不在本 repo**。目前只存在 Grok Bot 的 box 上：工具 `/workspace/imdoing-art/vox/voxkit/`，解譯器 `/workspace/imdoing-art/voxenv/bin/python`。沒有這份工具就無法在其他機器上跑本 skill 的指令；不要把 voxkit 加進 repo。
+voxkit 在 repo 的 `tools/voxkit/`，角色設定在 `tools/voxkit/characters/<id>.py`。依賴與指令見 `tools/voxkit/README.md`。這些工具尚未從 repo 這個位置完整試跑；第一次實際跑會用下一個新角色來驗證。
 
 ## 輸入／產出
 
-- 輸入：`/workspace/imdoing-art/apose/NN_<id>_apose_narrow.jpg`（步驟 1 定稿）。
-- 設定：`/workspace/imdoing-art/vox/voxkit/characters/<id>.py`（一個角色一個模組）。
-- 產出目錄 `/workspace/imdoing-art/vox/<id>/`：`<id>.vox`、`<id>_front/back/left/right/three_quarter.png`、
-  `<id>_comparison.png`、`<id>_face_compare.png`、`<id>_head_angles.png`、`<id>_stats.json`，加上各次修正的檢查圖。
-- 規範全文：repo `docs/systemdesign/character-vox-spec.md`（以彌生 v4 為準）。
+- 輸入：`docs/concepts/elite-apose/NN_<id>_apose.jpg`（步驟 1 定稿；voxkit 預設讀這裡，可用 `VOXKIT_SHEET_ROOT` 覆寫）。
+- 設定：`tools/voxkit/characters/<id>.py`（一個角色一個模組）。
+- 產出目錄由 `--out` 指定（例如 `out/<id>/`）：`<id>.vox`（彌生為 `yayoi_v4.vox`）、`<id>_front/back/left/right/three_quarter.png`、
+  `<id>_comparison.png`、`<id>_face_compare.png`、`<id>_head_angles.png`、`<id>_stats.json`，加上各次修正的檢查圖。不要把試做輸出提交進 repo。
+- 規範全文：`docs/systemdesign/character-vox-spec.md`（以彌生 v4 為準）。
 
 ## 指令
 
+在 repo 根目錄（或這次工作用的 worktree 根目錄）執行：
+
 ```bash
-cd /workspace/imdoing-art/vox
-PY=/workspace/imdoing-art/voxenv/bin/python
-$PY -m voxkit.build <id> --out /workspace/imdoing-art/vox/<id> --compose   # 建模＋渲染＋對照圖
-$PY -m voxkit.verify <id> /workspace/imdoing-art/vox/<id>                  # 雙 parser、exposure、色差
+python3 tools/voxkit/build.py <id> --out out/<id> --compose   # 建模＋渲染＋對照圖
+python3 tools/voxkit/verify.py <id> out/<id>                 # 雙 parser、exposure、色差
 ```
-試做時先 `--out /tmp/hd/<id>_try`，確定後才寫回正式目錄。一次一個角色一個 process（pipeline 是模組全域狀態）。
+
+也可 `PYTHONPATH=tools python3 -m voxkit.build ...`。試做時先把 `--out` 指到臨時目錄，確定後才寫到要提交的位置。一次一個角色一個 process（pipeline 是模組全域狀態）。
 
 ## 1. 寫角色設定（從最接近的角色複製）
 
@@ -76,23 +77,24 @@ $PY -m voxkit.verify <id> /workspace/imdoing-art/vox/<id>                  # 雙
 改 voxkit 共用檔（`pipeline.py`、`core.py` 等）或任何角色設定後，所有**其他**角色要位元組相同：
 
 ```bash
-cd /workspace/imdoing-art/vox; PY=/workspace/imdoing-art/voxenv/bin/python
 for c in yayoi alan sumi griffin nul ran mirror_you kiko student; do
   [ "$c" = "<id>" ] && continue
-  $PY -m voxkit.build $c --out /tmp/reg/$c --norender >/dev/null &
+  python3 tools/voxkit/build.py $c --out /tmp/reg/$c --norender >/dev/null &
 done; wait
-md5sum /tmp/reg/yayoi/yayoi_v4.vox     # 必須 392af0dffdd76debf521488fe677914f
-for c in alan sumi griffin nul ran mirror_you kiko student; do
-  cmp /tmp/reg/$c/$c.vox /workspace/imdoing-art/vox/$c/$c.vox && echo "$c identical"
+# 彌生輸出檔名是 yayoi_v4.vox；其餘是 <id>.vox
+cmp /tmp/reg/yayoi/yayoi_v4.vox godot/game/art/src/rig/player_yayoi.vox && echo yayoi identical
+for c in alan sumi griffin nul ran mirror_you kiko; do
+  cmp /tmp/reg/$c/$c.vox godot/game/art/src/rig/$c.vox && echo "$c identical"
 done
+cmp /tmp/reg/student/student.vox godot/game/art/src/player_alt3_remake.vox && echo student identical
 ```
-基準以 repo 已收貨版本為準（`godot/game/art/src/rig/<id>.vox`、`art/src/player_alt3_remake.vox`）；目錄裡的檔若和 repo 不同，先比 repo。
-已知 md5：Griffin `d620dc7b29ad1f90a089fedf0379233a`、NUL `db02fcc288546a9ec5ca738517c854ab`、學生重做 `6ea447d7a7888930b9042576e31e6fba`。
+基準以 repo 已收貨版本為準（`godot/game/art/src/rig/<id>.vox`、`godot/game/art/src/player_alt3_remake.vox`）。
+已知 md5（收貨時寫下的）：Griffin `d620dc7b29ad1f90a089fedf0379233a`、NUL `db02fcc288546a9ec5ca738517c854ab`、學生重做 `6ea447d7a7888930b9042576e31e6fba`。比對前先對 repo 檔重算一次確認。
 有任何一個不同 → 改動漏到共用路徑，用 `getattr(cfg, ..., 預設值)` 包起來讓舊角色走原路。
 
 ## 5. 檢查圖（Jackson 看的圖）
 
-- 每次修正做一張專門的檢查圖，例如 `<id>_side_head_check.png`、`_back_head_check.png`、`_nape_check.png`、`_ear_check.png`、`_tail_check.png`、`_side_check.png`。腳本放 `/workspace/imdoing-art/vox/make_<id>_<what>_check.py`（參考 `make_student_nape_check.py`、`make_griffin_ear_check.py`）。
+- 每次修正做一張專門的檢查圖，例如 `<id>_side_head_check.png`、`_back_head_check.png`、`_nape_check.png`、`_ear_check.png`、`_tail_check.png`、`_side_check.png`。一次性檢查腳本放在工作目錄即可；若值得留給之後的角色，再放進 `tools/voxkit/` 並在 PR 說明。
 - 內容：設計圖同角度裁圖｜修正前｜修正後，必要時加 3/4 角度。
 - 標籤**繁中＋英文**，字型 `/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc`，標題不可互相重疊。
 - 顏色約定：紅框／紅線＝修正前或設計圖輪廓，綠框＝修正後。
@@ -101,6 +103,6 @@ done
 
 ## 6. 記錄
 
-在 `/workspace/imdoing-art/vox/PROGRESS.md` 追加一段（時間標 Europe/London）：
+在 PR 描述（以及可選的本地進度筆記）追加一段（時間標 Europe/London）：
 原因、改了什麼（具體座標／參數）、統計、verify 結果、檢查圖路徑、回歸結果、PR／commit、什麼沒動。
 然後進 `imdoing-char-review` 交付；VOX 進 PR 的方法見 `imdoing-char-git`。

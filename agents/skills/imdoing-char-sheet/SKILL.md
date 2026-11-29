@@ -11,20 +11,20 @@ description: >-
 
 ## 輸入
 
-- Jackson 給的圖（聊天附件；子代理讀不到私人附件時，先由主代理複製到 `/workspace/...`）。
+- Jackson 給的圖（聊天附件；子代理讀不到私人附件時，先由主代理複製到本機工作目錄）。
 - 或文字描述（沒圖的角色）＋ `docs/concepts/elite-apose/npc_design_notes.md` 的設定。
-- 版面範本：`/workspace/imdoing-art/apose/1_alan_apose_narrow.jpg`（窄 A-pose 版面）。
+- 版面範本：`docs/concepts/elite-apose/1_alan_apose.jpg`（窄 A-pose 版面）。
 
 ## 產出
 
 | 檔案 | 位置 |
 |---|---|
-| 工作版 | `/workspace/imdoing-art/apose/NN_<id>_apose_narrow.jpg`（voxkit 讀這個） |
-| repo 版 | `docs/concepts/elite-apose/NN_<id>_apose.jpg`（同一張圖） |
+| 定稿（voxkit 預設讀這個） | `docs/concepts/elite-apose/NN_<id>_apose.jpg` |
 | 正面預覽 | `docs/concepts/elite-apose/previews/NN_<id>_front.jpg` |
-| 生圖 prompt | `/workspace/imdoing-art/prompt_<round>_<id>.txt` 或 `npc/prompt_*.txt`（留檔方便重做） |
+| 本機工作稿／舊版 | 可留在工作目錄（例如 `NN_<id>_apose_narrow_v1.jpg`），不必進 repo；若要讓 voxkit 讀工作稿，設 `VOXKIT_SHEET_ROOT`。 |
+| 生圖 prompt | 本機工作檔即可（留檔方便重做）。 |
 
-`NN` 用 README 表格的下一個編號（目前 0–15 已用）。`<id>` 盡量用遊戲 id（如 `player_sengoku`、`customer_sengoku_samurai`）。
+`NN` 用 README 表格的下一個編號（目前 0–17 已用）。`<id>` 盡量用遊戲 id（如 `player_sengoku`、`customer_sengoku_samurai`）。
 
 ## 版面規格（所有角色一致）
 
@@ -39,7 +39,7 @@ description: >-
 
 Jackson 說「先將此變成 A pose 再設計和生成」時：
 1. **只改姿勢**。髮型、臉、衣服、掛繩、胸章、顏色、比例一律保留。
-2. 用 GenerateImage，附兩張參考：他的原圖（設計）＋ `1_alan_apose_narrow.jpg`（版面／手臂角度）。
+2. 用 GenerateImage，附兩張參考：他的原圖（設計）＋ `docs/concepts/elite-apose/1_alan_apose.jpg`（版面／手臂角度）。
    prompt 要寫明「保留第一張的所有外觀，只把手臂放到約 20°，版面照第二張」。
 3. 生成後若頭、臉、胸章走樣：把原圖的頭／髮／臉／胸章**貼回去**（PIL 合成），只用生成圖的手臂和身體姿勢。
 4. resize 到 1152×864。

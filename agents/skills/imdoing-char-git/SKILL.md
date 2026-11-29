@@ -20,14 +20,14 @@ description: >-
 
 1. **永不自行合併。** 只有 Jackson 在聊天中明確說「合併 #N」「#N 可以合拼」「把 182 和 183 合拼」才合併，而且只合併他點名的。收貨≠合併；「等學生修好才一起合併」就要等。
 2. **永不 force-push。** 更新 PR 一律普通 push；需要追 main 時 merge `origin/main`，不 rebase 已推的分支。
-3. **不碰 `/workspace/imdoing` 主 clone 的工作目錄**（有未提交改動）。只在那裡 `git fetch`／`git worktree add`。
+3. **不碰有未提交改動的主 clone 工作目錄**（此 bot 上是 `/workspace/imdoing`）。只在那裡 `git fetch`／`git worktree add`。其他機器用各自的乾淨 clone／worktree。
 4. 不要把現役來源（如 `player_alt3.vox`）在 PR 裡覆蓋，除非他同意取代。
 5. Cloud agent 只用在他點名的 issue；美術工作自己做。
 
 ## 文件／設計圖直推 main
 
 ```bash
-cd /workspace/imdoing && git fetch origin
+git fetch origin
 git worktree add /tmp/imdoing-docs origin/main          # 已存在就：cd /tmp/imdoing-docs && git checkout --detach origin/main
 cd /tmp/imdoing-docs
 # 放圖、改 README／npc_design_notes.md
@@ -40,9 +40,9 @@ push 被拒（main 前進了）→ `git fetch && git rebase origin/main`（只 r
 ## VOX／烘焙 PR
 
 ```bash
-cd /workspace/imdoing && git fetch origin
-git worktree add /workspace/wt-<topic> -b art/<topic> origin/main
-cd /workspace/wt-<topic>
+git fetch origin
+git worktree add /path/to/wt-<topic> -b art/<topic> origin/main
+cd /path/to/wt-<topic>
 # 放檔案、跑測試（python3 tools/run_ci_static.py）
 git add <只加相關檔案>
 git commit -m "〈中文說明〉"
@@ -72,5 +72,5 @@ gh pr merge <N> --merge --subject "Merge PR #<N>: 〈中文說明〉（Jackson �
 
 ## 收尾
 
-- 移除用完的 worktree：`git worktree remove /workspace/wt-<topic>`（確認已 push）。
-- 在 `/workspace/imdoing-art/vox/PROGRESS.md` 記 commit／PR／是否合併。
+- 移除用完的 worktree：`git worktree remove /path/to/wt-<topic>`（確認已 push）。
+- 在 PR 描述（以及可選的本地進度筆記）記 commit／PR／是否合併。

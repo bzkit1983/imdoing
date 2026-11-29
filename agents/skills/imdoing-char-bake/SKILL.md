@@ -8,7 +8,7 @@ description: >-
 
 # 步驟 5：烘焙
 
-repo 內的烘焙程式是 `tools/voxel_rig_bake.py`。對照用的 `lineup.py`、`preview.py`、`contact.py`、基準 md5 和 PR 描述範本目前只在 bot 的 box `/workspace/imdoing-art/bake/`，**不在 repo**，不要把它們加進 repo。這些輔助腳本裡的精靈路徑可能寫死某個烘焙 worktree；使用前改成這次 worktree 的實際路徑 `$BAKE_WORKTREE`。
+烘焙程式是 `tools/voxel_rig_bake.py`。對照用的 `lineup.py`、`preview.py`、`contact.py`、`sheet2.py`、`parts_all.sh` 和 PR 描述範本在 `tools/bake/`（見該目錄 README）。路徑相對這次 worktree 的 repo 根目錄，也可用 `--sprites`／`--out` 或 `SPRITES_DIR`／`BAKE_OUT` 覆寫。這些輔助腳本尚未從 repo 這個位置完整試跑；第一次實際跑會用下一個新角色來驗證。
 
 ## 原則（Jackson 已定）
 
@@ -21,14 +21,14 @@ repo 內的烘焙程式是 `tools/voxel_rig_bake.py`。對照用的 `lineup.py`�
 ## 準備
 
 ```bash
-cd /workspace/imdoing && git fetch origin
-git worktree add /workspace/wt-<topic> -b art/rig-bake-<topic> origin/main
-cd /workspace/wt-<topic>
+git fetch origin
+git worktree add /path/to/wt-<topic> -b art/rig-bake-<topic> origin/main
+cd /path/to/wt-<topic>
 md5sum godot/game/art/sprites/*.png godot/game/art/sprites/*.import > /tmp/baseline_sprites.md5
 cp godot/game/art/sprites/anchors.json /tmp/anchors_before.json
 cp godot/game/art/sprites/anim_manifest.json /tmp/manifest_before.json
 ```
-（上次的基準在 `/workspace/imdoing-art/bake/baseline_sprites.md5`、`anchors_before.json`、`manifest_before.json`。）
+（此 bot 不碰有未提交改動的 `/workspace/imdoing` 主 clone，只在那裡 `git fetch`／`git worktree add`。基準檔放 `/tmp/` 或這次工作目錄即可。）
 
 1. 把 `.vox` 和 `rig.json` 放進 `godot/game/art/src/rig/`（步驟 4）。
 2. 新 id 加進 `voxel_rig_bake.py` 的 `RIG_IDS`。
@@ -48,7 +48,8 @@ python3 tools/voxel_rig_bake.py <id> --only idle,walk --jobs 8     # 快速試�
 ## Godot 匯入
 
 ```bash
-/tmp/godot-setup/Godot_v4.7.2-stable_linux.x86_64 --headless --path godot/game --import
+# 先設 GODOT 指向本機 Godot 4.7.2（未設時 tools/_godot_headless.py 會再試常見路徑）
+$GODOT --headless --path godot/game --import
 git status --short
 ```
 - 新 PNG 會產生 `.import`，要一起 commit。
@@ -58,9 +59,17 @@ git status --short
 
 1. **回歸**：`md5sum -c /tmp/baseline_sprites.md5 --quiet` 不可有 FAILED；舊角色（`player*`、`clerk_*`、`customer*`、`thief*`、`player_yayoi`）位元組相同。
 2. `anchors.json`／`anim_manifest.json`：只有新增 key，舊 key 值不變（用 Python 載入兩份比對）。新 key 帶 `"disp": 0.542`，`sources[id] = "rig_vox"`。
-3. 動作表：每個角色做一張 idle／walk／checkout／walk_carry／restock／fight／clean × 面向 0／4／8／12（`/workspace/imdoing-art/bake/preview.py`、`contact.py`），自己逐張看：
+3. 動作表：每個角色做一張 idle／walk／checkout／walk_carry／restock／fight／clean × 面向 0／4／8／12，自己逐張看：
+   ```bash
+   python3 tools/bake/contact.py <id> out/bake/contact_<id>.png
+   python3 tools/bake/preview.py <id> anim idle,walk,fight --out out/bake
+   ```
    - 手臂揮動時袖子跟著（不留在原地）、尾巴沒被腿帶走、道具沒被拆開、跌倒沒被裁邊、朝向正確。
-4. 身高對照：`/workspace/imdoing-art/voxenv/bin/python /workspace/imdoing-art/bake/lineup.py 0` 和 `lineup.py 2`（正面、斜前方），和彌生、現役學生、一般店員並排（`lineup.py` 不在 repo；腳本裡的 sprites 路徑可能寫死某個烘焙 worktree，使用前改成這次 `$BAKE_WORKTREE` 的實際路徑）。
+4. 身高對照（正面、斜前方），和彌生、現役學生、一般店員並排：
+   ```bash
+   python3 tools/bake/lineup.py 0 out/bake/lineup_k0.png
+   python3 tools/bake/lineup.py 2 out/bake/lineup_k2.png
+   ```
 5. Godot 實機：用遊戲的 `Vox` 載入器擺一排截圖（上排 idle、下排崗位動作），確認 disp 縮放後顯示正常。
 6. 測試：`python3 tools/test_character_anims.py`（新 id 先加進 `REQUIRED`，見 `imdoing-char-apply`）、`python3 tools/run_ci_static.py`。
 
@@ -77,5 +86,5 @@ git status --short
 
 ## 產出與交付
 
-- 檢查圖放 `docs/concepts/elite-apose/bake_lineup.png`、`bake_lineup_k2.png`、`bake_godot_lineup.png`、`bake_<id>_anims.png`，工作檔在 `/workspace/imdoing-art/bake/`。
-- 和 `imdoing-char-apply` 的改動放同一個 PR（#184 的做法），標「請勿合併，待審」，PR 描述可參考 box 上的範本 `/workspace/imdoing-art/bake/pr_body.md`（不在 repo）：身高表、動作、各角色備註、改動、檢查。
+- 檢查圖放 `docs/concepts/elite-apose/bake_lineup.png`、`bake_lineup_k2.png`、`bake_godot_lineup.png`、`bake_<id>_anims.png`；中間工作檔放 `--out`／`BAKE_OUT` 指定的目錄，不要把試做輸出提交進 repo。
+- 和 `imdoing-char-apply` 的改動放同一個 PR（#184 的做法），標「請勿合併，待審」，PR 描述可參考 `tools/bake/pr_body.md`（#184 範本，開新 PR 時要改寫數字與連結）：身高表、動作、各角色備註、改動、檢查。

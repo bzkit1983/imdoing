@@ -1,0 +1,45 @@
+{
+ "alan": {
+  "arm_w": 9
+ },
+ "sumi": {
+  "arm_w": 12,
+  "arm_cut_x": [
+   18,
+   44
+  ],
+  "arm_z": [
+   37,
+   67
+  ]
+ },
+ "griffin": {
+  "body_boxes": [
+   [
+    6,
+    33,
+    0,
+    27,
+    4,
+    36
+   ]
+  ],
+  "note": "Elite clerk griffin (72x63x105, voxkit, PR #183). Source faces -Y; mirror_y flips it to the game convention (+Y). Coordinates are post-mirror grid coords. body_boxes keeps the tail (behind the hips, swinging to the character's right) on the body part so the leg cut does not grab it; horns and ears sit above arm_z so they stay on the head/body part."
+ },
+ "ran": {
+  "arm_w": 11,
+  "part_boxes": [
+   [
+    "arm_r",
+    43,
+    58,
+    20,
+    56,
+    27,
+    42,
+    70
+   ]
+  ],
+  "note": "Elite clerk ran (66x57x126, voxkit, PR #183). Source faces -Y; mirror_y flips it to the game convention (+Y). Coordinates are post-mirror grid coords. part_boxes puts the first-aid box (light voxels only) on arm_r so it stays in the hand."
+ }
+}

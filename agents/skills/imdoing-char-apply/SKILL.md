@@ -44,8 +44,9 @@ description: >-
 ```bash
 python3 tools/test_character_anims.py        # 動作槽齊全
 python3 tools/run_ci_static.py               # 和 GitHub CI 同一道門，FAIL 要修
-RUN_GODOT_TESTS=1 GODOT=/tmp/godot-setup/Godot_v4.7.2-stable_linux.x86_64 python3 tools/run_ci_static.py
-/tmp/godot-setup/Godot_v4.7.2-stable_linux.x86_64 --headless --path godot/game --quit   # 開機無錯
+# 先設 GODOT 指向本機 Godot 4.7.2（未設時 tools/_godot_headless.py 會再試常見路徑）
+RUN_GODOT_TESTS=1 GODOT="$GODOT" python3 tools/run_ci_static.py
+"$GODOT" --headless --path godot/game --quit   # 開機無錯
 ```
 - Godot 套件若有失敗，先在乾淨的 `origin/main` 跑同一組；#184 時 dark_side、shadow_clone、skill_cast、skill_scenario、xbox_pad 五個在 main 上本來就失敗，要在 PR 寫明「與本 PR 無關」。
 - `elite_clerk_ops` 一定要過（精英崗位動作）。
