@@ -530,6 +530,9 @@ def sanitize_head(occ, col):
 
 
 def build(log):
+    if hasattr(CFG, 'build_model'):              # compact builders (voxkit.sheetnpc) own the whole build
+        RESERVED[:] = False
+        return CFG.build_model(sys.modules[__name__], log)
     RESERVED[:] = False
     del RIM_LOCKS[:]
     F, Bk, Sd, Fc, Bc, Sc, Bl = B.view_maps(); log('view maps')
