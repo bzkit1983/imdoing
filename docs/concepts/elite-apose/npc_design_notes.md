@@ -28,6 +28,7 @@ Prompt 在 `/workspace/imdoing-art/npc/`：`prompt_a5_*`（純文字窄姿勢初
 - **設計：** 黑髮髮髻（chonmage）、表情嚴肅；炭黑和服袖＋淺灰綠（約 `#9CAA9A`）肩衣（kataginu，尖肩翼）與全長袴；深棕腰帶；二刀（長刀＋脇差）黑漆鞘置於**左腰**，保持入鞘；白足袋＋木屐。無甲、無血、無家紋。
 - **剪影：** 方正尖肩翼＋後斜雙刀，是三款裡最易辨的。與彌生（靛藍小袖、低髻、短袴）分開。
 - **一致性問題（誠實）：** 刀在 FRONT 在角色左腰（正確）；BACK 的刀尖出現在畫面左側（角色右側）、刀柄在畫面右側，有點交叉；SIDE（右側視）本應被身體擋住左腰的刀，卻畫成明顯在身前可見。窄 A-pose 成立。
+- **修圖紀錄（2026-11-30，建 VOX 前）：** BACK 畫面右側（角色右腰）多出的刀柄已用背景色塗掉，只留左腰往後下斜的鞘尾，和 FRONT 一致。SIDE 是面向畫面左方，看到的是角色**左側**，所以左腰雙刀在 SIDE 可見是正確的，不用改。舊版留在本機 `11_sengoku_samurai_apose_narrow_v1.jpg`。
 
 ## 12 平民客人 `12_sengoku_civilian_apose_narrow.jpg`（`customer_sengoku_civilian`）
 - **對應：** 同上，平民。
@@ -51,6 +52,7 @@ Prompt 在 `/workspace/imdoing-art/npc/`：`prompt_a5_*`（純文字窄姿勢初
   - 婚戒又落在 SIDE 的可見右手（應只在左手）；FRONT 看不到戒指。這和第一版主角的問題相同，之後 bake 時要以左手為準。
   - 身體的方塊感比主角原稿略弱（手指和袖子稍平滑），第一次嘗試（`14_protagonist_sengoku_apose_narrow_v1.jpg`）更光滑且畫了類似三葉葵的圈紋，所以改用第二次（雙葉芽、無圈）。
   - 頭帶結打在後腦，BACK、SIDE、TOP 三面一致。
+- **修圖紀錄（2026-11-30，建 VOX 前）：** 木棒在 FRONT、SIDE、TOP 都是棒頭在角色**左肩**後，BACK 卻畫在右肩。BACK 視圖已整格左右鏡像（人物左右對稱，頭帶結和背後雙葉芽在中線不受影響），現在四面一致：棒頭在左肩、棒尾在右腰後。SIDE 看到的是角色左側，婚戒出現在可見的手上正好是左手，符合設定。舊版留在本機 `14_protagonist_sengoku_apose_narrow_v2.jpg`。
 
 ## 15 學生 `15_student_apose.jpg`（`player_alt3`）
 - **對應：** `appearance.md` 的 Look 造型 `player_alt3`（學生）。現役仍是舊 90×40×130 的 `godot/game/art/src/player_alt3.vox`。
