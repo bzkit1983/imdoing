@@ -19,6 +19,13 @@
 | `player_alt2` | `skin.player_alt2` | 維京人 |
 | `player_alt3` | `skin.player_alt3` | 學生（現役仍是舊 90×40×130 來源；**窄 A-pose 設計圖已定稿／重做 VOX 待審**；[預覽](../concepts/elite-apose/previews/15_student_front.jpg)／[轉面圖](../concepts/elite-apose/15_student_apose.jpg)／[設計圖 vs 模型](../concepts/elite-apose/15_student_comparison.png)／[側面頭部檢查](../concepts/elite-apose/15_student_side_head_check.png)／[頭後／後頸檢查](../concepts/elite-apose/15_student_back_head_check.png)／[頸後白色修正](../concepts/elite-apose/15_student_nape_check.png)）。新模型為 60×48×117，檔案 `godot/game/art/src/player_alt3_remake.vox`，已用新 id `player_alt3_remake` rig 烘焙作預覽（`disp` 0.542，約 63px；不在 Look 目錄），尚未替換現役 `player_alt3.vox`／`player_alt3` 精靈（需 Jackson 同意）。 |
 | `player_yayoi` | `skin.player_yayoi` | 彌生（全解析 1 voxel＝1px 分件 rig 烘焙；遊戲內 `disp` 0.542，與學生同高約 65px；無描線、AO 柔光） |
+| `alan` | `skin.alan` | 精英·阿蘭（測試版 Look 可選；精靈 id＝精英 id） |
+| `sumi` | `skin.sumi` | 精英·墨（測試版 Look 可選） |
+| `griffin` | `skin.griffin` | 精英·格里芬（測試版 Look 可選） |
+| `nul` | `skin.nul` | 精英·NUL（測試版 Look 可選） |
+| `ran` | `skin.ran` | 精英·嵐（測試版 Look 可選） |
+| `mirror_you` | `skin.mirror_you` | 精英·你？（測試版 Look 可選） |
+| `kiko` | `skin.kiko` | 精英·紀子（測試版 Look 可選） |
 | `player_sengoku` | `skin.player_sengoku` | 安桃山半纏（`theme_historic` 解鎖；**設計定稿／未 bake，未列入 `ENTRIES`**；[預覽](../concepts/elite-apose/previews/14_protagonist_sengoku_front.jpg)／[轉面圖](../concepts/elite-apose/14_protagonist_sengoku_apose.jpg)） |
 
 **客人／場所（非 Look 頁；主題進行中覆寫）：** `customer_sengoku_samurai`／`customer_sengoku_civilian`／`customer_sengoku_merchant`；`thief_sengoku`；`floor_tile_sengoku`／`wall_sengoku` — 見 [`story/themes/theme-historic.md`](story/themes/theme-historic.md)。急／慢只改行速。
@@ -45,13 +52,13 @@
 
 [![主角與精英員工正面預覽](../concepts/elite-apose/previews/preview_elites.jpg)](../concepts/elite-apose/README.md)
 
-新主角設計圖尚未編成 Look 造型（現役 `player` 仍是標準款）。彌生可選造型 `player_yayoi` 已入目錄（全解析分件 rig 烘焙，遊戲內 `disp` 0.542）；彌生當精英店員時也用 `player_yayoi`。七位精英店員已用同一方式烘焙（精靈 id＝精英 id，不在 Look 目錄），見 [`eliteclerk.md`](eliteclerk.md)。
+新主角設計圖尚未編成 Look 造型（現役 `player` 仍是標準款）。彌生可選造型 `player_yayoi` 已入目錄（全解析分件 rig 烘焙，遊戲內 `disp` 0.542）；彌生當精英店員時也用 `player_yayoi`。七位精英店員已用同一方式烘焙（精靈 id＝精英 id），**測試版已列入 Look 目錄**（`alan`／`sumi`／`griffin`／`nul`／`ran`／`mirror_you`／`kiko`），見 [`eliteclerk.md`](eliteclerk.md)。
 
 ## 一般店員、客人與安桃山外觀
 
 [![店員、客人與主題外觀正面預覽](../concepts/elite-apose/previews/preview_npcs.jpg)](../concepts/elite-apose/README.md)
 
-`player_sengoku` 與三種安桃山客人（`customer_sengoku_samurai`／`_civilian`／`_merchant`）已有設計定稿，尚未 bake。學生造型 `player_alt3` 的窄 A-pose 轉面圖已定稿（由 Jackson 的 T-pose 設計圖改姿勢），重做 VOX 已收貨（`godot/game/art/src/player_alt3_remake.vox`，60×48×117），並以 `player_alt3_remake` 烘焙作預覽；現役仍是舊模型，替換要等 Jackson 同意。主題進行中的覆寫規則見 [`story/themes/theme-historic.md`](story/themes/theme-historic.md)。
+`player_sengoku` 與三種安桃山客人（`customer_sengoku_samurai`／`_civilian`／`_merchant`）已有設計定稿，尚未 bake。學生造型 `player_alt3` 的窄 A-pose 轉面圖已定稿（由 Jackson 的 T-pose 設計圖改姿勢），重做 VOX 已收貨（`godot/game/art/src/player_alt3_remake.vox`，60×48×117），並以 `player_alt3_remake` 烘焙作預覽；現役仍是舊模型，替換要等 Jackson 同意。一般店員基礎款重做 VOX 已入庫（`godot/game/art/src/clerk_base.vox`，60×48×111，目錄 id `clerk_base`，預覽專用、不在 Look 目錄、不可選；catalog 匯出排除見 #189 尚未實作），尚未取代現役 `clerk_cashier`／`clerk_restock`／`clerk_security`／`clerk_cleaner`，亦尚未 bake。主題進行中的覆寫規則見 [`story/themes/theme-historic.md`](story/themes/theme-historic.md)。
 
 # 存檔
 

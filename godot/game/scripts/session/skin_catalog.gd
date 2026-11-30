@@ -10,6 +10,14 @@ const ENTRIES: Array[Dictionary] = [
 	{"id": "player_alt2", "name_key": "skin.player_alt2"},
 	{"id": "player_alt3", "name_key": "skin.player_alt3"},
 	{"id": "player_yayoi", "name_key": "skin.player_yayoi"},
+	## Elite clerk models (BETA look preview; same rig packs as elite_clerk_catalog).
+	{"id": "alan", "name_key": "skin.alan"},
+	{"id": "sumi", "name_key": "skin.sumi"},
+	{"id": "griffin", "name_key": "skin.griffin"},
+	{"id": "nul", "name_key": "skin.nul"},
+	{"id": "ran", "name_key": "skin.ran"},
+	{"id": "mirror_you", "name_key": "skin.mirror_you"},
+	{"id": "kiko", "name_key": "skin.kiko"},
 ]
 
 
@@ -48,6 +56,20 @@ static func id_fallback_label(skin_id: String) -> String:
 			return Loc.t("skin.player_alt3")
 		"player_yayoi":
 			return Loc.t("skin.player_yayoi")
+		"alan":
+			return Loc.t("skin.alan")
+		"sumi":
+			return Loc.t("skin.sumi")
+		"griffin":
+			return Loc.t("skin.griffin")
+		"nul":
+			return Loc.t("skin.nul")
+		"ran":
+			return Loc.t("skin.ran")
+		"mirror_you":
+			return Loc.t("skin.mirror_you")
+		"kiko":
+			return Loc.t("skin.kiko")
 		"player", "":
 			return Loc.t("skin.player")
 		_:
