@@ -621,6 +621,21 @@
           "note": "v1.5 Q 版。兜帽面罩，頭身比對齊學生。"
         },
         {
+          "id": "clerk_base",
+          "name": "一般店員（基礎款重做預覽）",
+          "file": "clerk_base.vox",
+          "size": [
+            60,
+            48,
+            111
+          ],
+          "voxels": 97988,
+          "note": "依 9_clerk_apose 重做的一般店員基礎款（鈷藍 polo＋棒球帽），60×48×111。預覽專用：不在 Look 目錄（skin_catalog ENTRIES），不可選。catalog 尚無匯出排除機制（見 #189，尚未實作），Demo／正式匯出若用 all_resources 仍會帶上此 .vox，與 player_alt3_remake 相同。尚未取代現役 clerk_cashier／restock／security／cleaner，尚未 bake。",
+          "preview": true,
+          "selectable": false,
+          "export": false
+        },
+        {
           "id": "clerk_cashier",
           "name": "收銀店員",
           "file": "clerk_cashier.vox",

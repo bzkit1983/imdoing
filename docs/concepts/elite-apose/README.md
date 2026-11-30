@@ -32,7 +32,7 @@
 
 | # | 角色 | id（若有） | 預覽 | 完整轉面圖 |
 |---|---|---|---|---|
-| 9 | 一般店員 | — | [![一般店員](previews/9_clerk_front.jpg)](9_clerk_apose.jpg) | [9_clerk_apose.jpg](9_clerk_apose.jpg) |
+| 9 | 一般店員 | `clerk_base` | [![一般店員](previews/9_clerk_front.jpg)](9_clerk_apose.jpg) | [9_clerk_apose.jpg](9_clerk_apose.jpg) |
 | 10 | 普通客人 | — | [![普通客人](previews/10_customer_front.jpg)](10_customer_apose.jpg) | [10_customer_apose.jpg](10_customer_apose.jpg) |
 | 11 | 安桃山客人：武士 | `customer_sengoku_samurai` | [![武士](previews/11_sengoku_samurai_front.jpg)](11_sengoku_samurai_apose.jpg) | [11_sengoku_samurai_apose.jpg](11_sengoku_samurai_apose.jpg) |
 | 12 | 安桃山客人：平民 | `customer_sengoku_civilian` | [![平民](previews/12_sengoku_civilian_front.jpg)](12_sengoku_civilian_apose.jpg) | [12_sengoku_civilian_apose.jpg](12_sengoku_civilian_apose.jpg) |
@@ -42,7 +42,7 @@
 | 16 | 小偷 | `thief` | [![小偷](previews/16_thief_front.jpg)](16_thief_apose.jpg) | [16_thief_apose.jpg](16_thief_apose.jpg) |
 | 17 | 安桃山小偷 | `thief_sengoku` | [![戰國小偷](previews/17_thief_sengoku_front.jpg)](17_thief_sengoku_apose.jpg) | [17_thief_sengoku_apose.jpg](17_thief_sengoku_apose.jpg) |
 
-註：AI 生成概念圖（2026-11-28／29）。彌生已據此做出 VOX v4（75×60×120）；烘焙成可選造型見 [PR #181](https://github.com/bzkit1983/imdoing/pull/181)。學生轉面圖由 Jackson 提供的 T-pose 設計圖改為窄 A-pose（2026-11-29）。小偷與戰國小偷轉面圖（2026-11-29）依遊戲內舊 `thief`／`thief_sengoku` 外觀重新設計，尚未建 VOX。麻煩客人不另出圖：測試版用該主題客人模型改色（見 [elitecustomer.md](../../systemdesign/elitecustomer.md) §造型）。重做 VOX（60×48×117）與對照圖見 [15_student_comparison.png](15_student_comparison.png)、[15_student_side_head_check.png](15_student_side_head_check.png)、[15_student_back_head_check.png](15_student_back_head_check.png)、[15_student_nape_check.png](15_student_nape_check.png) 與 `godot/game/art/src/player_alt3_remake.vox`（尚未替換現役 `player_alt3.vox`；已用新 id `player_alt3_remake` 烘焙作預覽）。
+註：AI 生成概念圖（2026-11-28／29）。彌生已據此做出 VOX v4（75×60×120）；烘焙成可選造型見 [PR #181](https://github.com/bzkit1983/imdoing/pull/181)。學生轉面圖由 Jackson 提供的 T-pose 設計圖改為窄 A-pose（2026-11-29）。小偷與戰國小偷轉面圖（2026-11-29）依遊戲內舊 `thief`／`thief_sengoku` 外觀重新設計，尚未建 VOX。麻煩客人不另出圖：測試版用該主題客人模型改色（見 [elitecustomer.md](../../systemdesign/elitecustomer.md) §造型）。重做 VOX（60×48×117）與對照圖見 [15_student_comparison.png](15_student_comparison.png)、[15_student_side_head_check.png](15_student_side_head_check.png)、[15_student_back_head_check.png](15_student_back_head_check.png)、[15_student_nape_check.png](15_student_nape_check.png) 與 `godot/game/art/src/player_alt3_remake.vox`（尚未替換現役 `player_alt3.vox`；已用新 id `player_alt3_remake` 烘焙作預覽）。 一般店員基礎款重做 VOX（60×48×111）與對照圖見 [9_clerk_comparison.png](9_clerk_comparison.png)、[9_clerk_front_check.png](9_clerk_front_check.png)、[9_clerk_back_check.png](9_clerk_back_check.png)、[9_clerk_side_check.png](9_clerk_side_check.png)、[9_clerk_three_quarter_check.png](9_clerk_three_quarter_check.png) 與 `godot/game/art/src/clerk_base.vox`（新 id `clerk_base`，尚未取代現役 `clerk_cashier`／`clerk_restock`／`clerk_security`／`clerk_cleaner`，亦尚未 bake）。
 
 ## 烘焙檢查圖（rig bake，待審）
 
