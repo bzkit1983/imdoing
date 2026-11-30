@@ -8,6 +8,10 @@
 
 退料分類從每件投入原料等機率抽出一件，重複投入的品項會按件數增加機率。Lv. 4–8 商品沿用現有開發門檻分類，包括支裝凍飲、牛奶、汽水、雪糕及凍肉。
 
+超強奧義分類（0.01%）的獎品為永久解鎖既有奧義「有糧出無汗出」（`self_service_operation`）。此分類尚未啟用，已解鎖時的獎勵處理待定。奧義見 [`playerultimateskills.md`](playerultimateskills.md)。
+
+強技能分類（0.05%）的獎品為永久解鎖既有主動技「西客專員」（`elite_guest_specialist`）。此分類尚未啟用，已解鎖時的獎勵處理待定。技能見 [`playeractiveskills.md`](playeractiveskills.md#名稱西客專員)。
+
 一次性消耗品分類（20%）使用準備頁「New Type 汽水機」的道具目錄（`OpsLoadout.catalog_ids()`），收成發放至汽水機庫存。道具目錄見 [`opsitems.md`](opsitems.md)。
 
 ## 投入材料與特產收成
