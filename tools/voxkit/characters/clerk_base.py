@@ -90,6 +90,9 @@ FACE_COL = {
     'N': (214, 170, 140), 'c': (220, 210, 205),
     'g': (202, 185, 175),
     'e': (105, 70, 50),
+    # Smile (sheet medians) and soft upturned corners (stay <= 10.3 front diff).
+    'A': (132, 81, 59), 'C': (120, 70, 46), 'D': (115, 62, 40),
+    'F': (121, 68, 46), 'G': (120, 74, 49), 'q': (192, 155, 128),
 }
 HAIR_C = (64, 38, 25)
 SKIN = FACE_COL['s']
@@ -116,8 +119,8 @@ FACE_MAP = {
     76: "ssssssIIIsssssssssssIIIsssssss",
     75: "sspppppssssssssssssssssPPPPsss",
     74: "ssPPPPpssssssssssssssssPPPPpss",
-    73: "ssPPPPpssssssssssssssssPPPPpss",
-    72: "ssPPPPpsssssMMMMMssssssPPPPpss",
+    73: "ssPPPPpsssssqsssqssssssPPPPpss",  # soft corners up (sheet crescent)
+    72: "ssPPPPpsssssACDFGssssssPPPPpss",  # sheet-accurate 5-wide smile, darker centre
     71: "ssssssssssssssssssssssssssssss",
     70: "ssssssssssssssssssssssssssssss",
     69: "ssssssssssssssssssssssssssssss",
@@ -220,7 +223,7 @@ def cuffs_hands(P, occ, Fc):
     # small polo collar at the front only (not a wide white bib)
     _fill_box(occ, 24, 35, 8, 12, 62, 64, True)
     # thin collar edge at the back of the neck (narrower than v1)
-    _fill_box(occ, 26, 33, 20, 22, 63, 63, True)
+    _fill_box(occ, 27, 32, 20, 21, 63, 63, True)
     # neck z 65, slimmer than the shoulders
     _fill_box(occ, 22, 37, 10, 22, 65, 65, True)
 
@@ -309,7 +312,7 @@ def flatten(occ, col):
     # polo includes the shoulders / short sleeves up to the collar
     shirt = body & (Z >= 32) & (Z <= 64)
     collar = body & (Z >= 62) & (Z <= 64) & (ax < 6.5) & (Y <= 12)
-    collar_back = body & (Z == 63) & (ax < 4.5) & (Y >= 20)
+    collar_back = body & (Z == 63) & (ax < 3.5) & (Y >= 20) & (Y <= 21)
     neck = body & (Z >= 65) & (Z < HEAD_Z) & (ax < 9)
     # leftover arm / shoulder voxels at z=65 must stay polo, not hull-white
     shoulder_top = body & (Z == 65) & (ax >= 9)
@@ -376,10 +379,12 @@ def props(P, occ, col):
 
 # Hair back envelope under the cap (from the SIDE sheet). Cap sits above z≈96.
 _HAIR_YMAX = {
-    66: 28, 67: 30, 68: 32, 69: 33, 70: 34, 71: 35, 72: 36, 73: 37,
-    74: 38, 75: 38, 76: 39, 77: 39, 78: 40, 79: 40, 80: 41, 81: 41,
-    82: 41, 83: 42, 84: 42, 85: 42, 86: 42, 87: 41, 88: 41, 89: 40,
-    90: 40, 91: 39, 92: 38, 93: 36, 94: 34, 95: 32,
+    # Flat mid-back (no bun). Just under the cap, fill out to the cap back
+    # so the back view does not show a hole into the cap underside.
+    66: 24, 67: 25, 68: 27, 69: 28, 70: 30, 71: 31, 72: 33, 73: 33,
+    74: 34, 75: 35, 76: 36, 77: 36, 78: 36, 79: 36, 80: 36, 81: 36,
+    82: 36, 83: 36, 84: 36, 85: 36, 86: 36, 87: 37, 88: 37, 89: 38,
+    90: 38, 91: 39, 92: 40, 93: 40, 94: 41, 95: 42,
 }
 
 
@@ -403,8 +408,9 @@ def _sculpt_round_back(occ, col, cls):
         y_now = int(ys.max())
         if ymax + 1 < D:
             # do not cut cap-blue voxels
+            # z<96: also drop leftover cap-blue, or it shows as a hole in the hair
             capish = occ[:, ymax + 1:, z] & (col[:, ymax + 1:, z, 2] > col[:, ymax + 1:, z, 0] + 20)
-            drop = occ[:, ymax + 1:, z] & ~capish
+            drop = occ[:, ymax + 1:, z] if z < 96 else (occ[:, ymax + 1:, z] & ~capish)
             occ[:, ymax + 1:, z][drop] = False
             col[:, ymax + 1:, z][drop] = 0
         if y_now < ymax:
@@ -683,6 +689,57 @@ def _keep_largest_component(occ, col, cls=None):
             cls[drop] = 0
 
 
+
+def _fill_hair_interior(occ, col, cls):
+    """Fill holes in the back hair envelope after stray cap-blue is dropped.
+
+    Pulling the mid-back ymax in removes the bun's back wall and would
+    otherwise leave a hollow (blue diamond in the back view). Only empty
+    or cap-blue voxels inside the envelope are painted; skin/polo/hair stay.
+    """
+    hair_c = np.array(HAIR_C, float)
+    for z in range(66, 96):
+        ymax = _hair_ymax(z)
+        base_xs = None
+        for yy in range(27, 19, -1):
+            lum = col[:, yy, z].mean(-1)
+            xs = np.nonzero(occ[:, yy, z] & (lum < 100) & (col[:, yy, z, 0] > col[:, yy, z, 2] + 5))[0]
+            if len(xs) >= 8:
+                base_xs = (int(xs.min()), int(xs.max()))
+                break
+        if base_xs is None:
+            for yy in range(27, 19, -1):
+                xs = np.nonzero(occ[:, yy, z])[0]
+                if len(xs) >= 8:
+                    base_xs = (int(xs.min()), int(xs.max()))
+                    break
+        if base_xs is None:
+            continue
+        cx = 0.5 * (base_xs[0] + base_xs[1])
+        half_in = 0.5 * (base_xs[1] - base_xs[0] + 1)
+        y_taper0 = max(28, ymax - 8)
+        half_tip = max(6.0, min(10.0, half_in * 0.45))
+        for y in range(20, ymax + 1):
+            if y >= y_taper0 and ymax > y_taper0:
+                t = (y - y_taper0) / float(ymax - y_taper0)
+                frac = np.sqrt(max(0.0, 1.0 - t * t))
+                half = half_tip + (half_in - half_tip) * frac
+            else:
+                half = half_in
+            xa = max(0, int(round(cx - half)))
+            xb = min(W - 1, int(round(cx + half)))
+            for x in range(xa, xb + 1):
+                if not occ[x, y, z]:
+                    occ[x, y, z] = True
+                    col[x, y, z] = hair_c
+                    cls[x, y, z] = 1
+                    continue
+                r, g, b = col[x, y, z]
+                if b > r + 20 and r < 140:
+                    col[x, y, z] = hair_c
+                    cls[x, y, z] = 1
+
+
 def late_props(P, occ, col, cls):
     """Hair back, cap (after hair cubes), side cheek, nape, nametag tighten."""
     _sculpt_round_back(occ, col, cls)
@@ -720,6 +777,7 @@ def late_props(P, occ, col, cls):
     _clean_neck_junction(occ, col, cls)
     _drop_stray_cap_blue(occ, col, cls)
     _fix_brim_band(P, occ, col, cls)
+    _fill_hair_interior(occ, col, cls)
 
     # Trim stray hair spikes at the neck / shoulders / nape sides
     for z in range(60, 80):
