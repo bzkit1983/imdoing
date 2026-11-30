@@ -7,6 +7,11 @@ figure height cap-tip y=49 to ground line y=476: S = 427/111 = 3.847.
 Canonical uncolored source for the four live role recolors
 (see tools/voxkit/recolor_clerk_roles.py). Do not overwrite this file when
 rebuilding role variants.
+
+#195: cap crown z96-106 + button z107-108 (band x9-50, about the hair width)
+and a crescent visor (10 voxels out at the centre, tapered to the crown at the
+sides, front rows one layer lower) so the 45-degree bake no longer shows the
+visor as an upright slab. The cap top is z108 (was z110); grid 60x48x111.
 """
 import numpy as np
 from scipy import ndimage as nd
@@ -535,13 +540,22 @@ def _build_cap(P, occ, col, cls):
     occ[:, 0:12, 93:96] = False
     col[:, 0:12, 93:96] = 0
 
-    # Crown: baseball-cap dome that tapers toward a small top (sheet z≈108 + button).
-    # Front of the crown sits at the forehead (y≈12), back at y≈47.
-    for z in range(96, 109):
-        tt = (z - 96) / 12.0
-        half_x = 21.0 * (1.0 - 0.55 * tt * tt)
-        y_front = 12 + int(round(5 * tt * tt))
-        y_back = int(round(47 - 10 * tt * tt))
+    # Crown (#195): baseball-cap dome. The bake camera is a 45-degree
+    # oblique (v = y - z), so every horizontal surface shows at full depth; the
+    # old 13-layer crown over the full hair width (x8-50) and the 43-wide,
+    # 12-deep visor read as a huge hat and an upright slab. The crown is now
+    # 11 layers (z96-106, button z107-108), band x9-50 (about the hair width)
+    # so it still covers the hair crown.
+    CROWN_Z0, CROWN_Z1 = 96, 106
+    span = float(CROWN_Z1 - CROWN_Z0)
+    crown_back = {}
+    for z in range(CROWN_Z0, CROWN_Z1 + 1):
+        tt = (z - CROWN_Z0) / span
+        half_x = 21.0 * (1.0 - 0.50 * tt * tt)
+        # front stays on the forehead plane (y=12) through the logo rows, then rounds back
+        y_front = 12 + int(round(6 * max(0.0, (z - 102) / 4.0) ** 2))
+        y_back = int(round(46 - 10 * tt * tt))
+        crown_back[z] = y_back
         cy = 0.5 * (y_front + y_back)
         half_y = 0.5 * (y_back - y_front) + 0.4
         cx = CXV - 0.5
@@ -553,44 +567,51 @@ def _build_cap(P, occ, col, cls):
                     stamp(x, y, z, cap)
 
     # Top button, small, slightly lighter, centred on the crown
-    for z in range(108, 111):
+    for z in range(CROWN_Z1 + 1, CROWN_Z1 + 3):
         for x in range(28, 32):
             for y in range(26, 31):
                 if abs(x + 0.5 - CXV) <= 2 and abs(y - 28) <= 2:
-                    stamp(x, y, z, btn if z == 110 else cap)
+                    stamp(x, y, z, btn if z == CROWN_Z1 + 2 else cap)
 
-    # Visor: baseball brim, z 93-96 (keep z=90-92 as front bangs), y 0-11
-    # so the brim protrudes to the sheet tip without covering bangs in the front view.
-    for z in range(93, 97):
-        y0, y1 = (0, 11) if z >= 94 else (1, 11)
-        half = 21.5 if z >= 94 else 19.5
-        c = cap_dk if z <= 94 else cap
-        for x in range(int(round(CXV - half)), int(round(CXV + half)) + 1):
-            dx = abs(x + 0.5 - CXV) / half
-            for y in range(y0, y1 + 1):
-                if dx > 0.88 and y <= 1:
-                    continue
-                if dx > 0.96:
-                    continue
-                stamp(x, y, z, c)
+    # Visor (#195): crescent-shaped brim that hugs the crown front and
+    # tilts down slightly at the front. Its inner edge follows the crown band
+    # (z=96) so the corners do not float in front of the head; the outer edge
+    # is an ellipse that reaches y=2 at the centre (10 voxels ahead of the
+    # forehead) and closes onto the crown at the sides. Root rows (y>=7) sit at
+    # z94-95, tip rows (y<=6) one layer lower at z93-94; dark underside, cap top.
+    band = occ[:, :, CROWN_Z0]
+    for x in range(W):
+        ys_band = np.nonzero(band[x])[0]
+        if len(ys_band) == 0:
+            continue
+        y_root = int(ys_band.min())
+        for y in range(2, y_root):
+            nx = (x + 0.5 - CXV) / 17.0
+            ny = (y + 0.5 - 20.0) / 18.0
+            if nx * nx + ny * ny > 1.0:
+                continue
+            z_lo = 93 if y <= 6 else 94
+            for z in (z_lo, z_lo + 1):
+                stamp(x, y, z, cap_dk if z == z_lo else cap)
 
     # Front logo: rectangular patch, one voxel deep so the SIDE is not a white slab
-    for z in range(97, 103):
-        for x in range(24, 36):
-            if (z in (97, 102) and x in (24, 35)):
+    for z in range(97, 102):
+        for x in range(25, 35):
+            if (z in (97, 101) and x in (25, 34)):
                 continue
             stamp(x, 12, z, logo)
 
     # Back strap + three holes, only on voxels the crown already occupies
+    yb = crown_back[CROWN_Z0]
     for z in range(96, 99):
         for x in range(24, 36):
-            for y in range(42, 48):
+            for y in range(yb - 5, yb + 1):
                 if occ[x, y, z]:
                     stamp(x, y, z, cap_dk if z == 96 else cap)
     for x in (27, 29, 31):
         for z in (96, 97):
-            if occ[x, 46, z] or occ[x, 47, z]:
-                stamp(x, 47, z, hole)
+            if occ[x, yb, z]:
+                stamp(x, yb, z, hole)
 
 
 
