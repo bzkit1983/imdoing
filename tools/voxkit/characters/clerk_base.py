@@ -8,10 +8,10 @@ Canonical uncolored source for the four live role recolors
 (see tools/voxkit/recolor_clerk_roles.py). Do not overwrite this file when
 rebuilding role variants.
 
-#195: smaller cap crown (z96-105 + button, inside the hair silhouette) and a
-short crescent visor that hugs the crown front and tilts down at the tip, so
-the 45-degree bake no longer shows the visor as an upright slab. The cap top
-is now z106 (was z110); the grid stays 60x48x111.
+#195: cap crown z96-106 + button z107-108 (band x9-50, about the hair width)
+and a crescent visor (10 voxels out at the centre, tapered to the crown at the
+sides, front rows one layer lower) so the 45-degree bake no longer shows the
+visor as an upright slab. The cap top is z108 (was z110); grid 60x48x111.
 """
 import numpy as np
 from scipy import ndimage as nd
@@ -540,21 +540,21 @@ def _build_cap(P, occ, col, cls):
     occ[:, 0:12, 93:96] = False
     col[:, 0:12, 93:96] = 0
 
-    # Crown (#195): smaller baseball-cap dome. The bake camera is a 45-degree
+    # Crown (#195): baseball-cap dome. The bake camera is a 45-degree
     # oblique (v = y - z), so every horizontal surface shows at full depth; the
     # old 13-layer crown over the full hair width (x8-50) and the 43-wide,
     # 12-deep visor read as a huge hat and an upright slab. The crown is now
-    # 10 layers (z96-105, button z105-106), sits inside the hair silhouette
-    # (x10-49 at the band, hair rim shows at the sides), and is shallower.
-    CROWN_Z0, CROWN_Z1 = 96, 105
+    # 11 layers (z96-106, button z107-108), band x9-50 (about the hair width)
+    # so it still covers the hair crown.
+    CROWN_Z0, CROWN_Z1 = 96, 106
     span = float(CROWN_Z1 - CROWN_Z0)
     crown_back = {}
     for z in range(CROWN_Z0, CROWN_Z1 + 1):
         tt = (z - CROWN_Z0) / span
-        half_x = 18.5 * (1.0 - 0.50 * tt * tt)
+        half_x = 21.0 * (1.0 - 0.50 * tt * tt)
         # front stays on the forehead plane (y=12) through the logo rows, then rounds back
-        y_front = 12 + int(round(6 * max(0.0, (z - 101) / 4.0) ** 2))
-        y_back = int(round(44 - 9 * tt * tt))
+        y_front = 12 + int(round(6 * max(0.0, (z - 102) / 4.0) ** 2))
+        y_back = int(round(46 - 10 * tt * tt))
         crown_back[z] = y_back
         cy = 0.5 * (y_front + y_back)
         half_y = 0.5 * (y_back - y_front) + 0.4
@@ -567,30 +567,30 @@ def _build_cap(P, occ, col, cls):
                     stamp(x, y, z, cap)
 
     # Top button, small, slightly lighter, centred on the crown
-    for z in range(CROWN_Z1, CROWN_Z1 + 2):
+    for z in range(CROWN_Z1 + 1, CROWN_Z1 + 3):
         for x in range(28, 32):
             for y in range(26, 31):
                 if abs(x + 0.5 - CXV) <= 2 and abs(y - 28) <= 2:
-                    stamp(x, y, z, btn if z == CROWN_Z1 + 1 else cap)
+                    stamp(x, y, z, btn if z == CROWN_Z1 + 2 else cap)
 
-    # Visor (#195): short, crescent-shaped brim that hugs the crown front and
+    # Visor (#195): crescent-shaped brim that hugs the crown front and
     # tilts down slightly at the front. Its inner edge follows the crown band
     # (z=96) so the corners do not float in front of the head; the outer edge
-    # is an ellipse that reaches y=6 at the centre (6 voxels ahead of the
-    # forehead) and closes onto the crown at the sides. Root rows (y>=9) sit at
-    # z94-95, tip rows (y<=8) one layer lower at z93-94; dark underside, cap top.
+    # is an ellipse that reaches y=2 at the centre (10 voxels ahead of the
+    # forehead) and closes onto the crown at the sides. Root rows (y>=7) sit at
+    # z94-95, tip rows (y<=6) one layer lower at z93-94; dark underside, cap top.
     band = occ[:, :, CROWN_Z0]
     for x in range(W):
         ys_band = np.nonzero(band[x])[0]
         if len(ys_band) == 0:
             continue
         y_root = int(ys_band.min())
-        for y in range(6, y_root):
+        for y in range(2, y_root):
             nx = (x + 0.5 - CXV) / 17.0
-            ny = (y + 0.5 - 20.0) / 14.0
+            ny = (y + 0.5 - 20.0) / 18.0
             if nx * nx + ny * ny > 1.0:
                 continue
-            z_lo = 93 if y <= 8 else 94
+            z_lo = 93 if y <= 6 else 94
             for z in (z_lo, z_lo + 1):
                 stamp(x, y, z, cap_dk if z == z_lo else cap)
 
