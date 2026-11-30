@@ -49,7 +49,7 @@ PR #181／#182／#183／#184 實際做過的步驟整理出來的。每一步都
 
 ## 主要位置
 
-voxkit 和烘焙輔助腳本已在 repo（`tools/voxkit/`、`tools/bake/`）。它們尚未從這個位置完整試跑；第一次實際跑會用下一個新角色來驗證。依賴與指令見各目錄的 `README.md`。
+voxkit 和烘焙輔助腳本已在 repo（`tools/voxkit/`、`tools/bake/`）。voxkit 已在 2026-11-30 用 `thief`／`thief_sengoku` 實跑過；烘焙輔助腳本尚未從這個位置完整試跑。依賴與指令見各目錄的 `README.md`。
 
 | 東西 | 路徑 |
 |---|---|
