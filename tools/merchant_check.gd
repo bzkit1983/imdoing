@@ -1,7 +1,7 @@
 extends Node
 
 const Merchant = preload("res://scripts/session/merchant.gd")
-const Loadout = preload("res://scripts/session/ops_loadout.gd")
+const Items = preload("res://scripts/ops_items.gd")
 const DaySettle = preload("res://scripts/host/day_settle.gd")
 const ThemeStores = preload("res://scripts/session/theme_store_snapshot.gd")
 
@@ -115,14 +115,15 @@ func check_rolls(state: TestState) -> void:
 				check(result.has("bonus") == got_bonus, "independent 30% threshold")
 				if result.has("bonus"):
 					bonuses[result["bonus"]] = true
+					check(result["bonus"] in Items.IDS, "bonus is a bomb")
 				if route == "invest":
 					check(result.get("cash") == (125 if hit else 80), "investment return")
 					loss_bonus = loss_bonus or (not hit and got_bonus)
 				else:
 					check(result.get("item") == theme + (".rare" if hit else ".common"), "destination rarity")
-	check(loss_bonus, "losing investments can receive vending rewards")
-	for id in Loadout.catalog_ids():
-		check(bonuses.has(id), "vending rewards include " + String(id))
+	check(loss_bonus, "losing investments can receive a bomb")
+	for id in Items.IDS:
+		check(bonuses.has(id), "bonus pool includes " + String(id))
 
 
 func check_specialties(state: TestState) -> void:
