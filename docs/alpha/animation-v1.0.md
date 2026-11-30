@@ -27,8 +27,7 @@
 | player | idle／walk／walk_carry／run／dash／clean／fight／checkout／restock／slip／down／cast／deliver |
 | customer | idle／walk／angry／leave（含 hurry／slow 三模型） |
 | thief | idle／walk／fight／leave／fly |
-| clerk_cashier | idle／walk／walk_carry／checkout |
-| clerk_restock | idle／walk／walk_carry／restock |
+| clerk_cashier／clerk_restock／clerk_security／clerk_cleaner | idle／walk／walk_carry／run／dash／clean／fight／checkout／restock／slip／down／cast／deliver（全解析 rig，`disp` 0.542；與基礎款 `clerk_base` 同一體型） |
 
 | 物件／特效 | 接線 |
 | --- | --- |
