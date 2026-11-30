@@ -51,7 +51,7 @@
 
 [![店員、客人與主題外觀正面預覽](../concepts/elite-apose/previews/preview_npcs.jpg)](../concepts/elite-apose/README.md)
 
-`player_sengoku` 與三種安桃山客人（`customer_sengoku_samurai`／`_civilian`／`_merchant`）已有設計定稿，尚未 bake。學生造型 `player_alt3` 的窄 A-pose 轉面圖已定稿（由 Jackson 的 T-pose 設計圖改姿勢），重做 VOX 已收貨（`godot/game/art/src/player_alt3_remake.vox`，60×48×117），並以 `player_alt3_remake` 烘焙作預覽；現役仍是舊模型，替換要等 Jackson 同意。主題進行中的覆寫規則見 [`story/themes/theme-historic.md`](story/themes/theme-historic.md)。
+`player_sengoku` 與三種安桃山客人（`customer_sengoku_samurai`／`_civilian`／`_merchant`）已有設計定稿，尚未 bake。學生造型 `player_alt3` 的窄 A-pose 轉面圖已定稿（由 Jackson 的 T-pose 設計圖改姿勢），重做 VOX 已收貨（`godot/game/art/src/player_alt3_remake.vox`，60×48×117），並以 `player_alt3_remake` 烘焙作預覽；現役仍是舊模型，替換要等 Jackson 同意。一般店員基礎款重做 VOX 已入庫（`godot/game/art/src/clerk_base.vox`，60×48×111，目錄 id `clerk_base`），尚未取代現役 `clerk_cashier`／`clerk_restock`／`clerk_security`／`clerk_cleaner`，亦尚未 bake。主題進行中的覆寫規則見 [`story/themes/theme-historic.md`](story/themes/theme-historic.md)。
 
 # 存檔
 

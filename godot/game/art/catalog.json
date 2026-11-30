@@ -621,6 +621,18 @@
           "note": "v1.5 Q 版。兜帽面罩，頭身比對齊學生。"
         },
         {
+          "id": "clerk_base",
+          "name": "一般店員（基礎款重做預覽）",
+          "file": "clerk_base.vox",
+          "size": [
+            60,
+            48,
+            111
+          ],
+          "voxels": 74728,
+          "note": "依 9_clerk_apose 重做的一般店員基礎款（鈷藍 polo＋棒球帽），60×48×111。尚未取代現役 clerk_cashier／restock／security／cleaner（需 Jackson 同意）。尚未 bake。"
+        },
+        {
           "id": "clerk_cashier",
           "name": "收銀店員",
           "file": "clerk_cashier.vox",
