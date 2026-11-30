@@ -26,11 +26,11 @@ BACK = dict(cx=575.0, ground=476.0)
 SIDE = dict(front=844.16, yoff=6.0, ground=476.0)
 HEAD_Z = 66
 TORSO_Z = (32, 66)
-SLEEVE = dict(half=16.0, y0=12, y1=22, cuff_y=(13, 21), hand_y=(13, 20))
+SLEEVE = dict(half=16.0, y0=18, y1=34, cuff_y=(18, 34), hand_y=(18, 33))
 BUN = None
 PIN = None
-YF = 8
-CHEEK_BACK = 18
+YF = 12
+CHEEK_BACK = 24
 SMOOTH = 1.2
 FACE_HALF = 14
 FACE_X = (15, 44)
@@ -38,16 +38,17 @@ FACE_X0 = 15
 FACE_ZR = (68, 90)
 VIEWS = [('front', 0, 0), ('back', 180, 0), ('left', 90, 0),
          ('right', -90, 0), ('three_quarter', -35, 20)]
-PROP_ZONE = dict(y_max=7, z=(50, 56))   # nametag on the left chest; rebuilt by hand
+PROP_ZONE = dict(y_max=15, z=(50, 56))  # nametag on the left chest; rebuilt by hand
 BOW = None
 CROWN = dict(cz=90.0, p=2.4)
-BANG_Y = ((90, 5), (86, 6), (83, 7))
+BANG_Y = ((90, 9), (86, 10), (83, 11))
 FOREHEAD_Z = 90
 NECK_OFF = 2
 COLLAR_DEPTH = 6
 CHIN_CLEAR_TOP = 68
-BANG_CLEAR_Y = 5
-EARS = dict(z=(0, 0), y=(18, 23))       # hair covers the ears on the sheet
+BANG_CLEAR_Y = 9
+EARS = dict(z=(0, 0), y=(24, 30))      # pipeline ears off (placed on hair sides)
+PROFILE_EARS = dict(z=(72, 82), y=(24, 30))  # mid-depth, eye-to-mouth
 PROTECT = []
 COMPARE = dict(x=(14, 46), z=(64, 110), y=(0, 47))
 HEAD_CUT_Z = 64
@@ -127,34 +128,35 @@ FACE_MAP = {
     68: "ssssssssssssssssssssssssssssss",
 }
 
-SIDE_Y0 = 6
+SIDE_Y0 = 12
 SIDE_MAP = {           # skin / shade / hair only — no eyes, brows or blush
-    # y:      678901234567890     (SIDE_Y0=6 .. 20). Cheek skin through y=17.
+    # y:      222222222222222     (SIDE_Y0=12 .. 26). Cheek skin through y=23; ear at 24-29.
+    #         234567890123456
     92: "kkkkkkkkkkkkkkk",
     91: "kkkkkkkkkkkkkkk",
-    90: "tkkkkkkkkkkkkkk",
-    89: "ttkkkkkkkkkkkkk",
-    88: "ssskkkkkkkkkkkk",
+    90: "kkkkkkkkkkkkkkk",
+    89: "kkkkkkkkkkkkkkk",
+    88: "sskkkkkkkkkkkkk",
     87: "ssskkkkkkkkkkkk",
-    86: "ssskkkkkkkkkkkk",
-    85: "sssskkkkkkkkkkk",
-    84: "sssskkkkkkkkkkk",
-    83: "ssssskkkkkkkkkk",
-    82: "ssssskkkkkkkkkk",
-    81: "sssssskkkkkkkkk",
-    80: "sssssskkkkkkkkk",
-    79: "ssssssskkkkkkkk",
-    78: "sssssssskkkkkkk",
-    77: "ssssssssskkkkkk",
-    76: "ssssssssskkkkkk",
-    75: "sssssssssssssss",
-    74: "sssssssssssssss",
-    73: "sssssssssssssss",
-    72: "sssssssssssssss",
-    71: "sssssssssssssss",
-    70: "sssssssssssssss",
-    69: "sssssssssssssst",
-    68: "ssssssssssssstt",
+    86: "sssskkkkkkkkkkk",
+    85: "ssssskkkkkkkkkk",
+    84: "ssssskkkkkkkkkk",
+    83: "sssssskkkkkkkkk",
+    82: "sssssskkkkkkkkk",
+    81: "ssssssskkkkkkkk",
+    80: "sssssssskkkkkkk",
+    79: "ssssssssskkkkkk",
+    78: "sssssssssskkkkk",
+    77: "ssssssssssskkkk",
+    76: "sssssssssssskkk",
+    75: "sssssssssssskkk",
+    74: "sssssssssssskkk",
+    73: "sssssssssssskkk",
+    72: "sssssssssssskkk",
+    71: "ssssssssssssskk",
+    70: "ssssssssssssssk",
+    69: "sssssssssssssss",
+    68: "sssssssssssssst",
 }
 
 
@@ -219,26 +221,26 @@ def cuffs_hands(P, occ, Fc):
     # about x=9-50 so the short sleeves sit on the body, not in a gap.
     for z in range(32, 65):
         extra = 0 if z < 50 else int(round((z - 50) / 14.0 * 6.0))
-        _fill_box(occ, 15 - extra, 44 + extra, 8, 24, z, z, True)
+        _fill_box(occ, 15 - extra, 44 + extra, 16, 36, z, z, True)
     # small polo collar at the front only (not a wide white bib)
-    _fill_box(occ, 24, 35, 8, 12, 62, 64, True)
+    _fill_box(occ, 24, 35, 16, 20, 62, 64, True)
     # thin collar edge at the back of the neck (narrower than v1)
-    _fill_box(occ, 27, 32, 20, 21, 63, 63, True)
+    _fill_box(occ, 27, 32, 28, 30, 63, 63, True)
     # neck z 65, slimmer than the shoulders
-    _fill_box(occ, 22, 37, 10, 22, 65, 65, True)
+    _fill_box(occ, 22, 37, 18, 32, 65, 65, True)
 
     # two separate legs (leave a gap — not a skirt) + a short crotch bridge
     # outer span ~30-31 to match the sheet (was 24)
-    _fill_box(occ, 18, 41, 12, 20, 28, 31, True)
+    _fill_box(occ, 18, 41, 20, 32, 28, 31, True)
     for x0, x1 in ((15, 27), (32, 44)):
-        _fill_box(occ, x0, x1, 11, 21, 7, 31, True)
+        _fill_box(occ, x0, x1, 16, 35, 7, 31, True)
         # sneaker upper z 2-6, stepped toe toward the front (smaller y)
-        _fill_box(occ, x0, x1, 13, 21, 3, 6, True)
-        _fill_box(occ, x0, x1, 11, 13, 5, 6, True)
-        _fill_box(occ, x0, x1, 10, 13, 4, 4, True)
-        _fill_box(occ, x0, x1, 9, 13, 3, 3, True)
-        _fill_box(occ, x0, x1, 8, 13, 2, 2, True)
-        _fill_box(occ, x0 - 1, x1 + 1, 7, 22, 0, 1, True)
+        _fill_box(occ, x0, x1, 18, 35, 3, 6, True)
+        _fill_box(occ, x0, x1, 16, 18, 5, 6, True)
+        _fill_box(occ, x0, x1, 15, 18, 4, 4, True)
+        _fill_box(occ, x0, x1, 14, 18, 3, 3, True)
+        _fill_box(occ, x0, x1, 13, 18, 2, 2, True)
+        _fill_box(occ, x0 - 1, x1 + 1, 14, 37, 0, 1, True)
 
     def _chamfer(x0, x1, y0, y1, z, deep=1):
         for d in range(deep):
@@ -258,15 +260,15 @@ def cuffs_hands(P, occ, Fc):
             else:
                 xc = 48.0 + (55.5 - 48.0) * t
             if z >= 52:          # blue short sleeve, attached at the shoulder
-                half, y0, y1, ch = 6.5, 12, 21, 1
+                half, y0, y1, ch = 6.5, 18, 34, 1
             elif z >= 48:        # white cuff stripe at the sleeve hem
-                half, y0, y1, ch = 5.6, 12, 21, 1
+                half, y0, y1, ch = 5.6, 18, 34, 1
             elif z >= 38:        # skin forearm
-                half, y0, y1, ch = 4.0, 13, 20, 1
+                half, y0, y1, ch = 4.0, 18, 33, 1
             elif z >= 32:        # hand
-                half, y0, y1, ch = 4.2, 13, 20, 1
+                half, y0, y1, ch = 4.2, 18, 33, 1
             else:
-                half, y0, y1, ch = 3.4, 13, 19, 1
+                half, y0, y1, ch = 3.4, 18, 32, 1
             x0, x1 = int(round(xc - half)), int(round(xc + half))
             _fill_box(occ, x0, x1, y0, y1, z, z, False)
             _chamfer(max(0, x0), min(W - 1, x1), y0, y1, z, ch)
@@ -311,8 +313,8 @@ def flatten(occ, col):
     pants = body & (Z >= 7) & (Z <= 31) & (ax < 18)
     # polo includes the shoulders / short sleeves up to the collar
     shirt = body & (Z >= 32) & (Z <= 64)
-    collar = body & (Z >= 62) & (Z <= 64) & (ax < 6.5) & (Y <= 12)
-    collar_back = body & (Z == 63) & (ax < 3.5) & (Y >= 20) & (Y <= 21)
+    collar = body & (Z >= 62) & (Z <= 64) & (ax < 6.5) & (Y >= 16) & (Y <= 20)
+    collar_back = body & (Z == 63) & (ax < 3.5) & (Y >= 28) & (Y <= 30)
     neck = body & (Z >= 65) & (Z < HEAD_Z) & (ax < 9)
     # leftover arm / shoulder voxels at z=65 must stay polo, not hull-white
     shoulder_top = body & (Z == 65) & (ax >= 9)
@@ -336,7 +338,7 @@ def flatten(occ, col):
     lab[arm_cuff] = 3
     lab[soles] = 5
     # placket: a thin white strip down the polo centre
-    placket = shirt & (Z >= 50) & (Z <= 64) & (ax < 2.2) & (Y <= 11)
+    placket = shirt & (Z >= 50) & (Z <= 64) & (ax < 2.2) & (Y >= 16) & (Y <= 19)
     lab[placket] = 3
     for i, base in enumerate(names):
         m = (lab == i) & expo
@@ -356,13 +358,13 @@ def _build_nametag(occ, col, cls):
             # find the front-most occupied y of the polo
             ys = np.nonzero(occ[x, :, z])[0]
             if len(ys) == 0:
-                y = 8
+                y = 16
                 occ[x, y, z] = True
             else:
                 y = int(ys.min())
                 # sit on / just in front of the chest
-                if y > 8:
-                    y = max(7, y - 1)
+                if y > 16:
+                    y = max(15, y - 1)
                     occ[x, y, z] = True
             col[x, y, z] = tag_c
             cls[x, y, z] = 2
@@ -381,10 +383,12 @@ def props(P, occ, col):
 _HAIR_YMAX = {
     # Flat mid-back (no bun). Just under the cap, fill out to the cap back
     # so the back view does not show a hole into the cap underside.
-    66: 24, 67: 25, 68: 27, 69: 28, 70: 30, 71: 31, 72: 33, 73: 33,
-    74: 34, 75: 35, 76: 36, 77: 36, 78: 36, 79: 36, 80: 36, 81: 36,
-    82: 36, 83: 36, 84: 36, 85: 36, 86: 36, 87: 37, 88: 37, 89: 38,
-    90: 38, 91: 39, 92: 40, 93: 40, 94: 41, 95: 42,
+    # Sheet SIDE: face at y=12, hair back ~y=42-44, cap back ~y=47. No mid bun
+    # (keep a smooth envelope; cap sits behind the hair, not in front of a ball).
+    66: 37, 67: 39, 68: 40, 69: 41, 70: 42, 71: 42, 72: 43, 73: 43,
+    74: 43, 75: 44, 76: 44, 77: 44, 78: 44, 79: 44, 80: 44, 81: 44,
+    82: 44, 83: 44, 84: 44, 85: 44, 86: 44, 87: 44, 88: 44, 89: 44,
+    90: 44, 91: 44, 92: 44, 93: 44, 94: 45, 95: 45,
 }
 
 
@@ -519,21 +523,23 @@ def _build_cap(P, occ, col, cls):
             if reserved:
                 P.RESERVED[x, y, z] = True
 
-    # Remove leftover hair / hull from the cap volume so nothing pokes through.
+    # Remove leftover hair / hull from the cap CROWN so nothing pokes through.
+    # Visor lives at z=90-95 in front of the face (y<12); do not clear bangs.
     for z in range(96, H):
         occ[:, :, z] = False
         col[:, :, z] = 0
         cls[:, :, z] = 0
         P.RESERVED[:, :, z] = False
-    occ[:, 0:8, 93:96] = False
-    col[:, 0:8, 93:96] = 0
+    occ[:, 0:12, 93:96] = False
+    col[:, 0:12, 93:96] = 0
 
-    # Crown: solid ellipsoid covering the top of the head, including the back.
-    for z in range(96, 110):
-        tt = (z - 96) / 14.0
-        half_x = 21.0 * (1.0 - 0.58 * tt * tt)
-        y_front = 8
-        y_back = int(round(45 - 6 * tt * tt))
+    # Crown: baseball-cap dome that tapers toward a small top (sheet z≈108 + button).
+    # Front of the crown sits at the forehead (y≈12), back at y≈47.
+    for z in range(96, 109):
+        tt = (z - 96) / 12.0
+        half_x = 21.0 * (1.0 - 0.55 * tt * tt)
+        y_front = 12 + int(round(5 * tt * tt))
+        y_back = int(round(47 - 10 * tt * tt))
         cy = 0.5 * (y_front + y_back)
         half_y = 0.5 * (y_back - y_front) + 0.4
         cx = CXV - 0.5
@@ -544,16 +550,17 @@ def _build_cap(P, occ, col, cls):
                 if nx * nx + ny * ny <= 1.08:
                     stamp(x, y, z, cap)
 
-    # Top button, small, slightly lighter
-    for z in range(109, 111):
+    # Top button, small, slightly lighter, centred on the crown
+    for z in range(108, 111):
         for x in range(28, 32):
-            for y in range(23, 28):
-                if abs(x + 0.5 - CXV) <= 2 and abs(y - 25) <= 2:
+            for y in range(26, 31):
+                if abs(x + 0.5 - CXV) <= 2 and abs(y - 28) <= 2:
                     stamp(x, y, z, btn if z == 110 else cap)
 
-    # Visor: flat brim, z 93-96, y 0-7; underside (z 93-94) dark cobalt, not white
+    # Visor: baseball brim, z 93-96 (keep z=90-92 as front bangs), y 0-11
+    # so the brim protrudes to the sheet tip without covering bangs in the front view.
     for z in range(93, 97):
-        y0, y1 = (0, 7) if z >= 94 else (1, 7)
+        y0, y1 = (0, 11) if z >= 94 else (1, 11)
         half = 21.5 if z >= 94 else 19.5
         c = cap_dk if z <= 94 else cap
         for x in range(int(round(CXV - half)), int(round(CXV + half)) + 1):
@@ -570,18 +577,18 @@ def _build_cap(P, occ, col, cls):
         for x in range(24, 36):
             if (z in (97, 102) and x in (24, 35)):
                 continue
-            stamp(x, 8, z, logo)
+            stamp(x, 12, z, logo)
 
     # Back strap + three holes, only on voxels the crown already occupies
     for z in range(96, 99):
         for x in range(24, 36):
-            for y in range(40, 46):
+            for y in range(42, 48):
                 if occ[x, y, z]:
                     stamp(x, y, z, cap_dk if z == 96 else cap)
     for x in (27, 29, 31):
         for z in (96, 97):
-            if occ[x, 44, z] or occ[x, 45, z]:
-                stamp(x, 45, z, hole)
+            if occ[x, 46, z] or occ[x, 47, z]:
+                stamp(x, 47, z, hole)
 
 
 
@@ -599,25 +606,25 @@ def _clean_neck_junction(occ, col, cls):
                 ax = abs(x + 0.5 - CXV)
                 above = occ[x, y, z + 1] if z + 1 < H else False
                 # drop the wide necklace / shoulder tufts
-                if ax > 14.5 and not (above and ax <= 16.5 and 8 <= y <= 32):
+                if ax > 14.5 and not (above and ax <= 16.5 and 16 <= y <= 40):
                     occ[x, y, z] = False
                     col[x, y, z] = 0
                     cls[x, y, z] = 0
                     continue
-                # drop pale debris in front of where the face starts (face front is z>=68, y~8)
+                # drop pale debris in front of the face plane (y=12)
                 r, g, b = col[x, y, z]
                 L = (float(r) + float(g) + float(b)) / 3.0
-                if L > 190 and (max(r, g, b) - min(r, g, b) < 50) and y <= 20:
+                if L > 190 and (max(r, g, b) - min(r, g, b) < 50) and y < 16:
                     occ[x, y, z] = False
                     col[x, y, z] = 0
                     cls[x, y, z] = 0
     # solid skin neck connecting the shirt to the chin
     for z in range(65, 68):
         for x in range(22, 38):
-            for y in range(10, 23):
+            for y in range(18, 33):
                 if not occ[x, y, z]:
                     # don't fill corners already rounded off at the neck box
-                    if (x in (22, 37) and y in (10, 22)):
+                    if (x in (22, 37) and y in (18, 32)):
                         continue
                     occ[x, y, z] = True
                     col[x, y, z] = skin
@@ -740,6 +747,50 @@ def _fill_hair_interior(occ, col, cls):
                     cls[x, y, z] = 1
 
 
+
+def _build_profile_ears(occ, col, cls):
+    """Skin-coloured ear block at mid-depth, eye-to-mouth height, 2 voxels proud
+    of the face sides (same construction as student). No side eyes."""
+    fx0, fx1 = FACE_X[0], FACE_X[1]
+    ear = globals().get('PROFILE_EARS', EARS)
+    ear_y0, ear_y1 = ear['y']
+    ear_z0, ear_z1 = ear['z']
+    if ear_z1 <= ear_z0:
+        return
+    skin = np.array(SKIN, float)
+    skin_t = np.array(FACE_COL['t'], float)
+    skin_u = np.array(FACE_COL['u'], float)
+    # only drop leftover SKIN (not hair) outside the face width in the ear band
+    for z in range(ear_z0, ear_z1):
+        for y in range(ear_y0, ear_y1):
+            for sl in (range(0, fx0), range(fx1 + 1, W)):
+                for x in sl:
+                    if not occ[x, y, z]:
+                        continue
+                    r, g, b = col[x, y, z]
+                    L = (float(r) + float(g) + float(b)) / 3.0
+                    is_hair = r > b + 8 and L < 140
+                    if not is_hair:
+                        occ[x, y, z] = False
+                        col[x, y, z] = 0
+    for z in range(ear_z0, ear_z1):
+        for y in range(ear_y0, ear_y1):
+            # slightly shorter at the front column and at the top/bottom
+            short = (y == ear_y0 or z == ear_z0 or z == ear_z1 - 1)
+            xs_l = (fx0 - 1,) if short else (fx0 - 2, fx0 - 1)
+            xs_r = (fx1 + 1,) if short else (fx1 + 2, fx1 + 1)
+            for i, x in enumerate(xs_l):
+                if 0 <= x < W:
+                    occ[x, y, z] = True
+                    col[x, y, z] = skin_u if (short or i == 0) else (skin_t if i == 0 else skin)
+                    cls[x, y, z] = 4
+            for i, x in enumerate(xs_r):
+                if 0 <= x < W:
+                    occ[x, y, z] = True
+                    col[x, y, z] = skin_u if (short or i == 0) else (skin_t if i == 0 else skin)
+                    cls[x, y, z] = 4
+
+
 def late_props(P, occ, col, cls):
     """Hair back, cap (after hair cubes), side cheek, nape, nametag tighten."""
     _sculpt_round_back(occ, col, cls)
@@ -778,6 +829,30 @@ def late_props(P, occ, col, cls):
     _drop_stray_cap_blue(occ, col, cls)
     _fix_brim_band(P, occ, col, cls)
     _fill_hair_interior(occ, col, cls)
+    _build_profile_ears(occ, col, cls)
+    # pale leftovers on the hair sides / jaw become hair or skin
+    hair_c = np.array(HAIR_C, float)
+    skin = np.array(SKIN, float)
+    for z in range(66, 96):
+        for y in range(0, D):
+            for x in range(W):
+                if not occ[x, y, z]:
+                    continue
+                r, g, b = col[x, y, z]
+                L = (float(r) + float(g) + float(b)) / 3.0
+                if not (L > 175 and (max(r, g, b) - min(r, g, b) < 55)):
+                    continue
+                # keep eye highlights and the cap logo
+                if 21 <= x <= 38 and 76 <= z <= 82 and y <= YF + 3:
+                    continue
+                if z >= 93 and y <= 14:
+                    continue
+                if y >= 20 or x < FACE_X[0] or x > FACE_X[1]:
+                    col[x, y, z] = hair_c
+                    cls[x, y, z] = 1
+                elif z <= 71:
+                    col[x, y, z] = skin
+                    cls[x, y, z] = 4
 
     # Trim stray hair spikes at the neck / shoulders / nape sides
     for z in range(60, 80):
@@ -806,11 +881,11 @@ def late_props(P, occ, col, cls):
                     continue
                 ax = abs(x + 0.5 - CXV)
                 # keep the small front / back collar
-                if z in (62, 63, 64) and ax < 6.5 and y <= 12:
+                if z in (62, 63, 64) and ax < 6.5 and 16 <= y <= 20:
                     continue
-                if z == 63 and ax < 4.5 and y >= 20:
+                if z == 63 and ax < 4.5 and 28 <= y <= 30:
                     continue
-                if z <= 65 and y <= 24:
+                if z <= 65 and 16 <= y <= 36:
                     col[x, y, z] = polo
                     cls[x, y, z] = 5
                 else:
@@ -819,7 +894,7 @@ def late_props(P, occ, col, cls):
                     cls[x, y, z] = 0
     # hollow-head interior: pale voxels deep in the skull become hair
     for z in range(80, 96):
-        for y in range(12, 28):
+        for y in range(16, 32):
             for x in range(W):
                 if not occ[x, y, z]:
                     continue
@@ -853,7 +928,7 @@ def post_sanitize(P, occ, col):
     # tighter logo: x 25-34, y 8-9
     X = np.arange(occ.shape[0])[:, None, None]
     Y = np.arange(occ.shape[1])[None, :, None]
-    logo_m = occ & (Z >= 97) & (Z <= 102) & (Y <= 10) & (X >= 25) & (X <= 34) \
+    logo_m = occ & (Z >= 97) & (Z <= 102) & (Y >= 11) & (Y <= 13) & (X >= 25) & (X <= 34) \
         & (r > 190) & ((np.maximum.reduce([r, g, b]) - np.minimum.reduce([r, g, b])) < 50)
     if logo_m.any():
         col[logo_m] = logo
