@@ -36,8 +36,8 @@
 
 - 目錄模組：`godot/game/scripts/session/skin_catalog.gd`
 - Bake：`tools/voxel_sprites.py`（`CHAR_WAY`）、`tools/voxel_character_anims.py`（`CHARS`）、`godot/game/art/catalog.json`
-- 分件 rig 烘焙（`player_yayoi`、七位精英、`player_alt3_remake`）：`tools/voxel_rig_bake.py`，來源 `godot/game/art/src/rig/{id}.vox`＋`{id}.rig.json`；manifest `sources` 標 `rig_vox`（`voxel_character_anims.py` 重跑時保留）
-  - `rig.json`：`mirror_y`（voxkit 來源臉朝 −Y，烘焙時翻成遊戲的 +Y）、`arm_cut_profile`（隨 A-pose 斜切手臂）、`body_boxes`／`part_boxes`（例：Griffin 尾巴留在身體、Ran 急救箱跟右手）；`source` 可指向 `art/src` 其他檔（學生重做用 `../player_alt3_remake.vox`，不複製）
+- 分件 rig 烘焙（`player_yayoi`、七位精英、`player_alt3_remake`、`clerk_base`）：`tools/voxel_rig_bake.py`，來源 `godot/game/art/src/rig/{id}.vox`＋`{id}.rig.json`；manifest `sources` 標 `rig_vox`（`voxel_character_anims.py` 重跑時保留）
+  - `rig.json`：`mirror_y`（voxkit 來源臉朝 −Y，烘焙時翻成遊戲的 +Y）、`arm_cut_profile`（隨 A-pose 斜切手臂）、`body_boxes`／`part_boxes`（例：Griffin 尾巴留在身體、Ran 急救箱跟右手）；`source` 可指向 `art/src` 其他檔（學生重做用 `../player_alt3_remake.vox`、一般店員基礎款用 `../clerk_base.vox`，不複製）
   - 共用 `disp` 0.542：1 voxel 高 ≈ 0.542 邏輯 px，保留角色間身高差
   - `tools/voxel_sprites.py` 會跳過有 `rig/{id}.rig.json` 的 `art/src/{id}.vox`，避免覆蓋 rig 烘焙的靜態圖
 - 顯示倍率：`anchors.json` 可帶 `disp`（預設 1.0）；`ax`／`ay` 以貼圖像素計，`fw`／`fh` 為邏輯 px。`Vox` 套用 `scale × disp`；`Vox.fit` 亦乘 `disp`（Look 預覽放大時用全解析細節）
@@ -58,7 +58,7 @@
 
 [![店員、客人與主題外觀正面預覽](../concepts/elite-apose/previews/preview_npcs.jpg)](../concepts/elite-apose/README.md)
 
-`player_sengoku` 與三種安桃山客人（`customer_sengoku_samurai`／`_civilian`／`_merchant`）已有設計定稿，尚未 bake。學生造型 `player_alt3` 的窄 A-pose 轉面圖已定稿（由 Jackson 的 T-pose 設計圖改姿勢），重做 VOX 已收貨（`godot/game/art/src/player_alt3_remake.vox`，60×48×117），並以 `player_alt3_remake` 烘焙作預覽；現役仍是舊模型，替換要等 Jackson 同意。一般店員基礎款重做 VOX 已入庫（`godot/game/art/src/clerk_base.vox`，60×48×111，目錄 id `clerk_base`，預覽專用、不在 Look 目錄、不可選；catalog 匯出排除見 #189 尚未實作），尚未取代現役 `clerk_cashier`／`clerk_restock`／`clerk_security`／`clerk_cleaner`，亦尚未 bake。主題進行中的覆寫規則見 [`story/themes/theme-historic.md`](story/themes/theme-historic.md)。
+`player_sengoku` 與三種安桃山客人（`customer_sengoku_samurai`／`_civilian`／`_merchant`）已有設計定稿，尚未 bake。學生造型 `player_alt3` 的窄 A-pose 轉面圖已定稿（由 Jackson 的 T-pose 設計圖改姿勢），重做 VOX 已收貨（`godot/game/art/src/player_alt3_remake.vox`，60×48×117），並以 `player_alt3_remake` 烘焙作預覽；現役仍是舊模型，替換要等 Jackson 同意。一般店員基礎款重做 VOX 已入庫（`godot/game/art/src/clerk_base.vox`，60×48×111，目錄 id `clerk_base`，預覽專用、不在 Look 目錄、不可選；catalog 匯出排除見 #189 尚未實作），並已用 `clerk_base` 全解析分件 rig 烘焙作預覽（`disp` 0.542，站高 60.2px，正面精靈高 67.2px）；現役仍是舊 `clerk_cashier`／`clerk_restock`／`clerk_security`／`clerk_cleaner` 模型與精靈，替換要等 Jackson 同意。主題進行中的覆寫規則見 [`story/themes/theme-historic.md`](story/themes/theme-historic.md)。
 
 # 存檔
 

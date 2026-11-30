@@ -31,6 +31,7 @@ REQUIRED = {
     "mirror_you": _PLAYER_ANIMS,
     "kiko": _PLAYER_ANIMS,
     "player_alt3_remake": _PLAYER_ANIMS,
+    "clerk_base": _PLAYER_ANIMS,
     "customer": ["idle", "walk", "angry", "leave"],
     "customer_hurry": ["idle", "walk", "angry", "leave"],
     "customer_slow": ["idle", "walk", "angry", "leave"],

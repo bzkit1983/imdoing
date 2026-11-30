@@ -630,7 +630,7 @@
             111
           ],
           "voxels": 97988,
-          "note": "依 9_clerk_apose 重做的一般店員基礎款（鈷藍 polo＋棒球帽），60×48×111。預覽專用：不在 Look 目錄（skin_catalog ENTRIES），不可選。catalog 尚無匯出排除機制（見 #189，尚未實作），Demo／正式匯出若用 all_resources 仍會帶上此 .vox，與 player_alt3_remake 相同。尚未取代現役 clerk_cashier／restock／security／cleaner，尚未 bake。",
+          "note": "依 9_clerk_apose 重做的一般店員基礎款（鈷藍 polo＋棒球帽），60×48×111，97,988 體素。已用 tools/voxel_rig_bake.py 以新 id clerk_base 全解析分件 rig 烘焙作預覽（disp 0.542，站高 60.2px，正面精靈高 67.2px）。預覽專用：不在 Look 目錄（skin_catalog ENTRIES），不可選。catalog 尚無匯出排除機制（見 #189，尚未實作），Demo／正式匯出若用 all_resources 仍會帶上此 .vox，與 player_alt3_remake 相同。尚未取代現役 clerk_cashier／restock／security／cleaner。",
           "preview": true,
           "selectable": false,
           "export": false

@@ -32,9 +32,11 @@ M = {
     'mirror_you': ('mirror_you.vox', 30.0, 22, 13, 46, 32, 64, {}),
     'kiko': ('kiko.vox', 31.5, 30, 12, 52, 38, 67, {}),
     'player_alt3_remake': ('../player_alt3_remake.vox', 29.5, 27, 17, 42, 37, 70, {}),
+    'clerk_base': ('../clerk_base.vox', 29.5, 28, 14, 45, 28, 65, {}),
 }
 NOTE = {
     'player_alt3_remake': 'Student remake preview (PR #182 source art/src/player_alt3_remake.vox, not copied). Live player_alt3 untouched.',
+    'clerk_base': 'Generic clerk base preview (PR #191 source art/src/clerk_base.vox, not copied into rig/). Live clerk_cashier/restock/security/cleaner untouched. Source faces -Y; mirror_y flips it to the game convention (+Y). Coordinates are post-mirror grid coords.',
 }
 
 
