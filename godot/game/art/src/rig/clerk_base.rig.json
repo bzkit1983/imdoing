@@ -3,7 +3,7 @@
   "source": "../clerk_base.vox",
   "mirror_y": true,
   "type": "chibi_biped",
-  "note": "Generic clerk base preview (PR #191 source art/src/clerk_base.vox, not copied into rig/). Live clerk_cashier/restock/security/cleaner untouched. Source faces -Y; mirror_y flips it to the game convention (+Y). Coordinates are post-mirror grid coords. arm_cut_profile follows the A-pose sleeve gap (x=14/45 through the cuff) then slants inward at the shoulder so the polo sleeve moves with the arm.",
+  "note": "Canonical clerk_base body (PR #191 source art/src/clerk_base.vox, not copied into rig/). Preview / unused as a live role; cashier/restock/security/cleaner are recolors of this body. Source faces -Y; mirror_y flips it to the game convention (+Y). Coordinates are post-mirror grid coords. arm_cut_profile follows the A-pose sleeve gap (x=14/45 through the cuff) then slants inward at the shoulder so the polo sleeve moves with the arm.",
   "display_scale": 0.542,
   "supersample": 3,
   "lighting": "ao",

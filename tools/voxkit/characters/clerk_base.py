@@ -4,7 +4,9 @@ Sheet: docs/concepts/elite-apose/9_clerk_apose.jpg.
 
 Grid from the sheet face texel (eyes 23 px ≈ 6 voxels → 3.833) and
 figure height cap-tip y=49 to ground line y=476: S = 427/111 = 3.847.
-Does not overwrite live clerk_cashier / restock / security / cleaner sources.
+Canonical uncolored source for the four live role recolors
+(see tools/voxkit/recolor_clerk_roles.py). Do not overwrite this file when
+rebuilding role variants.
 """
 import numpy as np
 from scipy import ndimage as nd
@@ -68,7 +70,7 @@ JAW_Y = {}
 NECK_HALF = 4
 COMPARE_CROPS = {'front': (95, 15, 350, 500), 'back': (450, 15, 710, 500),
                  'left': (800, 15, 1040, 500)}
-COMPARE_NOTE = '一般店員基礎款（鈷藍 polo 制服＋棒球帽）；崗位變體之後只換帽色與胸前圖示。'
+COMPARE_NOTE = '一般店員基礎款（鈷藍 polo 制服＋棒球帽）；現役崗位變體只改 polo／帽色，不加拖把／徽章／圍裙。'
 
 # Flat garment colours from sheet medians (no baked lighting).
 POLO_C = (35, 73, 157)

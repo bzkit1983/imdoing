@@ -19,6 +19,7 @@ TOOLS = ROOT / "tools"
 ## Need a Godot binary. Skipped unless RUN_GODOT_TESTS=1 and GODOT=… (or macOS app).
 ## Default CI stays Python-only so PRs do not need a Godot install.
 GODOT_REQUIRED = {
+    "test_clerk_anim_whitelist.py",
     "test_cooked_stall.py",
     "test_dark_side.py",
     "test_difficulty.py",

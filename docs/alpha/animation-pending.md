@@ -11,8 +11,7 @@
 | player | idle / walk / walk_carry / run / dash / clean / fight / checkout / slip / down / restock / cast / deliver | 見 manifest | 已接 `AnimatedSprite2D` |
 | customer / customer_hurry / customer_slow | idle / walk / angry / leave | 見 manifest | 已接；spawn 抽 pace |
 | thief | idle / walk / fight / leave / fly | 見 manifest | 已接 |
-| clerk_cashier | idle / walk / walk_carry / checkout | 見 manifest | 已接 |
-| clerk_restock | idle / walk / walk_carry / restock | 已接 |
+| clerk_cashier／clerk_restock／clerk_security／clerk_cleaner | idle / walk / walk_carry / run / dash / clean / fight / checkout / restock / slip / down / cast / deliver | 見 manifest（`sources`＝`rig_vox`） | 已接；基礎款體型＋崗位改色 |
 | shelf_dry／frozen／ice | fill_0…fill_3 | 四向 | 已接 `shelf.gd` |
 | trash／puddle／vomit | clean_0…clean_2 | 清潔中 | 已接 `dirt.gd` |
 | fx | suck／spray／coin／combo／timestop／clean_spark／skid | 短序列 | 已接 `fx_burst.gd` |
