@@ -1209,3 +1209,7 @@ merchant.bonus_found,"額外獎勵・%s","Bonus reward · %s","额外奖励・%s
 merchant.unavailable,"暫時無法進行呢個行商操作。","This merchant action is unavailable.","暂时无法进行此行商操作。","この行商操作は現在できません。"
 merchant.away,"店員出咗去行商。","This clerk is away on a trip.","店员已外出行商。","この店員は行商に出ています。"
 merchant.recipe,"培育特產要用一件特產配一件已開發嘅普通貨品。","Pair one specialty with one developed regular good.","培育特产需搭配一件已开发的普通货品。","特産品1個と開発済みの通常商品1個を組み合わせてください。"
+merchant.slots,出行已用 %d / %d,Trip slots used %d / %d,出行已用 %d / %d,行商枠 %d / %d
+merchant.in_transit,出行中,Away,出行中,行商中
+merchant.trip_row,%s・%s・%s・%s,%s · %s · %s · %s,%s・%s・%s・%s,%s・%s・%s・%s
+merchant.unnamed_clerk,店員,Clerk,店员,店員

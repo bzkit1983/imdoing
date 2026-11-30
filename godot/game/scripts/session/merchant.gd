@@ -9,7 +9,7 @@ const STATS := {"invest": "int", "explore": "str", "trade": "agi"}
 const BONUS_CHANCE := 30
 
 var day := 0
-var trip: Dictionary = {}
+var trips: Array[Dictionary] = []
 var stock: Dictionary = {}
 var delivered: Dictionary = {}
 
@@ -41,8 +41,36 @@ static func ensure_ids(rows: Array) -> void:
 			row["merchant_id"] = Crypto.new().generate_random_bytes(16).hex_encode()
 
 
+static func trip_limit(shop_scale: int) -> int:
+	return clampi(shop_scale - 1, 1, 5)
+
+
 func away(kind: String, id: String) -> bool:
-	return not trip.is_empty() and day < int(trip.get("ready", 0)) and trip.get("kind") == kind and trip.get("id") == id
+	for trip in trips:
+		if not trip_ready(trip) and trip["kind"] == kind and trip["id"] == id:
+			return true
+	return false
+
+
+func trip_ready(trip: Dictionary) -> bool:
+	return day >= int(trip["ready"])
+
+
+static func worker_name(state, trip: Dictionary) -> String:
+	if trip["kind"] == "elite":
+		return Elite.display_name(String(trip["id"]))
+	if trip.has("clerk_number") and trip.has("clerk_role"):
+		return Loc.t("merchant.clerk", [int(trip["clerk_number"]), Loc.t("prep.role." + String(trip["clerk_role"]))])
+	# Legacy trips have the clerk ID but no saved roster label.
+	var rosters: Array = [state.clerks, state.origin_store.get("clerks", [])]
+	for store in state.theme_stores.values():
+		rosters.append(store.get("clerks", []))
+	for roster in rosters:
+		for i in roster.size():
+			var clerk: Dictionary = roster[i]
+			if clerk.get("merchant_id") == trip["id"]:
+				return Loc.t("merchant.clerk", [i + 1, Loc.t("prep.role." + String(clerk["role"]))])
+	return Loc.t("merchant.unnamed_clerk")
 
 
 func eligible(state) -> Array[Dictionary]:
@@ -54,11 +82,11 @@ func eligible(state) -> Array[Dictionary]:
 		for ref in state.branch_posts.values():
 			if ref is Dictionary and ref.get("kind") == "clerk" and int(ref.get("id", -1)) == i:
 				posted = true
-		if not posted:
+		if not posted and not away("clerk", String(row["merchant_id"])):
 			var role := String(row["role"])
-			out.append({"kind": "clerk", "id": row["merchant_id"], "name": Loc.t("merchant.clerk", [i + 1, Loc.t("prep.role." + role)]), "stats": regular_stats(role)})
+			out.append({"kind": "clerk", "id": row["merchant_id"], "name": Loc.t("merchant.clerk", [i + 1, Loc.t("prep.role." + role)]), "stats": regular_stats(role), "clerk_number": i + 1, "clerk_role": role})
 	for row in state.elite_clerks:
-		if row.get("assignment") == null:
+		if row.get("assignment") == null and not away("elite", String(row["id"])):
 			var id := String(row["id"])
 			out.append({"kind": "elite", "id": id, "name": Elite.display_name(id), "stats": state.elite_stats(id)})
 	return out
@@ -98,7 +126,7 @@ static func roll(state, route: String, theme: String, stat: int, principal: int,
 
 
 func dispatch(state, worker: Dictionary, route: String, theme: String, principal: int) -> String:
-	if SessionService.is_networked() or not unlocked(state) or not trip.is_empty() or route not in STATS or theme not in THEMES:
+	if SessionService.is_networked() or not unlocked(state) or trips.size() >= trip_limit(int(state.shop_scale)) or route not in STATS or theme not in THEMES:
 		return Loc.t("merchant.unavailable")
 	if route == "invest":
 		if principal < 100 or principal > 1000 or principal % 100 != 0 or principal > state.money:
@@ -109,28 +137,37 @@ func dispatch(state, worker: Dictionary, route: String, theme: String, principal
 		if candidate["id"] != worker.get("id") or candidate["kind"] != worker.get("kind"):
 			continue
 		var rng := RandomNumberGenerator.new()
-		trip = {"id": candidate["id"], "kind": candidate["kind"], "route": route, "theme": theme, "ready": day + 1, "principal": principal,
+		var trip := {"trip_id": Crypto.new().generate_random_bytes(16).hex_encode(), "id": candidate["id"], "kind": candidate["kind"], "route": route, "theme": theme, "ready": day + 1, "principal": principal,
 			"result": roll(state, route, theme, int(candidate["stats"][STATS[route]]), principal, rng)}
+		if candidate["kind"] == "clerk":
+			trip["clerk_number"] = candidate["clerk_number"]
+			trip["clerk_role"] = candidate["clerk_role"]
+		trips.append(trip)
 		state.money -= principal
 		var err: String = state.save_to_disk()
 		if not err.is_empty():
 			state.money += principal
-			trip = {}
+			trips.pop_back()
 		return err
 	return Loc.t("merchant.unavailable")
 
 
-func claim(state) -> Dictionary:
-	if SessionService.is_networked() or trip.is_empty() or day < int(trip["ready"]):
-		return {"error": Loc.t("merchant.unavailable")}
-	var previous_trip := trip
+func claim(state, trip_id: String) -> Dictionary:
+	if not SessionService.is_networked():
+		for i in trips.size():
+			if trips[i]["trip_id"] == trip_id and trip_ready(trips[i]):
+				return _claim_at(state, i)
+	return {"error": Loc.t("merchant.unavailable")}
+
+
+func _claim_at(state, index: int) -> Dictionary:
+	var trip: Dictionary = trips.pop_at(index)
 	var previous_stock := stock.duplicate()
 	var warehouse: Dictionary = state.stock.duplicate()
 	var tools: Dictionary = state.ops_item_stock.duplicate()
 	var cash := int(state.money)
 	var result: Dictionary = trip["result"].duplicate()
 	result["principal"] = trip["principal"]
-	trip = {}
 	state.money += int(result.get("cash", 0))
 	if result.has("item"):
 		var item: String = result["item"]
@@ -143,7 +180,7 @@ func claim(state) -> Dictionary:
 			Loadout.grant(state.ops_item_stock, result[key], 1)
 	var err: String = state.save_to_disk()
 	if not err.is_empty():
-		trip = previous_trip
+		trips.insert(index, trip)
 		stock = previous_stock
 		state.stock = warehouse
 		state.ops_item_stock = tools
@@ -174,20 +211,31 @@ func deliver(state, id: String) -> String:
 
 
 func to_save() -> Dictionary:
-	return {"day": day, "trip": trip.duplicate(true), "stock": stock.duplicate(), "delivered": delivered.duplicate()}
+	return {"day": day, "trips": trips.duplicate(true), "stock": stock.duplicate(), "delivered": delivered.duplicate()}
 
 
 func load_save(data: Variant) -> void:
 	day = 0
-	trip = {}
+	trips.clear()
 	stock = {}
 	delivered = {}
 	if not data is Dictionary:
 		return
 	day = maxi(0, int(data.get("day", 0)))
-	var saved_trip = data.get("trip")
-	if saved_trip is Dictionary and saved_trip.get("route") in STATS and saved_trip.get("theme") in THEMES and saved_trip.get("result") is Dictionary and saved_trip.has("ready") and saved_trip.has("principal"):
-		trip = saved_trip.duplicate(true)
+	var saved_trips = data.get("trips")
+	var seen := {}
+	if saved_trips is Array:
+		for saved_trip in saved_trips:
+			if not _valid_trip(saved_trip):
+				continue
+			var id := String(saved_trip.get("trip_id", ""))
+			if not id.is_empty() and not seen.has(id):
+				trips.append(saved_trip.duplicate(true))
+				seen[id] = true
+	elif not data.has("trips") and _valid_trip(data.get("trip")):
+		var legacy: Dictionary = data["trip"].duplicate(true)
+		legacy["trip_id"] = "legacy"
+		trips.append(legacy)
 	var saved_stock = data.get("stock")
 	var saved_delivered = data.get("delivered")
 	for theme in THEMES:
@@ -197,6 +245,10 @@ func load_save(data: Variant) -> void:
 				stock[id] = int(saved_stock[id])
 			if saved_delivered is Dictionary and saved_delivered.get(id) == true:
 				delivered[id] = true
+
+
+static func _valid_trip(trip: Variant) -> bool:
+	return trip is Dictionary and trip.get("route") in STATS and trip.get("theme") in THEMES and trip.get("kind") in ["clerk", "elite"] and trip.get("id") is String and trip.get("result") is Dictionary and trip.has("ready") and trip.has("principal")
 
 
 static func material_name(id: String) -> String:

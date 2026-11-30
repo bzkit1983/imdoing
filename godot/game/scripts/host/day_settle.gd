@@ -4,13 +4,31 @@ extends RefCounted
 const StateScript = preload("res://scripts/game_state.gd")
 
 
-static func save_closeout(state, formal_day: bool) -> String:
-	var advance: bool = formal_day and state.Merchant.unlocked(state) and String(state.task_test_mode) == "off"
+const ProductVersion = preload("res://scripts/product_version.gd")
+
+
+static func can_manually_finish_merchant(state, test_tools_enabled: bool) -> bool:
+	return test_tools_enabled and not SessionService.is_networked() and SeatTable.seat_count == 1 and state.Merchant.unlocked(state)
+
+
+static func save_closeout(state, formal_day: bool, manual_end: bool = false) -> String:
+	var merchant = state.merchant
+	var advance: bool = formal_day and not manual_end and state.Merchant.unlocked(state) and String(state.task_test_mode) == "off"
+	var previous_ready := {}
 	if advance:
-		state.merchant.day += 1
+		merchant.day += 1
+	elif manual_end and can_manually_finish_merchant(state, ProductVersion.test_tools_enabled()):
+		for i in merchant.trips.size():
+			var trip: Dictionary = merchant.trips[i]
+			if not merchant.trip_ready(trip):
+				previous_ready[i] = trip["ready"]
+				trip["ready"] = merchant.day
 	var err: String = state.save_to_disk()
-	if advance and not err.is_empty():
-		state.merchant.day -= 1
+	if not err.is_empty():
+		if advance:
+			merchant.day -= 1
+		for i in previous_ready:
+			merchant.trips[i]["ready"] = previous_ready[i]
 	return err
 
 

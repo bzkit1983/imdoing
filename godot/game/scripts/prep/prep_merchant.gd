@@ -28,18 +28,18 @@ func fill(menu, page: String) -> void:
 	menu._info.text = Loc.t("merchant.select")
 	match page:
 		"merchant":
-			if merchant.trip.is_empty():
-				for row in merchant.eligible(menu.state):
+			var limit := Merchant.trip_limit(int(menu.state.shop_scale))
+			menu._info.text = Loc.t("merchant.slots", [merchant.trips.size(), limit])
+			for trip in merchant.trips:
+				var ready: bool = merchant.trip_ready(trip)
+				var status := Loc.t("merchant.claim" if ready else "merchant.in_transit")
+				var label := Loc.t("merchant.trip_row", [Merchant.worker_name(menu.state, trip), Loc.t("merchant." + String(trip["route"])), Loc.t("merchant.theme." + String(trip["theme"])), status])
+				menu._add(label, "merchant_claim" if ready else "noop", trip["trip_id"])
+			if merchant.trips.size() < limit:
+				var available: Array[Dictionary] = merchant.eligible(menu.state)
+				menu._info.text = menu._pair(menu._info.text, Loc.t("merchant.no_staff" if available.is_empty() else "merchant.select"))
+				for row in available:
 					menu._add(Loc.t("merchant.worker", [row["name"], row["stats"]["str"], row["stats"]["agi"], row["stats"]["int"]]), "merchant_worker", row)
-				if menu._rows.is_empty():
-					menu._info.text = Loc.t("merchant.no_staff")
-			else:
-				var trip: Dictionary = merchant.trip
-				menu._info.text = Loc.t("merchant.trip", [Loc.t("merchant." + String(trip["route"])), Loc.t("merchant.theme." + String(trip["theme"]))])
-				if merchant.day >= int(trip["ready"]):
-					menu._add(Loc.t("merchant.claim"), "merchant_claim")
-				else:
-					menu._info.text = menu._pair(menu._info.text, Loc.t("merchant.return"))
 			menu._add(Loc.t("merchant.storage"), "go", "merchant_storage")
 			menu._add(Loc.t("merchant.tasks"), "go", "merchant_tasks")
 		"merchant_route":
@@ -109,7 +109,7 @@ func activate(menu, action: String, arg: Variant) -> void:
 			if err.is_empty():
 				menu._show_page("merchant")
 		"merchant_claim":
-			var result: Dictionary = menu.state.merchant.claim(menu.state)
+			var result: Dictionary = menu.state.merchant.claim(menu.state, String(arg))
 			err = String(result.get("error", ""))
 			if err.is_empty():
 				menu._refresh()
