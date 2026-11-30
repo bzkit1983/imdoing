@@ -30,6 +30,10 @@
 
 **客人／場所（非 Look 頁；主題進行中覆寫）：** `customer_sengoku_samurai`／`customer_sengoku_civilian`／`customer_sengoku_merchant`；`thief_sengoku`；`floor_tile_sengoku`／`wall_sengoku` — 見 [`story/themes/theme-historic.md`](story/themes/theme-historic.md)。急／慢只改行速。
 
+**小偷：** `thief`（現代）與 `thief_sengoku`（安桃山）窄 A-pose 設計圖已出（2026-11-29，待 Jackson 看過才建 VOX）：[小偷預覽](../concepts/elite-apose/previews/16_thief_front.jpg)／[轉面圖](../concepts/elite-apose/16_thief_apose.jpg)；[戰國小偷預覽](../concepts/elite-apose/previews/17_thief_sengoku_front.jpg)／[轉面圖](../concepts/elite-apose/17_thief_sengoku_apose.jpg)。現役仍是舊 `thief.vox`／`thief_sengoku.vox`。
+
+**麻煩客人：不另建模型**（Jackson 決定，2026-11-29）。麻煩客人是該主題一般客人的變體：測試版沿用該主題的客人模型（現代 `customer`；安桃山三款客人）**另變色**顯示；Beta／正式版再為每個主題另行詳細設計。見 [`elitecustomer.md`](elitecustomer.md) §造型。
+
 - 目錄模組：`godot/game/scripts/session/skin_catalog.gd`
 - Bake：`tools/voxel_sprites.py`（`CHAR_WAY`）、`tools/voxel_character_anims.py`（`CHARS`）、`godot/game/art/catalog.json`
 - 分件 rig 烘焙（`player_yayoi`、七位精英、`player_alt3_remake`）：`tools/voxel_rig_bake.py`，來源 `godot/game/art/src/rig/{id}.vox`＋`{id}.rig.json`；manifest `sources` 標 `rig_vox`（`voxel_character_anims.py` 重跑時保留）

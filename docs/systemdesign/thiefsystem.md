@@ -5,6 +5,7 @@
 #**小偷定義**
 小偷為隨機生成的特殊角色
 小偷造型和客人不同，玩家能直接識別
+（新窄 A-pose 設計圖：現代 `thief` [16_thief_apose.jpg](../concepts/elite-apose/16_thief_apose.jpg)、安桃山 `thief_sengoku` [17_thief_sengoku_apose.jpg](../concepts/elite-apose/17_thief_sengoku_apose.jpg)，兜帽／頭巾＋面罩；尚未建 VOX）
 小偷不設生氣值
 小偷會像客人一樣有購物清單
 待取清單以 **2D 小圖示**顯示（與一般客人同一套；見 `ops-sku-icon-ui.md`）

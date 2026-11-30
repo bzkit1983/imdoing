@@ -94,8 +94,10 @@
 | `customer_sengoku_civilian` 平民 | [![平民](../../../concepts/elite-apose/previews/12_sengoku_civilian_front.jpg)](../../../concepts/elite-apose/12_sengoku_civilian_apose.jpg) | [圖](../../../concepts/elite-apose/12_sengoku_civilian_apose.jpg) |
 | `customer_sengoku_merchant` 商人 | [![商人](../../../concepts/elite-apose/previews/13_sengoku_merchant_front.jpg)](../../../concepts/elite-apose/13_sengoku_merchant_apose.jpg) | [圖](../../../concepts/elite-apose/13_sengoku_merchant_apose.jpg) |
 | `player_sengoku` 主角戰國 | [![主角戰國](../../../concepts/elite-apose/previews/14_protagonist_sengoku_front.jpg)](../../../concepts/elite-apose/14_protagonist_sengoku_apose.jpg) | [圖](../../../concepts/elite-apose/14_protagonist_sengoku_apose.jpg) |
+| `thief_sengoku` 戰國小偷（2026-11-29 新出，待看） | [![戰國小偷](../../../concepts/elite-apose/previews/17_thief_sengoku_front.jpg)](../../../concepts/elite-apose/17_thief_sengoku_apose.jpg) | [圖](../../../concepts/elite-apose/17_thief_sengoku_apose.jpg) |
 
 - 一般客人三外觀**隨機抽**；急／慢／常只改行速，**不**另 bake mesh。
+- **麻煩客人不另建模型**（Jackson 決定，2026-11-29）：測試版用本主題抽中的客人模型（武士／平民／商人）**另變色**顯示；Beta／正式版再另行詳細設計本主題的麻煩客人。見 `elitecustomer.md` §造型。
 - 缺 bake／anim 時 fallback：`customer`／`thief`／`floor_tile`／`wall`。
 - 門沿用既有 `door`；SKU／傢俬造型不隨主題換。
 
@@ -114,7 +116,7 @@
 | 主角外觀 | `player_sengoku` | appearance.md |
 | 客人特別行為 | 熟食檔排隊點餐；武士催促可作事件修飾（後補） | cookedfoodsystem |
 | 客人流量／不滿 | 跟 slot 深度；熟食等待延長不滿曲線（專檔） | — |
-| 麻煩客人 | 最高 LV 跟**當前 story_slot** | progression-crossref §6 |
+| 麻煩客人 | 最高 LV 跟**當前 story_slot**；外觀＝本主題客人模型改色（測試版），Beta 另設計 | progression-crossref §6、elitecustomer §造型 |
 | 店舖／收銀／店員 | 牆地板覆寫；熟食檔需玩家操作（雇員暫不代做） | — |
 | 主題末頭目 | 巡查使／特許採購團（敘事）；通關條件後補 | — |
 | 期望成長帶 | 跟填入的 story_slot 深度 | growth-character §5 |

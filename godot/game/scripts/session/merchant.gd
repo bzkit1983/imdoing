@@ -92,7 +92,7 @@ static func roll(state, route: String, theme: String, stat: int, principal: int,
 	if route != "invest":
 		result["item"] = theme + (".rare" if hit else ".common")
 	if bonus_hit:
-		var pool := Loadout.catalog_ids()
+		var pool := Items.IDS
 		result["bonus"] = pool[rng.randi_range(0, pool.size() - 1)]
 	return result
 
