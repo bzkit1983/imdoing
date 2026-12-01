@@ -26,3 +26,15 @@ BLENDER=/tmp/blender python3 tools/glbkit/bake.py \
 ## 授權
 
 Blender 本身是 GPL；本工具腳本隨倉庫授權。烘焙產出的精靈／GLB 不是 GPL。來源 GLB 由 Jackson 提供，已授權可商用放入遊戲。
+
+## Phase 1（肘／膝）
+
+骨架在肩、肘、髖、膝處分節：上臂（短袖＋袖口）接到肩，前臂＋拇指接到肘；褲管在膝部分切並封蓋，小腿＋鞋接到膝。肘／膝彎曲用 `elb_*`／`knee_*`（肘為負值，手才會往角色面前伸出；臉朝 −Y）。`restock`／`walk_carry`／`deliver` 會顯示一個本機生成的紙箱道具。
+
+站高與畫布合約不變（`CANVAS_R=96`、`CANVAS_TOP=185`、`disp` 0.542，站高約 63.4 px）。高舉手臂改以屈肘＋前伸來避免畫布裁切，不改合約。
+
+檢查裁切與肢體分離：
+
+```bash
+python3 tools/glbkit/check_frames.py --raw /tmp/glbkit-alan_glb-soft --id alan_glb --ss 3
+```
