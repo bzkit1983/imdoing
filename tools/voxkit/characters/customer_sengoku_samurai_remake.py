@@ -29,9 +29,17 @@ HAIR_REFS = [(44, 44, 44), (42, 42, 40), (30, 30, 30), (60, 60, 60)]
 HAIR_Z0 = 84
 ARMS = dict(z=(36, 74), r=5.5)
 SIDE_SKIN = [(10, 24, 78, 93)]
-# daisho (katana + wakizashi) at the LEFT hip, sheathed: erased from the sheet, rebuilt by hand
+# daisho (katana + wakizashi) at the LEFT hip, sheathed: erased from the sheet, rebuilt by hand.
+# The old SIDE stroke ((856,266,1064,398), 44) was a 44px-wide line that also
+# wiped the hanging left hand (and its skin colour) sitting in front of the
+# swords. Split each saya around the hand so the arm stays in the SIDE hull.
 ERASE = [((229, 258, 324, 388), 24),
-         ((856, 266, 1064, 398), 44),
+         # katana: kashira -> just before the hand, then just after the hand -> kojiri
+         ((868, 275, 922, 312), 16),
+         ((976, 350, 1066, 406), 16),
+         # wakizashi
+         ((860, 265, 924, 305), 14),
+         ((976, 338, 1050, 380), 14),
          ((459, 322, 522, 398), 24)]
 SWORDS = [dict(p0=(38.0, 2.5, 57.0), p1=(61.0, 52.0, 25.0), r=1.4),
           dict(p0=(40.0, 6.0, 53.0), p1=(57.0, 41.0, 31.0), r=1.2)]
@@ -48,16 +56,27 @@ K = 18
 FEET = dict(z1=5, src=7, grow=0, toe=1)
 
 
+_BODY = [None]
+
+
 def shape_hook(K_, occ, smp):
+    _BODY[0] = occ.copy()
     for s in SWORDS:
         occ |= K_.segment(occ.shape, s['p0'], s['p1'], s['r'])[0]
+    # hanging left hand sits in front of the saya (sheet SIDE). drop any
+    # sword voxels that would hide it; the tsuka (z ~ 53-57) is above this box.
+    body = _BODY[0]
+    x0, x1, y0, y1, z0, z1 = 44, 63, 0, 27, 32, 48
+    occ[x0:x1, y0:y1, z0:z1] = body[x0:x1, y0:y1, z0:z1]
     return occ
 
 
 def props(K_, occ, col, smp):
     import numpy as np
+    body = _BODY[0]
     for s in SWORDS:
         m, t = K_.segment(occ.shape, s['p0'], s['p1'], s['r'])
+        m = m & ~body                       # don't overpaint the hanging hand
         L = np.linalg.norm(np.subtract(s['p1'], s['p0']))
         col[m] = SAYA
         grip = m & (t < 0.24)

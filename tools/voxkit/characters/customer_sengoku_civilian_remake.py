@@ -45,3 +45,18 @@ K = 18
 
 if not os.environ.get('SHEETNPC_NOSETUP'):
     sheetnpc.setup(globals())
+    # Eyes: sheet whites (and the dark inner outline) were clustered into K
+    # (muddy brown 92,78,69) or missed entirely, so the left eye had almost
+    # no white and the right white did not run the full height. Re-author
+    # those face cells to B (eye white) and C (iris / dark outline) to match
+    # the sheet: tall black iris, distinct outer white, thin dark outline.
+    for z in (83, 84, 85, 86, 87):
+        FEAT_CELLS[(22, z)] = 'B'          # left eye outer white
+        FEAT_CELLS[(26, z)] = 'C'          # left eye inner outline (sheet ~black)
+        FEAT_CELLS[(41, z)] = 'B'          # right eye white, full height
+        FEAT_CELLS[(42, z)] = 'B'
+    FEAT_CELLS[(21, 84)] = 'B'
+    FEAT_CELLS[(21, 85)] = 'B'
+    FEAT_CELLS[(43, 83)] = 'B'
+    FEAT_CELLS[(43, 84)] = 'B'
+    FEAT_CELLS[(43, 85)] = 'B'
