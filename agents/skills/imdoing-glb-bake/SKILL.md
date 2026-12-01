@@ -8,7 +8,7 @@ description: >-
 
 # 步驟 3：本機烘焙與品管
 
-依賴：Python 3、Pillow、本機 Blender 5.2 LTS（`BLENDER=/tmp/blender`，EEVEE 無介面）。指令在 worktree 的 repo 根目錄執行。
+依賴：Python 3、Pillow、本機 Blender 5.2 LTS（此 box 預設 `BLENDER=/tmp/blender`，EEVEE 無介面）。在其他機器上先確認 `BLENDER` 環境變數與工作副本路徑，不要照抄。指令在 worktree 的 repo 根目錄執行。
 
 ## 合約（與 `tools/voxel_rig_bake.py` 相同，不要改）
 
@@ -27,6 +27,7 @@ description: >-
 ## 烘焙指令
 
 ```bash
+# BLENDER=/tmp/blender 是此 box 預設；其他機器請改成該機的路徑
 # 阿蘭分件預覽（預設 height 117、yaw_sign -1、style soft）
 BLENDER=/tmp/blender python3 tools/glbkit/bake.py \
   --glb godot/game/art/src/glb/alan_glb.glb \
