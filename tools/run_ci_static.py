@@ -58,11 +58,7 @@ def has_numpy_pillow() -> bool:
 
 
 ## Documented drift — do not block PR until repaired (track in tech-review / issues).
-QUARANTINE = {
-    "test_customized_skillset_design.py": "version/SAVE_VERSION assertions lag product",
-    "test_design_gap_rules.py": "tuning/design anchor drift",
-    "test_sfx_catalog.py": "wav missing for new skill/ult ids",
-}
+QUARANTINE: dict[str, str] = {}
 
 
 def godot_bin() -> str | None:
