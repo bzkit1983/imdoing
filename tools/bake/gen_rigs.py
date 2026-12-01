@@ -40,6 +40,10 @@ M = {
     'thief_remake': ('../thief_remake.vox', 29.5, 32, 14, 45, 33, 70, {}),
     'thief_sengoku_remake': ('../thief_sengoku_remake.vox', 29.5, 28, 14, 45, 38, 70, {}),
     'player_remake': ('../player_remake.vox', 34.5, 24, 18, 51, 36, 80, {}),
+    'customer_remake': ('../customer_remake.vox', 30.0, 24, 16, 44, 33, 75, {}),
+    'customer_sengoku_samurai_remake': ('../customer_sengoku_samurai_remake.vox', 33.0, 30, 17, 50, 39, 70, {}),
+    'customer_sengoku_civilian_remake': ('../customer_sengoku_civilian_remake.vox', 31.5, 33, 17, 46, 39, 74, {}),
+    'customer_sengoku_merchant_remake': ('../customer_sengoku_merchant_remake.vox', 32.5, 24, 13, 53, 36, 72, {}),
 }
 NOTE = {
     'player_alt3_remake': 'Student remake preview (PR #182 source art/src/player_alt3_remake.vox, not copied). Live player_alt3 untouched.',
@@ -51,6 +55,10 @@ NOTE = {
     'thief_remake': 'Thief remake preview (PR #198 source art/src/thief_remake.vox, not copied into rig/). Live thief.vox untouched. Source faces -Y; mirror_y flips it to the game convention (+Y). Coordinates are post-mirror grid coords. Pilot character for #200 face decals.',
     'thief_sengoku_remake': 'Sengoku thief remake preview (PR #198 source art/src/thief_sengoku_remake.vox, not copied into rig/). Live thief_sengoku.vox untouched. Source faces -Y; mirror_y. Coordinates are post-mirror grid coords. Pilot character for #200 face decals. H=114 vs thief_remake H=111.',
     'player_remake': 'New protagonist preview (PR #199 source art/src/player_remake.vox, not copied into rig/). Live player untouched. Source faces -Y; mirror_y flips it to the game convention (+Y). Coordinates are post-mirror grid coords. Face decals for side facings (#200 technique).',
+    'customer_remake': 'Ordinary customer remake preview (PR #204 source art/src/customer_remake.vox, not copied into rig/). Live customer.vox untouched. Source faces -Y; mirror_y flips it to the game convention (+Y). Coordinates are post-mirror grid coords. Side-eye face decals removed after review (bake without decals; no face_decals/ folder for this id).',
+    'customer_sengoku_samurai_remake': 'Sengoku samurai customer remake preview (PR #204 source art/src/customer_sengoku_samurai_remake.vox, not copied into rig/). Live customer_sengoku_samurai.vox untouched. Source faces -Y; mirror_y. Coordinates are post-mirror grid coords. Side-eye face decals removed after review (bake without decals; no face_decals/ folder for this id). body_boxes keeps the sword/saya on the body so the right-leg cut does not grab it. arm_z ends under the kataginu so the shoulder wings stay on the body.',
+    'customer_sengoku_civilian_remake': 'Sengoku civilian customer remake preview (PR #204 source art/src/customer_sengoku_civilian_remake.vox, not copied into rig/). Live customer_sengoku_civilian.vox untouched. Source faces -Y; mirror_y. Coordinates are post-mirror grid coords. Side-eye face decals removed after review (bake without decals; no face_decals/ folder for this id).',
+    'customer_sengoku_merchant_remake': 'Sengoku merchant customer remake preview (PR #204 source art/src/customer_sengoku_merchant_remake.vox, not copied into rig/). Live customer_sengoku_merchant.vox untouched. Source faces -Y; mirror_y. Coordinates are post-mirror grid coords. Side-eye face decals removed after review (bake without decals; no face_decals/ folder for this id). Wide sleeves; hip_z is under the hanging abacus/pouches so they stay on the body.',
 }
 
 
