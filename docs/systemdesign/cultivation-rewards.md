@@ -12,7 +12,7 @@
 
 強技能分類（0.05%）的獎品為永久解鎖既有主動技「西客專員」（`elite_guest_specialist`）。此分類尚未啟用，已解鎖時的獎勵處理待定。技能見 [`playeractiveskills.md`](playeractiveskills.md#名稱西客專員)。
 
-一次性消耗品分類（20%）使用準備頁「NT 扭卡機」的道具目錄（`OpsLoadout.catalog_ids()`），收成發放至 NT 扭卡機庫存。道具目錄見 [`opsitems.md`](opsitems.md)。
+一次性消耗品分類（20%）使用準備頁「NT扭卡機」的道具目錄（`OpsLoadout.catalog_ids()`），收成發放至NT扭卡機庫存。道具目錄見 [`opsitems.md`](opsitems.md)。
 
 ## 投入材料與特產收成
 
