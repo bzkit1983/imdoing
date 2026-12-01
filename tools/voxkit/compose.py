@@ -4,6 +4,10 @@ all_sheets(P, out_dir, grid, pal, log): writes
   <name>_<ver>_face_compare.png  sheet face crop vs render, FRONT + SIDE, same scale
   <name>_<ver>_face_grid.png     sheet crop + sampled voxel grid | sampled cell colours | authored map
   <name>_<ver>_head_angles.png   head close-ups 0/45/90/135/180 (+ mirror angles)
+  <name>_<ver>_overview.png      whole sheet + the five renders
+  <name>_<ver>_comparison.png    sheet FRONT / BACK / SIDE crop beside the same render, one pair per view
+                                 (COMPARE_CROPS = {'front'|'back'|'left': (x0, y0, x1, y1) sheet px},
+                                 COMPARE_NOTE = one-line Traditional Chinese note; skipped without COMPARE_CROPS)
 comparison(...) builds a "sheet + versions" overview like yayoi_three_versions.png.
 Needs the pipeline module P to be configured (its UPPERCASE config + helpers are bound as globals here).
 """
@@ -191,6 +195,42 @@ def comparison(out_path, rows, rowh=300, Wc=1700):
     out.crop((0, 0, Wc, y + 4)).save(out_path)
 
 
+def comparison_views(out_path, sheet, renders, note='', title='', stats='', h=560):
+    """sheet crop | render pairs at the same height, one pair per view (FRONT / BACK / SIDE)."""
+    f = ImageFont.truetype(CJK, 30); f2 = ImageFont.truetype(CJK, 20)
+    names = {'front': '正面 FRONT', 'back': '背面 BACK', 'left': '側面 SIDE (left)', 'right': '側面 SIDE (right)'}
+    pairs = []
+    for view, box in COMPARE_CROPS.items():
+        if view not in renders:
+            continue
+        a = sheet.crop(box)
+        b = renders[view]
+        arr = np.asarray(b.convert('RGB')).astype(int)
+        fg = np.abs(arr - np.array(BG)).sum(-1) > 12
+        ys, xs = np.nonzero(fg)
+        if len(xs):
+            b = b.crop((max(0, xs.min() - 8), max(0, ys.min() - 8), min(b.width, xs.max() + 9), min(b.height, ys.max() + 9)))
+        a = a.resize((max(1, int(a.width * h / a.height)), h), Image.LANCZOS)
+        b = b.resize((max(1, int(b.width * h / b.height)), h), Image.LANCZOS)
+        pairs.append((names.get(view, view), a, b))
+    if not pairs:
+        return False
+    gap, pad, head = 14, 30, 124
+    Wt = pad * 2 + sum(a.width + b.width + gap for _, a, b in pairs) + pad * (len(pairs) - 1)
+    out = Image.new('RGB', (max(Wt, 900), head + h + 70), (255, 255, 255)); dr = ImageDraw.Draw(out)
+    dr.text((pad, 10), title, fill=(160, 20, 20), font=f)
+    dr.text((pad, 52), stats, fill=(60, 60, 60), font=f2)
+    x = pad
+    for name, a, b in pairs:
+        dr.text((x, head - 6 - 24), f'{name}：設計圖 sheet | 模型 VOX', fill=(40, 40, 40), font=f2)
+        out.paste(a, (x, head)); x += a.width + gap
+        panel = Image.new('RGB', b.size, BG); panel.paste(b, (0, 0)); out.paste(panel, (x, head)); x += b.width + pad
+    if note:
+        dr.text((pad, head + h + 20), note, fill=(80, 80, 80), font=f2)
+    out.save(out_path)
+    return True
+
+
 def stats_line(g, p):
     return f'{g.shape[0]} × {g.shape[1]} × {g.shape[2]} voxels  |  {int((g > 0).sum()):,} voxels ({surface_count(g):,} surface)  |  {len(p)} colours'
 
@@ -209,3 +249,10 @@ def all_sheets(P, out_dir, grid, pal, log=print):
                [(f'設計圖 Reference sheet', 'FRONT / BACK / SIDE', [sheet]),
                 (f'{TITLE_ZH} {VERSION}', stats_line(grid, pal), ims)])
     log('overview')
+    crops = globals().get('COMPARE_CROPS')
+    if crops:
+        renders = {n: Image.open(os.path.join(out_dir, f'{tag}_{n}.png')) for n, _, _ in VIEWS
+                   if os.path.exists(os.path.join(out_dir, f'{tag}_{n}.png'))}
+        if comparison_views(os.path.join(out_dir, f'{tag}_comparison.png'), Image.open(B.REF).convert('RGB'), renders,
+                            globals().get('COMPARE_NOTE', ''), f'{TITLE_ZH} {VERSION}'.strip(), stats_line(grid, pal)):
+            log('comparison')
