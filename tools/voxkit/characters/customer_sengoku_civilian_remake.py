@@ -32,6 +32,14 @@ ARMS = dict(z=(38, 71), r=4.5)
 SIDE_SKIN = [(6, 19, 75, 91)]
 
 FLUSH_ABOVE = 8
+HEAD_SIDE = dict(nmin=0.3, hair=True, skin=[(7, 13, 85, 90)])  # side surface = sheet SIDE (eye box stays skin)
+FACE_FILL_Y = 19                  # flat cheek wall back to the ear (SIDE ear at y 20-22)
+CHIN_LEDGE = True
+ROUND_P = (2.8, 2.5, 2.6)        # rounder kimono; head stays 2.6
+# beige kimono is mid-luma / mid-sat: the default lmin=130,smax=40 catches nothing
+LIGHT_MERGE = dict(lmin=110, smax=60, k=2)
+COL_MED = 5                      # flatter clothes sampling (less cube-line grain)
+
 HAIR_TOP_Z = 102
 K = 18
 

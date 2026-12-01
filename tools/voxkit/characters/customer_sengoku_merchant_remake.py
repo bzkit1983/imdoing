@@ -31,6 +31,12 @@ ARMS = dict(z=(36, 71), r=4.5)
 SIDE_SKIN = [(3, 17, 75, 92)]
 # furoshiki knot "ears" beside the head in FRONT belong to the bundle on the back (SIDE: y >= 23)
 HULL_YMIN = [(0, 18, 70, 86, 23), (48, 66, 70, 86, 23)]
+HEAD_SIDE = dict(nmin=0.3, hair=True, skin=[(5, 12, 88, 93)])  # side surface = sheet SIDE (eye box stays skin)
+FACE_FILL_Y = 16                  # flat cheek wall just in front of the ear (SIDE ear at y 17-20)
+CHIN_LEDGE = True
+LIGHT_MERGE = dict(lmin=130, smax=40, k=2)   # cream juban / furoshiki
+COL_MED = 5
+DESPECKLE = 6
 # abacus at the LEFT hip (FRONT + SIDE agree): erased, rebuilt by hand
 ERASE = [[(263, 303), (306, 303), (306, 394), (263, 394)],
          [(870, 309), (960, 309), (960, 399), (870, 399)]]

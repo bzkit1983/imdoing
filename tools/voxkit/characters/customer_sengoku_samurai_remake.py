@@ -37,6 +37,12 @@ SWORDS = [dict(p0=(38.0, 2.5, 57.0), p1=(61.0, 52.0, 25.0), r=1.4),
           dict(p0=(40.0, 6.0, 53.0), p1=(57.0, 41.0, 31.0), r=1.2)]
 TSUKA = (44, 40, 38); GOLD = (196, 160, 92); SAYA = (34, 32, 32)
 
+HEAD_SIDE = dict(nmin=0.3, hair=True, skin=[(11, 16, 89, 93)])  # side surface = sheet SIDE (eye box stays skin)
+FACE_FILL_Y = 25                  # flat cheek wall back to the ear (SIDE ear at y 25-29)
+CHIN_LEDGE = True
+FEAT_NOT = [(17, 19, 83, 98), (46, 49, 83, 98)]   # hair at the face edge is not a feature
+ROUND_P = (2.8, 2.5, 2.6)        # rounder torso / hakama; head stays 2.6
+
 HAIR_TOP_Z = 100
 K = 18
 FEET = dict(z1=5, src=7, grow=0, toe=1)
