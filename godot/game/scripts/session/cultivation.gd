@@ -10,10 +10,10 @@ const REGION_REWARDS := {
 	"theme_break": ["villain_bomb", "no_elite_soda"],
 	"theme_historic": ["overtime_soda", "comfort_bomb"],
 	"theme_ritual": ["no_elite_soda", "villain_bomb"],
-	"theme_fantasy": ["comfort_bomb", "black_friday_soda"],
+	"theme_fantasy": ["comfort_bomb", Loadout.BLACK_FRIDAY],
 	"theme_tech": ["clean_soda", "clean_bomb"],
 	"theme_climate": ["clean_bomb", "clean_soda"],
-	"theme_mirror": ["black_friday_soda", "overtime_soda"],
+	"theme_mirror": [Loadout.BLACK_FRIDAY, "overtime_soda"],
 }
 
 

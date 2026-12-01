@@ -63,6 +63,7 @@ var _target_shelf: Node2D
 var stall: Node2D
 var _stall_queue_idx: int = -1
 var _game: Node
+var _shopping_list_bonus := 0
 var register: Node2D
 ## Dark Side temp clerk. Timer is real seconds and is not refreshed by a recast.
 const TEMP_CLERK_SEC := 30.0
@@ -259,8 +260,9 @@ func _sync_puppet_visual(moving: bool = false) -> void:
 		Vox.apply(_body as Sprite2D, _model_id, facing)
 
 
-func setup(game: Node, door: Vector2, thief: bool = false) -> void:
+func setup(game: Node, door: Vector2, thief: bool = false, shopping_list_bonus: int = 0) -> void:
 	_game = game
+	_shopping_list_bonus = 0 if thief else shopping_list_bonus
 	is_thief = thief
 	kind = "thief" if thief else ""
 	if thief:
@@ -2376,7 +2378,7 @@ func _roll_list() -> Array[String]:
 	else:
 		## Baseline = what a normal guest would draw, then × level mult (may exceed 15).
 		n = int(ceil(float(n) * Tuning.elite_list_mult(elite_lv)))
-	return _fill_list_from_pool(pool, n)
+	return _fill_list_from_pool(pool, n + _shopping_list_bonus)
 
 
 func _roll_list_n(n: int) -> Array[String]:

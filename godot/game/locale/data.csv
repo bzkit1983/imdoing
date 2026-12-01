@@ -549,6 +549,8 @@ ops_item.no_elite_soda.name,麻煩客人走卡,Troublemaker Exit Card,麻烦客�
 ops_item.no_elite_soda.blurb,今日本來會出嘅西客改為普通客。,Regular guests take the place of elite guests today.,今天的麻烦客会换成普通顾客。,今日は厄介客の代わりに普通のお客さんが来ます。
 ops_item.clean_soda.name,清潔卡,Clean Card,清洁卡,おそうじカード
 ops_item.clean_soda.blurb,當日由備貨到收舖都唔會出現水漬、垃圾或嘔吐物。,"Prevents puddles, trash, and vomit from stocking to closing.",当天从备货到关店都不会出现水渍、垃圾或呕吐物。,品出しから閉店まで水たまり・ゴミ・吐しゃ物が出ません。
+ops_item.black_friday_soda.name,Black Friday 卡,Black Friday Card,Black Friday 卡,ブラックフライデーカード
+ops_item.black_friday_soda.blurb,當日普通客同西客嘅購物清單各加 2 件。,Regular and elite guests each shop for 2 extra items today.,当天普通顾客和麻烦客的购物清单各加 2 件。,今日は普通のお客さんと厄介客の買い物リストに商品が2点ずつ増えます。
 mood.ops_happy,開心！,Happy!,开心！,うれしい！
 elite_clerk.alan.name,阿蘭,Alan,阿兰,アラン
 elite_clerk.alan.bio,原對面連鎖離職員工；懂企業話術，擅安撫與識破假促銷客。,Ex-rival chain staff; reads corporate spin and calms guests.,原对面连锁离职员工；懂企业话术，擅安抚与识破假促销客。,向かいのチェーン元店員。企業話術と客なだめが得意。

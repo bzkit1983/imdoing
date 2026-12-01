@@ -26,6 +26,10 @@ func no_dirt() -> bool:
 	return bool(sodas.get(Loadout.CLEAN, false))
 
 
+func shopping_list_bonus() -> int:
+	return 2 if bool(sodas.get(Loadout.BLACK_FRIDAY, false)) else 0
+
+
 func close_hour() -> float:
 	return Tuning.CLOSE_HOUR + (1.0 if overtime() else 0.0)
 

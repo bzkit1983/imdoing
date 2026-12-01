@@ -5,7 +5,8 @@ const Items = preload("res://scripts/ops_items.gd")
 const OVERTIME := "overtime_soda"
 const NO_ELITE := "no_elite_soda"
 const CLEAN := "clean_soda"
-const SODAS := [OVERTIME, NO_ELITE, CLEAN]
+const BLACK_FRIDAY := "black_friday_soda"
+const SODAS := [OVERTIME, NO_ELITE, CLEAN, BLACK_FRIDAY]
 
 var bag: Array[String] = []
 var sodas: Dictionary = {}
