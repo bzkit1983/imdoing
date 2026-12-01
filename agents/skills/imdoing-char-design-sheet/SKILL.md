@@ -138,7 +138,7 @@ Colors must match in all four views: <逐項列主色>. FRONT shows <...>. BACK 
 
 - 體素路線：`imdoing-char-pipeline` → `imdoing-char-vox`（voxkit 預設讀 `docs/concepts/elite-apose/NN_<id>_apose.jpg`）。
 - GLB 路線：Jackson 提供 GLB 時走 `imdoing-glb-pipeline`；收件時要對照設計圖，道具不符（例如球棒數量）先問，不要擅自改。
-- 側臉：VOX 的側臉五官不從設計圖 SIDE 直接重現，由烘焙時的臉部貼花處理（見 `docs/systemdesign/character-vox-spec.md`）；設計圖 SIDE 仍要乾淨、只有半張臉。
+- 側臉：VOX 的側臉怎樣處理以 `docs/systemdesign/character-vox-spec.md` 現行版本為準（側臉貼花 #200 曾試做，部分角色之後又拿掉重烘）；設計圖 SIDE 一律保持乾淨、只有半張臉。
 
 ## 非人形／特殊設計
 
