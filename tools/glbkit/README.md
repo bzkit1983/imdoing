@@ -48,3 +48,21 @@ python3 tools/glbkit/check_frames.py --raw /tmp/glbkit-alan_glb-soft --id alan_g
 ## Agent skills
 
 完整收件、對應動作與烘焙步驟見 [`agents/skills/imdoing-glb-pipeline/SKILL.md`](../../agents/skills/imdoing-glb-pipeline/SKILL.md)（以及 `imdoing-glb-intake`、`imdoing-glb-anim`、`imdoing-glb-bake`）。
+
+## 車輛 GLB（`yummy_truck_glb`）
+
+妹妹的 Yummy Cat Express 貨車用自己的 `MOTION_RIG`（frame／bed／gate／輪子／耳朵／後照鏡），不是 Mixamo，不能直接跑 `bake.py` 的蒙皮路徑。重烘：
+
+```bash
+BLENDER=/tmp/blender blender -b -P tools/glbkit/truck_skinned_bake.py -- \
+  --glb godot/game/art/src/glb/yummy_truck_glb.glb \
+  --out /tmp/glbkit-yummy_truck_glb-soft \
+  --id yummy_truck_glb --height 78 --yaw-sign +1 --style soft
+
+BLENDER=/tmp/blender python3 tools/glbkit/bake.py \
+  --glb godot/game/art/src/glb/yummy_truck_glb.glb \
+  --id yummy_truck_glb --style soft --finalize-only \
+  --raw-out /tmp/glbkit-yummy_truck_glb-soft
+```
+
+此造型單獨使用 `yaw_sign=+1`（`YAW_SIGN_BY_ID`），其他角色維持預設 `-1`。

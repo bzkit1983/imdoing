@@ -1,0 +1,362 @@
+{
+  "id": "yummy_truck_glb",
+  "glb": "/workspace/yummy-cat-truck/glb/yummy_truck_glb.glb",
+  "kind": "skinned_vehicle",
+  "rig": "MOTION_RIG",
+  "style": "soft",
+  "scale": 25.73367287185136,
+  "yaw_sign": "+1",
+  "rollout_total_wheel_deg": 627.4302613089676,
+  "source_dims_m": [
+    2.496,
+    3.438,
+    3.031
+  ],
+  "texel_height": 78.0000047236681,
+  "texel_width": 64.23124694824219,
+  "texel_depth": 88.45949935913086,
+  "disp": 0.542,
+  "stand_height_px": 42.276002560228115,
+  "fw": 34.81,
+  "fh": 47.95,
+  "ss": 3,
+  "blender": "5.2.5 LTS",
+  "frames": {
+    "idle": [
+      {
+        "clip": "load",
+        "t": 0.0,
+        "layers": []
+      },
+      {
+        "clip": "load",
+        "t": 0.0,
+        "layers": [],
+        "bob": -1
+      }
+    ],
+    "walk": [
+      {
+        "clip": "rollout",
+        "t": 0.2352,
+        "layers": [],
+        "bob": 0
+      },
+      {
+        "clip": "rollout",
+        "t": 0.351,
+        "layers": [],
+        "bob": 1
+      },
+      {
+        "clip": "rollout",
+        "t": 0.4513,
+        "layers": [],
+        "bob": 0
+      },
+      {
+        "clip": "rollout",
+        "t": 0.5515,
+        "layers": [],
+        "bob": 1
+      }
+    ],
+    "run": [
+      {
+        "clip": "rollout",
+        "t": 0.2352,
+        "layers": [],
+        "bob": 0,
+        "pitch": 1.5
+      },
+      {
+        "clip": "rollout",
+        "t": 0.3138,
+        "layers": [],
+        "bob": 1,
+        "pitch": 1.5
+      },
+      {
+        "clip": "rollout",
+        "t": 0.3864,
+        "layers": [],
+        "bob": 2,
+        "pitch": 1.5
+      },
+      {
+        "clip": "rollout",
+        "t": 0.4513,
+        "layers": [],
+        "bob": 0,
+        "pitch": 1.5
+      },
+      {
+        "clip": "rollout",
+        "t": 0.5161,
+        "layers": [],
+        "bob": 1,
+        "pitch": 1.5
+      },
+      {
+        "clip": "rollout",
+        "t": 0.5839,
+        "layers": [],
+        "bob": 2,
+        "pitch": 1.5
+      }
+    ],
+    "dash": [
+      {
+        "clip": "rollout",
+        "t": 0.2352,
+        "layers": [],
+        "bob": 1,
+        "pitch": 4
+      },
+      {
+        "clip": "rollout",
+        "t": 0.3864,
+        "layers": [],
+        "bob": 2,
+        "pitch": 4
+      },
+      {
+        "clip": "rollout",
+        "t": 0.5161,
+        "layers": [],
+        "bob": 1,
+        "pitch": 4
+      }
+    ],
+    "clean": [
+      {
+        "clip": "arrival",
+        "t": 0.08,
+        "layers": []
+      },
+      {
+        "clip": "arrival",
+        "t": 0.17,
+        "layers": []
+      },
+      {
+        "clip": "arrival",
+        "t": 0.25,
+        "layers": []
+      },
+      {
+        "clip": "arrival",
+        "t": 0.33,
+        "layers": []
+      }
+    ],
+    "fight": [
+      {
+        "clip": "rollout",
+        "t": 0.2352,
+        "layers": [
+          [
+            "arrival",
+            0.25,
+            [
+              "left_ear",
+              "right_ear"
+            ]
+          ]
+        ],
+        "pitch": 3,
+        "fwd": -3
+      },
+      {
+        "clip": "rollout",
+        "t": 0.3138,
+        "layers": [
+          [
+            "arrival",
+            0.25,
+            [
+              "left_ear",
+              "right_ear"
+            ]
+          ]
+        ],
+        "pitch": -5,
+        "fwd": 6
+      },
+      {
+        "clip": "rollout",
+        "t": 0.351,
+        "layers": [
+          [
+            "arrival",
+            0.25,
+            [
+              "left_ear",
+              "right_ear"
+            ]
+          ]
+        ],
+        "pitch": -4,
+        "fwd": 5
+      },
+      {
+        "clip": "rollout",
+        "t": 0.3864,
+        "layers": [],
+        "pitch": 0,
+        "fwd": 1
+      }
+    ],
+    "checkout": [
+      {
+        "clip": "load",
+        "t": 0.45,
+        "layers": []
+      },
+      {
+        "clip": "load",
+        "t": 0.75,
+        "layers": []
+      },
+      {
+        "clip": "load",
+        "t": 1.0,
+        "layers": []
+      }
+    ],
+    "slip": [
+      {
+        "clip": "rollout",
+        "t": 0.2767,
+        "layers": [],
+        "yawoff": 14,
+        "roll": 4
+      },
+      {
+        "clip": "rollout",
+        "t": 0.3138,
+        "layers": [],
+        "yawoff": -12,
+        "roll": -4
+      }
+    ],
+    "down": [
+      {
+        "clip": "park",
+        "t": 1.0,
+        "layers": []
+      }
+    ],
+    "restock": [
+      {
+        "clip": "unload",
+        "t": 0.25,
+        "layers": [],
+        "box": "bed"
+      },
+      {
+        "clip": "unload",
+        "t": 0.42,
+        "layers": [],
+        "box": "bed"
+      },
+      {
+        "clip": "unload",
+        "t": 0.62,
+        "layers": [],
+        "box": "bed"
+      }
+    ],
+    "walk_carry": [
+      {
+        "clip": "rollout",
+        "t": 0.2352,
+        "layers": [],
+        "bob": 0,
+        "box": "bed"
+      },
+      {
+        "clip": "rollout",
+        "t": 0.351,
+        "layers": [],
+        "bob": 1,
+        "box": "bed"
+      },
+      {
+        "clip": "rollout",
+        "t": 0.4513,
+        "layers": [],
+        "bob": 0,
+        "box": "bed"
+      },
+      {
+        "clip": "rollout",
+        "t": 0.5515,
+        "layers": [],
+        "bob": 1,
+        "box": "bed"
+      }
+    ],
+    "cast": [
+      {
+        "clip": "park",
+        "t": 0.0,
+        "layers": [
+          [
+            "arrival",
+            0.17,
+            [
+              "left_ear",
+              "right_ear"
+            ]
+          ]
+        ],
+        "bob": 1
+      },
+      {
+        "clip": "park",
+        "t": 0.35,
+        "layers": [
+          [
+            "arrival",
+            0.25,
+            [
+              "left_ear",
+              "right_ear"
+            ]
+          ]
+        ],
+        "bob": 4
+      },
+      {
+        "clip": "park",
+        "t": 0.7,
+        "layers": [
+          [
+            "arrival",
+            0.33,
+            [
+              "left_ear",
+              "right_ear"
+            ]
+          ]
+        ],
+        "bob": 2
+      }
+    ],
+    "deliver": [
+      {
+        "clip": "load",
+        "t": 1.0,
+        "layers": [],
+        "box": "bed_rear"
+      },
+      {
+        "clip": "load",
+        "t": 1.0,
+        "layers": [],
+        "box": "bed_end"
+      }
+    ]
+  }
+}
