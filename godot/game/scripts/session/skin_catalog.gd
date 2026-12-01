@@ -40,11 +40,11 @@ const ENTRIES: Array[Dictionary] = [
 	{"id": "clerk_restock", "name_key": "skin.clerk_restock", "fallback": "補貨店員"},
 	{"id": "clerk_security", "name_key": "skin.clerk_security", "fallback": "保安員"},
 	{"id": "clerk_cleaner", "name_key": "skin.clerk_cleaner", "fallback": "清潔工"},
+	{"id": "player_remake", "name_key": "skin.player_remake", "fallback": "新主角（預覽）"},
 ]
 
 ## VOX-only or not yet baked — hidden from Look until moved into ENTRIES after bake.
 const PENDING_ENTRIES: Array[Dictionary] = [
-	{"id": "player_remake", "note": "新主角；PR #199 VOX，未 bake"},
 	{"id": "player_sengoku", "note": "安桃山主角；PR #199 VOX，未 bake"},
 	{"id": "customer_remake", "note": "普通客人重做；PR #199 VOX，未 bake"},
 	{"id": "customer_sengoku_samurai_remake", "note": "安桃山武士；PR #199 VOX，未 bake"},
