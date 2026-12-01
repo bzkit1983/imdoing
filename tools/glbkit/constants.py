@@ -199,10 +199,11 @@ def facing_yaw(k: int) -> float:
 # not a mesh mirror, so left/right laterality (scanner, badge, bats) is kept.
 # Default -1 is the existing alan_glb / voxel-aligned convention (k=4 faces
 # screen-left). player_glb uses +1 so the sprite faces its movement direction
-# (k=4 / Vector2.RIGHT faces screen-right; k=0 front and k=8 back unchanged).
+# (k=4 / Vector2.RIGHT faces screen-right; k=0 front and k=8 back unchanged). yummy_truck_glb also uses +1 so the cab faces the movement direction.
 DEFAULT_YAW_SIGN = -1
 YAW_SIGN_BY_ID = {
     "player_glb": 1,
+    "yummy_truck_glb": 1,
 }
 
 

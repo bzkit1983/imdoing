@@ -4,3 +4,4 @@
 
 - `alan_glb.glb`：阿蘭試驗模型（#210 Phase 0）。Look 預覽 id 為 `alan_glb`，**不**取代現役 `alan`。
 - `player_glb.glb`：新主角（已綁 Mixamo 風格骨架與 10 段內建動畫）。Look 預覽 id 為 `player_glb`，**不**取代現役 `player` 或 `player_remake`。Jackson 提供，已授權可商用放入遊戲。此造型單獨使用 `yaw_sign=+1`（面向移動方向），其他角色維持預設 `-1`。
+- `yummy_truck_glb.glb`：妹妹的 Yummy Cat Express 貨車（隱藏 NPC／Look 預覽／小遊戲用）。Jackson 提供，含 `MOTION_RIG` 骨架與 5 段內建動畫（`rollout`／`load`／`unload`／`park`／`arrival`）。Look 預覽 id 為 `yummy_truck_glb`，**不**取代任何現役角色。此造型單獨使用 `yaw_sign=+1`（車頭朝行進方向），站高 `--height 78`（含貓耳約 42.3 px）。現有 `tools/glbkit/bake.py` 的 Mixamo 蒙皮路徑不適用，請用 `tools/glbkit/truck_skinned_bake.py` 重烘，再以 `bake.py --finalize-only` 裁切寫入精靈。

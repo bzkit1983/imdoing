@@ -1928,6 +1928,73 @@
         "fps": 6,
         "source": "glb_blender"
       }
+    },
+    "yummy_truck_glb": {
+      "idle": {
+        "frames": 2,
+        "fps": 2,
+        "source": "glb_blender"
+      },
+      "walk": {
+        "frames": 4,
+        "fps": 8,
+        "source": "glb_blender"
+      },
+      "run": {
+        "frames": 6,
+        "fps": 12,
+        "source": "glb_blender"
+      },
+      "dash": {
+        "frames": 3,
+        "fps": 14,
+        "source": "glb_blender"
+      },
+      "clean": {
+        "frames": 4,
+        "fps": 8,
+        "source": "glb_blender"
+      },
+      "fight": {
+        "frames": 4,
+        "fps": 12,
+        "source": "glb_blender"
+      },
+      "checkout": {
+        "frames": 3,
+        "fps": 6,
+        "source": "glb_blender"
+      },
+      "slip": {
+        "frames": 2,
+        "fps": 6,
+        "source": "glb_blender"
+      },
+      "down": {
+        "frames": 1,
+        "fps": 1,
+        "source": "glb_blender"
+      },
+      "restock": {
+        "frames": 3,
+        "fps": 6,
+        "source": "glb_blender"
+      },
+      "walk_carry": {
+        "frames": 4,
+        "fps": 8,
+        "source": "glb_blender"
+      },
+      "cast": {
+        "frames": 3,
+        "fps": 8,
+        "source": "glb_blender"
+      },
+      "deliver": {
+        "frames": 2,
+        "fps": 6,
+        "source": "glb_blender"
+      }
     }
   },
   "sources": {
@@ -1965,6 +2032,7 @@
     "customer_sengoku_civilian_remake": "rig_vox",
     "customer_sengoku_merchant_remake": "rig_vox",
     "alan_glb": "glb_blender",
-    "player_glb": "glb_blender"
+    "player_glb": "glb_blender",
+    "yummy_truck_glb": "glb_blender"
   }
 }
