@@ -40,9 +40,9 @@ REQUIRED_NEW = [
     "clerk_security",
     "clerk_cleaner",
     "player_alt3_remake",
+    "player_remake",
 ]
 PENDING_EXPECTED = [
-    "player_remake",
     "player_sengoku",
     "customer_remake",
     "customer_sengoku_samurai_remake",

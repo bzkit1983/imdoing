@@ -22,15 +22,18 @@ import face_decals  # noqa: E402
 SHEETS = {
     "thief_remake": REPO / "docs/concepts/elite-apose/16_thief_apose.jpg",
     "thief_sengoku_remake": REPO / "docs/concepts/elite-apose/17_thief_sengoku_apose.jpg",
+    "player_remake": REPO / "docs/concepts/elite-apose/0_protagonist_apose.jpg",
 }
 # (left, top, right, bottom) of the SIDE head on the 1152x864 sheet
 SIDE_CROPS = {
     "thief_remake": (830, 40, 1070, 280),
     "thief_sengoku_remake": (830, 40, 1070, 280),
+    "player_remake": (790, 20, 1030, 260),
 }
 FRONT_CROPS = {
     "thief_remake": (95, 40, 345, 280),
     "thief_sengoku_remake": (95, 40, 345, 280),
+    "player_remake": (85, 20, 325, 260),
 }
 
 
