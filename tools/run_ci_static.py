@@ -41,6 +41,22 @@ GODOT_REQUIRED = {
     "test_xbox_pad.py",
 }
 
+## Need numpy + Pillow (offline art tools). Skipped when those packages are
+## not installed, which is the default CI image.
+NUMPY_PILLOW_REQUIRED = {
+    "test_face_decals.py",
+}
+
+
+def has_numpy_pillow() -> bool:
+    try:
+        import numpy  # noqa: F401
+        import PIL  # noqa: F401
+        return True
+    except ImportError:
+        return False
+
+
 ## Documented drift — do not block PR until repaired (track in tech-review / issues).
 QUARANTINE = {
     "test_customized_skillset_design.py": "version/SAVE_VERSION assertions lag product",
@@ -75,6 +91,9 @@ def main() -> int:
             if os.environ.get("RUN_GODOT_TESTS", "").strip() != "1" or not godot:
                 skipped.append(f"{name} (Godot suite; set RUN_GODOT_TESTS=1 GODOT=…)")
                 continue
+        if name in NUMPY_PILLOW_REQUIRED and not has_numpy_pillow():
+            skipped.append(f"{name} (numpy/Pillow not installed; offline art tool)")
+            continue
         env = os.environ.copy()
         if godot:
             env["GODOT"] = godot

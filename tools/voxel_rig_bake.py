@@ -26,7 +26,7 @@ Optional per-facing face decals (issue #200) live in godot/game/art/src/face_dec
 see tools/bake/face_decals.py. Characters without a decal folder bake byte-identical to before.
 
 Requires numpy + Pillow (offline art tool; not part of CI).
-Usage:  python3 tools/voxel_rig_bake.py [player_yayoi alan ...] [--jobs 4] [--only idle,walk] [--no-decals]
+Usage:  python3 tools/voxel_rig_bake.py [player_yayoi alan ...] [--jobs 4] [--only idle,walk] [--parts PATH] [--no-decals]
 """
 from __future__ import annotations
 

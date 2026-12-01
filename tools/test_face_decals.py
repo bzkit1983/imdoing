@@ -8,8 +8,13 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import numpy as np
-from PIL import Image
+try:
+    import numpy as np
+    from PIL import Image
+except ImportError:
+    # CI (G1) has no numpy/Pillow; skip like other optional-dep suites.
+    print("skip test_face_decals.py (numpy/Pillow not installed; offline art tool)")
+    raise SystemExit(0)
 
 TOOLS = Path(__file__).resolve().parent
 sys.path.insert(0, str(TOOLS / "bake"))
