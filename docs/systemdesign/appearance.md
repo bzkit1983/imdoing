@@ -33,7 +33,7 @@
 | `clerk_restock` | `skin.clerk_restock` | 補貨店員（現役崗位模型；完整玩家動作） |
 | `clerk_security` | `skin.clerk_security` | 保安員（現役崗位模型；完整玩家動作） |
 | `clerk_cleaner` | `skin.clerk_cleaner` | 清潔工（現役崗位模型；完整玩家動作） |
-| `player_remake` | `skin.player_remake` | 新主角（預覽）：已 bake（含側臉貼花），完整玩家動作；現役 `player` 不變 |
+| `player_remake` | `skin.player_remake` | 新主角（預覽）：已 bake（無側臉貼花），完整玩家動作；現役 `player` 不變 |
 | `customer_remake` | `skin.customer_remake` | 普通客人（重做）：已 bake（無側臉貼花），完整玩家動作；現役 `customer` 不變 |
 | `customer_sengoku_samurai_remake` | `skin.customer_sengoku_samurai_remake` | 安桃山武士（重做）：已 bake（無側臉貼花），完整玩家動作；現役 `customer_sengoku_samurai` 不變 |
 | `customer_sengoku_civilian_remake` | `skin.customer_sengoku_civilian_remake` | 安桃山平民（重做）：已 bake（無側臉貼花），完整玩家動作；現役 `customer_sengoku_civilian` 不變 |
@@ -46,7 +46,7 @@
 **麻煩客人：不另建模型**（Jackson 決定，2026-11-29）。麻煩客人是該主題一般客人的變體：測試版沿用該主題的客人模型（現代 `customer`；安桃山三款客人）**另變色**顯示；Beta／正式版再為每個主題另行詳細設計。見 [`elitecustomer.md`](elitecustomer.md) §造型。
 
 - 目錄模組：`godot/game/scripts/session/skin_catalog.gd`（Look 頁只讀 `ENTRIES`；新增可選造型＝在 `ENTRIES` 加一行 `{"id", "name_key", "fallback"}`，並在 `strings.csv` 加 `skin.<id>`。模型 bake 出 idle 之前不要放進 `ENTRIES`，改寫在同檔的 `PENDING_ENTRIES`。）
-- **新主角預覽 `player_remake`** 已烘焙（PR #199：13 動作 × 16 向、側臉貼花），列入 Look 可選；現役 `player` 不變。
+- **新主角預覽 `player_remake`** 已烘焙（PR #199：13 動作 × 16 向；後來審核後已拿掉側臉貼花，只用體素本體面容），列入 Look 可選；現役 `player` 不變。
 - **四個客人重做** `customer_remake`／`customer_sengoku_samurai_remake`／`customer_sengoku_civilian_remake`／`customer_sengoku_merchant_remake` 已烘焙（13 動作 × 16 向；審核後已拿掉側臉貼花，只用體素本體面容），列入 Look 可選；現役客人 NPC 仍用舊模型，不變。
 - **待 bake、暫不出現在 Look：** `player_sengoku`（安桃山主角）。`clerk_base` 已 bake，但是崗位來源／預覽，仍不列入 Look。`character_standard_id` 仍為 `player_alt3`（高解析角色標準／現役學生）；`player_alt3_remake` 是另選造型，不是新標準。
 - 缺玩家專用動作時：`SkinCatalog.resolve_player_anim` 把 `run`／`dash`／`walk_carry` 退到 `walk`，其餘退到 `idle`（`Vox.play_anim` 也會退到 idle）。本批新列入的重做小偷、崗位店員、學生重做都已有完整玩家動作集，不必退讓。
