@@ -79,6 +79,11 @@ git status --short
 「正面精靈高」是斜俯視下腳到最高點，比站高多一點；跟 Jackson 講數字時要說清楚是哪一種。
 寬度也會變：學生重做格子 90→60，換掉現役後會變瘦（約 45px → 33px 寬），要事先告訴他。
 
+## 臉部貼花（issue #200）
+
+可選。每個角色一個資料夾 `godot/game/art/src/face_decals/<id>/`（3 到 5 張小圖 + `decals.json`），格式見該目錄 README 和 `tools/bake/face_decals.py`。
+`voxel_rig_bake.py` 烘焙時依朝向疊上去，並跟著頭部錨點走。沒有貼花資料夾的角色，輸出必須與加這層之前逐 byte 相同（可用 `--no-decals` 做對照）。VOX 本體不改。試做角色是 `thief_remake` 和 `thief_sengoku_remake`。
+
 ## 已知限制（交付時要說）
 
 - Sumi：闊袖在 A-pose 貼身，擺手時身上留一條細白袖邊。

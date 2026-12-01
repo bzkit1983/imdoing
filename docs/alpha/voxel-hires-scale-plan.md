@@ -127,6 +127,6 @@ flowchart LR
 
 # 補記：全解析 rig 烘焙角色（2026-11）
 
-- 彌生、七位精英、學生重做預覽改用 `tools/voxel_rig_bake.py`：1 voxel＝1 貼圖像素，遊戲內以 `anchors.json` 的 `disp` 縮放。
+- 彌生、七位精英、學生重做預覽、一般店員基礎款來源（`clerk_base`）與現役四崗位（`clerk_cashier`／`clerk_restock`／`clerk_security`／`clerk_cleaner`，基礎款體型＋崗位改色）改用 `tools/voxel_rig_bake.py`：1 voxel＝1 貼圖像素，遊戲內以 `anchors.json` 的 `disp` 縮放。
 - 全部共用 `disp` 0.542（約 120 高的角色 ≈ 65px），不逐一拉到同高，保留相對身高（NUL 約 49px、Ran 約 68px）。
 - 舊 90×40×130 路線（`voxel_sprites.py`／`voxel_character_anims.py`）不變；未做全遊戲重新縮放。

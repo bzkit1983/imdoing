@@ -17,6 +17,9 @@
 2b. 貨品苗圃（`cultivate`）
 - 營運準備首頁的獨立圖塊，位於「開發／採購」旁。準備教學限制解除後，單人玩家及多人房主可進入。
 - 投入材料，等待指定回合後回苗圃領取收成。見 [`cultivation-rewards.md`](cultivation-rewards.md)。
+2c. 行商人（`merchant`）
+- 營運準備首頁的獨立圖塊（貨品分類）。單人、非連線、教學限制解除、且行商已解鎖時顯示。
+- 可同時派出多趟行程，欄位數隨店鋪規模：`clamp(shop_scale - 1, 1, 5)`。見 [`merchant.md`](merchant.md)。
 3. 店舖管理（`hub_shop`）
 - 購入商店物品
 - 擴張店舖

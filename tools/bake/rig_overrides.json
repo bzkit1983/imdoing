@@ -1,45 +1,480 @@
 {
- "alan": {
-  "arm_w": 9
- },
- "sumi": {
-  "arm_w": 12,
-  "arm_cut_x": [
-   18,
-   44
-  ],
-  "arm_z": [
-   37,
-   67
-  ]
- },
- "griffin": {
-  "body_boxes": [
-   [
-    6,
-    33,
-    0,
-    27,
-    4,
-    36
-   ]
-  ],
-  "note": "Elite clerk griffin (72x63x105, voxkit, PR #183). Source faces -Y; mirror_y flips it to the game convention (+Y). Coordinates are post-mirror grid coords. body_boxes keeps the tail (behind the hips, swinging to the character's right) on the body part so the leg cut does not grab it; horns and ears sit above arm_z so they stay on the head/body part."
- },
- "ran": {
-  "arm_w": 11,
-  "part_boxes": [
-   [
-    "arm_r",
-    43,
-    58,
-    20,
-    56,
-    27,
-    42,
-    70
-   ]
-  ],
-  "note": "Elite clerk ran (66x57x126, voxkit, PR #183). Source faces -Y; mirror_y flips it to the game convention (+Y). Coordinates are post-mirror grid coords. part_boxes puts the first-aid box (light voxels only) on arm_r so it stays in the hand."
- }
+  "alan": {
+    "arm_w": 9
+  },
+  "sumi": {
+    "arm_w": 12,
+    "arm_cut_x": [
+      18,
+      44
+    ],
+    "arm_z": [
+      37,
+      67
+    ]
+  },
+  "griffin": {
+    "body_boxes": [
+      [
+        6,
+        33,
+        0,
+        27,
+        4,
+        36
+      ]
+    ],
+    "note": "Elite clerk griffin (72x63x105, voxkit, PR #183). Source faces -Y; mirror_y flips it to the game convention (+Y). Coordinates are post-mirror grid coords. body_boxes keeps the tail (behind the hips, swinging to the character's right) on the body part so the leg cut does not grab it; horns and ears sit above arm_z so they stay on the head/body part."
+  },
+  "ran": {
+    "arm_w": 11,
+    "part_boxes": [
+      [
+        "arm_r",
+        43,
+        58,
+        20,
+        56,
+        27,
+        42,
+        70
+      ]
+    ],
+    "note": "Elite clerk ran (66x57x126, voxkit, PR #183). Source faces -Y; mirror_y flips it to the game convention (+Y). Coordinates are post-mirror grid coords. part_boxes puts the first-aid box (light voxels only) on arm_r so it stays in the hand."
+  },
+  "clerk_base": {
+    "arm_w": 10,
+    "arm_cut_profile": [
+      [
+        28,
+        14.0,
+        45.0
+      ],
+      [
+        31,
+        14.0,
+        45.0
+      ],
+      [
+        34,
+        14.0,
+        45.0
+      ],
+      [
+        37,
+        14.0,
+        45.0
+      ],
+      [
+        40,
+        14.0,
+        45.0
+      ],
+      [
+        43,
+        14.0,
+        45.0
+      ],
+      [
+        46,
+        14.0,
+        45.0
+      ],
+      [
+        49,
+        14.5,
+        44.5
+      ],
+      [
+        52,
+        14.5,
+        44.5
+      ],
+      [
+        55,
+        15.0,
+        44.0
+      ],
+      [
+        58,
+        16.0,
+        43.0
+      ],
+      [
+        61,
+        17.5,
+        41.5
+      ],
+      [
+        64,
+        19.0,
+        40.0
+      ],
+      [
+        65,
+        20.5,
+        39.0
+      ]
+    ],
+    "note": "Canonical clerk_base body (PR #191 source art/src/clerk_base.vox, not copied into rig/). Live clerk_cashier/restock/security/cleaner are recolors of this body. Source faces -Y; mirror_y flips it to the game convention (+Y). Coordinates are post-mirror grid coords. arm_cut_profile follows the A-pose sleeve gap (x=14/45 through the cuff) then slants inward at the shoulder so the polo sleeve moves with the arm."
+  },
+  "clerk_cashier": {
+    "arm_w": 10,
+    "arm_cut_profile": [
+      [
+        28,
+        14.0,
+        45.0
+      ],
+      [
+        31,
+        14.0,
+        45.0
+      ],
+      [
+        34,
+        14.0,
+        45.0
+      ],
+      [
+        37,
+        14.0,
+        45.0
+      ],
+      [
+        40,
+        14.0,
+        45.0
+      ],
+      [
+        43,
+        14.0,
+        45.0
+      ],
+      [
+        46,
+        14.0,
+        45.0
+      ],
+      [
+        49,
+        14.5,
+        44.5
+      ],
+      [
+        52,
+        14.5,
+        44.5
+      ],
+      [
+        55,
+        15.0,
+        44.0
+      ],
+      [
+        58,
+        16.0,
+        43.0
+      ],
+      [
+        61,
+        17.5,
+        41.5
+      ],
+      [
+        64,
+        19.0,
+        40.0
+      ],
+      [
+        65,
+        20.5,
+        39.0
+      ]
+    ],
+    "note": "收銀店員：clerk_base 體型改色為現役收銀藍 (31,78,121)。來源 art/src/clerk_cashier.vox（由 clerk_base.vox 改色，幾何相同），不複製到 rig/。mirror_y、arm_cut_profile 與 clerk_base 相同。拖把／徽章／圍裙未加。"
+  },
+  "clerk_restock": {
+    "arm_w": 10,
+    "arm_cut_profile": [
+      [
+        28,
+        14.0,
+        45.0
+      ],
+      [
+        31,
+        14.0,
+        45.0
+      ],
+      [
+        34,
+        14.0,
+        45.0
+      ],
+      [
+        37,
+        14.0,
+        45.0
+      ],
+      [
+        40,
+        14.0,
+        45.0
+      ],
+      [
+        43,
+        14.0,
+        45.0
+      ],
+      [
+        46,
+        14.0,
+        45.0
+      ],
+      [
+        49,
+        14.5,
+        44.5
+      ],
+      [
+        52,
+        14.5,
+        44.5
+      ],
+      [
+        55,
+        15.0,
+        44.0
+      ],
+      [
+        58,
+        16.0,
+        43.0
+      ],
+      [
+        61,
+        17.5,
+        41.5
+      ],
+      [
+        64,
+        19.0,
+        40.0
+      ],
+      [
+        65,
+        20.5,
+        39.0
+      ]
+    ],
+    "note": "補貨店員：clerk_base 體型改色為現役補貨綠 (31,107,74)。來源 art/src/clerk_restock.vox（由 clerk_base.vox 改色，幾何相同），不複製到 rig/。mirror_y、arm_cut_profile 與 clerk_base 相同。圍裙未加。"
+  },
+  "clerk_security": {
+    "arm_w": 10,
+    "arm_cut_profile": [
+      [
+        28,
+        14.0,
+        45.0
+      ],
+      [
+        31,
+        14.0,
+        45.0
+      ],
+      [
+        34,
+        14.0,
+        45.0
+      ],
+      [
+        37,
+        14.0,
+        45.0
+      ],
+      [
+        40,
+        14.0,
+        45.0
+      ],
+      [
+        43,
+        14.0,
+        45.0
+      ],
+      [
+        46,
+        14.0,
+        45.0
+      ],
+      [
+        49,
+        14.5,
+        44.5
+      ],
+      [
+        52,
+        14.5,
+        44.5
+      ],
+      [
+        55,
+        15.0,
+        44.0
+      ],
+      [
+        58,
+        16.0,
+        43.0
+      ],
+      [
+        61,
+        17.5,
+        41.5
+      ],
+      [
+        64,
+        19.0,
+        40.0
+      ],
+      [
+        65,
+        20.5,
+        39.0
+      ]
+    ],
+    "note": "保安員：clerk_base 體型改色，polo 現役深色制服 (36,48,42)、帽 (26,18,20)。來源 art/src/clerk_security.vox（由 clerk_base.vox 改色，幾何相同），不複製到 rig/。mirror_y、arm_cut_profile 與 clerk_base 相同。金徽未加。"
+  },
+  "clerk_cleaner": {
+    "arm_w": 10,
+    "arm_cut_profile": [
+      [
+        28,
+        14.0,
+        45.0
+      ],
+      [
+        31,
+        14.0,
+        45.0
+      ],
+      [
+        34,
+        14.0,
+        45.0
+      ],
+      [
+        37,
+        14.0,
+        45.0
+      ],
+      [
+        40,
+        14.0,
+        45.0
+      ],
+      [
+        43,
+        14.0,
+        45.0
+      ],
+      [
+        46,
+        14.0,
+        45.0
+      ],
+      [
+        49,
+        14.5,
+        44.5
+      ],
+      [
+        52,
+        14.5,
+        44.5
+      ],
+      [
+        55,
+        15.0,
+        44.0
+      ],
+      [
+        58,
+        16.0,
+        43.0
+      ],
+      [
+        61,
+        17.5,
+        41.5
+      ],
+      [
+        64,
+        19.0,
+        40.0
+      ],
+      [
+        65,
+        20.5,
+        39.0
+      ]
+    ],
+    "note": "清潔工：clerk_base 體型改色為現役清潔黃 (232,195,106)。來源 art/src/clerk_cleaner.vox（由 clerk_base.vox 改色，幾何相同），不複製到 rig/。mirror_y、arm_cut_profile 與 clerk_base 相同。拖把未加。"
+  },
+  "player_remake": {
+    "arm_w": 10,
+    "arm_cut_profile": [
+      [
+        36,
+        15.5,
+        53.5
+      ],
+      [
+        45,
+        16.0,
+        53.0
+      ],
+      [
+        54,
+        16.5,
+        52.5
+      ],
+      [
+        60,
+        17.0,
+        52.0
+      ],
+      [
+        66,
+        18.0,
+        51.0
+      ],
+      [
+        69,
+        19.0,
+        50.0
+      ],
+      [
+        72,
+        20.5,
+        49.0
+      ],
+      [
+        75,
+        22.0,
+        47.5
+      ],
+      [
+        78,
+        24.0,
+        46.0
+      ],
+      [
+        80,
+        25.0,
+        45.0
+      ]
+    ]
+  }
 }

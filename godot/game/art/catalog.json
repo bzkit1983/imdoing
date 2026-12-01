@@ -594,7 +594,7 @@
             117
           ],
           "voxels": 66638,
-          "note": "學生重做（PR #182）預覽用 rig 烘焙，rig/player_alt3_remake.rig.json 指向本檔；disp 0.542。尚未取代現役 player_alt3（需 Jackson 同意）。"
+          "note": "學生重做（PR #182）rig 烘焙，rig/player_alt3_remake.rig.json 指向本檔；disp 0.542。已列入 Look 可選造型並隨遊戲出貨（PR #203）。character_standard_id 仍為現役 player_alt3；尚未取代現役來源（需 Jackson 同意）。"
         },
         {
           "id": "customer",
@@ -622,7 +622,7 @@
         },
         {
           "id": "clerk_base",
-          "name": "一般店員（基礎款重做預覽）",
+          "name": "一般店員（基礎款來源／預覽，未啟用）",
           "file": "clerk_base.vox",
           "size": [
             60,
@@ -630,7 +630,7 @@
             111
           ],
           "voxels": 97988,
-          "note": "依 9_clerk_apose 重做的一般店員基礎款（鈷藍 polo＋棒球帽），60×48×111。預覽專用：不在 Look 目錄（skin_catalog ENTRIES），不可選。catalog 尚無匯出排除機制（見 #189，尚未實作），Demo／正式匯出若用 all_resources 仍會帶上此 .vox，與 player_alt3_remake 相同。尚未取代現役 clerk_cashier／restock／security／cleaner，尚未 bake。",
+          "note": "依 9_clerk_apose 重做的一般店員基礎款（鈷藍 polo＋棒球帽），60×48×111，97,988 體素。此檔為四個現役崗位的 canonical 未改色來源，本身不是現役崗位模型。已用 tools/voxel_rig_bake.py 以 id clerk_base 全解析分件 rig 烘焙作預覽（disp 0.542，站高 60.2px，正面精靈高約 67.2px）。預覽／未啟用：不在 Look 目錄（skin_catalog ENTRIES），不可選。catalog 尚無匯出排除機制（見 #189，尚未實作），Demo／正式匯出若用 all_resources 仍會帶上此 .vox。player_alt3_remake 已改為 Look 可選並應匯出；clerk_base 仍是預覽／不可選，排除機制仍待 #189。現役 cashier／restock／security／cleaner 已改用此體型並依崗位改色（拖把／徽章／圍裙未加）。",
           "preview": true,
           "selectable": false,
           "export": false
@@ -640,48 +640,48 @@
           "name": "收銀店員",
           "file": "clerk_cashier.vox",
           "size": [
-            90,
-            40,
-            130
+            60,
+            48,
+            111
           ],
-          "voxels": 116775,
-          "note": "v1.5 Q 版。藍衣白牌、平頂帽。"
+          "voxels": 97988,
+          "note": "依 clerk_base 體型重做，制服改為現役收銀藍 (31,78,121)，取自舊 v1.5 Q clerk_cashier.vox。全解析分件 rig 烘焙 tools/voxel_rig_bake.py（rig.json mirror_y、slanted arm_cut_profile）；disp 0.542；無描線、AO 柔光。棒球帽＋polo 只改色，不加平頂帽、胸牌圖示。舊 v1.5 Q 來源備份於 art/src/_archive/clerk_v1.5_q/。"
         },
         {
           "id": "clerk_restock",
           "name": "補貨店員",
           "file": "clerk_restock.vox",
           "size": [
-            90,
-            40,
-            130
+            60,
+            48,
+            111
           ],
-          "voxels": 117037,
-          "note": "v1.5 Q 版。綠圍裙、工作帽。"
+          "voxels": 97988,
+          "note": "依 clerk_base 體型重做，制服改為現役補貨綠 (31,107,74)，取自舊 v1.5 Q clerk_restock.vox。全解析分件 rig 烘焙 tools/voxel_rig_bake.py（rig.json mirror_y、slanted arm_cut_profile）；disp 0.542；無描線、AO 柔光。棒球帽＋polo 只改色，不加圍裙。舊 v1.5 Q 來源備份於 art/src/_archive/clerk_v1.5_q/。"
         },
         {
           "id": "clerk_security",
           "name": "保安員",
           "file": "clerk_security.vox",
           "size": [
-            90,
-            40,
-            130
+            60,
+            48,
+            111
           ],
-          "voxels": 117767,
-          "note": "v1.5 Q 版。深色制服、鴨舌帽、胸前金徽。"
+          "voxels": 97988,
+          "note": "依 clerk_base 體型重做，polo 改為現役保安深色制服 (36,48,42)、帽 (26,18,20)，取自舊 v1.5 Q clerk_security.vox。全解析分件 rig 烘焙 tools/voxel_rig_bake.py（rig.json mirror_y、slanted arm_cut_profile）；disp 0.542；無描線、AO 柔光。棒球帽＋polo 只改色，不加金徽。舊 v1.5 Q 來源備份於 art/src/_archive/clerk_v1.5_q/。"
         },
         {
           "id": "clerk_cleaner",
           "name": "清潔工",
           "file": "clerk_cleaner.vox",
           "size": [
-            90,
-            40,
-            130
+            60,
+            48,
+            111
           ],
-          "voxels": 122715,
-          "note": "v1.5 Q 版。黃背心、工作帽、側持拖把。"
+          "voxels": 97988,
+          "note": "依 clerk_base 體型重做，制服改為現役清潔黃 (232,195,106)，取自舊 v1.5 Q clerk_cleaner.vox。全解析分件 rig 烘焙 tools/voxel_rig_bake.py（rig.json mirror_y、slanted arm_cut_profile）；disp 0.542；無描線、AO 柔光。棒球帽＋polo 只改色，不加拖把。舊 v1.5 Q 來源備份於 art/src/_archive/clerk_v1.5_q/。"
         },
         {
           "id": "customer_sengoku_samurai",

@@ -1,0 +1,115 @@
+{
+  "id": "thief_sengoku_remake",
+  "source": "../thief_sengoku_remake.vox",
+  "mirror_y": true,
+  "type": "chibi_biped",
+  "note": "Sengoku thief remake preview (PR #198 source art/src/thief_sengoku_remake.vox, not copied into rig/). Live thief_sengoku.vox untouched. Source faces -Y; mirror_y. Coordinates are post-mirror grid coords. Pilot character for #200 face decals. H=114 vs thief_remake H=111.",
+  "display_scale": 0.542,
+  "supersample": 3,
+  "lighting": "ao",
+  "outline": false,
+  "feet_center": [
+    29.5,
+    26.0
+  ],
+  "hip_z": 28,
+  "leg_split_x": 29.5,
+  "arm_cut_x": [
+    14,
+    45
+  ],
+  "arm_z": [
+    38,
+    70
+  ],
+  "arm_cut_profile": [
+    [
+      38,
+      14.0,
+      45.0
+    ],
+    [
+      41,
+      14.0,
+      45.0
+    ],
+    [
+      44,
+      14.0,
+      45.0
+    ],
+    [
+      47,
+      14.0,
+      45.0
+    ],
+    [
+      50,
+      14.0,
+      45.0
+    ],
+    [
+      53,
+      14.0,
+      45.0
+    ],
+    [
+      56,
+      15.0,
+      44.0
+    ],
+    [
+      59,
+      16.0,
+      43.0
+    ],
+    [
+      62,
+      16.0,
+      43.0
+    ],
+    [
+      65,
+      17.0,
+      42.0
+    ],
+    [
+      68,
+      18.0,
+      41.0
+    ],
+    [
+      70,
+      18.0,
+      41.0
+    ]
+  ],
+  "shoulder_l": [
+    17.333333333333332,
+    23.0,
+    66.0
+  ],
+  "shoulder_r": [
+    41.666666666666664,
+    23.0,
+    66.0
+  ],
+  "hip_l": [
+    21.5,
+    22.5,
+    28.0
+  ],
+  "hip_r": [
+    37.5,
+    22.5,
+    28.0
+  ],
+  "waist": [
+    29.5,
+    22.5,
+    30.0
+  ],
+  "props_exclude_blue": false,
+  "props_boxes": [],
+  "body_boxes": []
+}

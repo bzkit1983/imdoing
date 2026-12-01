@@ -84,6 +84,8 @@ def main() -> int:
     assert "_tick_skill_right_stick" in player
     prep = (GAME / "scripts" / "prep_menu.gd").read_text(encoding="utf-8")
     assert "Controls.ROTATE" in prep
+    assert "Controls.right_stick_vector()" in prep
+    assert "_tick_look_preview_stick" in prep
     assert "KEY_J" not in prep
     demo = (GAME / "scripts" / "demo.gd").read_text(encoding="utf-8")
     assert "Controls.CANCEL" in demo

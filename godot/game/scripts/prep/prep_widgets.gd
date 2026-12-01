@@ -30,6 +30,8 @@ const INFO_W := 1000.0
 const CONTENT_TOP := 212.0
 const CONTENT_BOTTOM := 700.0
 const CONTENT_W := 1232.0
+## Look page: left skin list width; preview centers in the remaining right pane.
+const LOOK_LIST_W := 720.0
 const COL_BG := Color("121816")
 const COL_CARD := Color("1c2822")
 const COL_CARD_ON := Color("24362c")

@@ -71,6 +71,26 @@ static func k_from_facing(v: Vector2, facings: int = -1) -> int:
 	return k
 
 
+## Inverse of k_from_facing for N-way packs: k=0 → south (+Y).
+static func facing_from_k(k: int, facings: int = -1) -> Vector2:
+	var n := facings if facings > 0 else facing_count()
+	if n <= 0:
+		return Vector2(0, 1)
+	var kk := posmod(k, n)
+	if n <= 4:
+		match kk:
+			1:
+				return Vector2(1, 0)
+			2:
+				return Vector2(0, -1)
+			3:
+				return Vector2(-1, 0)
+			_:
+				return Vector2(0, 1)
+	var ang := float(kk) * TAU / float(n)
+	return Vector2(sin(ang), cos(ang))
+
+
 ## 8-way facing with hysteresis so analog edges don't flicker every frame.
 static func k_from_facing_stable(v: Vector2, prev: int, facings: int = -1) -> int:
 	var n := facings if facings > 0 else facing_count()

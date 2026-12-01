@@ -1,0 +1,105 @@
+{
+  "id": "player_remake",
+  "source": "../player_remake.vox",
+  "mirror_y": true,
+  "type": "chibi_biped",
+  "note": "New protagonist preview (PR #199 source art/src/player_remake.vox, not copied into rig/). Live player untouched. Source faces -Y; mirror_y flips it to the game convention (+Y). Coordinates are post-mirror grid coords. Face decals for side facings (#200 technique).",
+  "display_scale": 0.542,
+  "supersample": 3,
+  "lighting": "ao",
+  "outline": false,
+  "feet_center": [
+    34.5,
+    29.5
+  ],
+  "hip_z": 24,
+  "leg_split_x": 34.5,
+  "arm_cut_x": [
+    18,
+    51
+  ],
+  "arm_z": [
+    36,
+    80
+  ],
+  "arm_cut_profile": [
+    [
+      36,
+      15.5,
+      53.5
+    ],
+    [
+      45,
+      16.0,
+      53.0
+    ],
+    [
+      54,
+      16.5,
+      52.5
+    ],
+    [
+      60,
+      17.0,
+      52.0
+    ],
+    [
+      66,
+      18.0,
+      51.0
+    ],
+    [
+      69,
+      19.0,
+      50.0
+    ],
+    [
+      72,
+      20.5,
+      49.0
+    ],
+    [
+      75,
+      22.0,
+      47.5
+    ],
+    [
+      78,
+      24.0,
+      46.0
+    ],
+    [
+      80,
+      25.0,
+      45.0
+    ]
+  ],
+  "shoulder_l": [
+    22.666666666666668,
+    28.0,
+    76.0
+  ],
+  "shoulder_r": [
+    47.0,
+    26.5,
+    76.0
+  ],
+  "hip_l": [
+    24.5,
+    28.5,
+    24.0
+  ],
+  "hip_r": [
+    43.5,
+    28.5,
+    24.0
+  ],
+  "waist": [
+    34.5,
+    28.5,
+    26.0
+  ],
+  "props_exclude_blue": false,
+  "props_boxes": [],
+  "body_boxes": []
+}

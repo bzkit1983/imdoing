@@ -6,6 +6,7 @@
 - I/O 經 Autoload **`PlatformServices`**（Desktop：`scripts/platform/desktop_platform.gd` → `user://save.json`）
 - **劇情進程（`SAVE_VERSION` **11**）：** `story_slot`、`story_flags`、`theme_run_flags`、`story_blocked`、`completed_story_packs`（形狀見 `storysystem.md` §存檔欄位）。`active_theme_id`／`themes_cleared` 已在 v10。章節狀態機見 #161；選章 UI 見 #164。缺欄＝空／false（舊測試／劇本檔**不**遷成正式劇情進度）。**已決（2026-11-27，Jackson）：** 開發／測試／劇本存檔**不轉入正式發行版**（不做產品級遷移）。現有全部劇本皆測試沙盒。
 - **分店／主題店（垂直切片已接／正式選章未接）：** `SAVE_VERSION` **10**：`theme_stores`、`origin_store`、`active_theme_id`、`themes_cleared`、每店 `policy`／`branch_posts`、精英 `assignment`、每店獨立 `shop_rating`；**共用**頂層 `money`。測試劇本 11。形狀見 [`branchstore.md`](branchstore.md)
+- **行商人（欄位已改、版號不升）：** 頂層 `merchant`（`day`／`trips`／`stock`／`delivered`）。舊單筆 `merchant.trip` 向下相容。`SAVE_VERSION` **維持 11**（2026-11-30 已決，Jackson），不升到 12。見 [`merchant.md`](merchant.md)
 - **免費 Demo 存檔（2026-11-27 已決／尚未實作）：** Demo 進度**不轉入**付費 EA。Demo 組建須用**獨立的 `user://` 路徑或槽，或明確標記**，讓付費 EA 不會載入或覆寫該檔；Cloud 亦須分開。精確檔名在實作時補本節（現行 EA 本體仍為 `user://save.json`）。見 [`steam-productization.md`](../alpha/steam-productization.md)
 
 
@@ -31,6 +32,8 @@
 | 10 | 分店／主題店：`active_theme_id`、`themes_cleared`、`theme_stores`、`origin_store`、`policy`／`branch_posts`；精英 `assignment`（舊檔缺欄＝單店／空快照） |
 | 11 | 官方劇情進程：`story_slot`、`story_flags`、`theme_run_flags`、`story_blocked`、`completed_story_packs`（缺欄＝空／false；舊測試檔不遷成正式進度） |
 
+同一版內、不另開 `SAVE_VERSION` 12：**行商人**由單筆 `merchant.trip` 改為 `merchant.trips` 陣列；載入時若沒有 `trips`、只有合法舊 `trip`，則載入為一筆並補 `trip_id` `"legacy"`（2026-11-30 已決）。細節見下節與 [`merchant.md`](merchant.md)。
+
 ## 訪客角色槽（本機雙人 M1）
 
 - 用途：本機 coop 的 P2 **只含角色進度**（無店舖／資金／倉庫／擺放）。規則見 `multiplayer.md` §11.2。
@@ -52,6 +55,7 @@
 1. **準備回合結束**：玩家通過開店檢查、扣當日工資、即將進入營運回合時寫一次  
 2. **關店結算後**：營業日 `settle`（含提早關店、營業結束／跳過營運）完成後寫一次  
 3. **改自訂技能組合當下**：改五格、卸下、換奧義、改選中組、改名，立刻把整份存檔寫進磁碟。買貨、改店、分配能力本身仍不觸發寫檔；若先做了那些改動再改技能組合，這次整份寫入會一併帶上記憶體裡的進度。
+4. **行商人操作當下**：派遣、領取獎勵、交付特產成功時立刻寫整份存檔（寫檔失敗則回滾該次操作）。見 [`merchant.md`](merchant.md)
 
 不在營運中途自動存（營運中當機則回到「準備結束當下」的狀態）。補貨、開店、暫停不能改技能組合。
 
@@ -76,6 +80,7 @@
 - 店員崗位、技能裝備格、奧義。另有五組 `skill_sets` 和選中編號 `skill_set_index`（此欄自 `SAVE_VERSION` 1 起即寫入，當時不升版）。`slots`／`ult_id` 是目前選中那一組的副本。每組可另存 `levels`（Dark Side、多重影分身準備頁選等；沒選預設 LV3）。見 `customizedskillset.md`、`darkside.md`、`shadowclone.md`  
 - **內容閘（`SAVE_VERSION` ≥7）：** `unlocked_skus`、`unlocked_furniture`、`prologue_boss_unlocked`（序章／劇本 8；見 [`story/prologue.md`](story/prologue.md)）
 - **商品培養（`SAVE_VERSION` ≥5）：** `cultivation`（待領批次）
+- **行商人（`SAVE_VERSION` 仍為 11）：** 頂層 `merchant`：`day`（行商日數；正式營運日結且 `task_test_mode` 為 `off` 時 +1）、`trips`（行程陣列；每項含 `trip_id`／`id`／`kind`／`route`／`theme`／`ready`／`principal`／`result`，一般店員另可有 `clerk_number`／`clerk_role`）、`stock`（特產庫）、`delivered`（已交付特產 id）。同時出行上限 `clamp(shop_scale - 1, 1, 5)`；已到期未領取的行程仍佔欄。缺 `merchant` 欄＝空狀態。舊檔只有單筆 `merchant.trip`、且沒有 `trips` 時，載入為一筆行程並補 `trip_id` `"legacy"`。若已有 `trips` 陣列則忽略舊 `trip`；陣列中缺 `trip_id`、重複 id 或驗證失敗的項目略過。見 [`merchant.md`](merchant.md)
 - **創世問答（`SAVE_VERSION` ≥6）：** `light_quiz_passed`
 - **魚缸／釣魚（`SAVE_VERSION` ≥8）：** `fish_stock`、`fishing_taro_played`（見 [`fishingtaro.md`](fishingtaro.md)）
 - **精英店員（`SAVE_VERSION` ≥9）：** `elite_clerks` 陣列；每項 `id`／`level`／`on_duty`／`roles`／`register`／`source`。另占欄、不扣日薪；見 [`eliteclerk.md`](eliteclerk.md)。**`SAVE_VERSION` ≥10：** `assignment{theme_id, post}` 與本店 `on_duty` 互斥（分店派駐）  

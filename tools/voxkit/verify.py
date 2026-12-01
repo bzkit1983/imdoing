@@ -15,7 +15,7 @@ from PIL import Image
 
 
 def voxels_rgb(path):
-    from .vox_io import grid_from_vox
+    from voxkit.vox_io import grid_from_vox
     g, pal = grid_from_vox(path)
     pal = np.array(pal[:int(g.max())], float)
     col = np.zeros(g.shape + (3,)); occ = g > 0; col[occ] = pal[g[occ] - 1]
@@ -46,7 +46,8 @@ def main(argv=None):
     cfg = importlib.import_module(f'voxkit.characters.{a.character}')
     from voxkit import pipeline as P
     P.configure(cfg)
-    path = os.path.join(a.out_dir, f'{cfg.NAME + ('_' + cfg.VERSION if cfg.VERSION else '')}.vox')
+    stem = cfg.NAME + ('_' + cfg.VERSION if cfg.VERSION else '')
+    path = os.path.join(a.out_dir, f'{stem}.vox')
     ok = True
     occ, col = voxels_rgb(path)
     try:
@@ -60,7 +61,7 @@ def main(argv=None):
     rep = P.exposure_report(path)
     bad = {k: v for k, v in rep.items() if k != 'front_visible_features' and v}
     print('exposure:', 'OK (0 on every non-front face)' if not bad else f'FAIL {bad}'); ok &= not bad
-    front = os.path.join(a.out_dir, f'{cfg.NAME + ('_' + cfg.VERSION if cfg.VERSION else '')}_front.png')
+    front = os.path.join(a.out_dir, f'{stem}_front.png')
     if os.path.exists(front):
         mean, med, big, n = front_colour_diff(P, front, path)
         print(f'front colour diff vs sheet: mean {mean:.1f}/255, median {med:.1f}, {big}/{n} cells > 40')

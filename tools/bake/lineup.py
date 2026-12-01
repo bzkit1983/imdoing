@@ -53,7 +53,11 @@ def main(argv=None):
     ids = [
         ('player_yayoi', '彌生'), ('alan', 'Alan'), ('sumi', 'Sumi'), ('griffin', 'Griffin'),
         ('nul', 'NUL'), ('ran', 'Ran'), ('mirror_you', 'Mirror You'), ('kiko', 'Kiko'),
-        ('player_alt3_remake', '學生重做'), ('player_alt3', '學生(現役)'), ('clerk_cashier', '一般店員'),
+        ('player_alt3_remake', '學生重做'), ('player_alt3', '學生(現役)'),
+        ('clerk_base', '店員基礎款'),
+        ('clerk_cashier', '收銀'), ('clerk_restock', '補貨'),
+        ('clerk_security', '保安'), ('clerk_cleaner', '清潔'),
+        ('thief', '小偷(現役)'), ('thief_remake', '小偷重做'), ('thief_sengoku_remake', '戰國小偷重做'),
     ]
     k = a.k
     items = []

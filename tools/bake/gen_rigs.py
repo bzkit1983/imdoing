@@ -32,9 +32,25 @@ M = {
     'mirror_you': ('mirror_you.vox', 30.0, 22, 13, 46, 32, 64, {}),
     'kiko': ('kiko.vox', 31.5, 30, 12, 52, 38, 67, {}),
     'player_alt3_remake': ('../player_alt3_remake.vox', 29.5, 27, 17, 42, 37, 70, {}),
+    'clerk_base': ('../clerk_base.vox', 29.5, 28, 14, 45, 28, 65, {}),
+    'clerk_cashier': ('../clerk_cashier.vox', 29.5, 28, 14, 45, 28, 65, {}),
+    'clerk_restock': ('../clerk_restock.vox', 29.5, 28, 14, 45, 28, 65, {}),
+    'clerk_security': ('../clerk_security.vox', 29.5, 28, 14, 45, 28, 65, {}),
+    'clerk_cleaner': ('../clerk_cleaner.vox', 29.5, 28, 14, 45, 28, 65, {}),
+    'thief_remake': ('../thief_remake.vox', 29.5, 32, 14, 45, 33, 70, {}),
+    'thief_sengoku_remake': ('../thief_sengoku_remake.vox', 29.5, 28, 14, 45, 38, 70, {}),
+    'player_remake': ('../player_remake.vox', 34.5, 24, 18, 51, 36, 80, {}),
 }
 NOTE = {
     'player_alt3_remake': 'Student remake preview (PR #182 source art/src/player_alt3_remake.vox, not copied). Live player_alt3 untouched.',
+    'clerk_base': 'Canonical clerk_base body (PR #191 source art/src/clerk_base.vox, not copied into rig/). Live role ids are recolors of this body. Source faces -Y; mirror_y flips it to the game convention (+Y). Coordinates are post-mirror grid coords.',
+    'clerk_cashier': '收銀店員：clerk_base 體型改色為現役收銀藍。Source faces -Y; mirror_y; arm_cut_profile as clerk_base.',
+    'clerk_restock': '補貨店員：clerk_base 體型改色為現役補貨綠。Source faces -Y; mirror_y; arm_cut_profile as clerk_base.',
+    'clerk_security': '保安員：clerk_base 體型改色為現役保安深色。Source faces -Y; mirror_y; arm_cut_profile as clerk_base.',
+    'clerk_cleaner': '清潔工：clerk_base 體型改色為現役清潔黃。Source faces -Y; mirror_y; arm_cut_profile as clerk_base.',
+    'thief_remake': 'Thief remake preview (PR #198 source art/src/thief_remake.vox, not copied into rig/). Live thief.vox untouched. Source faces -Y; mirror_y flips it to the game convention (+Y). Coordinates are post-mirror grid coords. Pilot character for #200 face decals.',
+    'thief_sengoku_remake': 'Sengoku thief remake preview (PR #198 source art/src/thief_sengoku_remake.vox, not copied into rig/). Live thief_sengoku.vox untouched. Source faces -Y; mirror_y. Coordinates are post-mirror grid coords. Pilot character for #200 face decals. H=114 vs thief_remake H=111.',
+    'player_remake': 'New protagonist preview (PR #199 source art/src/player_remake.vox, not copied into rig/). Live player untouched. Source faces -Y; mirror_y flips it to the game convention (+Y). Coordinates are post-mirror grid coords. Face decals for side facings (#200 technique).',
 }
 
 

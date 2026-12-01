@@ -31,12 +31,20 @@ REQUIRED = {
     "mirror_you": _PLAYER_ANIMS,
     "kiko": _PLAYER_ANIMS,
     "player_alt3_remake": _PLAYER_ANIMS,
+    "clerk_base": _PLAYER_ANIMS,
+    "clerk_cashier": _PLAYER_ANIMS,
+    "clerk_restock": _PLAYER_ANIMS,
+    "clerk_security": _PLAYER_ANIMS,
+    "clerk_cleaner": _PLAYER_ANIMS,
     "customer": ["idle", "walk", "angry", "leave"],
     "customer_hurry": ["idle", "walk", "angry", "leave"],
     "customer_slow": ["idle", "walk", "angry", "leave"],
     "thief": ["idle", "walk", "fight", "leave", "fly"],
-    "clerk_cashier": ["idle", "walk", "walk_carry", "checkout"],
-    "clerk_restock": ["idle", "walk", "walk_carry", "restock"],
+    # Remake previews (tools/voxel_rig_bake.py, rig_vox). Live thief is unchanged.
+    "thief_remake": _PLAYER_ANIMS,
+    "thief_sengoku_remake": _PLAYER_ANIMS,
+    # New protagonist preview (PR #199). Live player is unchanged.
+    "player_remake": _PLAYER_ANIMS,
 }
 
 FX_REQUIRED = ["suck", "spray", "coin", "combo", "timestop", "clean_spark", "skid"]

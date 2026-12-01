@@ -444,7 +444,7 @@ prep.locked,未開放,Locked,未开放,未開放
 prep.locked_title,尚未開放,Not available,尚未开放,まだ開放されていません
 prep.look.locked_body,角色外觀調整尚未開放，之後版本會再補上。,Character appearance is not available yet.,角色外观调整尚未开放，之后版本会再补上。,キャラの外見調整はまだ開放されていません。今後のバージョンで追加予定です。
 prep.look.title,外觀調整,Appearance,外观调整,外見調整
-prep.look.info,目前：%s　色調 %d。游標預覽；確定裝備造型。,Current: %s · tint %d. Focus previews; confirm equips.,目前：%s　色调 %d。游标预览；确定装备造型。,現在：%s　色調 %d。フォーカスでプレビュー、決定で装備。
+prep.look.info,目前：%s　色調 %d。游標預覽；確定裝備造型。右搖桿左右／R 轉面。,Current: %s · tint %d. Focus previews; confirm equips. Right-stick L/R or R turns.,目前：%s　色调 %d。游标预览；确定装备造型。右摇杆左右／R 转面。,現在：%s　色調 %d。フォーカスでプレビュー、決定で装備。右スティック左右／Rで回転。
 prep.look.cycle_tint,切換色調（現在 %d）,Cycle tint (now %d),切换色调（现在 %d）,色調を切替（現在 %d）
 prep.look.equipped,已裝備「%s」,"Equipped ""%s""",已装备“%s”,「%s」を装備しました
 prep.look.tint_set,色調改為 %d,Tint set to %d,色调改为 %d,色調を %d に変更
@@ -461,6 +461,14 @@ skin.nul,NUL,NUL,NUL,NUL
 skin.ran,嵐,Ran,岚,らん
 skin.mirror_you,你？,You?,你？,あなた？
 skin.kiko,紀子,Kiko,纪子,きこ
+skin.player_alt3_remake,學生（重做）,Schoolboy (Remake),学生（重做）,学生（リメイク）
+skin.thief_remake,小偷（重做）,Thief (Remake),小偷（重做）,泥棒（リメイク）
+skin.player_remake,新主角（預覽）,New Protagonist (Preview),新主角（预览）,新主人公（プレビュー）
+skin.thief_sengoku_remake,安桃山小偷（重做）,Sengoku Thief (Remake),安桃山小偷（重做）,安桃山の泥棒（リメイク）
+skin.clerk_cashier,收銀店員,Cashier,收银店员,レジ店員
+skin.clerk_restock,補貨店員,Restock Clerk,补货店员,補充店員
+skin.clerk_security,保安員,Security,保安员,警備員
+skin.clerk_cleaner,清潔工,Cleaner,清洁工,清掃員
 prep.confirm.host_look,店主外觀：%s　色調 %d,Host look: %s · tint %d,店主外观：%s　色调 %d,店主の外見：%s　色調 %d
 prep.confirm.guest_look,訪客外觀：%s　色調 %d,Guest look: %s · tint %d,访客外观：%s　色调 %d,ゲストの外見：%s　色調 %d
 prep.stats.title,角色能力,Stats,角色能力,キャラ能力

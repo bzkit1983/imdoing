@@ -22,8 +22,11 @@ Projection == voxel_sprites.render(): screen u = x, v(down) = y - z (Y toward th
 Lighting: MagicaVoxel-like vertex AO + one soft key light. No ink outline.
 Facing / yaw convention == voxel_sprites.rotate_facing (16-way, E/W biased 20 deg to south).
 
+Optional per-facing face decals (issue #200) live in godot/game/art/src/face_decals/<id>/;
+see tools/bake/face_decals.py. Characters without a decal folder bake byte-identical to before.
+
 Requires numpy + Pillow (offline art tool; not part of CI).
-Usage:  python3 tools/voxel_rig_bake.py [player_yayoi alan ...] [--jobs 4] [--only idle,walk] [--preview DIR]
+Usage:  python3 tools/voxel_rig_bake.py [player_yayoi alan ...] [--jobs 4] [--only idle,walk] [--parts PATH] [--no-decals]
 """
 from __future__ import annotations
 
@@ -39,6 +42,8 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import voxel_sprites as vs  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent / "bake"))
+import face_decals  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 RIG_DIR = ROOT / "godot" / "game" / "art" / "src" / "rig"
@@ -49,7 +54,7 @@ LIGHT = LIGHT / np.linalg.norm(LIGHT)
 VIEW = np.array([0.0, -1.0, -1.0]) / math.sqrt(2.0)  # camera ray direction (world)
 CANVAS_R = 96      # horizontal half-width / max forward reach (texels); 72 clipped Kiko "down" side views
 CANVAS_TOP = 185   # head-top room above the feet line (texels); 165 clipped Ran "down"
-RIG_IDS = ["player_yayoi", "alan", "sumi", "griffin", "nul", "ran", "mirror_you", "kiko", "player_alt3_remake"]
+RIG_IDS = ["player_yayoi", "alan", "sumi", "griffin", "nul", "ran", "mirror_you", "kiko", "player_alt3_remake", "clerk_base", "clerk_cashier", "clerk_restock", "clerk_security", "clerk_cleaner", "thief_remake", "thief_sengoku_remake", "player_remake"]
 
 # --------------------------------------------------------------------------- poses
 # Angles in degrees. Limb pitch > 0 swings the limb forward (+Y). abd = arm out sideways.
@@ -420,9 +425,29 @@ def render_frame(char_id: str, pose: dict, k: int, hide_props: bool = False, cro
     return im.crop((x0, y0c, x1, y1)), float(CANVAS_R - x0), float(CANVAS_TOP - y0c)
 
 
+# Set True (e.g. via --no-decals) to skip face decals for before-images / identity checks.
+SKIP_FACE_DECALS = False
+
+
+def _head_xy(char_id: str, pose: dict, k: int):
+    """Project the character's head_anchor through the body matrix onto the fixed canvas."""
+    if SKIP_FACE_DECALS:
+        return None
+    cfg = face_decals.load(char_id)
+    if not cfg:
+        return None
+    rig = _rig(char_id)
+    M = rig.transforms(pose, k)[1]
+    a = cfg["head_anchor"]
+    w = M @ np.array([float(a[0]), float(a[1]), float(a[2]), 1.0])
+    return float(w[0] + CANVAS_R), float(w[1] - w[2] + CANVAS_TOP)
+
+
 def _job(args):
-    char_id, anim, fi, k, pose, hide = args
+    char_id, anim, fi, k, pose, hide, skip_decals = args
     im, _ax, _ay = render_frame(char_id, pose, k, hide, crop=False)
+    if not skip_decals:
+        im = face_decals.apply(char_id, im, _head_xy(char_id, pose, k), k)
     return anim, fi, k, im
 
 
@@ -461,7 +486,7 @@ def bake(char_id: str, jobs: int = 4, only: set[str] | None = None) -> None:
             continue
         for fi, pose in enumerate(frames):
             for k in range(FACINGS):
-                work.append((char_id, anim, fi, k, pose, anim in hide_in))
+                work.append((char_id, anim, fi, k, pose, anim in hide_in, SKIP_FACE_DECALS))
     print(f"{char_id}: {len(work)} frames, disp={disp}", flush=True)
     anchors_path = OUT / "anchors.json"
     anchors = json.loads(anchors_path.read_text(encoding="utf-8"))
@@ -469,7 +494,7 @@ def bake(char_id: str, jobs: int = 4, only: set[str] | None = None) -> None:
     fh = round(Y * disp, 2)
     groups: dict[tuple[str, int], dict[int, Image.Image]] = {}
     need = {}
-    for _cid, anim, fi, k, _pose, _hide in work:
+    for _cid, anim, fi, k, _pose, _hide, _skip in work:
         need[(anim, k)] = need.get((anim, k), 0) + 1
     done = 0
     with ProcessPoolExecutor(max_workers=jobs) as ex:
@@ -526,7 +551,11 @@ def main() -> None:
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--only", default="")
     ap.add_argument("--parts", default="", help="write a part-label debug PNG to this path and exit")
+    ap.add_argument("--no-decals", action="store_true",
+                    help="bake without face decals / touch-up (identity / before-image)")
     a = ap.parse_args()
+    global SKIP_FACE_DECALS
+    SKIP_FACE_DECALS = bool(a.no_decals)
     if a.parts:
         preview_parts(a.ids[0], Path(a.parts))
         return

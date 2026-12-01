@@ -28,6 +28,15 @@ var _name_lab: Label
 var _model_id: String = "clerk_restock"
 var _job_search_cd: float = 0.0
 var _shown_anim: String = ""
+## Regular (non-elite) clerks: anims each post may show. Mirrors the pre-clerk_base
+## manifest (v1.5 Q) — the shared clerk_base bake carries every slot (cast／slip／…),
+## so `Vox.has_anim` alone no longer limits a cashier. Elites (model_override) are not filtered.
+const REGULAR_ROLE_ANIMS := {
+	"cashier": ["idle", "walk", "walk_carry", "checkout"],
+	"restock": ["idle", "walk", "walk_carry", "restock"],
+	"security": ["idle", "walk", "fight"],
+	"cleaner": ["idle", "walk", "clean"],
+}
 ## Elite work stats (general hire keeps AGI 10).
 var _str_stat: int = 10
 var _agi_stat: int = 10
@@ -721,16 +730,28 @@ func _follow(pos: Vector2, delta: float, speed_mult: float = 1.0) -> bool:
 	spd *= float(_game.customer_move_mult())
 	velocity = to.normalized() * maxf(spd, 1.0)
 	var walk_anim := "walk"
-	if _fight_flash > 0.0 and Vox.has_anim(_model_id, "fight"):
+	if _fight_flash > 0.0 and _can_anim("fight"):
 		walk_anim = "fight"
-	elif _box_n > 0 and Vox.has_anim(_model_id, "walk_carry"):
+	elif _box_n > 0 and _can_anim("walk_carry"):
 		walk_anim = "walk_carry"
 	_sync_visual(walk_anim, velocity)
 	move_and_slide()
 	return false
 
 
+## Model has the slot and (regular clerks) the post allows it.
+func _can_anim(anim: String) -> bool:
+	if not Vox.has_anim(_model_id, anim):
+		return false
+	if is_elite:
+		return true
+	var allowed: Array = REGULAR_ROLE_ANIMS.get(role, REGULAR_ROLE_ANIMS["restock"])
+	return allowed.has(anim)
+
+
 func _sync_visual(anim: String, face: Vector2) -> void:
+	if not is_elite and anim != "idle" and not _can_anim(anim):
+		anim = "idle"
 	## Gate with the same stable k play_anim uses so hysteresis cannot skip updates.
 	var prev_k := -1
 	if _sprite is AnimatedSprite2D:
