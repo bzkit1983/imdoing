@@ -40,6 +40,9 @@ REQUIRED = {
     "customer_hurry": ["idle", "walk", "angry", "leave"],
     "customer_slow": ["idle", "walk", "angry", "leave"],
     "thief": ["idle", "walk", "fight", "leave", "fly"],
+    # Remake previews (tools/voxel_rig_bake.py, rig_vox). Live thief is unchanged.
+    "thief_remake": _PLAYER_ANIMS,
+    "thief_sengoku_remake": _PLAYER_ANIMS,
 }
 
 FX_REQUIRED = ["suck", "spray", "coin", "combo", "timestop", "clean_spark", "skid"]

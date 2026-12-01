@@ -1,0 +1,130 @@
+{
+  "id": "thief_sengoku_remake",
+  "note": "Pilot face decals for issue #200. Side views (k=3-5, 11-13) get a profile eye painted from the design-sheet FRONT eye colours, placed on the baked SIDE skin band. The design sheet SIDE has no side eye (VOX exposure rule); the decal adds one. front.png and three_quarter.png are included for the format, but are not mapped in this pilot because the VOX already shows those eyes and an overlay on k=0/2 was easy to misalign. Nose/chin stamps are omitted because the mask covers them.",
+  "head_anchor": [
+    29.5,
+    35.0,
+    86.0
+  ],
+  "clip": "alpha",
+  "facings": {
+    "3": {
+      "image": "side.png",
+      "pivot": [
+        3,
+        3
+      ],
+      "ox": -6,
+      "oy": 7
+    },
+    "4": {
+      "image": "side_narrow.png",
+      "pivot": [
+        3,
+        3
+      ],
+      "ox": -6,
+      "oy": 8
+    },
+    "5": {
+      "image": "side_narrow.png",
+      "pivot": [
+        3,
+        3
+      ],
+      "ox": 5,
+      "oy": 12,
+      "flip_x": true
+    },
+    "13": {
+      "image": "side.png",
+      "pivot": [
+        3,
+        3
+      ],
+      "ox": 6,
+      "oy": 7,
+      "flip_x": true
+    },
+    "12": {
+      "image": "side_narrow.png",
+      "pivot": [
+        3,
+        3
+      ],
+      "ox": 6,
+      "oy": 8,
+      "flip_x": true
+    },
+    "11": {
+      "image": "side_narrow.png",
+      "pivot": [
+        3,
+        3
+      ],
+      "ox": -5,
+      "oy": 12
+    }
+  },
+  "touchup": {
+    "facings": {},
+    "stamps": [
+      {
+        "kind": "sideburn",
+        "facings": [
+          3,
+          4
+        ],
+        "color": [
+          49,
+          35,
+          28
+        ],
+        "ox": -7,
+        "oy": 3
+      },
+      {
+        "kind": "sideburn",
+        "facings": [
+          12,
+          13
+        ],
+        "color": [
+          49,
+          35,
+          28
+        ],
+        "ox": -7,
+        "oy": 3
+      },
+      {
+        "kind": "sideburn",
+        "facings": [
+          5
+        ],
+        "color": [
+          49,
+          35,
+          28
+        ],
+        "ox": -6,
+        "oy": 8,
+        "flip_x": true
+      },
+      {
+        "kind": "sideburn",
+        "facings": [
+          11
+        ],
+        "color": [
+          49,
+          35,
+          28
+        ],
+        "ox": -6,
+        "oy": 8,
+        "flip_x": false
+      }
+    ]
+  }
+}

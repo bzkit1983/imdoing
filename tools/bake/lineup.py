@@ -57,6 +57,7 @@ def main(argv=None):
         ('clerk_base', '店員基礎款'),
         ('clerk_cashier', '收銀'), ('clerk_restock', '補貨'),
         ('clerk_security', '保安'), ('clerk_cleaner', '清潔'),
+        ('thief', '小偷(現役)'), ('thief_remake', '小偷重做'), ('thief_sengoku_remake', '戰國小偷重做'),
     ]
     k = a.k
     items = []

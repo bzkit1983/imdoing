@@ -1,0 +1,125 @@
+{
+  "id": "thief_remake",
+  "source": "../thief_remake.vox",
+  "mirror_y": true,
+  "type": "chibi_biped",
+  "note": "Thief remake preview (PR #198 source art/src/thief_remake.vox, not copied into rig/). Live thief.vox untouched. Source faces -Y; mirror_y flips it to the game convention (+Y). Coordinates are post-mirror grid coords. Pilot character for #200 face decals.",
+  "display_scale": 0.542,
+  "supersample": 3,
+  "lighting": "ao",
+  "outline": false,
+  "feet_center": [
+    29.5,
+    25.5
+  ],
+  "hip_z": 32,
+  "leg_split_x": 29.5,
+  "arm_cut_x": [
+    14,
+    45
+  ],
+  "arm_z": [
+    33,
+    70
+  ],
+  "arm_cut_profile": [
+    [
+      33,
+      14.0,
+      45.0
+    ],
+    [
+      36,
+      14.0,
+      45.0
+    ],
+    [
+      39,
+      14.0,
+      45.0
+    ],
+    [
+      42,
+      14.0,
+      45.0
+    ],
+    [
+      45,
+      14.0,
+      45.0
+    ],
+    [
+      48,
+      14.0,
+      45.0
+    ],
+    [
+      51,
+      14.5,
+      44.5
+    ],
+    [
+      54,
+      14.5,
+      44.5
+    ],
+    [
+      57,
+      14.5,
+      44.5
+    ],
+    [
+      60,
+      14.5,
+      44.5
+    ],
+    [
+      63,
+      16.0,
+      43.0
+    ],
+    [
+      66,
+      16.0,
+      43.0
+    ],
+    [
+      69,
+      16.0,
+      43.0
+    ],
+    [
+      70,
+      16.0,
+      43.0
+    ]
+  ],
+  "shoulder_l": [
+    16.0,
+    23.5,
+    66.0
+  ],
+  "shoulder_r": [
+    43.0,
+    23.5,
+    66.0
+  ],
+  "hip_l": [
+    21.5,
+    23.0,
+    32.0
+  ],
+  "hip_r": [
+    37.5,
+    23.0,
+    32.0
+  ],
+  "waist": [
+    29.5,
+    23.0,
+    34.0
+  ],
+  "props_exclude_blue": false,
+  "props_boxes": [],
+  "body_boxes": []
+}
