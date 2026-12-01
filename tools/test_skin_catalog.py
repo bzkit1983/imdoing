@@ -47,6 +47,7 @@ REQUIRED_NEW = [
     "customer_sengoku_merchant_remake",
     "alan_glb",
     "player_glb",
+    "yummy_truck_glb",
 ]
 PENDING_EXPECTED = [
     "player_sengoku",
