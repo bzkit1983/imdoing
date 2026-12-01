@@ -35,7 +35,7 @@
 | `clerk_security` | `skin.clerk_security` | 保安員（現役崗位模型；完整玩家動作） |
 | `clerk_cleaner` | `skin.clerk_cleaner` | 清潔工（現役崗位模型；完整玩家動作） |
 | `player_remake` | `skin.player_remake` | 新主角（預覽）：已 bake（無側臉貼花），完整玩家動作；現役 `player` 不變 |
-| `player_glb` | `skin.player_glb` | 新主角（GLB 預覽）：以 Jackson 提供、已綁骨架的 GLB 用本機 Blender 無介面烘焙（13 動作 × 16 向，風格 soft，`disp` 0.542，站高約 69.4 px，對齊 `player_remake`）。現役 `player` 與 `player_remake` 不變，只在 Look 可另選。不升 `SAVE_VERSION`。 |
+| `player_glb` | `skin.player_glb` | 新主角（GLB 預覽）：以 Jackson 提供、已綁骨架的 GLB 用本機 Blender 無介面烘焙（13 動作 × 16 向，風格 soft，`disp` 0.542，站高約 69.4 px，對齊 `player_remake`）。此造型單獨使用 `yaw_sign=+1`、面向移動方向；其他角色維持預設 −1。現役 `player` 與 `player_remake` 不變，只在 Look 可另選。不升 `SAVE_VERSION`。 |
 | `customer_remake` | `skin.customer_remake` | 普通客人（重做）：已 bake（無側臉貼花），完整玩家動作；Look 可選。現役普通客人 NPC 預設改用此模型（`USE_CUSTOMER_REMAKE`；舊 `customer` 精靈仍保留） |
 | `customer_sengoku_samurai_remake` | `skin.customer_sengoku_samurai_remake` | 安桃山武士（重做）：已 bake（無側臉貼花），完整玩家動作；Look 可選。現役安桃山武士 NPC 預設改用此模型（`USE_CUSTOMER_REMAKE`；舊精靈仍保留） |
 | `customer_sengoku_civilian_remake` | `skin.customer_sengoku_civilian_remake` | 安桃山平民（重做）：已 bake（無側臉貼花），完整玩家動作；Look 可選。現役安桃山平民 NPC 預設改用此模型（`USE_CUSTOMER_REMAKE`；舊精靈仍保留） |

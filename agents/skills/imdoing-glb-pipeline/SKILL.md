@@ -29,8 +29,8 @@ description: >-
 
 1. 回覆 Jackson 一律用繁體中文。
 2. 美術與烘焙在本機做，不派 Cloud agent（除非他點名某個 issue）。不上網、不經 Meshy／Tripo 或其他第三方 API。issue #209 是計畫存檔，未批准不要開工。
-3. 只用本機官方 Blender（此 box 預設 `BLENDER=/tmp/blender`，5.2 LTS，EEVEE 無介面）。`tools/glbkit/` 是唯一烘焙工具。
-4. GLB 來源、glbkit、烘焙精靈、Look／catalog／遊戲程式 → 開 PR，標「請勿合併，待審」。不自行合併、不 force-push、不碰有未提交改動的主 clone（此 bot 上是 `/workspace/imdoing`）。每次從 `origin/main` 開新 worktree。
+3. 只用本機官方 Blender（此 box 預設 `BLENDER=/tmp/blender`，5.2 LTS，EEVEE 無介面）。在其他機器上先確認 `BLENDER` 環境變數，不要照抄這個路徑。`tools/glbkit/` 是唯一烘焙工具。
+4. GLB 來源、glbkit、烘焙精靈、Look／catalog／遊戲程式 → 開 PR，標「請勿合併，待審」。不自行合併、不 force-push、不碰有未提交改動的主 clone（此 bot／box 預設是 `/workspace/imdoing`）。在其他機器上先確認工作副本路徑，不要照抄。每次從 `origin/main` 開新 worktree。
 5. 新預覽用新 id（如 `alan_glb`、`player_glb`），不要覆蓋現役來源或現役精靈。
 6. 烘焙合約與體素烘焙相同，不可改畫布或 `disp` 來遷就高舉手：`disp` 0.542、16 向、相機 `(0, -1, -1)`、`CANVAS_R` 96、`CANVAS_TOP` 185、`SIDE_CARDINAL_BIAS` 20°。
 7. 交付前跑 `check_frames.py`，裁切與肢體分離都必須是 0；並自己看過檢查圖。
