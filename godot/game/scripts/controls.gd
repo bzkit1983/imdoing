@@ -38,8 +38,6 @@ const SKILL_HOT_5 := "skill_hot_5"
 const CARRY_PREV := "carry_prev"
 const CARRY_NEXT := "carry_next"
 const ROTATE := "rotate"
-## Prep Look page: cycle preview facing (Xbox R3 = right-stick click).
-const LOOK_TURN := "look_turn"
 const RESTOCK_PREV := "restock_prev"
 const RESTOCK_NEXT := "restock_next"
 const RESTOCK_SLOT_1 := "restock_slot_1"
@@ -134,8 +132,6 @@ func ensure_actions() -> void:
 	_ensure_action(CARRY_NEXT, 0.5, [_key(KEY_I)])
 	## Prep rotate: keyboard R; face Y in prep only.
 	_ensure_action(ROTATE, 0.5, [_key(KEY_R), _joy_btn(JOY_BUTTON_Y)])
-	## Look preview facing: R3 only (keyboard / face Y reuse ROTATE on look page).
-	_ensure_action(LOOK_TURN, 0.5, [_joy_btn(JOY_BUTTON_RIGHT_STICK)])
 	_ensure_action(RESTOCK_PREV, 0.5, [_key(KEY_Q)])
 	_ensure_action(RESTOCK_NEXT, 0.5, [_key(KEY_E)])
 	## Restock highlight: no digit keys (1–5 = skills).
@@ -504,8 +500,6 @@ func _migrate_ops_remap_v2() -> void:
 	_erase_joy_btn(ROTATE, JOY_BUTTON_X)
 	_ensure_key(ROTATE, KEY_R)
 	_ensure_joy_btn(ROTATE, JOY_BUTTON_Y)
-	## Look turn: R3 (right-stick click).
-	_ensure_joy_btn(LOOK_TURN, JOY_BUTTON_RIGHT_STICK)
 
 
 func _strip_all_dpad_binds() -> void:

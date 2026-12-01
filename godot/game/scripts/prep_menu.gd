@@ -162,6 +162,10 @@ var _look_preview_spr: AnimatedSprite2D = null
 var _look_preview_id: String = ""
 ## Preview facing index (Vox N-way); kept across skin changes on the look page.
 var _look_preview_facing_k: int = 0
+## Right-stick turn on look page (horizontal only; hold repeats).
+var _look_stick_armed: bool = true
+var _look_stick_hold: float = 0.0
+var _look_stick_repeats: int = 0
 ## Prep fish_tank_gallery aquarium (8-bit swim).
 var _fish_gallery_root: Node2D = null
 var _fish_gallery_art: Node2D = null
@@ -2553,14 +2557,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			_layout_cancel_long = false
 		else:
 			_back()
-	elif event.is_action_pressed(Controls.LOOK_TURN):
-		if _page == "look":
-			_cycle_look_preview_facing()
-		else:
-			return
 	elif event.is_action_pressed(Controls.ROTATE):
 		if _page == "look":
-			_cycle_look_preview_facing()
+			_cycle_look_preview_facing(1)
 		elif _sku_pick_i < 0:
 			_rotate()
 	else:
@@ -2586,6 +2585,7 @@ func _dialog_action(event: InputEvent) -> void:
 func _process(_delta: float) -> void:
 	if not visible:
 		return
+	_tick_look_preview_stick(_delta)
 	if _layout_act_held and _page == "layout":
 		if Input.is_action_pressed(Controls.INTERACT):
 			_layout_act_time += _delta
@@ -3386,11 +3386,41 @@ func _place_look_preview() -> void:
 	_look_preview_root.position = center - (local_origin + size * 0.5)
 
 
-func _cycle_look_preview_facing() -> void:
+func _reset_look_stick() -> void:
+	_look_stick_armed = true
+	_look_stick_hold = 0.0
+	_look_stick_repeats = 0
+
+
+func _tick_look_preview_stick(delta: float) -> void:
+	if _page != "look" or _dlg_open:
+		_reset_look_stick()
+		return
+	var rs := Controls.right_stick_vector()
+	## Horizontal bias only — vertical right-stick does not turn the preview.
+	if absf(rs.x) < _STICK_DEAD or absf(rs.x) <= absf(rs.y):
+		_reset_look_stick()
+		return
+	var step := 1 if rs.x > 0.0 else -1
+	if _look_stick_armed:
+		_look_stick_armed = false
+		_look_stick_hold = 0.0
+		_look_stick_repeats = 0
+		_cycle_look_preview_facing(step)
+		return
+	_look_stick_hold += delta
+	var need := _STICK_REPEAT_FIRST if _look_stick_repeats == 0 else _STICK_REPEAT
+	if _look_stick_hold >= need:
+		_look_stick_hold = 0.0
+		_look_stick_repeats += 1
+		_cycle_look_preview_facing(step)
+
+
+func _cycle_look_preview_facing(step: int = 1) -> void:
 	if _page != "look":
 		return
 	var n := maxi(Vox.facing_count(), 1)
-	_look_preview_facing_k = (_look_preview_facing_k + 1) % n
+	_look_preview_facing_k = posmod(_look_preview_facing_k + step, n)
 	_apply_look_preview_facing()
 	SfxBus.play("sfx_ui_rotate")
 
@@ -3441,6 +3471,7 @@ func _clear_look_preview() -> void:
 	_look_preview_spr = null
 	_look_preview_id = ""
 	_look_preview_facing_k = 0
+	_reset_look_stick()
 
 
 func _refresh_look_preview_from_index() -> void:
