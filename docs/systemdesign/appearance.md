@@ -20,6 +20,7 @@
 | `player_alt3` | `skin.player_alt3` | 學生（現役仍是舊 90×40×130 來源；**窄 A-pose 設計圖已定稿／重做 VOX 待審**；[預覽](../concepts/elite-apose/previews/15_student_front.jpg)／[轉面圖](../concepts/elite-apose/15_student_apose.jpg)／[設計圖 vs 模型](../concepts/elite-apose/15_student_comparison.png)／[側面頭部檢查](../concepts/elite-apose/15_student_side_head_check.png)／[頭後／後頸檢查](../concepts/elite-apose/15_student_back_head_check.png)／[頸後白色修正](../concepts/elite-apose/15_student_nape_check.png)）。新模型為 60×48×117，檔案 `godot/game/art/src/player_alt3_remake.vox`，已用新 id `player_alt3_remake` rig 烘焙（`disp` 0.542，約 63px），並已列入 Look 可另選；尚未替換現役 `player_alt3.vox`／`player_alt3` 精靈（需 Jackson 同意）。 |
 | `player_yayoi` | `skin.player_yayoi` | 彌生（全解析 1 voxel＝1px 分件 rig 烘焙；遊戲內 `disp` 0.542，與學生同高約 65px；無描線、AO 柔光） |
 | `alan` | `skin.alan` | 精英·阿蘭（測試版 Look 可選；精靈 id＝精英 id） |
+| `alan_glb` | `skin.alan_glb` | 阿蘭（GLB 預覽）：#210 試驗。自建 GLB 以本機 Blender 無介面烘焙（13 動作 × 16 向，風格 soft，`disp` 0.542；Phase 1 加肘／膝關節並重調全部動作）。現役 `alan` 與精英 `model_id` 不變，只在 Look 可另選。不升 `SAVE_VERSION`。 |
 | `sumi` | `skin.sumi` | 精英·墨（測試版 Look 可選） |
 | `griffin` | `skin.griffin` | 精英·格里芬（測試版 Look 可選） |
 | `nul` | `skin.nul` | 精英·NUL（測試版 Look 可選） |
@@ -47,11 +48,13 @@
 
 - 目錄模組：`godot/game/scripts/session/skin_catalog.gd`（Look 頁只讀 `ENTRIES`；新增可選造型＝在 `ENTRIES` 加一行 `{"id", "name_key", "fallback"}`，並在 `strings.csv` 加 `skin.<id>`。模型 bake 出 idle 之前不要放進 `ENTRIES`，改寫在同檔的 `PENDING_ENTRIES`。）
 - **新主角預覽 `player_remake`** 已烘焙（PR #199：13 動作 × 16 向；後來審核後已拿掉側臉貼花，只用體素本體面容），列入 Look 可選；現役 `player` 不變。
+- **阿蘭 GLB 預覽 `alan_glb`** 已烘焙（#210：本機 Blender 無介面，13 動作 × 16 向，風格 soft；Phase 1 加肘／膝並重調動作，補貨／搬運／交付手部改為胸前持物），列入 Look 可選；現役 `alan` 不變，精英店員 `model_id` 仍是 `alan`。不升 `SAVE_VERSION`。
 - **四個客人重做** `customer_remake`／`customer_sengoku_samurai_remake`／`customer_sengoku_civilian_remake`／`customer_sengoku_merchant_remake` 已烘焙（13 動作 × 16 向；審核後已拿掉側臉貼花，只用體素本體面容），列入 Look 可選；現役客人 NPC 預設改用這四個重做模型（`place_shell.gd` 的 `USE_CUSTOMER_REMAKE`，把開關改 `false` 即還原舊模型；舊 VOX／精靈仍保留）。
 - **待 bake、暫不出現在 Look：** `player_sengoku`（安桃山主角）。`clerk_base` 已 bake，但是崗位來源／預覽，仍不列入 Look。`character_standard_id` 仍為 `player_alt3`（高解析角色標準／現役學生）；`player_alt3_remake` 是另選造型，不是新標準。
 - 缺玩家專用動作時：`SkinCatalog.resolve_player_anim` 把 `run`／`dash`／`walk_carry` 退到 `walk`，其餘退到 `idle`（`Vox.play_anim` 也會退到 idle）。本批新列入的重做小偷、崗位店員、學生重做都已有完整玩家動作集，不必退讓。
 - Bake：`tools/voxel_sprites.py`（`CHAR_WAY`）、`tools/voxel_character_anims.py`（`CHARS`）、`godot/game/art/catalog.json`
 - 分件 rig 烘焙（`player_yayoi`、七位精英、`player_alt3_remake`、`clerk_base` 預覽、現役 `clerk_cashier`／`clerk_restock`／`clerk_security`／`clerk_cleaner`）：`tools/voxel_rig_bake.py`，來源 `godot/game/art/src/rig/{id}.vox`＋`{id}.rig.json`；manifest `sources` 標 `rig_vox`（`voxel_character_anims.py` 重跑時保留）
+- 自建 GLB 烘焙（`alan_glb` 預覽）：`tools/glbkit/`（`intake.py` 收件、`bake.py` 呼叫本機 Blender 無介面 + 裁切／錨點／manifest／`.import`）。來源 `godot/game/art/src/glb/alan_glb.glb`；manifest `sources` 標 `glb_blender`。不上網、不呼叫第三方 API。
   - `rig.json`：`mirror_y`（voxkit 來源臉朝 −Y，烘焙時翻成遊戲的 +Y）、`arm_cut_profile`（隨 A-pose 斜切手臂）、`body_boxes`／`part_boxes`（例：Griffin 尾巴留在身體、Ran 急救箱跟右手）；`source` 可指向 `art/src` 其他檔（學生重做用 `../player_alt3_remake.vox`、一般店員基礎款用 `../clerk_base.vox`、四個現役崗位用 `../clerk_{cashier,restock,security,cleaner}.vox`，不複製）
   - 共用 `disp` 0.542：1 voxel 高 ≈ 0.542 邏輯 px，保留角色間身高差
   - `tools/voxel_sprites.py` 會跳過有 `rig/{id}.rig.json` 的 `art/src/{id}.vox`，避免覆蓋 rig 烘焙的靜態圖

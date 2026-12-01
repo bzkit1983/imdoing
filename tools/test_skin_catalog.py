@@ -45,6 +45,7 @@ REQUIRED_NEW = [
     "customer_sengoku_samurai_remake",
     "customer_sengoku_civilian_remake",
     "customer_sengoku_merchant_remake",
+    "alan_glb",
 ]
 PENDING_EXPECTED = [
     "player_sengoku",

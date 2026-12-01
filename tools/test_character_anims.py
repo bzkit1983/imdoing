@@ -24,6 +24,8 @@ REQUIRED = {
     "player_yayoi": _PLAYER_ANIMS,
     # Elite clerks + student remake preview (tools/voxel_rig_bake.py, rig_vox)
     "alan": _PLAYER_ANIMS,
+    # GLB preview (tools/glbkit, #210). Live alan is unchanged.
+    "alan_glb": _PLAYER_ANIMS,
     "sumi": _PLAYER_ANIMS,
     "griffin": _PLAYER_ANIMS,
     "nul": _PLAYER_ANIMS,

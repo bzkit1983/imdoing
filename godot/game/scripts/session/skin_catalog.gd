@@ -27,6 +27,7 @@ const ENTRIES: Array[Dictionary] = [
 	{"id": "player_alt3_remake", "name_key": "skin.player_alt3_remake", "fallback": "學生（重做）"},
 	## Elite clerk models (BETA look preview; same rig packs as elite_clerk_catalog).
 	{"id": "alan", "name_key": "skin.alan", "fallback": "阿蘭"},
+	{"id": "alan_glb", "name_key": "skin.alan_glb", "fallback": "阿蘭（GLB 預覽）"},
 	{"id": "sumi", "name_key": "skin.sumi", "fallback": "墨"},
 	{"id": "griffin", "name_key": "skin.griffin", "fallback": "格里芬"},
 	{"id": "nul", "name_key": "skin.nul", "fallback": "NUL"},
