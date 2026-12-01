@@ -11,6 +11,8 @@ description: >-
 
 這套流程是從阿蘭 `alan_glb`（PR #211）與新主角 `player_glb`（PR #212、面向修正 #213）實際做過的步驟整理出來的。體素角色仍走 `imdoing-char-pipeline`。來源是 GLB 時走這份，不要改用 `tools/voxel_rig_bake.py`，也不要呼叫第三方模型或自動綁骨服務。
 
+還沒有設計圖的角色，先用 `imdoing-char-design-sheet` 出定稿轉面圖；GLB 收件時要拿它對照。
+
 ## 流程與關卡
 
 | # | 步驟 | Skill | 產出 | Jackson 關卡 |

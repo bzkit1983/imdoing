@@ -25,6 +25,7 @@ Canonical skills live under [`agents/skills/`](agents/skills/). Index: [`agents/
 | [`agents/skills/ops-hud-chrome/SKILL.md`](agents/skills/ops-hud-chrome/SKILL.md) | 營運 HUD；Gemini／生圖貼 [`imdoing-ops-hud-chrome.md`](agents/skills/ops-hud-chrome/imdoing-ops-hud-chrome.md)。 |
 | [`agents/skills/imdoing-char-pipeline/SKILL.md`](agents/skills/imdoing-char-pipeline/SKILL.md) | 角色美術總流程入口：設計圖 → VOX → 驗收 → rig → 烘焙 → 套用到遊戲；先讀這份再進各步驟 skill。 |
 | [`agents/skills/imdoing-char-sheet/SKILL.md`](agents/skills/imdoing-char-sheet/SKILL.md) | 角色設計圖收件／改窄 A-pose／修圖，產出 1152×864 轉面圖後直推 main。 |
+| [`agents/skills/imdoing-char-design-sheet/SKILL.md`](agents/skills/imdoing-char-design-sheet/SKILL.md) | 從文字為新角色生成設計圖：brief、GenerateImage prompt 範本、兩段式生成、局部修圖與交付；規格以 `imdoing-char-sheet` 為準。 |
 | [`agents/skills/imdoing-char-vox/SKILL.md`](agents/skills/imdoing-char-vox/SKILL.md) | 用 `tools/voxkit/` 把定稿設計圖建成 VOX，並跑暴露、色差、側面與回歸檢查。 |
 | [`agents/skills/imdoing-char-review/SKILL.md`](agents/skills/imdoing-char-review/SKILL.md) | 把 VOX／烘焙結果交給 Jackson 驗收；「收貨」才算過，「不收貨」回建模修。 |
 | [`agents/skills/imdoing-char-rig/SKILL.md`](agents/skills/imdoing-char-rig/SKILL.md) | 為已收貨 VOX 定義 `rig/<id>.rig.json` 分件（手臂斜切、尾巴／道具 box）。輔助腳本在 `tools/bake/`。 |
