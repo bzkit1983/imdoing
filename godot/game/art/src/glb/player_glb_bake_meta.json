@@ -1,6 +1,6 @@
 {
   "id": "player_glb",
-  "glb": "/workspace/wt-player-glb/godot/game/art/src/glb/player_glb.glb",
+  "glb": "/workspace/wt-player-glb-facing/godot/game/art/src/glb/player_glb.glb",
   "style": "soft",
   "mode": "skinned",
   "scale": 67.72574517129999,
@@ -559,5 +559,5 @@
     26.067636489868164,
     128.00001525878906
   ],
-  "down_fit": "scale-to-fit + center on canvas for lying pose at diagonal facings"
+  "yaw_sign": 1
 }

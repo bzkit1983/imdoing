@@ -636,12 +636,13 @@ def bake(args, out: Path, *, setup_world_and_light, setup_camera, render_to, mak
         ]
         for fi, spec in enumerate(frames):
             for k in facings:
-                jobs.append((anim, fi, k, spec, -C.facing_yaw(k)))
+                jobs.append((anim, fi, k, spec, C.applied_yaw(k, args.id, getattr(args, "yaw_sign", ""))))
+    meta["yaw_sign"] = C.yaw_sign_for(args.id, getattr(args, "yaw_sign", ""))
     meta["anim_sources"] = sources
     (out / "bake_meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
     print(
         "META",
-        json.dumps({k: meta[k] for k in ("mode", "scale", "texel_height", "stand_height_px", "fw", "fh", "style")}),
+        json.dumps({k: meta[k] for k in ("mode", "scale", "texel_height", "stand_height_px", "fw", "fh", "style", "yaw_sign")}),
         flush=True,
     )
     print(f"RENDER {len(jobs)} skinned frames style={args.style}", flush=True)

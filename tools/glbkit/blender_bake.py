@@ -48,6 +48,12 @@ def parse_args(argv=None):
     ap.add_argument("--facings", default="", help="Comma k list, empty=all 0..15")
     ap.add_argument("--ss", type=int, default=C.SUPERSAMPLE)
     ap.add_argument("--engine", default="EEVEE", choices=("EEVEE", "CYCLES"))
+    ap.add_argument(
+        "--yaw-sign",
+        default="",
+        help="Z-yaw sign: -1 (default / alan_glb convention) or +1 (face movement; player_glb). "
+             "Empty = look up constants.YAW_SIGN_BY_ID for --id.",
+    )
     return ap.parse_args(argv if argv is not None else _argv())
 
 
@@ -774,9 +780,9 @@ def main():
             continue
         for fi, pose in enumerate(frames):
             for k in facings:
-                # After Khronos import the face looks toward -Y, so game yaw is negated
-                # here (k=0 south/front, k=4 east with left profile, k=8 north/back).
-                jobs.append((anim, fi, k, pose, -C.facing_yaw(k)))
+                # After Khronos import the face looks toward -Y. Default yaw_sign=-1
+                # keeps the alan_glb convention. player_glb uses +1 (face movement).
+                jobs.append((anim, fi, k, pose, C.applied_yaw(k, args.id, getattr(args, "yaw_sign", ""))))
     print(f"RENDER {len(jobs)} frames style={args.style}", flush=True)
 
     raw = out / "raw"
