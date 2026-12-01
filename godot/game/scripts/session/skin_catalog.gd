@@ -5,6 +5,9 @@ extends RefCounted
 ## Move a PENDING_ENTRIES row into ENTRIES after that id is baked with idle.
 
 const DEFAULT_SKIN := "player"
+## Cached once. Safe: voxel_sprite.gd does not preload this script or player_view.gd
+## (player_view preloads both, which is a diamond, not a cycle).
+const Vox = preload("res://scripts/voxel_sprite.gd")
 
 ## Locomotion that may fall back to walk; everything else falls back to idle.
 const LOCOMOTION_ANIMS: Array[String] = ["run", "dash", "walk_carry"]
@@ -12,6 +15,8 @@ const PLAYER_ANIMS: Array[String] = [
 	"idle", "walk", "walk_carry", "run", "dash", "clean", "fight",
 	"checkout", "slip", "down", "restock", "cast", "deliver",
 ]
+## Look ids allowed to miss some PLAYER_ANIMS (resolve_player_anim falls back). Empty: all must be complete.
+const FALLBACK_OK_IDS: Array[String] = []
 
 const ENTRIES: Array[Dictionary] = [
 	{"id": "player", "name_key": "skin.player", "fallback": "標準"},
@@ -71,32 +76,28 @@ static func entry(skin_id: String) -> Dictionary:
 
 
 static func display_name(skin_id: String) -> String:
-	var e := entry(skin_id)
-	if e.is_empty():
-		return skin_id if skin_id != "" else DEFAULT_SKIN
-	var key := String(e.get("name_key", ""))
-	if key != "" and Loc != null and Loc.has_method("t"):
-		return Loc.t(key)
 	return id_fallback_label(skin_id)
 
 
 static func id_fallback_label(skin_id: String) -> String:
+	## Prefer Loc.t(name_key) so EN/JA UIs never get the Chinese fallback string.
 	var e := entry(skin_id)
+	var key := String(e.get("name_key", "")) if not e.is_empty() else ""
+	if key == "" and (String(skin_id) == "" or String(skin_id) == "player"):
+		key = "skin.player"
+	if key != "" and Loc != null and Loc.has_method("t"):
+		return Loc.t(key)
 	if not e.is_empty():
 		var fb := String(e.get("fallback", ""))
 		if fb != "":
 			return fb
-		var key := String(e.get("name_key", ""))
-		if key != "" and Loc != null and Loc.has_method("t"):
-			return Loc.t(key)
 	if String(skin_id) == "" or String(skin_id) == "player":
 		return "標準"
-	return String(skin_id)
+	return String(skin_id) if skin_id != "" else DEFAULT_SKIN
 
 
 static func has_idle(skin_id: String) -> bool:
-	var Vox = load("res://scripts/voxel_sprite.gd")
-	return Vox != null and Vox.has_method("has_anim") and bool(Vox.has_anim(skin_id, "idle"))
+	return bool(Vox.has_anim(skin_id, "idle"))
 
 
 ## True when the id is in ENTRIES and has a baked idle pack.
@@ -154,10 +155,7 @@ static func parse_unlocked(raw) -> Array:
 
 
 static func missing_player_anims(skin_id: String) -> Array[String]:
-	var Vox = load("res://scripts/voxel_sprite.gd")
 	var out: Array[String] = []
-	if Vox == null or not Vox.has_method("has_anim"):
-		return out
 	for anim in PLAYER_ANIMS:
 		if not bool(Vox.has_anim(skin_id, anim)):
 			out.append(anim)
@@ -170,9 +168,6 @@ static func resolve_player_anim(skin_id: String, wanted: String) -> String:
 	var anim := String(wanted)
 	if anim == "":
 		anim = "idle"
-	var Vox = load("res://scripts/voxel_sprite.gd")
-	if Vox == null or not Vox.has_method("has_anim"):
-		return anim
 	if bool(Vox.has_anim(id, anim)):
 		return anim
 	if anim in LOCOMOTION_ANIMS and bool(Vox.has_anim(id, "walk")):

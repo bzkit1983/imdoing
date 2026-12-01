@@ -110,6 +110,10 @@ def main() -> int:
         key = e.get("name_key", "")
         need(key in keys, f"strings.csv missing {key}")
 
+    fb_m = re.search(r"const FALLBACK_OK_IDS: Array\[String\] = \[([^\]]*?)\]", src, re.S)
+    need(fb_m is not None, "missing FALLBACK_OK_IDS")
+    fallback_ok = set(re.findall(r'"([^"]+)"', fb_m.group(1) if fb_m else ""))
+
     missing_report: list[str] = []
     for e in entries:
         sid = e["id"]
@@ -118,6 +122,13 @@ def main() -> int:
         missing = [a for a in PLAYER_ANIMS if a not in pack]
         if missing:
             missing_report.append(f"{sid}: missing {', '.join(missing)}")
+            need(
+                sid in fallback_ok,
+                f"{sid} missing player anims {missing} but is not in FALLBACK_OK_IDS",
+            )
+            need("walk" in pack or "idle" in pack, f"{sid} allowed fallback but has neither walk nor idle")
+        elif sid in fallback_ok:
+            notes.append(f"{sid} is in FALLBACK_OK_IDS but now has the full player anim set")
         need("walk" in pack, f"{sid} has no walk (needed for locomotion fallback)")
     for line in missing_report:
         notes.append(line)
@@ -136,6 +147,17 @@ def main() -> int:
     need('"skin_id": _normalized_skin_id()' in gs, "GameState.to_dict still writes existing skin_id")
     need("PENDING_ENTRIES" in appear and "不升 `SAVE_VERSION`" in appear, "appearance.md must list pending ids and no version bump")
     need("thief_remake" in appear and "player_remake" in appear, "appearance.md lists new and pending ids")
+    need("player_alt3_remake" in ids, "player_alt3_remake stays selectable in Look")
+    need("character_standard_id" in appear and "`player_alt3`" in appear, "appearance.md notes character_standard_id stays player_alt3")
+
+    need("const Vox = preload(" in src and 'res://scripts/voxel_sprite.gd' in src, "Vox must be const-preloaded once")
+    need(not re.search(r"\bload\(\s*\"res://scripts/voxel_sprite", src), "do not load() voxel_sprite.gd per call")
+    # Loc.t(name_key) must appear before Chinese fallback in id_fallback_label.
+    lab = src[src.find("static func id_fallback_label"): src.find("static func has_idle")]
+    need("Loc.t(key)" in lab, "id_fallback_label must try Loc.t")
+    need(lab.find("Loc.t(key)") < lab.find('e.get("fallback"'), "id_fallback_label must try Loc.t before Chinese fallback")
+    need("SkinCatalog.display_name" in pages and "id_fallback_label" not in pages, "Look UI must use display_name, not id_fallback_label")
+    need("id_fallback_label" not in menu, "prep_menu must not call id_fallback_label")
 
     if notes:
         print("missing player anims (falls back to walk/idle):")

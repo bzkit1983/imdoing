@@ -594,7 +594,7 @@
             117
           ],
           "voxels": 66638,
-          "note": "學生重做（PR #182）預覽用 rig 烘焙，rig/player_alt3_remake.rig.json 指向本檔；disp 0.542。尚未取代現役 player_alt3（需 Jackson 同意）。"
+          "note": "學生重做（PR #182）rig 烘焙，rig/player_alt3_remake.rig.json 指向本檔；disp 0.542。已列入 Look 可選造型並隨遊戲出貨（PR #203）。character_standard_id 仍為現役 player_alt3；尚未取代現役來源（需 Jackson 同意）。"
         },
         {
           "id": "customer",
@@ -630,7 +630,7 @@
             111
           ],
           "voxels": 97988,
-          "note": "依 9_clerk_apose 重做的一般店員基礎款（鈷藍 polo＋棒球帽），60×48×111，97,988 體素。此檔為四個現役崗位的 canonical 未改色來源，本身不是現役崗位模型。已用 tools/voxel_rig_bake.py 以 id clerk_base 全解析分件 rig 烘焙作預覽（disp 0.542，站高 60.2px，正面精靈高約 67.2px）。預覽／未啟用：不在 Look 目錄（skin_catalog ENTRIES），不可選。catalog 尚無匯出排除機制（見 #189，尚未實作），Demo／正式匯出若用 all_resources 仍會帶上此 .vox，與 player_alt3_remake 相同。現役 cashier／restock／security／cleaner 已改用此體型並依崗位改色（拖把／徽章／圍裙未加）。",
+          "note": "依 9_clerk_apose 重做的一般店員基礎款（鈷藍 polo＋棒球帽），60×48×111，97,988 體素。此檔為四個現役崗位的 canonical 未改色來源，本身不是現役崗位模型。已用 tools/voxel_rig_bake.py 以 id clerk_base 全解析分件 rig 烘焙作預覽（disp 0.542，站高 60.2px，正面精靈高約 67.2px）。預覽／未啟用：不在 Look 目錄（skin_catalog ENTRIES），不可選。catalog 尚無匯出排除機制（見 #189，尚未實作），Demo／正式匯出若用 all_resources 仍會帶上此 .vox。player_alt3_remake 已改為 Look 可選並應匯出；clerk_base 仍是預覽／不可選，排除機制仍待 #189。現役 cashier／restock／security／cleaner 已改用此體型並依崗位改色（拖把／徽章／圍裙未加）。",
           "preview": true,
           "selectable": false,
           "export": false
