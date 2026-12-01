@@ -8,8 +8,11 @@ const FLOOR_DEFAULT := "floor_tile"
 const FLOOR_HISTORIC := "floor_tile_sengoku"
 const WALL_DEFAULT := "wall"
 const WALL_HISTORIC := "wall_sengoku"
-const THIEF_DEFAULT := "thief"
-const THIEF_HISTORIC := "thief_sengoku"
+## Temporary in-game preview of the #201 remakes (issue #200).
+## Flip to false to restore live thief / thief_sengoku. Live .vox and sprites are untouched.
+const USE_THIEF_REMAKE := true
+const THIEF_DEFAULT := "thief_remake" if USE_THIEF_REMAKE else "thief"
+const THIEF_HISTORIC := "thief_sengoku_remake" if USE_THIEF_REMAKE else "thief_sengoku"
 
 const GUEST_DEFAULT := "customer"
 const GUEST_HISTORIC: Array[String] = [
