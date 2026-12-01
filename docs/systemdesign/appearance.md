@@ -56,7 +56,8 @@
 - 缺玩家專用動作時：`SkinCatalog.resolve_player_anim` 把 `run`／`dash`／`walk_carry` 退到 `walk`，其餘退到 `idle`（`Vox.play_anim` 也會退到 idle）。本批新列入的重做小偷、崗位店員、學生重做都已有完整玩家動作集，不必退讓。
 - Bake：`tools/voxel_sprites.py`（`CHAR_WAY`）、`tools/voxel_character_anims.py`（`CHARS`）、`godot/game/art/catalog.json`
 - 分件 rig 烘焙（`player_yayoi`、七位精英、`player_alt3_remake`、`clerk_base` 預覽、現役 `clerk_cashier`／`clerk_restock`／`clerk_security`／`clerk_cleaner`）：`tools/voxel_rig_bake.py`，來源 `godot/game/art/src/rig/{id}.vox`＋`{id}.rig.json`；manifest `sources` 標 `rig_vox`（`voxel_character_anims.py` 重跑時保留）
-- 自建 GLB 烘焙（`alan_glb`、`player_glb` 預覽）：`tools/glbkit/`（`intake.py` 收件、`bake.py` 呼叫本機 Blender 無介面 + 裁切／錨點／manifest／`.import`）。分件模型走空物件骨架；已蒙皮的 GLB（例如 `player_glb`）直接用角色自己的骨骼，適合的內建動畫會對到遊戲動作，其餘在同一套骨骼上自寫。來源在 `godot/game/art/src/glb/`；manifest `sources` 標 `glb_blender`。不上網、不呼叫第三方 API。
+- **Yummy Cat Express 貨車 `yummy_truck_glb`** 精靈與來源 GLB 已進 repo（13 動作 × 16 向，`yaw_sign=+1`，`--height 78`，含貓耳約 42.3 px）。**尚未**列入 Look（`skin_catalog`／`strings.csv`／`test_character_anims` 待 Cursor 接線）。不升 `SAVE_VERSION`。
+- 自建 GLB 烘焙（`alan_glb`、`player_glb` 預覽；車輛見 `yummy_truck_glb`／`tools/glbkit/truck_skinned_bake.py`）：`tools/glbkit/`（`intake.py` 收件、`bake.py` 呼叫本機 Blender 無介面 + 裁切／錨點／manifest／`.import`）。分件模型走空物件骨架；已蒙皮的 GLB（例如 `player_glb`）直接用角色自己的骨骼，適合的內建動畫會對到遊戲動作，其餘在同一套骨骼上自寫。來源在 `godot/game/art/src/glb/`；manifest `sources` 標 `glb_blender`。不上網、不呼叫第三方 API。
   - `rig.json`：`mirror_y`（voxkit 來源臉朝 −Y，烘焙時翻成遊戲的 +Y）、`arm_cut_profile`（隨 A-pose 斜切手臂）、`body_boxes`／`part_boxes`（例：Griffin 尾巴留在身體、Ran 急救箱跟右手）；`source` 可指向 `art/src` 其他檔（學生重做用 `../player_alt3_remake.vox`、一般店員基礎款用 `../clerk_base.vox`、四個現役崗位用 `../clerk_{cashier,restock,security,cleaner}.vox`，不複製）
   - 共用 `disp` 0.542：1 voxel 高 ≈ 0.542 邏輯 px，保留角色間身高差
   - `tools/voxel_sprites.py` 會跳過有 `rig/{id}.rig.json` 的 `art/src/{id}.vox`，避免覆蓋 rig 烘焙的靜態圖
