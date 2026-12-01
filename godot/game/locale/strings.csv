@@ -1173,15 +1173,15 @@ prep.hoop_trial.new,再玩三關,Play again,再玩三关,最初から遊ぶ
 prep.hoop_trial.win,完成 3／3 關！剩餘 %d 發，最大連鎖 %d。,Cleared 3/3 stages! %d shots left · Best chain %d.,完成 3／3 关！剩余 %d 发，最大连锁 %d。,3/3面クリア！残り%d投｜最大連鎖%d。
 prep.hoop_trial.failed,冇貨啦！可以即刻重試本關。,Out of items! Retry this stage.,没货了！可以马上重试本关。,商品切れ！この面をすぐにやり直せます。
 prep.hoop_trial.reveal,紙板跌低！小偷拎起佢，仲扮緊貨架。,The cardboard fell! The thief picked it up and is still pretending to be a shelf.,纸板倒了！小偷捡起来，还在假装货架。,段ボールが倒れた！泥棒は拾って、まだ棚のふりをしている。
-prep.ops_loadout.title,New Type 汽水機,New Type Soda Machine,New Type 汽水机,New Type ソーダマシン
+prep.ops_loadout.title,NT 扭卡機,NT Card Machine,NT 扭卡机,NT カードマシン
 prep.ops_loadout.hint,只限房主選取。點道具切換選擇，每款每次開店限一件。,Host only. Select an item to toggle it. Limit one of each per shift.,仅限房主选取。点道具切换选择，每款每次开店限一件。,ホスト専用。道具を押して選択・解除。1回の営業で各1個まで。
 prep.ops_loadout.clear,清除今次選擇,Clear selection,清除本次选择,選択を解除
 prep.ops_loadout.bag,房主道具袋,Host's bag,房主道具袋,ホストの道具袋
 prep.ops_loadout.effects,開店時生效,Apply at opening,开店时生效,開店時に有効
 prep.ops_loadout.item,%s｜庫存 %d｜已選 %d,%s · In stock %d · Selected %d,%s｜库存 %d｜已选 %d,%s｜在庫 %d｜選択 %d
 prep.ops_loadout.store,全店,Whole shop,全店,店全体
-prep.ops_loadout.unavailable,今次開店未能使用汽水機。,The soda machine is unavailable for this shift.,这次开店无法使用汽水机。,今回はソーダマシンを使えません。
-prep.ops_loadout.no_elite_unavailable,今次任務未能使用冇西客汽水。,No-Elite Soda is unavailable for this task.,这次任务无法使用无麻烦客汽水。,この任務では厄介客お休みソーダを使えません。
+prep.ops_loadout.unavailable,今次開店未能使用 NT 扭卡機。,The NT Card Machine is unavailable for this shift.,这次开店无法使用 NT 扭卡机。,今回は NT カードマシンを使えません。
+prep.ops_loadout.no_elite_unavailable,今次任務未能使用冇西客卡。,No-Elite Card is unavailable for this task.,这次任务无法使用无麻烦客卡。,この任務では厄介客お休みカードを使えません。
 prep.ops_loadout.stock_changed,庫存或選擇有變，請重新確認。,Stock or selection changed. Please confirm again.,库存或选择有变，请重新确认。,在庫や選択が変わりました。もう一度確認してください。
 prep.ops_loadout.save_failed,未能儲存開店資料，可以再試。,Could not save the shift. You can try again.,无法保存开店信息，可以重试。,開店データを保存できませんでした。もう一度お試しください。
 merchant.title,"行商人","Traveling Merchants","行商人","行商"
