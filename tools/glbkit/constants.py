@@ -195,6 +195,30 @@ def facing_yaw(k: int) -> float:
     return deg
 
 
+# Z-yaw applied at bake time is yaw_sign * facing_yaw(k). This is a rotation,
+# not a mesh mirror, so left/right laterality (scanner, badge, bats) is kept.
+# Default -1 is the existing alan_glb / voxel-aligned convention (k=4 faces
+# screen-left). player_glb uses +1 so the sprite faces its movement direction
+# (k=4 / Vector2.RIGHT faces screen-right; k=0 front and k=8 back unchanged).
+DEFAULT_YAW_SIGN = -1
+YAW_SIGN_BY_ID = {
+    "player_glb": 1,
+}
+
+
+def yaw_sign_for(char_id: str, override=None) -> int:
+    if override is not None and override != "":
+        sign = int(override)
+        if sign not in (-1, 1):
+            raise ValueError(f"yaw_sign must be -1 or +1, got {override!r}")
+        return sign
+    return int(YAW_SIGN_BY_ID.get(str(char_id), DEFAULT_YAW_SIGN))
+
+
+def applied_yaw(k: int, char_id: str = "", override=None) -> float:
+    return yaw_sign_for(char_id, override) * facing_yaw(k)
+
+
 def norm3(v):
     x, y, z = v
     n = math.sqrt(x * x + y * y + z * z) or 1.0
