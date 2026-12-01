@@ -35,6 +35,12 @@ CROWN_Z = 96.0    # SIDE sheet draws an eye; profile stays skin
 FRONT["cx"] = 216.0
 TITLE_ZH = '普通客人 Customer'
 
+HEAD_SIDE = dict(nmin=0.3, hair=True, skin=[(7, 12, 88, 92)])  # side surface = sheet SIDE (eye box stays skin)
+FACE_FILL_Y = 20                  # flat cheek wall back to the ear (SIDE ear at y 21-23)
+CHIN_LEDGE = True
+FEAT_NOT = [(13, 17, 86, 95), (44, 46, 86, 95)]   # side hair at the face edge is hair, not features
+ROUND_P = (2.8, 2.5, 2.6)        # rounder torso; head stays 2.6
+
 HAIR_TOP_Z = 97
 K = 22
 

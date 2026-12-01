@@ -24,6 +24,8 @@ REQUIRED = {
     "player_yayoi": _PLAYER_ANIMS,
     # Elite clerks + student remake preview (tools/voxel_rig_bake.py, rig_vox)
     "alan": _PLAYER_ANIMS,
+    # GLB preview (tools/glbkit, #210). Live alan is unchanged.
+    "alan_glb": _PLAYER_ANIMS,
     "sumi": _PLAYER_ANIMS,
     "griffin": _PLAYER_ANIMS,
     "nul": _PLAYER_ANIMS,
@@ -45,6 +47,11 @@ REQUIRED = {
     "thief_sengoku_remake": _PLAYER_ANIMS,
     # New protagonist preview (PR #199). Live player is unchanged.
     "player_remake": _PLAYER_ANIMS,
+    # Customer remake previews (art/customer-vox-bake). Live customer ids stay unchanged.
+    "customer_remake": _PLAYER_ANIMS,
+    "customer_sengoku_samurai_remake": _PLAYER_ANIMS,
+    "customer_sengoku_civilian_remake": _PLAYER_ANIMS,
+    "customer_sengoku_merchant_remake": _PLAYER_ANIMS,
 }
 
 FX_REQUIRED = ["suck", "spray", "coin", "combo", "timestop", "clean_spark", "skid"]

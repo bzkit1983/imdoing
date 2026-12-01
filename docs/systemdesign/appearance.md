@@ -20,6 +20,7 @@
 | `player_alt3` | `skin.player_alt3` | 學生（現役仍是舊 90×40×130 來源；**窄 A-pose 設計圖已定稿／重做 VOX 待審**；[預覽](../concepts/elite-apose/previews/15_student_front.jpg)／[轉面圖](../concepts/elite-apose/15_student_apose.jpg)／[設計圖 vs 模型](../concepts/elite-apose/15_student_comparison.png)／[側面頭部檢查](../concepts/elite-apose/15_student_side_head_check.png)／[頭後／後頸檢查](../concepts/elite-apose/15_student_back_head_check.png)／[頸後白色修正](../concepts/elite-apose/15_student_nape_check.png)）。新模型為 60×48×117，檔案 `godot/game/art/src/player_alt3_remake.vox`，已用新 id `player_alt3_remake` rig 烘焙（`disp` 0.542，約 63px），並已列入 Look 可另選；尚未替換現役 `player_alt3.vox`／`player_alt3` 精靈（需 Jackson 同意）。 |
 | `player_yayoi` | `skin.player_yayoi` | 彌生（全解析 1 voxel＝1px 分件 rig 烘焙；遊戲內 `disp` 0.542，與學生同高約 65px；無描線、AO 柔光） |
 | `alan` | `skin.alan` | 精英·阿蘭（測試版 Look 可選；精靈 id＝精英 id） |
+| `alan_glb` | `skin.alan_glb` | 阿蘭（GLB 預覽）：#210 試驗。自建 GLB 以本機 Blender 無介面烘焙（13 動作 × 16 向，風格 soft，`disp` 0.542；Phase 1 加肘／膝關節並重調全部動作）。現役 `alan` 與精英 `model_id` 不變，只在 Look 可另選。不升 `SAVE_VERSION`。 |
 | `sumi` | `skin.sumi` | 精英·墨（測試版 Look 可選） |
 | `griffin` | `skin.griffin` | 精英·格里芬（測試版 Look 可選） |
 | `nul` | `skin.nul` | 精英·NUL（測試版 Look 可選） |
@@ -33,19 +34,27 @@
 | `clerk_restock` | `skin.clerk_restock` | 補貨店員（現役崗位模型；完整玩家動作） |
 | `clerk_security` | `skin.clerk_security` | 保安員（現役崗位模型；完整玩家動作） |
 | `clerk_cleaner` | `skin.clerk_cleaner` | 清潔工（現役崗位模型；完整玩家動作） |
+| `player_remake` | `skin.player_remake` | 新主角（預覽）：已 bake（無側臉貼花），完整玩家動作；現役 `player` 不變 |
+| `customer_remake` | `skin.customer_remake` | 普通客人（重做）：已 bake（無側臉貼花），完整玩家動作；Look 可選。現役普通客人 NPC 預設改用此模型（`USE_CUSTOMER_REMAKE`；舊 `customer` 精靈仍保留） |
+| `customer_sengoku_samurai_remake` | `skin.customer_sengoku_samurai_remake` | 安桃山武士（重做）：已 bake（無側臉貼花），完整玩家動作；Look 可選。現役安桃山武士 NPC 預設改用此模型（`USE_CUSTOMER_REMAKE`；舊精靈仍保留） |
+| `customer_sengoku_civilian_remake` | `skin.customer_sengoku_civilian_remake` | 安桃山平民（重做）：已 bake（無側臉貼花），完整玩家動作；Look 可選。現役安桃山平民 NPC 預設改用此模型（`USE_CUSTOMER_REMAKE`；舊精靈仍保留） |
+| `customer_sengoku_merchant_remake` | `skin.customer_sengoku_merchant_remake` | 安桃山商人（重做）：已 bake（無側臉貼花），完整玩家動作；Look 可選。現役安桃山商人 NPC 預設改用此模型（`USE_CUSTOMER_REMAKE`；舊精靈仍保留） |
 
-**客人／場所（非 Look 頁；主題進行中覆寫）：** `customer_sengoku_samurai`／`customer_sengoku_civilian`／`customer_sengoku_merchant`；`thief_sengoku`；`floor_tile_sengoku`／`wall_sengoku` — 見 [`story/themes/theme-historic.md`](story/themes/theme-historic.md)。急／慢只改行速。
+**客人／場所（非 Look 頁；主題進行中覆寫）：** 現役安桃山客人預設為 `customer_sengoku_samurai_remake`／`customer_sengoku_civilian_remake`／`customer_sengoku_merchant_remake`（`place_shell.gd` 的 `USE_CUSTOMER_REMAKE`；舊 id 仍在磁碟，開關改 `false` 即還原）；`thief_sengoku`；`floor_tile_sengoku`／`wall_sengoku` — 見 [`story/themes/theme-historic.md`](story/themes/theme-historic.md)。急／慢只改行速（重做開啟時不再換 `customer_hurry`／`customer_slow` 舊模型）。
 
 **小偷：** 現役場景仍用舊 `thief`／`thief_sengoku`（#202 測試開關可改用重做版）。重做模型 `thief_remake`／`thief_sengoku_remake` 已 bake，並已列入 Look 目錄，主角可選。設計圖：[小偷預覽](../concepts/elite-apose/previews/16_thief_front.jpg)／[轉面圖](../concepts/elite-apose/16_thief_apose.jpg)；[戰國小偷預覽](../concepts/elite-apose/previews/17_thief_sengoku_front.jpg)／[轉面圖](../concepts/elite-apose/17_thief_sengoku_apose.jpg)。
 
-**麻煩客人：不另建模型**（Jackson 決定，2026-11-29）。麻煩客人是該主題一般客人的變體：測試版沿用該主題的客人模型（現代 `customer`；安桃山三款客人）**另變色**顯示；Beta／正式版再為每個主題另行詳細設計。見 [`elitecustomer.md`](elitecustomer.md) §造型。
+**麻煩客人：不另建模型**（Jackson 決定，2026-11-29）。麻煩客人是該主題一般客人的變體：測試版沿用該主題的現役客人模型（現代預設 `customer_remake`；安桃山三款重做）**另變色**顯示；Beta／正式版再為每個主題另行詳細設計。見 [`elitecustomer.md`](elitecustomer.md) §造型。
 
 - 目錄模組：`godot/game/scripts/session/skin_catalog.gd`（Look 頁只讀 `ENTRIES`；新增可選造型＝在 `ENTRIES` 加一行 `{"id", "name_key", "fallback"}`，並在 `strings.csv` 加 `skin.<id>`。模型 bake 出 idle 之前不要放進 `ENTRIES`，改寫在同檔的 `PENDING_ENTRIES`。）
-- **新主角預覽 `player_remake`** 已烘焙（PR #199：13 動作 × 16 向、側臉貼花），列入 Look 可選；現役 `player` 不變。
-- **待 bake、暫不出現在 Look：** `player_sengoku`（安桃山主角）、`customer_remake`、`customer_sengoku_samurai_remake`、`customer_sengoku_civilian_remake`、`customer_sengoku_merchant_remake`（以上 VOX 在未合併的 PR #199）。`clerk_base` 已 bake，但是崗位來源／預覽，仍不列入 Look。`character_standard_id` 仍為 `player_alt3`（高解析角色標準／現役學生）；`player_alt3_remake` 是另選造型，不是新標準。
+- **新主角預覽 `player_remake`** 已烘焙（PR #199：13 動作 × 16 向；後來審核後已拿掉側臉貼花，只用體素本體面容），列入 Look 可選；現役 `player` 不變。
+- **阿蘭 GLB 預覽 `alan_glb`** 已烘焙（#210：本機 Blender 無介面，13 動作 × 16 向，風格 soft；Phase 1 加肘／膝並重調動作，補貨／搬運／交付手部改為胸前持物），列入 Look 可選；現役 `alan` 不變，精英店員 `model_id` 仍是 `alan`。不升 `SAVE_VERSION`。
+- **四個客人重做** `customer_remake`／`customer_sengoku_samurai_remake`／`customer_sengoku_civilian_remake`／`customer_sengoku_merchant_remake` 已烘焙（13 動作 × 16 向；審核後已拿掉側臉貼花，只用體素本體面容），列入 Look 可選；現役客人 NPC 預設改用這四個重做模型（`place_shell.gd` 的 `USE_CUSTOMER_REMAKE`，把開關改 `false` 即還原舊模型；舊 VOX／精靈仍保留）。
+- **待 bake、暫不出現在 Look：** `player_sengoku`（安桃山主角）。`clerk_base` 已 bake，但是崗位來源／預覽，仍不列入 Look。`character_standard_id` 仍為 `player_alt3`（高解析角色標準／現役學生）；`player_alt3_remake` 是另選造型，不是新標準。
 - 缺玩家專用動作時：`SkinCatalog.resolve_player_anim` 把 `run`／`dash`／`walk_carry` 退到 `walk`，其餘退到 `idle`（`Vox.play_anim` 也會退到 idle）。本批新列入的重做小偷、崗位店員、學生重做都已有完整玩家動作集，不必退讓。
 - Bake：`tools/voxel_sprites.py`（`CHAR_WAY`）、`tools/voxel_character_anims.py`（`CHARS`）、`godot/game/art/catalog.json`
 - 分件 rig 烘焙（`player_yayoi`、七位精英、`player_alt3_remake`、`clerk_base` 預覽、現役 `clerk_cashier`／`clerk_restock`／`clerk_security`／`clerk_cleaner`）：`tools/voxel_rig_bake.py`，來源 `godot/game/art/src/rig/{id}.vox`＋`{id}.rig.json`；manifest `sources` 標 `rig_vox`（`voxel_character_anims.py` 重跑時保留）
+- 自建 GLB 烘焙（`alan_glb` 預覽）：`tools/glbkit/`（`intake.py` 收件、`bake.py` 呼叫本機 Blender 無介面 + 裁切／錨點／manifest／`.import`）。來源 `godot/game/art/src/glb/alan_glb.glb`；manifest `sources` 標 `glb_blender`。不上網、不呼叫第三方 API。
   - `rig.json`：`mirror_y`（voxkit 來源臉朝 −Y，烘焙時翻成遊戲的 +Y）、`arm_cut_profile`（隨 A-pose 斜切手臂）、`body_boxes`／`part_boxes`（例：Griffin 尾巴留在身體、Ran 急救箱跟右手）；`source` 可指向 `art/src` 其他檔（學生重做用 `../player_alt3_remake.vox`、一般店員基礎款用 `../clerk_base.vox`、四個現役崗位用 `../clerk_{cashier,restock,security,cleaner}.vox`，不複製）
   - 共用 `disp` 0.542：1 voxel 高 ≈ 0.542 邏輯 px，保留角色間身高差
   - `tools/voxel_sprites.py` 會跳過有 `rig/{id}.rig.json` 的 `art/src/{id}.vox`，避免覆蓋 rig 烘焙的靜態圖
@@ -67,7 +76,7 @@
 
 [![店員、客人與主題外觀正面預覽](../concepts/elite-apose/previews/preview_npcs.jpg)](../concepts/elite-apose/README.md)
 
-`player_sengoku` 與三種安桃山客人重做（`customer_sengoku_samurai_remake`／`_civilian_remake`／`_merchant_remake`）以及普通客人 `customer_remake` 已有 VOX（PR #199，未合併），尚未 bake；新主角 `player_remake` 已在 PR #199 烘焙，列入 Look 作預覽，故未列入 Look。學生造型 `player_alt3` 的窄 A-pose 轉面圖已定稿（由 Jackson 的 T-pose 設計圖改姿勢），重做 VOX 已收貨（`godot/game/art/src/player_alt3_remake.vox`，60×48×117），並以 `player_alt3_remake` 烘焙；現役 `player_alt3` 仍是舊模型，但重做版已可在 Look 另選。一般店員基礎款 VOX 已入庫（`godot/game/art/src/clerk_base.vox`，60×48×111 格，94,749 體素，目錄 id `clerk_base`；#195 修過帽子：帽冠 z96–106 蓋住頭頂、帽口約與頭髮同寬，帽簷改成正中伸出 10 格、兩側收窄的新月形並微下傾），作為四個現役崗位的 canonical 未改色來源；`clerk_base` 本身仍是預覽／未啟用（不在 Look 目錄、不可選；catalog 匯出排除見 #189，此項仍待做）。`player_alt3_remake` 已改為出貨並可在 Look 選用，因此應隨遊戲匯出，不再當預覽排除。現役 `clerk_cashier`／`clerk_restock`／`clerk_security`／`clerk_cleaner` 已改用此體型，並依舊 v1.5 Q 模型採樣的崗位色只重上 polo 與棒球帽：收銀藍 (31, 78, 121)、補貨綠 (31, 107, 74)、保安深色制服 (36, 48, 42)／帽 (26, 18, 20)、清潔黃 (232, 195, 106)。全解析分件 rig 烘焙、共用 `disp` 0.542（含帽站高約 59.1px，正面精靈高約 66.1px，比舊現役正面約 72px 稍矮、也較瘦）。拖把、徽章、圍裙此輪不加。舊 v1.5 Q 來源備份於 `godot/game/art/src/_archive/clerk_v1.5_q/`。點選範圍、頭頂名稱與陰影錨點此輪不調（見 #188）。精英店員與彌生當店員（`player_yayoi`）不變。主題進行中的覆寫規則見 [`story/themes/theme-historic.md`](story/themes/theme-historic.md)。
+`player_sengoku` 已有 VOX（PR #199），尚未 bake，不列入 Look。普通客人 `customer_remake` 與三種安桃山客人重做（`customer_sengoku_samurai_remake`／`customer_sengoku_civilian_remake`／`customer_sengoku_merchant_remake`）已烘焙（13 動作 × 16 向；審核後已拿掉側臉貼花，只用體素本體面容），列入 Look 可選；現役客人 NPC 預設改用這四個重做模型（`USE_CUSTOMER_REMAKE`；舊模型仍保留）。新主角 `player_remake` 已在 PR #199 烘焙，列入 Look 作預覽。學生造型 `player_alt3` 的窄 A-pose 轉面圖已定稿（由 Jackson 的 T-pose 設計圖改姿勢），重做 VOX 已收貨（`godot/game/art/src/player_alt3_remake.vox`，60×48×117），並以 `player_alt3_remake` 烘焙；現役 `player_alt3` 仍是舊模型，但重做版已可在 Look 另選。一般店員基礎款 VOX 已入庫（`godot/game/art/src/clerk_base.vox`，60×48×111 格，94,749 體素，目錄 id `clerk_base`；#195 修過帽子：帽冠 z96–106 蓋住頭頂、帽口約與頭髮同寬，帽簷改成正中伸出 10 格、兩側收窄的新月形並微下傾），作為四個現役崗位的 canonical 未改色來源；`clerk_base` 本身仍是預覽／未啟用（不在 Look 目錄、不可選；catalog 匯出排除見 #189，此項仍待做）。`player_alt3_remake` 已改為出貨並可在 Look 選用，因此應隨遊戲匯出，不再當預覽排除。現役 `clerk_cashier`／`clerk_restock`／`clerk_security`／`clerk_cleaner` 已改用此體型，並依舊 v1.5 Q 模型採樣的崗位色只重上 polo 與棒球帽：收銀藍 (31, 78, 121)、補貨綠 (31, 107, 74)、保安深色制服 (36, 48, 42)／帽 (26, 18, 20)、清潔黃 (232, 195, 106)。全解析分件 rig 烘焙、共用 `disp` 0.542（含帽站高約 59.1px，正面精靈高約 66.1px，比舊現役正面約 72px 稍矮、也較瘦）。拖把、徽章、圍裙此輪不加。舊 v1.5 Q 來源備份於 `godot/game/art/src/_archive/clerk_v1.5_q/`。點選範圍、頭頂名稱與陰影錨點此輪不調（見 #188）。精英店員與彌生當店員（`player_yayoi`）不變。主題進行中的覆寫規則見 [`story/themes/theme-historic.md`](story/themes/theme-historic.md)。
 
 # 存檔
 

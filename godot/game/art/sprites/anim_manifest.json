@@ -1526,6 +1526,341 @@
         "fps": 6,
         "source": "rig_vox"
       }
+    },
+    "customer_remake": {
+      "idle": {
+        "frames": 2,
+        "fps": 2,
+        "source": "rig_vox"
+      },
+      "walk": {
+        "frames": 4,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "run": {
+        "frames": 6,
+        "fps": 12,
+        "source": "rig_vox"
+      },
+      "dash": {
+        "frames": 3,
+        "fps": 14,
+        "source": "rig_vox"
+      },
+      "clean": {
+        "frames": 4,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "fight": {
+        "frames": 4,
+        "fps": 12,
+        "source": "rig_vox"
+      },
+      "checkout": {
+        "frames": 3,
+        "fps": 6,
+        "source": "rig_vox"
+      },
+      "slip": {
+        "frames": 2,
+        "fps": 6,
+        "source": "rig_vox"
+      },
+      "down": {
+        "frames": 1,
+        "fps": 1,
+        "source": "rig_vox"
+      },
+      "restock": {
+        "frames": 3,
+        "fps": 6,
+        "source": "rig_vox"
+      },
+      "walk_carry": {
+        "frames": 4,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "cast": {
+        "frames": 3,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "deliver": {
+        "frames": 2,
+        "fps": 6,
+        "source": "rig_vox"
+      }
+    },
+    "customer_sengoku_samurai_remake": {
+      "idle": {
+        "frames": 2,
+        "fps": 2,
+        "source": "rig_vox"
+      },
+      "walk": {
+        "frames": 4,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "run": {
+        "frames": 6,
+        "fps": 12,
+        "source": "rig_vox"
+      },
+      "dash": {
+        "frames": 3,
+        "fps": 14,
+        "source": "rig_vox"
+      },
+      "clean": {
+        "frames": 4,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "fight": {
+        "frames": 4,
+        "fps": 12,
+        "source": "rig_vox"
+      },
+      "checkout": {
+        "frames": 3,
+        "fps": 6,
+        "source": "rig_vox"
+      },
+      "slip": {
+        "frames": 2,
+        "fps": 6,
+        "source": "rig_vox"
+      },
+      "down": {
+        "frames": 1,
+        "fps": 1,
+        "source": "rig_vox"
+      },
+      "restock": {
+        "frames": 3,
+        "fps": 6,
+        "source": "rig_vox"
+      },
+      "walk_carry": {
+        "frames": 4,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "cast": {
+        "frames": 3,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "deliver": {
+        "frames": 2,
+        "fps": 6,
+        "source": "rig_vox"
+      }
+    },
+    "customer_sengoku_civilian_remake": {
+      "idle": {
+        "frames": 2,
+        "fps": 2,
+        "source": "rig_vox"
+      },
+      "walk": {
+        "frames": 4,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "run": {
+        "frames": 6,
+        "fps": 12,
+        "source": "rig_vox"
+      },
+      "dash": {
+        "frames": 3,
+        "fps": 14,
+        "source": "rig_vox"
+      },
+      "clean": {
+        "frames": 4,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "fight": {
+        "frames": 4,
+        "fps": 12,
+        "source": "rig_vox"
+      },
+      "checkout": {
+        "frames": 3,
+        "fps": 6,
+        "source": "rig_vox"
+      },
+      "slip": {
+        "frames": 2,
+        "fps": 6,
+        "source": "rig_vox"
+      },
+      "down": {
+        "frames": 1,
+        "fps": 1,
+        "source": "rig_vox"
+      },
+      "restock": {
+        "frames": 3,
+        "fps": 6,
+        "source": "rig_vox"
+      },
+      "walk_carry": {
+        "frames": 4,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "cast": {
+        "frames": 3,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "deliver": {
+        "frames": 2,
+        "fps": 6,
+        "source": "rig_vox"
+      }
+    },
+    "customer_sengoku_merchant_remake": {
+      "idle": {
+        "frames": 2,
+        "fps": 2,
+        "source": "rig_vox"
+      },
+      "walk": {
+        "frames": 4,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "run": {
+        "frames": 6,
+        "fps": 12,
+        "source": "rig_vox"
+      },
+      "dash": {
+        "frames": 3,
+        "fps": 14,
+        "source": "rig_vox"
+      },
+      "clean": {
+        "frames": 4,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "fight": {
+        "frames": 4,
+        "fps": 12,
+        "source": "rig_vox"
+      },
+      "checkout": {
+        "frames": 3,
+        "fps": 6,
+        "source": "rig_vox"
+      },
+      "slip": {
+        "frames": 2,
+        "fps": 6,
+        "source": "rig_vox"
+      },
+      "down": {
+        "frames": 1,
+        "fps": 1,
+        "source": "rig_vox"
+      },
+      "restock": {
+        "frames": 3,
+        "fps": 6,
+        "source": "rig_vox"
+      },
+      "walk_carry": {
+        "frames": 4,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "cast": {
+        "frames": 3,
+        "fps": 8,
+        "source": "rig_vox"
+      },
+      "deliver": {
+        "frames": 2,
+        "fps": 6,
+        "source": "rig_vox"
+      }
+    },
+    "alan_glb": {
+      "idle": {
+        "frames": 2,
+        "fps": 2,
+        "source": "glb_blender"
+      },
+      "walk": {
+        "frames": 4,
+        "fps": 8,
+        "source": "glb_blender"
+      },
+      "run": {
+        "frames": 6,
+        "fps": 12,
+        "source": "glb_blender"
+      },
+      "dash": {
+        "frames": 3,
+        "fps": 14,
+        "source": "glb_blender"
+      },
+      "clean": {
+        "frames": 4,
+        "fps": 8,
+        "source": "glb_blender"
+      },
+      "fight": {
+        "frames": 4,
+        "fps": 12,
+        "source": "glb_blender"
+      },
+      "checkout": {
+        "frames": 3,
+        "fps": 6,
+        "source": "glb_blender"
+      },
+      "slip": {
+        "frames": 2,
+        "fps": 6,
+        "source": "glb_blender"
+      },
+      "down": {
+        "frames": 1,
+        "fps": 1,
+        "source": "glb_blender"
+      },
+      "restock": {
+        "frames": 3,
+        "fps": 6,
+        "source": "glb_blender"
+      },
+      "walk_carry": {
+        "frames": 4,
+        "fps": 8,
+        "source": "glb_blender"
+      },
+      "cast": {
+        "frames": 3,
+        "fps": 8,
+        "source": "glb_blender"
+      },
+      "deliver": {
+        "frames": 2,
+        "fps": 6,
+        "source": "glb_blender"
+      }
     }
   },
   "sources": {
@@ -1557,6 +1892,11 @@
     "clerk_base": "rig_vox",
     "thief_remake": "rig_vox",
     "thief_sengoku_remake": "rig_vox",
-    "player_remake": "rig_vox"
+    "player_remake": "rig_vox",
+    "customer_remake": "rig_vox",
+    "customer_sengoku_samurai_remake": "rig_vox",
+    "customer_sengoku_civilian_remake": "rig_vox",
+    "customer_sengoku_merchant_remake": "rig_vox",
+    "alan_glb": "glb_blender"
   }
 }
