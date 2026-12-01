@@ -25,7 +25,7 @@ Jackson 自己給了圖（T-pose、草圖、舊圖）時，走 `imdoing-char-she
 ## 品質目標
 
 - 彌生 Yayoi 是目標品質：`docs/concepts/elite-apose/2_yayoi_apose.jpg`（VOX v4 據此建成）。
-- 和 `docs/concepts/elite-apose/` 現有 0–17 號同一模板、同一世界觀：Chibi＋Voxel，MagicaVoxel／Minecraft 式硬邊方塊，
+- 和 `docs/concepts/elite-apose/` 現有編號同一模板、同一世界觀：Chibi＋Voxel，MagicaVoxel／Minecraft 式硬邊方塊，
   不是光滑黏土公仔。非玩家角色對齊 `player_alt3`（學生）的 Q 版；客人、小偷、店員靠**服裝剪影**分開，不只靠改色
   （`docs/systemdesign/art-interim-v1.5.md`）。
 
@@ -54,8 +54,8 @@ prompt 裡一定要寫清楚每張參考圖的用途，並加「Do not copy the 
 
 ## 三、prompt 範本（英文，實際用過）
 
-完整例子：本機工作目錄（此 bot 為 `/workspace/imdoing-art/`）的 `prompt_a5_*`、`prompt_a6_*`、`npc/prompt_a6_thief.txt`、
-`npc/prompt_a6_clerk.txt`、`npc/prompt_a6b_protagonist_sengoku.txt`。結構固定四段：
+完整例子見 `docs/concepts/elite-apose/prompts/`（精英與主角在該目錄的 `prompt_a5_*`、`prompt_a6_*`；NPC 在 `npc/` 子目錄，例如
+`prompt_a6_thief.txt`、`prompt_a6_clerk.txt`、`prompt_a6b_protagonist_sengoku.txt`）。結構固定四段：
 
 **第 1 段：版面＋比例＋姿勢（照抄，不要自己改寫）**
 
@@ -89,8 +89,8 @@ Colors must match in all four views: <逐項列主色>. FRONT shows <...>. BACK 
 1. **第 1 段初稿（a5）**：用純文字窄臂 prompt 生成，定外觀。存 `<id>_draft.jpg`。
 2. **第 2 段定版（a6 hybrid）**：參考圖＝初稿＋版面範本，prompt 開頭改成
    `Redraw the character from the FIRST attached image, keeping its exact character design, outfit, colors and its narrow arm pose ..., but in the exact sheet layout and chibi proportions of the SECOND attached image ... Do not copy the second image's character, clothes, hair or colours.`，其餘三段不變。
-   （過往 NPC 全部用這個做法：`prompt_a5_*` 定外觀，`prompt_a6_*` 以墨 Sumi 的窄 A-pose 圖定版面。）
-3. 有舊模型的角色可一步到位：第一張版面範本、第二張舊精靈（見 `npc/prompt_a6_thief.txt`）。
+   （過往 NPC 全部用這個做法：`docs/concepts/elite-apose/prompts/` 的 `prompt_a5_*` 定外觀，`prompt_a6_*` 以墨 Sumi 的窄 A-pose 圖定版面。）
+3. 有舊模型的角色可一步到位：第一張版面範本、第二張舊精靈（見 `docs/concepts/elite-apose/prompts/npc/prompt_a6_thief.txt`）。
 4. 可以生多張候選再挑最符合清單的一張（主角就有 `protagonist_narrow_draft_a/b`）；落選或舊版保留成 `_v1`、`_v2`、`_draft_a/b`，不要覆蓋唯一的舊圖。
 5. 把用過的 prompt 存成檔（`prompt_<round>_<id>.txt`；編輯步驟寫進 `edit_prompts_r<N>.txt`），方便下一個代理重做。
 
@@ -124,15 +124,12 @@ Colors must match in all four views: <逐項列主色>. FRONT shows <...>. BACK 
 
 ## 七、交付與放進 repo
 
-照 `imdoing-char-sheet` 的〈放進 repo〉與 `imdoing-char-git` 的「docs 直推 main」：
+照 `imdoing-char-sheet` 的〈放進 repo〉與 `imdoing-char-git` 的「docs 直推 main」把圖推進 main。
 
-1. 編號：`docs/concepts/elite-apose/README.md` 表格的下一個號（目前 0–17 已用）。檔名 `NN_<id>_apose.jpg`，`<id>` 盡量用遊戲 id。
+1. 編號：取 `docs/concepts/elite-apose/README.md` 表格的下一個號碼。檔名 `NN_<id>_apose.jpg`，`<id>` 盡量用遊戲 id。
 2. 做正面預覽 `previews/NN_<id>_front.jpg`；更新 README 表格，需要時重做 `previews/preview_*.jpg`。
 3. 在 `npc_design_notes.md` 加一節：對應文件、延續舊模型的什麼、設計、剪影、和誰區分、一致性（誠實列問題）、修圖紀錄、prompt 檔位置。
-4. 從 `origin/main` 開新 worktree，commit（中文訊息，如「新增小偷與戰國小偷窄 A-pose 設計圖」），`git push origin HEAD:main`。
-   push 被拒就 fetch 後只 rebase 這個未推的 commit；**永不 force-push**；**不碰有未提交改動的主 clone**（此 bot 是 `/workspace/imdoing`）。
-   設計圖可直推 main（Jackson 2026-11-29 准許，t55u），但仍要給他看。
-5. 給 Jackson（繁體中文）：新圖（重做角色附舊 vs 新並排）、設計理由、假設、仍有的不一致、commit 連結。圖有錯先改圖，他點頭或叫你建模後才往下走。
+4. 給 Jackson（繁體中文）：新圖（重做角色附舊 vs 新並排）、設計理由、假設、仍有的不一致、commit 連結。圖有錯先改圖，他點頭或叫你建模後才往下走。
 
 ## 八、交棒
 
@@ -142,6 +139,6 @@ Colors must match in all four views: <逐項列主色>. FRONT shows <...>. BACK 
 
 ## 非人形／特殊設計
 
-同一模板也用過在非人形物件和頭目概念（本機 `hidden-child-designs/yummy_cat_truck_sheet.jpg`、`fantasy_boss_sheet.jpg`，1152×864，
-FRONT／BACK／SIDE＋TOP、同樣淺灰底和標籤，未進 repo）。車輛等非人形沒有姿勢要求，但四面造型、顏色、標誌位置仍要一致。
-`fantasy_boss_sheet.jpg` 手臂外張，不是窄 A-pose；若要拿來建模，先照 `imdoing-char-sheet` 做法 A 改成窄 A-pose 並請 Jackson 確認。
+同一模板也用過在非人形物件和頭目概念（本機範例，可能不存在；1152×864，FRONT／BACK／SIDE＋TOP、同樣淺灰底和標籤，未進 repo）。
+車輛等非人形沒有姿勢要求，但四面造型、顏色、標誌位置仍要一致。
+頭目圖的手臂外張，不是窄 A-pose；若要拿來建模，先照 `imdoing-char-sheet` 做法 A 改成窄 A-pose 並請 Jackson 確認。
