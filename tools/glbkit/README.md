@@ -38,3 +38,7 @@ Blender 本身是 GPL；本工具腳本隨倉庫授權。烘焙產出的精靈�
 ```bash
 python3 tools/glbkit/check_frames.py --raw /tmp/glbkit-alan_glb-soft --id alan_glb --ss 3
 ```
+
+## 有骨架的 GLB（蒙皮）
+
+若 GLB 含 Armature 與 `JOINTS`／`WEIGHTS`，`blender_bake.py` 會自動走蒙皮路徑：用角色自己的骨骼，採樣內建動畫（適合的會對到 13 個遊戲動作），其餘動作在同一套骨骼上自寫關鍵幀。不要拆件、也不要套用 Armature 修改器。站高可用 `--height 128` 對齊 `player_remake`（約 69.4 px）。烘焙時會丟掉未蒙皮的多餘網格（例如匯出殘留的 Icosphere），並把根位移（Hips XY）抵銷，讓精靈在原地循環。
