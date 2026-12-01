@@ -461,6 +461,13 @@ skin.nul,NUL,NUL,NUL,NUL
 skin.ran,嵐,Ran,岚,らん
 skin.mirror_you,你？,You?,你？,あなた？
 skin.kiko,紀子,Kiko,纪子,きこ
+skin.player_alt3_remake,學生（重做）,Schoolboy (Remake),学生（重做）,学生（リメイク）
+skin.thief_remake,小偷（重做）,Thief (Remake),小偷（重做）,泥棒（リメイク）
+skin.thief_sengoku_remake,安桃山小偷（重做）,Sengoku Thief (Remake),安桃山小偷（重做）,安桃山の泥棒（リメイク）
+skin.clerk_cashier,收銀店員,Cashier,收银店员,レジ店員
+skin.clerk_restock,補貨店員,Restock Clerk,补货店员,補充店員
+skin.clerk_security,保安員,Security,保安员,警備員
+skin.clerk_cleaner,清潔工,Cleaner,清洁工,清掃員
 prep.confirm.host_look,店主外觀：%s　色調 %d,Host look: %s · tint %d,店主外观：%s　色调 %d,店主の外見：%s　色調 %d
 prep.confirm.guest_look,訪客外觀：%s　色調 %d,Guest look: %s · tint %d,访客外观：%s　色调 %d,ゲストの外見：%s　色調 %d
 prep.stats.title,角色能力,Stats,角色能力,キャラ能力

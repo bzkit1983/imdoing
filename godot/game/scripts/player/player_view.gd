@@ -4,6 +4,7 @@ extends RefCounted
 
 const Tuning = preload("res://scripts/tuning.gd")
 const Vox = preload("res://scripts/voxel_sprite.gd")
+const SkinCatalog = preload("res://scripts/session/skin_catalog.gd")
 
 var host: CharacterBody2D = null
 
@@ -146,35 +147,40 @@ func emit_stats_if_changed() -> void:
 
 func visual_anim() -> String:
 	var mid: String = host._model_id if host._model_id != "" else host.appearance_skin_id()
+	var anim := "idle"
 	if host._stun_left > 0.0:
-		return "down"
-	if host._slip_left > 0.0:
-		return "slip"
-	if host._cast_pose_left > 0.0 and Vox.has_anim(mid, "cast"):
-		return "cast"
-	if host._deliver_pose_left > 0.0 and Vox.has_anim(mid, "deliver"):
-		return "deliver"
-	if host._fighting:
-		return "fight"
-	if host._cleaning():
-		return "clean"
-	if host.command_lock:
-		return "checkout"
-	if host._shelving():
-		return "restock"
-	if host._dashing:
-		return "dash"
-	var moving: bool = host.velocity.length() > 8.0
-	## Puppets zero velocity — walk from Host pose delta instead.
-	if host.is_net_puppet():
-		moving = host._net_puppet_moving
-	if host._running and moving and not host.is_net_puppet():
-		return "run"
-	if moving:
-		if not host.inventory.is_empty() and Vox.has_anim(mid, "walk_carry"):
-			return "walk_carry"
-		return "walk"
-	return "idle"
+		anim = "down"
+	elif host._slip_left > 0.0:
+		anim = "slip"
+	elif host._cast_pose_left > 0.0 and Vox.has_anim(mid, "cast"):
+		anim = "cast"
+	elif host._deliver_pose_left > 0.0 and Vox.has_anim(mid, "deliver"):
+		anim = "deliver"
+	elif host._fighting:
+		anim = "fight"
+	elif host._cleaning():
+		anim = "clean"
+	elif host.command_lock:
+		anim = "checkout"
+	elif host._shelving():
+		anim = "restock"
+	elif host._dashing:
+		anim = "dash"
+	else:
+		var moving: bool = host.velocity.length() > 8.0
+		## Puppets zero velocity — walk from Host pose delta instead.
+		if host.is_net_puppet():
+			moving = host._net_puppet_moving
+		if host._running and moving and not host.is_net_puppet():
+			anim = "run"
+		elif moving:
+			if not host.inventory.is_empty() and Vox.has_anim(mid, "walk_carry"):
+				anim = "walk_carry"
+			else:
+				anim = "walk"
+		else:
+			anim = "idle"
+	return SkinCatalog.resolve_player_anim(mid, anim)
 
 func update_visuals() -> void:
 	if host._arrow:
