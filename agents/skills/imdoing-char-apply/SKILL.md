@@ -20,6 +20,8 @@ description: >-
 
 精英**不要**加進 `skin_catalog`（#184 的決定）。預覽用 id（`player_alt3_remake`）不進 Look 目錄，也不該進匯出包（issue #189）。
 
+GLB 預覽則是例外：以新 id 加進 Look（例如 `alan_glb`「阿蘭（GLB 預覽）」、`player_glb`「新主角（GLB 預覽）」），來源在 `godot/game/art/src/glb/`，詳細步驟見 `imdoing-glb-bake`。**不要**用預覽取代現役 `player`、`player_remake` 或對應 NPC，除非 Jackson 明確同意。
+
 ## 必改檔案
 
 1. `godot/game/art/catalog.json`：在對應 group 加條目
