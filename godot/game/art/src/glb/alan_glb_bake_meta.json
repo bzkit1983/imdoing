@@ -1,0 +1,124 @@
+{
+  "id": "alan_glb",
+  "glb": "/workspace/glb-inhouse/sample/jackson_sample.glb",
+  "style": "soft",
+  "scale": 65.16290581450517,
+  "source_height": 1.7955000400543213,
+  "texel_height": 116.99999237060547,
+  "texel_width": 56.11894989013672,
+  "texel_depth": 41.05262756347656,
+  "disp": 0.542,
+  "stand_height_px": 63.41399586486817,
+  "fw": 30.42,
+  "fh": 22.25,
+  "ss": 3,
+  "pivots": {
+    "waist": [
+      0.0,
+      0.14661645889282227,
+      36.067665100097656
+    ],
+    "head": [
+      0.0,
+      0.0,
+      71.8292007446289
+    ],
+    "shoulder_l": [
+      11.472229957580566,
+      0.0,
+      71.07059478759766
+    ],
+    "shoulder_r": [
+      -11.472229957580566,
+      0.0,
+      71.07059478759766
+    ],
+    "hip_l": [
+      8.796992301940918,
+      -2.6390976905822754,
+      38.41353225708008
+    ],
+    "hip_r": [
+      -8.796992301940918,
+      -2.6390976905822754,
+      38.41353225708008
+    ],
+    "counts": {
+      "body": 23,
+      "head": 18,
+      "arm_l": 4,
+      "arm_r": 4,
+      "leg_l": 2,
+      "leg_r": 2
+    }
+  },
+  "groups": {
+    "body": [
+      "Badge | ALAN_export",
+      "Badge | service mark_export",
+      "Buckle inset_export",
+      "Buckle_export",
+      "Headset | lapel clip_export",
+      "L | folded collar_export",
+      "L | patch pocket_export",
+      "L | pocket welt_export",
+      "Neck_export",
+      "Notepad_export",
+      "Pocket flap_export",
+      "Pocket stud_export",
+      "Poplin shirt_export",
+      "R | folded collar_export",
+      "R | patch pocket_export",
+      "R | pocket welt_export",
+      "Staff badge_export",
+      "Tailored vest | shoulder bridges and armholes_export",
+      "Trouser seat_export",
+      "Waist belt_export",
+      "Zip chain_export",
+      "Zip slider_export",
+      "Zipper tape_export"
+    ],
+    "head": [
+      "Button nose_export",
+      "Face_export",
+      "Hair | swept voxel crop_export",
+      "Headset | communication lead_export",
+      "Headset | earpiece_export",
+      "L | catchlight_export",
+      "L | cheek_export",
+      "L | ear_export",
+      "L | eyebrow_export",
+      "L | pupil_export",
+      "L | sclera_export",
+      "R | catchlight_export",
+      "R | cheek_export",
+      "R | ear_export",
+      "R | eyebrow_export",
+      "R | pupil_export",
+      "R | sclera_export",
+      "Smile_export"
+    ],
+    "arm_l": [
+      "L | forearm and hand_export",
+      "L | short sleeve_export",
+      "L | thumb_export",
+      "L | turned cuff_export"
+    ],
+    "arm_r": [
+      "R | forearm and hand_export",
+      "R | short sleeve_export",
+      "R | thumb_export",
+      "R | turned cuff_export"
+    ],
+    "leg_l": [
+      "L | trouser leg_export",
+      "L | work shoe_export"
+    ],
+    "leg_r": [
+      "R | trouser leg_export",
+      "R | work shoe_export"
+    ]
+  },
+  "engine": "EEVEE",
+  "blender": "5.2.5 LTS"
+}
