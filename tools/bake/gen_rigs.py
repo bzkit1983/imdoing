@@ -27,7 +27,7 @@ M = {
     'alan': ('alan.vox', 30.0, 30, 12, 48, 33, 71, {}),
     'sumi': ('sumi.vox', 32.5, 14, 16, 49, 37, 70, {}),
     'griffin': ('griffin.vox', 35.5, 35, 16, 56, 34, 68, {}),
-    'nul': ('nul.vox', 29.5, 20, 11, 48, 22, 56, {}),
+    'nul': ('clerk_nul.vox', 29.5, 20, 11, 48, 22, 56, {}),
     'ran': ('ran.vox', 33.0, 30, 12, 56, 40, 80, {}),
     'mirror_you': ('mirror_you.vox', 30.0, 22, 13, 46, 32, 64, {}),
     'kiko': ('kiko.vox', 31.5, 30, 12, 52, 38, 67, {}),
@@ -168,7 +168,8 @@ def main(argv=None):
             if k in o:
                 cfg[k] = o[k]
         cfg.update(extra)
-        out_path = dest / f'{cid}.rig.json'
+        rig_stem = 'clerk_nul' if cid == 'nul' else cid
+        out_path = dest / f'{rig_stem}.rig.json'
         out_path.write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
         hz_top = int(zs.max()) + 1
         print(cid, size, 'feet', fx, fy, 'height', hz_top, '->', round(hz_top * DISP, 1), 'px', '->', out_path)

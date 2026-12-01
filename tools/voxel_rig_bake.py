@@ -171,7 +171,8 @@ def facing_yaw(k: int) -> float:
 class Rig:
     def __init__(self, char_id: str):
         self.id = char_id
-        self.cfg = json.loads((RIG_DIR / f"{char_id}.rig.json").read_text(encoding="utf-8"))
+        rig_stem = "clerk_nul" if char_id == "nul" else char_id
+        self.cfg = json.loads((RIG_DIR / f"{rig_stem}.rig.json").read_text(encoding="utf-8"))
         size, cells, palette = vs.read_vox(RIG_DIR / self.cfg["source"])
         g = np.zeros(size, np.int16)
         for (x, y, z), i in cells.items():

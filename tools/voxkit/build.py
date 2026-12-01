@@ -20,7 +20,8 @@ def main(argv=None):
     tools_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     if tools_root not in sys.path:
         sys.path.insert(0, tools_root)
-    cfg = importlib.import_module(f'voxkit.characters.{a.character}')
+    module_name = 'clerk_nul' if a.character == 'nul' else a.character
+    cfg = importlib.import_module(f'voxkit.characters.{module_name}')
     from voxkit import pipeline as P
     P.configure(cfg)
     out = a.out or os.path.join(os.getcwd(), 'out', a.character)

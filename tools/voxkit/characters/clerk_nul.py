@@ -8,7 +8,7 @@ import numpy as np
 from scipy import ndimage as nd
 from voxkit.paths import sheet_path
 
-NAME, VERSION = 'nul', ''
+NAME, VERSION = 'clerk_nul', ''
 SHEET = sheet_path('5_nul_apose.jpg')
 
 GRID_NOTES = """sheet 1152 x 864 (smooth shaded bevelled blocks, no pixel lattice).  Pitch measured by FFT on the head / body: 4.86 - 4.93 px (every region);

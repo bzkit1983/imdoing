@@ -43,7 +43,8 @@ def main(argv=None):
     a = ap.parse_args(argv)
     here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     sys.path.insert(0, here)
-    cfg = importlib.import_module(f'voxkit.characters.{a.character}')
+    module_name = 'clerk_nul' if a.character == 'nul' else a.character
+    cfg = importlib.import_module(f'voxkit.characters.{module_name}')
     from voxkit import pipeline as P
     P.configure(cfg)
     stem = cfg.NAME + ('_' + cfg.VERSION if cfg.VERSION else '')

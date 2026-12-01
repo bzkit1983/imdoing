@@ -35,7 +35,7 @@ python3 tools/voxkit/verify.py <id> out/<id>                 # 雙 parser、expo
 
 ## 1. 寫角色設定（從最接近的角色複製）
 
-人類 Q 版從 `student.py` 或 `alan.py` 開始；有尾巴／角從 `griffin.py`；矮小從 `nul.py`；長大衣從 `ran.py`；髮髻從 `kiko.py`／`yayoi.py`。
+人類 Q 版從 `student.py` 或 `alan.py` 開始；有尾巴／角從 `griffin.py`；矮小從 `clerk_nul.py`；長大衣從 `ran.py`；髮髻從 `kiko.py`／`yayoi.py`。
 
 **先量設計圖，不要沿用別人的數字：**
 - `S = 人物像素高度 / H`：髮頂到鞋底像素高。`H` 由臉部 texel 決定，讓 1 voxel ≈ 臉部 1 texel（≈3.88 px，彌生 3.883、學生 3.880）。

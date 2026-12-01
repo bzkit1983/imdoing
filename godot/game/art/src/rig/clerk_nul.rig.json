@@ -1,6 +1,6 @@
 {
   "id": "nul",
-  "source": "nul.vox",
+  "source": "clerk_nul.vox",
   "mirror_y": true,
   "type": "chibi_biped",
   "note": "Elite clerk nul (60x36x90, voxkit, PR #183). Source faces -Y; mirror_y flips it to the game convention (+Y). Coordinates are post-mirror grid coords.",
