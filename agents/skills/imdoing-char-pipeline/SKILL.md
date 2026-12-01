@@ -4,13 +4,17 @@ description: >-
   imdoing（bzkit1983/imdoing）角色美術總流程入口。當要為任何角色或 NPC 做新外觀、
   重做 VOX、修設計圖、烘焙精靈或把新模型接進遊戲時，先讀這份，決定現在在哪一步、
   下一步讀哪個 imdoing-char-* skill，以及哪裡要等 Jackson 拍板。
-  關鍵字：設計圖、A-pose、VOX、voxkit、rig、bake、焙烘、精英、學生、彌生、NPC 外觀。
+  關鍵字：設計圖、A-pose、VOX、voxkit、GLB、glbkit、rig、bake、焙烘、精英、學生、彌生、NPC 外觀。來源是 GLB 時改走 imdoing-glb-pipeline。
 ---
 
 # imdoing 角色美術流程（總覽）
 
 這套流程是從彌生 v4、學生重做（T-pose → A-pose，四輪修改加頸後修正）、七位精英、
 PR #181／#182／#183／#184 實際做過的步驟整理出來的。每一步都有自己的 skill，這份只負責排次序和關卡。
+
+## 另一條路：來源是 GLB
+
+當 Jackson 提供角色 GLB（不是 VOX）時，不要走下面步驟 2–5 的 voxkit／`voxel_rig_bake.py`，改走 `imdoing-glb-pipeline`：收件 → 對應／補寫 13 個動作 → 本機 `tools/glbkit` 烘焙 → 以新 id 做 Look 預覽。現役模型仍須他明確同意才可取代。Git 規則同一份 `imdoing-char-git`。
 
 ## 流程與關卡
 

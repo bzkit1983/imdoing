@@ -30,7 +30,11 @@ Canonical skills live under [`agents/skills/`](agents/skills/). Index: [`agents/
 | [`agents/skills/imdoing-char-rig/SKILL.md`](agents/skills/imdoing-char-rig/SKILL.md) | 為已收貨 VOX 定義 `rig/<id>.rig.json` 分件（手臂斜切、尾巴／道具 box）。輔助腳本在 `tools/bake/`。 |
 | [`agents/skills/imdoing-char-bake/SKILL.md`](agents/skills/imdoing-char-bake/SKILL.md) | 用 `tools/voxel_rig_bake.py` 全解析烘焙精靈（disp 0.542）；不用舊區域平移腳本。對照腳本在 `tools/bake/`。 |
 | [`agents/skills/imdoing-char-apply/SKILL.md`](agents/skills/imdoing-char-apply/SKILL.md) | 把烘焙角色接進 catalog、精英 `model_id`、Look skin；換現役模型需明確同意。 |
-| [`agents/skills/imdoing-char-git/SKILL.md`](agents/skills/imdoing-char-git/SKILL.md) | 角色美術的 git／PR 規則：設計圖與文件直推 main；VOX／烘焙／程式走 PR 待審；合併只在明確指示後。 |
+| [`agents/skills/imdoing-char-git/SKILL.md`](agents/skills/imdoing-char-git/SKILL.md) | 角色美術的 git／PR 規則：設計圖與文件直推 main；VOX／GLB／烘焙／程式走 PR 待審；合併只在明確指示後。 |
+| [`agents/skills/imdoing-glb-pipeline/SKILL.md`](agents/skills/imdoing-glb-pipeline/SKILL.md) | 角色 GLB → 遊戲精靈總流程入口：收件、對應動作、本機 glbkit 烘焙、預覽進 Look；先讀這份再進各 GLB skill。 |
+| [`agents/skills/imdoing-glb-intake/SKILL.md`](agents/skills/imdoing-glb-intake/SKILL.md) | 檢查來源 GLB 的骨架、蒙皮權重與內建動畫，決定走蒙皮還是分件；宣稱已綁骨也要驗證。 |
+| [`agents/skills/imdoing-glb-anim/SKILL.md`](agents/skills/imdoing-glb-anim/SKILL.md) | 把內建動畫對到 13 個遊戲動作，並在同一套骨骼上補寫缺的動作；修手飛脫與持物。 |
+| [`agents/skills/imdoing-glb-bake/SKILL.md`](agents/skills/imdoing-glb-bake/SKILL.md) | 用本機 Blender 與 `tools/glbkit` 烘焙精靈（disp 0.542）；檢查裁切、分離與 yaw-sign 面向。 |
 | UI 字級／間距 | [`docs/systemdesign/uitypography.md`](docs/systemdesign/uitypography.md)（Type Scale＋Spacing；色票只引用 pause-ui-chrome 母本）。 |
 
 ## i18n quick pointers
