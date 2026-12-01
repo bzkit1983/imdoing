@@ -3,7 +3,7 @@
   "source": "../customer_remake.vox",
   "mirror_y": true,
   "type": "chibi_biped",
-  "note": "Ordinary customer remake preview (PR #204 source art/src/customer_remake.vox, not copied into rig/). Live customer.vox untouched. Source faces -Y; mirror_y flips it to the game convention (+Y). Coordinates are post-mirror grid coords. Face decals for side facings (#200 technique).",
+  "note": "Ordinary customer remake preview (PR #204 source art/src/customer_remake.vox, not copied into rig/). Live customer.vox untouched. Source faces -Y; mirror_y flips it to the game convention (+Y). Coordinates are post-mirror grid coords. Side-eye face decals removed after review (bake without decals; no face_decals/ folder for this id).",
   "display_scale": 0.542,
   "supersample": 3,
   "lighting": "ao",

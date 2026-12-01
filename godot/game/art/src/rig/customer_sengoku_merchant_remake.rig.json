@@ -3,7 +3,7 @@
   "source": "../customer_sengoku_merchant_remake.vox",
   "mirror_y": true,
   "type": "chibi_biped",
-  "note": "Sengoku merchant customer remake preview (PR #204 source art/src/customer_sengoku_merchant_remake.vox, not copied into rig/). Live customer_sengoku_merchant.vox untouched. Source faces -Y; mirror_y. Coordinates are post-mirror grid coords. Face decals for side facings (#200 technique). Wide sleeves; hip_z is under the hanging abacus/pouches so they stay on the body.",
+  "note": "Sengoku merchant customer remake preview (PR #204 source art/src/customer_sengoku_merchant_remake.vox, not copied into rig/). Live customer_sengoku_merchant.vox untouched. Source faces -Y; mirror_y. Coordinates are post-mirror grid coords. Side-eye face decals removed after review (bake without decals; no face_decals/ folder for this id). Wide sleeves; hip_z is under the hanging abacus/pouches so they stay on the body.",
   "display_scale": 0.542,
   "supersample": 3,
   "lighting": "ao",

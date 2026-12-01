@@ -3,7 +3,7 @@
   "source": "../customer_sengoku_samurai_remake.vox",
   "mirror_y": true,
   "type": "chibi_biped",
-  "note": "Sengoku samurai customer remake preview (PR #204 source art/src/customer_sengoku_samurai_remake.vox, not copied into rig/). Live customer_sengoku_samurai.vox untouched. Source faces -Y; mirror_y. Coordinates are post-mirror grid coords. Face decals for side facings (#200 technique). body_boxes keeps the sword/saya on the body so the right-leg cut does not grab it. arm_z ends under the kataginu so the shoulder wings stay on the body.",
+  "note": "Sengoku samurai customer remake preview (PR #204 source art/src/customer_sengoku_samurai_remake.vox, not copied into rig/). Live customer_sengoku_samurai.vox untouched. Source faces -Y; mirror_y. Coordinates are post-mirror grid coords. Side-eye face decals removed after review (bake without decals; no face_decals/ folder for this id). body_boxes keeps the sword/saya on the body so the right-leg cut does not grab it. arm_z ends under the kataginu so the shoulder wings stay on the body.",
   "display_scale": 0.542,
   "supersample": 3,
   "lighting": "ao",
