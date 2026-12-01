@@ -148,9 +148,9 @@ static func apply_panel_layout(menu: CanvasLayer) -> void:
 		## Seat rows / join hints are multi-line — keep list below info (no overlap).
 		_layout_lobby_panels(menu, 6)
 	elif menu._page == "look":
-		_lock_info(menu, 720, info_h)
+		_lock_info(menu, PrepWidgets.LOOK_LIST_W, info_h)
 		menu._list.position = Vector2(margin, content_top)
-		menu._list.size = Vector2(720, content_bottom - content_top)
+		menu._list.size = Vector2(PrepWidgets.LOOK_LIST_W, content_bottom - content_top)
 	else:
 		menu._list.position = Vector2(margin, content_top)
 		menu._list.size = Vector2(content_w, content_bottom - content_top)

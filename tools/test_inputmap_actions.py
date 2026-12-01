@@ -23,6 +23,7 @@ REQUIRED_ACTIONS = [
     "carry_menu",
     "ult",
     "rotate",
+    "look_turn",
     "bag_slot_up",
     "bag_slot_right",
     "bag_slot_down",
@@ -84,6 +85,7 @@ def main() -> int:
     assert "_tick_skill_right_stick" in player
     prep = (GAME / "scripts" / "prep_menu.gd").read_text(encoding="utf-8")
     assert "Controls.ROTATE" in prep
+    assert "Controls.LOOK_TURN" in prep
     assert "KEY_J" not in prep
     demo = (GAME / "scripts" / "demo.gd").read_text(encoding="utf-8")
     assert "Controls.CANCEL" in demo

@@ -160,6 +160,8 @@ var _suppress_select: bool = false
 var _look_preview_root: Node2D = null
 var _look_preview_spr: AnimatedSprite2D = null
 var _look_preview_id: String = ""
+## Preview facing index (Vox N-way); kept across skin changes on the look page.
+var _look_preview_facing_k: int = 0
 ## Prep fish_tank_gallery aquarium (8-bit swim).
 var _fish_gallery_root: Node2D = null
 var _fish_gallery_art: Node2D = null
@@ -2551,8 +2553,15 @@ func _unhandled_input(event: InputEvent) -> void:
 			_layout_cancel_long = false
 		else:
 			_back()
+	elif event.is_action_pressed(Controls.LOOK_TURN):
+		if _page == "look":
+			_cycle_look_preview_facing()
+		else:
+			return
 	elif event.is_action_pressed(Controls.ROTATE):
-		if _sku_pick_i < 0:
+		if _page == "look":
+			_cycle_look_preview_facing()
+		elif _sku_pick_i < 0:
 			_rotate()
 	else:
 		return
@@ -3342,11 +3351,58 @@ func _ensure_look_preview() -> void:
 		return
 	_look_preview_root = Node2D.new()
 	_look_preview_root.name = "LookPreview"
-	_look_preview_root.position = Vector2(860, 280)
 	_look_preview_root.z_index = 5
 	add_child(_look_preview_root)
 	_look_preview_spr = null
 	_look_preview_id = ""
+	_place_look_preview()
+
+
+func _look_preview_pane_rect() -> Rect2:
+	var left := PrepWidgets.MARGIN + PrepWidgets.LOOK_LIST_W
+	var right := PrepWidgets.MARGIN + PrepWidgets.CONTENT_W
+	var top := PrepWidgets.CONTENT_TOP
+	var bottom := PrepWidgets.CONTENT_BOTTOM
+	return Rect2(Vector2(left, top), Vector2(right - left, bottom - top))
+
+
+func _place_look_preview() -> void:
+	if _look_preview_root == null or not is_instance_valid(_look_preview_root):
+		return
+	var pane := _look_preview_pane_rect()
+	var center := pane.get_center()
+	if _look_preview_spr == null or not is_instance_valid(_look_preview_spr):
+		_look_preview_root.position = center
+		return
+	## Same visual origin math as prep_layout_probe._look_rect.
+	var frames: SpriteFrames = _look_preview_spr.sprite_frames
+	var tex: Texture2D = null
+	if frames != null and frames.has_animation(_look_preview_spr.animation):
+		tex = frames.get_frame_texture(_look_preview_spr.animation, _look_preview_spr.frame)
+	var local_origin := _look_preview_spr.position + _look_preview_spr.offset
+	var size := Vector2(120, 160)
+	if tex != null:
+		size = Vector2(tex.get_size()) * _look_preview_spr.scale
+	_look_preview_root.position = center - (local_origin + size * 0.5)
+
+
+func _cycle_look_preview_facing() -> void:
+	if _page != "look":
+		return
+	var n := maxi(Vox.facing_count(), 1)
+	_look_preview_facing_k = (_look_preview_facing_k + 1) % n
+	_apply_look_preview_facing()
+	SfxBus.play("sfx_ui_rotate")
+
+
+func _apply_look_preview_facing() -> void:
+	if _look_preview_spr == null or not is_instance_valid(_look_preview_spr):
+		return
+	if _look_preview_id == "":
+		return
+	var face := Vox.facing_from_k(_look_preview_facing_k)
+	Vox.play_anim(_look_preview_spr, _look_preview_id, "idle", face)
+	_place_look_preview()
 
 
 func _ensure_fish_gallery() -> void:
@@ -3384,6 +3440,7 @@ func _clear_look_preview() -> void:
 	_look_preview_root = null
 	_look_preview_spr = null
 	_look_preview_id = ""
+	_look_preview_facing_k = 0
 
 
 func _refresh_look_preview_from_index() -> void:
@@ -3405,6 +3462,7 @@ func _refresh_look_preview(skin_id: String) -> void:
 	var tint_col := CharacterSheet.tint_color(int(state.tint))
 	if _look_preview_spr != null and is_instance_valid(_look_preview_spr) and _look_preview_id == sid:
 		_look_preview_spr.modulate = tint_col
+		_place_look_preview()
 		return
 	if _look_preview_spr != null and is_instance_valid(_look_preview_spr):
 		_look_preview_spr.queue_free()
@@ -3414,13 +3472,15 @@ func _refresh_look_preview(skin_id: String) -> void:
 		sid = SkinCatalog.DEFAULT_SKIN
 		_look_preview_id = sid
 	if not Vox.has_anim(sid, "idle"):
+		_place_look_preview()
 		return
 	_look_preview_spr = Vox.animated(sid)
 	## Target ~120×160 preview box so hi-res (display ~45×85) and legacy both read.
 	Vox.fit(_look_preview_spr, Vector2(120, 160))
 	_look_preview_spr.modulate = tint_col
-	Vox.play_anim(_look_preview_spr, sid, "idle", Vector2(0, 1))
+	Vox.play_anim(_look_preview_spr, sid, "idle", Vox.facing_from_k(_look_preview_facing_k))
 	_look_preview_root.add_child(_look_preview_spr)
+	_place_look_preview()
 
 
 func _clear_mouse_sku_arm() -> void:
