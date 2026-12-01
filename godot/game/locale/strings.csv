@@ -1189,7 +1189,7 @@ prep.ops_loadout.effects,開店時生效,Apply at opening,开店时生效,開店
 prep.ops_loadout.item,%s｜庫存 %d｜已選 %d,%s · In stock %d · Selected %d,%s｜库存 %d｜已选 %d,%s｜在庫 %d｜選択 %d
 prep.ops_loadout.store,全店,Whole shop,全店,店全体
 prep.ops_loadout.unavailable,今次開店未能使用 NT 扭卡機。,The NT Card Machine is unavailable for this shift.,这次开店无法使用 NT 扭卡机。,今回は NT カードマシンを使えません。
-prep.ops_loadout.no_elite_unavailable,今次任務未能使用冇西客卡。,No-Elite Card is unavailable for this task.,这次任务无法使用无麻烦客卡。,この任務では厄介客お休みカードを使えません。
+prep.ops_loadout.no_elite_unavailable,今次任務未能使用麻煩客人走卡。,Troublemaker Exit Card is unavailable for this task.,这次任务无法使用麻烦客人走卡。,この任務では厄介客お帰りカードを使えません。
 prep.ops_loadout.stock_changed,庫存或選擇有變，請重新確認。,Stock or selection changed. Please confirm again.,库存或选择有变，请重新确认。,在庫や選択が変わりました。もう一度確認してください。
 prep.ops_loadout.save_failed,未能儲存開店資料，可以再試。,Could not save the shift. You can try again.,无法保存开店信息，可以重试。,開店データを保存できませんでした。もう一度お試しください。
 merchant.title,"行商人","Traveling Merchants","行商人","行商"
