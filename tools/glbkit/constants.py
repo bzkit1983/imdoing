@@ -14,6 +14,8 @@ DISP = 0.542
 ALAN_GRID_H = 117
 ALAN_GRID_W = 60
 ALAN_GRID_D = 48
+# player_remake live pack is 128 voxels tall; stand height ≈ 128 * disp = 69.376 px.
+PLAYER_GRID_H = 128
 SUPERSAMPLE = 3
 
 # Game / Blender-after-glTF-import: X right-of-facing-you is character's left,

@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Blender 5.2 headless: parent named parts, apply POSES, ortho-bake sprites.
+"""Blender 5.2 headless: bake a character GLB to sprites.
+
+Part-based (named meshes parented to empties) or skinned (Mixamo armature +
+embedded clips / authored poses on the same bones).
 
 Run:
   blender -b -P tools/glbkit/blender_bake.py -- --glb PATH --out DIR --id alan_glb [options]
@@ -705,6 +708,17 @@ def main():
 
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=str(glb))
+
+    import skinned as S  # noqa: E402
+    if S.is_skinned_scene():
+        S.bake(
+            args, out,
+            setup_world_and_light=_setup_world_and_light,
+            setup_camera=_setup_camera,
+            render_to=_render_to,
+            make_hold_prop=_make_hold_prop,
+        )
+        return
 
     meshes = [o for o in bpy.data.objects if o.type == "MESH"]
     if not meshes:
