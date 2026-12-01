@@ -427,20 +427,13 @@ func _guest_state() -> Object:
 
 func _roll_guest_appearance() -> void:
 	var st := _guest_state()
+	var preferred: String
 	if PlaceShell.uses_historic_place_shell(st):
-		var preferred := PlaceShell.roll_guest_model_id(st)
-		_model_id = PlaceShell.resolve_model_with_fallback(preferred, "customer")
-		return
-	## Modern shop: pace still maps to hurry/slow meshes when baked.
-	match pace:
-		"hurry":
-			_model_id = "customer_hurry"
-		"slow":
-			_model_id = "customer_slow"
-		_:
-			_model_id = "customer"
-	if not Vox.has_anim(_model_id, "walk"):
-		_model_id = "customer"
+		preferred = PlaceShell.roll_guest_model_id(st)
+	else:
+		## Modern shop: hurry/slow recolor meshes only when remake is off.
+		preferred = PlaceShell.modern_guest_model_id(pace)
+	_model_id = PlaceShell.resolve_model_with_fallback(preferred, "customer")
 
 
 func _resolve_thief_model() -> String:

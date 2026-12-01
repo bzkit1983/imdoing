@@ -79,7 +79,7 @@
 
 | 用途 | id |
 |------|-----|
-| 一般客人（武士／平民／商人） | `customer_sengoku_samurai`／`customer_sengoku_civilian`／`customer_sengoku_merchant` |
+| 一般客人（武士／平民／商人） | 預設 `customer_sengoku_samurai_remake`／`customer_sengoku_civilian_remake`／`customer_sengoku_merchant_remake`（`USE_CUSTOMER_REMAKE`；舊 id 仍在磁碟） |
 | 小偷 | `thief_sengoku` |
 | 地板／牆 | `floor_tile_sengoku`／`wall_sengoku` |
 | 主角外觀（首次通關或節點獎） | `player_sengoku`（半纏／短袴；tint＝藩色） |
@@ -98,7 +98,7 @@
 
 - 一般客人三外觀**隨機抽**；急／慢／常只改行速，**不**另 bake mesh。
 - **麻煩客人不另建模型**（Jackson 決定，2026-11-29）：測試版用本主題抽中的客人模型（武士／平民／商人）**另變色**顯示；Beta／正式版再另行詳細設計本主題的麻煩客人。見 `elitecustomer.md` §造型。
-- 缺 bake／anim 時 fallback：`customer`／`thief`／`floor_tile`／`wall`。
+- 缺 bake／anim 時 fallback：`customer`／`thief`／`floor_tile`／`wall`（重做模型缺 walk 時也退回舊 `customer`／`thief`）。
 - 門沿用既有 `door`；SKU／傢俬造型不隨主題換。
 
 # 主題元素槽位
