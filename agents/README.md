@@ -25,6 +25,7 @@ agents/
 | `ops-hud-chrome` | [`skills/ops-hud-chrome/SKILL.md`](skills/ops-hud-chrome/SKILL.md) | 營運 HUD；Gemini paste [`imdoing-ops-hud-chrome.md`](skills/ops-hud-chrome/imdoing-ops-hud-chrome.md) |
 | `imdoing-char-pipeline` | [`skills/imdoing-char-pipeline/SKILL.md`](skills/imdoing-char-pipeline/SKILL.md) | 角色美術總流程入口：設計圖 → VOX → 驗收 → rig → 烘焙 → 套用；先讀這份 |
 | `imdoing-char-sheet` | [`skills/imdoing-char-sheet/SKILL.md`](skills/imdoing-char-sheet/SKILL.md) | 角色設計圖收件／改窄 A-pose／修圖，產出 1152×864 轉面圖後直推 main |
+| `imdoing-char-design-sheet` | [`skills/imdoing-char-design-sheet/SKILL.md`](skills/imdoing-char-design-sheet/SKILL.md) | 從文字為新角色生成設計圖：brief、prompt 範本、兩段式生成、修圖與交付 |
 | `imdoing-char-vox` | [`skills/imdoing-char-vox/SKILL.md`](skills/imdoing-char-vox/SKILL.md) | 用 `tools/voxkit/` 把定稿設計圖建成 VOX 並自檢 |
 | `imdoing-char-review` | [`skills/imdoing-char-review/SKILL.md`](skills/imdoing-char-review/SKILL.md) | 把 VOX／烘焙結果交給 Jackson 驗收；「收貨」才算過 |
 | `imdoing-char-rig` | [`skills/imdoing-char-rig/SKILL.md`](skills/imdoing-char-rig/SKILL.md) | 為已收貨 VOX 定義 `rig/<id>.rig.json` 分件；輔助腳本在 `tools/bake/` |
