@@ -54,7 +54,7 @@ LIGHT = LIGHT / np.linalg.norm(LIGHT)
 VIEW = np.array([0.0, -1.0, -1.0]) / math.sqrt(2.0)  # camera ray direction (world)
 CANVAS_R = 96      # horizontal half-width / max forward reach (texels); 72 clipped Kiko "down" side views
 CANVAS_TOP = 185   # head-top room above the feet line (texels); 165 clipped Ran "down"
-RIG_IDS = ["player_yayoi", "alan", "sumi", "griffin", "nul", "ran", "mirror_you", "kiko", "player_alt3_remake", "clerk_base", "clerk_cashier", "clerk_restock", "clerk_security", "clerk_cleaner", "thief_remake", "thief_sengoku_remake"]
+RIG_IDS = ["player_yayoi", "alan", "sumi", "griffin", "nul", "ran", "mirror_you", "kiko", "player_alt3_remake", "clerk_base", "clerk_cashier", "clerk_restock", "clerk_security", "clerk_cleaner", "thief_remake", "thief_sengoku_remake", "player_remake"]
 
 # --------------------------------------------------------------------------- poses
 # Angles in degrees. Limb pitch > 0 swings the limb forward (+Y). abd = arm out sideways.

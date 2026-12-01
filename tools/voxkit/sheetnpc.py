@@ -28,8 +28,6 @@ def _poly_mask(shape, polys):
     im = Image.new('L', (shape[1], shape[0]), 0)
     d = ImageDraw.Draw(im)
     for p in polys:
-        if len(p) == 2 and isinstance(p[0], (int, float)) is False and len(p[0]) == 2 and isinstance(p[1], (int, float)):
-            pass
         if len(p) >= 3:
             d.polygon([tuple(map(float, q)) for q in p], fill=1)
         elif len(p) == 2 and len(p[0]) == 4:          # ((x0, y0, x1, y1), width) thick segment
@@ -306,7 +304,12 @@ def build_model(P, log):
         if not len(ys):
             continue
         occ[x, :YF, z] = False
-        occ[x, YF:max(ys[0], YF) + 1, z] = True
+        occ[x, YF:max(ys[0], YF, g.get('FACE_FILL_Y', 0)) + 1, z] = True   # FACE_FILL_Y: flat cheek walls (no staircase)
+    if g.get('CHIN_LEDGE'):                            # a 1-row ledge under the chin row: its outline cells stay
+        for x in np.nonzero(region.any(1))[0]:         # face colours (an open underside would turn them to skin)
+            zc = np.nonzero(region[x])[0].min()
+            if zc > 0 and smp['F'][x, zc - 1]:
+                occ[x, YF:YF + 2, zc - 1] = True
     fa = g.get('FLUSH_ABOVE')                          # hair / headband in front of the face plane shade the face:
     if fa:                                             # keep the face box and the rows above it flush with y = YF
         fx0, fx1 = cfg.FACE_X
@@ -461,6 +464,63 @@ def build_model(P, log):
         x0e, x1e, y0e, y1e, z0e, z1e = e
         for xa, xb in ((x0e, x1e), (cfg.MIRROR_SUM - x1e, cfg.MIRROR_SUM - x0e)):
             col[xa:xb + 1, y0e:y1e + 1, z0e:z1e + 1] = np.array(g.get('EAR_C', cfg.SKIN_REF), float) / GAIN
+    # 7b head seen from the side: sheet SIDE cells (sideburn, ear, beard, jaw) instead of front-sampled streaks
+    hs = g.get('HEAD_SIDE')
+    if hs:
+        Sd_ = smp['Sd']
+        anyy = occ.any(0)
+        first_x = np.argmax(occ, 0); last_x = W - 1 - np.argmax(occ[::-1], 0)
+        G2 = nd.gaussian_filter(occ.astype(float), 1.5)
+        n2 = -np.stack(np.gradient(G2), -1)
+        n2 /= np.maximum(np.linalg.norm(n2, axis=-1, keepdims=True), 1e-6)
+        hsm = np.zeros((W, D, H), bool)
+        for arr, lx in ((smp['Sc'], last_x), (smp['Sr'], first_x)):
+            for y in range(D):
+                for z in range(hs.get('z0', cfg.HEAD_Z), H):
+                    if not (anyy[y, z] and Sd_[y, z]) or y <= YF + hs.get('dy', 0):
+                        continue
+                    x = lx[y, z]
+                    if not occ[x, y, z] or hooked[x, y, z] or P.RESERVED[x, y, z]:
+                        continue
+                    if abs(n2[x, y, z, 0]) < hs.get('nmin', 0.0):       # facing the front / back more than the side
+                        continue
+                    infb = cfg.FACE_X[0] <= x <= cfg.FACE_X[1] and cfg.FACE_ZR[0] <= z <= cfg.FACE_ZR[1]
+                    if (not occ[x, :y, z].any() and smp['F'][x, z]       # front layer (face box, ears and locks facing
+                            and (infb or y <= YF + 1 or -n2[x, y, z, 1] >= abs(n2[x, y, z, 0]))):   # the front) keeps FRONT
+                        continue
+                    if hair[x, y, z] and not hs.get('hair', False):
+                        continue
+                    col[x, y, z] = arr[y, z] / GAIN; hsm[x, y, z] = True
+        if hs.get('k') and hsm.sum() > hs['k']:               # few tones, so the global 255-colour cut keeps the face palette
+            pts = col[hsm]
+            cen, lab = kmeans2(pts, pts[np.random.default_rng(7).choice(len(pts), hs.get('k', 8), replace=False)],
+                               iter=20, minit='matrix', seed=7)
+            col[hsm] = np.round(cen[lab])
+        for (y0, y1, z0, z1) in hs.get('skin', ()):      # no side eyes: the eye box stays skin (decals add one at bake)
+            m = hsm & (Y >= y0) & (Y <= y1) & (Z >= z0) & (Z <= z1)
+            col[m] = skin
+    # 7c light clothes: one small k-means over the pale body colours (shirt / sleeves), then a 3x3x3 majority
+    lm = g.get('LIGHT_MERGE')
+    if lm:
+        lum = col.mean(-1); sat = col.max(-1) - col.min(-1)
+        m = occ & ~P.RESERVED & ~hooked & (Z < cfg.HEAD_Z - 1) & (lum >= lm.get('lmin', 165) / GAIN) & (sat <= lm.get('smax', 45))
+        if m.sum() > lm.get('k', 3):
+            pts = col[m]
+            cen, lab = kmeans2(pts, pts[np.random.default_rng(11).choice(len(pts), lm.get('k', 3), replace=False)],
+                               iter=20, minit='matrix', seed=11)
+            L = np.full((W, D, H), -1, int); L[m] = lab
+            cnt = np.stack([nd.uniform_filter((L == i).astype(float), 3) for i in range(len(cen))], -1)
+            L[m] = cnt[m].argmax(-1)
+            col[m] = np.round(cen[L[m]])
+    # 7d grey / white specks on the crown and the back of the hair (backdrop blend) take the nearest hair tone
+    if g.get('HAIR_SPECKS'):
+        sat = col.max(-1) - col.min(-1)
+        m = (occ & ~P.RESERVED & ~hooked & (Z >= cfg.HAIR_Z0) & (sat < 40) & (col.mean(-1) > 85)
+             & ((Z >= g['HAIR_SPECKS']) | (Y > cfg.CHEEK_BACK + 4)))
+        for x, z in zip(*np.nonzero(region)):
+            m[x, :YF + 3, z] = False
+        if m.any():
+            col[m] = tones[np.argmin(np.abs(col[m][:, None, :] - tones[None]).sum(-1), 1)]
     # 8 props
     if hasattr(cfg, 'props'):
         cfg.props(sys.modules[__name__], occ, col, smp)

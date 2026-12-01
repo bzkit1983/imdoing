@@ -43,6 +43,8 @@ REQUIRED = {
     # Remake previews (tools/voxel_rig_bake.py, rig_vox). Live thief is unchanged.
     "thief_remake": _PLAYER_ANIMS,
     "thief_sengoku_remake": _PLAYER_ANIMS,
+    # New protagonist preview (PR #199). Live player is unchanged.
+    "player_remake": _PLAYER_ANIMS,
 }
 
 FX_REQUIRED = ["suck", "spray", "coin", "combo", "timestop", "clean_spark", "skid"]

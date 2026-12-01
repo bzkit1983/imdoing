@@ -30,7 +30,13 @@ SKIN_REF = (235, 182, 148)
 HAIR_REFS = [(56, 40, 30), (64, 45, 34), (47, 34, 24), (80, 56, 42), (38, 27, 20)]
 HAIR_Z0 = 93
 ARMS = dict(z=(34, 82), r=4.5)
-SIDE_SKIN = [(9, 26, 86, 104)]
+SIDE_SKIN = [(9, 26, 86, 104)]       # front-angled cheek voxels: skin; HEAD_SIDE then repaints the side-facing ones
+HEAD_SIDE = dict(nmin=0.3, hair=True, skin=[(15, 19, 95, 102)])   # head side = sheet SIDE cells (sideburn, ear, stubble, jaw)
+ROUND_P = (2.8, 2.5, 2.6)          # rounder torso / head slices than the default (3.0, 3.2, 2.6)
+COL_MED = 3                        # flatter light shirt / apron (less cube-line grain)
+DESPECKLE = 6
+LIGHT_MERGE = dict(lmin=130, smax=40, k=2)   # shirt / sleeves: two tones instead of grain
+HAIR_SPECKS = 108                  # z from which pale specks on the hair become hair tones
 FEET = dict(z1=11, src=14, grow=1, toe=2, shoe=(214, 204, 190), sole=(186, 176, 166), sole_z=1)
 LEG_GAP = (22, 1)
 MASK_EDGE = True
@@ -43,6 +49,12 @@ BAT = dict(p0=(31.0, 47.0, 38.0), p1=(60.0, 56.0, 94.0), r=1.8, tape=0.38, knob=
            wood=(150, 100, 62), tape_c=(226, 222, 212), knob_c=(110, 70, 42))
 
 FLUSH_ABOVE = 8
+CHIN_LEDGE = True
+FEAT_NOT = [(16, 20, 88, 105), (49, 54, 88, 105)]   # sideburns at the face edge are hair, not features
+FACE_FILL_Y = 26                   # face slab reaches back to the ear line with flat side walls
+# ears: FRONT x 16-18 / 53-55 (z 92-103) sit at SIDE y 29-35, so nothing of the head is in front of them there;
+# the cheek side wall (x 18 / 51) then shows the SIDE sheet (skin, sideburn) and the front still sees the ears
+HULL_YMIN = [(13, 18, 92, 103, 29), (53, 57, 92, 103, 29)]
 HAIR_TOP_Z = 114
 K = 20
 
