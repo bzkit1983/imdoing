@@ -1,0 +1,120 @@
+{
+  "id": "customer_sengoku_merchant_remake",
+  "source": "../customer_sengoku_merchant_remake.vox",
+  "mirror_y": true,
+  "type": "chibi_biped",
+  "note": "Sengoku merchant customer remake preview (PR #204 source art/src/customer_sengoku_merchant_remake.vox, not copied into rig/). Live customer_sengoku_merchant.vox untouched. Source faces -Y; mirror_y. Coordinates are post-mirror grid coords. Face decals for side facings (#200 technique). Wide sleeves; hip_z is under the hanging abacus/pouches so they stay on the body.",
+  "display_scale": 0.542,
+  "supersample": 3,
+  "lighting": "ao",
+  "outline": false,
+  "feet_center": [
+    32.5,
+    33.0
+  ],
+  "hip_z": 24,
+  "leg_split_x": 32.5,
+  "arm_cut_x": [
+    13,
+    53
+  ],
+  "arm_z": [
+    36,
+    72
+  ],
+  "arm_cut_profile": [
+    [
+      36,
+      13.0,
+      53.0
+    ],
+    [
+      39,
+      13.0,
+      53.0
+    ],
+    [
+      42,
+      13.0,
+      53.0
+    ],
+    [
+      45,
+      13.0,
+      53.0
+    ],
+    [
+      48,
+      13.0,
+      52.0
+    ],
+    [
+      51,
+      14.0,
+      51.0
+    ],
+    [
+      54,
+      16.0,
+      49.0
+    ],
+    [
+      57,
+      17.0,
+      48.0
+    ],
+    [
+      60,
+      18.0,
+      47.0
+    ],
+    [
+      63,
+      20.0,
+      46.0
+    ],
+    [
+      66,
+      21.0,
+      45.0
+    ],
+    [
+      69,
+      21.0,
+      45.0
+    ],
+    [
+      72,
+      21.0,
+      45.0
+    ]
+  ],
+  "shoulder_l": [
+    21.0,
+    21.5,
+    68.0
+  ],
+  "shoulder_r": [
+    45.0,
+    22.0,
+    68.0
+  ],
+  "hip_l": [
+    23.0,
+    31.5,
+    24.0
+  ],
+  "hip_r": [
+    42.0,
+    31.5,
+    24.0
+  ],
+  "waist": [
+    32.5,
+    31.5,
+    26.0
+  ],
+  "props_exclude_blue": false,
+  "props_boxes": [],
+  "body_boxes": []
+}

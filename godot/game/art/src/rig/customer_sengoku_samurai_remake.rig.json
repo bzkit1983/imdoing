@@ -1,0 +1,124 @@
+{
+  "id": "customer_sengoku_samurai_remake",
+  "source": "../customer_sengoku_samurai_remake.vox",
+  "mirror_y": true,
+  "type": "chibi_biped",
+  "note": "Sengoku samurai customer remake preview (PR #204 source art/src/customer_sengoku_samurai_remake.vox, not copied into rig/). Live customer_sengoku_samurai.vox untouched. Source faces -Y; mirror_y. Coordinates are post-mirror grid coords. Face decals for side facings (#200 technique). body_boxes keeps the sword/saya on the body so the right-leg cut does not grab it. arm_z ends under the kataginu so the shoulder wings stay on the body.",
+  "display_scale": 0.542,
+  "supersample": 3,
+  "lighting": "ao",
+  "outline": false,
+  "feet_center": [
+    33.0,
+    30.0
+  ],
+  "hip_z": 30,
+  "leg_split_x": 33.0,
+  "arm_cut_x": [
+    17,
+    50
+  ],
+  "arm_z": [
+    39,
+    70
+  ],
+  "arm_cut_profile": [
+    [
+      39,
+      17.0,
+      46.0
+    ],
+    [
+      42,
+      18.0,
+      46.0
+    ],
+    [
+      45,
+      18.0,
+      46.0
+    ],
+    [
+      48,
+      18.0,
+      46.0
+    ],
+    [
+      51,
+      18.0,
+      46.0
+    ],
+    [
+      54,
+      18.0,
+      46.0
+    ],
+    [
+      57,
+      19.0,
+      46.0
+    ],
+    [
+      60,
+      20.0,
+      45.0
+    ],
+    [
+      63,
+      21.0,
+      45.0
+    ],
+    [
+      66,
+      21.0,
+      44.0
+    ],
+    [
+      69,
+      22.0,
+      44.0
+    ],
+    [
+      70,
+      22.0,
+      44.0
+    ]
+  ],
+  "shoulder_l": [
+    21.0,
+    27.5,
+    66.0
+  ],
+  "shoulder_r": [
+    44.0,
+    27.5,
+    66.0
+  ],
+  "hip_l": [
+    25.0,
+    25.5,
+    30.0
+  ],
+  "hip_r": [
+    40.5,
+    25.5,
+    30.0
+  ],
+  "waist": [
+    33.0,
+    25.5,
+    32.0
+  ],
+  "props_exclude_blue": false,
+  "props_boxes": [],
+  "body_boxes": [
+    [
+      52,
+      66,
+      0,
+      32,
+      22,
+      38
+    ]
+  ]
+}
