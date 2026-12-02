@@ -1,0 +1,396 @@
+{
+ "schema": 2,
+ "category": "restock_dry",
+ "facing_k": 1,
+ "units": "sprite px at game size (x4 files are 4x). 0.5 px per voxel. Draw a sprite with its top-left at (slot.anchor - goods.anchor).",
+ "shelf": {
+  "base": "restock_base.png",
+  "size": [
+   128,
+   200
+  ],
+  "ground_origin": [
+   64.0,
+   136.0
+  ],
+  "ground_origin_note": "projection of the 2x2 footprint centre at floor level; same as anchors.json ax/ay"
+ },
+ "boards": [
+  {
+   "board": 0,
+   "z_base_voxel": 29.498181818181823,
+   "occluder": "occluder_board0.png"
+  },
+  {
+   "board": 1,
+   "z_base_voxel": 113.54181818181819,
+   "occluder": "occluder_board1.png"
+  }
+ ],
+ "capacities": [
+  12
+ ],
+ "fill_order": [
+  {
+   "n": 1,
+   "board": 0,
+   "row": "front",
+   "slot": 0
+  },
+  {
+   "n": 2,
+   "board": 0,
+   "row": "front",
+   "slot": 1
+  },
+  {
+   "n": 3,
+   "board": 0,
+   "row": "front",
+   "slot": 2
+  },
+  {
+   "n": 4,
+   "board": 0,
+   "row": "back",
+   "slot": 0
+  },
+  {
+   "n": 5,
+   "board": 0,
+   "row": "back",
+   "slot": 1
+  },
+  {
+   "n": 6,
+   "board": 0,
+   "row": "back",
+   "slot": 2
+  },
+  {
+   "n": 7,
+   "board": 1,
+   "row": "front",
+   "slot": 0
+  },
+  {
+   "n": 8,
+   "board": 1,
+   "row": "front",
+   "slot": 1
+  },
+  {
+   "n": 9,
+   "board": 1,
+   "row": "front",
+   "slot": 2
+  },
+  {
+   "n": 10,
+   "board": 1,
+   "row": "back",
+   "slot": 0
+  },
+  {
+   "n": 11,
+   "board": 1,
+   "row": "back",
+   "slot": 1
+  },
+  {
+   "n": 12,
+   "board": 1,
+   "row": "back",
+   "slot": 2
+  }
+ ],
+ "fill_rule": "n = min(12, ceil(selected SKU remaining / 4)) shows the first n entries of fill_order. Taking a carton removes from the END.",
+ "goods": {
+  "carton": {
+   "file": "carton.png",
+   "size": [
+    128,
+    200
+   ],
+   "anchor": [
+    99,
+    136
+   ],
+   "anchor_x4": [
+    396,
+    544
+   ]
+  }
+ },
+ "draw_order": "restock_base; then for board 0, 1 (bottom to top): cartons of that board far->near, then occluder_board<board>",
+ "layouts": {
+  "carton": {
+   "board0": [
+    {
+     "row": "back",
+     "slot": 2,
+     "local_xy": [
+      70.0,
+      70.0
+     ],
+     "world_xy": [
+      -70.0,
+      70.0
+     ],
+     "depth": 70.0,
+     "anchor": [
+      29,
+      86
+     ],
+     "anchor_x4": [
+      116,
+      345
+     ]
+    },
+    {
+     "row": "front",
+     "slot": 2,
+     "local_xy": [
+      70.0,
+      -70.0
+     ],
+     "world_xy": [
+      70.0,
+      70.0
+     ],
+     "depth": 70.0,
+     "anchor": [
+      99,
+      86
+     ],
+     "anchor_x4": [
+      396,
+      345
+     ]
+    },
+    {
+     "row": "back",
+     "slot": 1,
+     "local_xy": [
+      0.0,
+      70.0
+     ],
+     "world_xy": [
+      -70.0,
+      0.0
+     ],
+     "depth": 0.0,
+     "anchor": [
+      29,
+      121
+     ],
+     "anchor_x4": [
+      116,
+      485
+     ]
+    },
+    {
+     "row": "front",
+     "slot": 1,
+     "local_xy": [
+      0.0,
+      -70.0
+     ],
+     "world_xy": [
+      70.0,
+      0.0
+     ],
+     "depth": 0.0,
+     "anchor": [
+      99,
+      121
+     ],
+     "anchor_x4": [
+      396,
+      485
+     ]
+    },
+    {
+     "row": "back",
+     "slot": 0,
+     "local_xy": [
+      -70.0,
+      70.0
+     ],
+     "world_xy": [
+      -70.0,
+      -70.0
+     ],
+     "depth": -70.0,
+     "anchor": [
+      29,
+      156
+     ],
+     "anchor_x4": [
+      116,
+      625
+     ]
+    },
+    {
+     "row": "front",
+     "slot": 0,
+     "local_xy": [
+      -70.0,
+      -70.0
+     ],
+     "world_xy": [
+      70.0,
+      -70.0
+     ],
+     "depth": -70.0,
+     "anchor": [
+      99,
+      156
+     ],
+     "anchor_x4": [
+      396,
+      625
+     ]
+    }
+   ],
+   "board1": [
+    {
+     "row": "back",
+     "slot": 2,
+     "local_xy": [
+      70.0,
+      70.0
+     ],
+     "world_xy": [
+      -70.0,
+      70.0
+     ],
+     "depth": 70.0,
+     "anchor": [
+      29,
+      44
+     ],
+     "anchor_x4": [
+      116,
+      177
+     ]
+    },
+    {
+     "row": "front",
+     "slot": 2,
+     "local_xy": [
+      70.0,
+      -70.0
+     ],
+     "world_xy": [
+      70.0,
+      70.0
+     ],
+     "depth": 70.0,
+     "anchor": [
+      99,
+      44
+     ],
+     "anchor_x4": [
+      396,
+      177
+     ]
+    },
+    {
+     "row": "back",
+     "slot": 1,
+     "local_xy": [
+      0.0,
+      70.0
+     ],
+     "world_xy": [
+      -70.0,
+      0.0
+     ],
+     "depth": 0.0,
+     "anchor": [
+      29,
+      79
+     ],
+     "anchor_x4": [
+      116,
+      317
+     ]
+    },
+    {
+     "row": "front",
+     "slot": 1,
+     "local_xy": [
+      0.0,
+      -70.0
+     ],
+     "world_xy": [
+      70.0,
+      0.0
+     ],
+     "depth": 0.0,
+     "anchor": [
+      99,
+      79
+     ],
+     "anchor_x4": [
+      396,
+      317
+     ]
+    },
+    {
+     "row": "back",
+     "slot": 0,
+     "local_xy": [
+      -70.0,
+      70.0
+     ],
+     "world_xy": [
+      -70.0,
+      -70.0
+     ],
+     "depth": -70.0,
+     "anchor": [
+      29,
+      114
+     ],
+     "anchor_x4": [
+      116,
+      457
+     ]
+    },
+    {
+     "row": "front",
+     "slot": 0,
+     "local_xy": [
+      -70.0,
+      -70.0
+     ],
+     "world_xy": [
+      70.0,
+      -70.0
+     ],
+     "depth": -70.0,
+     "anchor": [
+      99,
+      114
+     ],
+     "anchor_x4": [
+      396,
+      457
+     ]
+    }
+   ]
+  }
+ },
+ "lid_hidden": [
+  "Recessed square field"
+ ],
+ "envelope_voxels": [
+  256,
+  256,
+  144
+ ],
+ "height_squash": 0.6818181818181819,
+ "depth_stretch": 1.1111111111111112
+}

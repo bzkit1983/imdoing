@@ -4,6 +4,7 @@ const Tuning = preload("res://scripts/tuning.gd")
 const UiFont = preload("res://scripts/ui_font.gd")
 const Vox = preload("res://scripts/voxel_sprite.gd")
 const SkuIcons = preload("res://scripts/sku_icons.gd")
+const LayeredRestock = preload("res://scripts/layered_restock.gd")
 
 var kind: String = "restock"
 var category: String = Tuning.CAT_DRY
@@ -20,6 +21,9 @@ var body: CanvasItem
 var _list: Node2D
 var _layer: CanvasLayer
 var _sku_icon: Sprite2D
+var _layered: LayeredRestock
+## Dry rack layered cartons; fall back to the static 12-fill sprite if assets are missing.
+static var use_layered_restock: bool = true
 
 
 class ListOverlay extends Node2D:
@@ -297,7 +301,8 @@ func _refresh() -> void:
 		## Was 26px logical; double for restock-point readability.
 		var s := 52.0 / float(SkuIcons.SIZE)
 		_sku_icon.scale = Vector2(s, s)
-		_sku_icon.position = Vector2(0, -48)
+		_sku_icon.position = Vector2(0, -118)
+	_refresh_layered()
 	if label:
 		if sku == "":
 			label.text = (
@@ -312,3 +317,34 @@ func _refresh() -> void:
 			label.text = Loc.t("world.restock.count_only", [remaining(sku)])
 	if _list:
 		_list.queue_redraw()
+
+
+func _refresh_layered() -> void:
+	var is_dry := category == Tuning.CAT_DRY
+	var k := 0
+	if body is Sprite2D:
+		## world_build currently always places restock at rot 0; keep k=0 in sync with Body.
+		k = 0
+	var layered_active := (
+		is_dry and use_layered_restock and LayeredRestock.can_render("restock_dry", k)
+	)
+	if layered_active:
+		if _layered == null:
+			_layered = LayeredRestock.new()
+			_layered.name = "LayeredRestock"
+			add_child(_layered)
+			if body != null:
+				move_child(_layered, body.get_index())
+		if body is Node2D:
+			_layered.scale = (body as Node2D).scale
+		_layered.setup("restock_dry", k)
+		var n := LayeredRestock.display_cartons(remaining(selected_sku()) if selected_sku() != "" else 0)
+		_layered.update_count(n)
+		_layered.visible = true
+		if body != null:
+			body.visible = false
+	else:
+		if _layered != null:
+			_layered.visible = false
+		if body != null:
+			body.visible = true
