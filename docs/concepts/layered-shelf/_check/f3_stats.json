@@ -1,0 +1,19 @@
+{
+ "occluder_any_vs_all_pixel_disagreement": 0,
+ "game/mix": {
+  "mean_abs_err": 2.7,
+  "pct_px_err_gt40": 1.55
+ },
+ "game/can_fill1": {
+  "mean_abs_err": 0.11,
+  "pct_px_err_gt40": 0.0
+ },
+ "game/can_fill2": {
+  "mean_abs_err": 0.15,
+  "pct_px_err_gt40": 0.0
+ },
+ "game/can_fill3": {
+  "mean_abs_err": 4.13,
+  "pct_px_err_gt40": 2.84
+ }
+}
