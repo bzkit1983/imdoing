@@ -85,7 +85,7 @@ need((SRC / "wall" / ".gdignore").exists(), "art/src/wall/.gdignore missing")
 need((ROOT / "tools" / "wall_thick_bake.py").exists(), "missing tools/wall_thick_bake.py")
 
 vs = (ROOT / "tools" / "voxel_sprites.py").read_text(encoding="utf-8")
-m = re.search(r"GLB_BAKED\s*=\s*\{([^}]*)\}", vs)
+m = re.search(r"SKIP_VOX_REBAKE\s*=\s*\{([^}]*)\}", vs, re.S)
 need(m is not None and '"wall"' in m.group(1), "voxel_sprites.py must skip rebaking wall")
 need(m is not None and "wall_sengoku" not in m.group(1), "wall_sengoku must keep its VOX bake")
 
