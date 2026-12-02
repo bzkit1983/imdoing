@@ -169,6 +169,7 @@ FOUR_WAY = CHAR_WAY | {
 ##   sprite is floor_tile_0.png only (1 facing).
 ## trash / puddle / vomit: 1-tile dirt (smooth-baked trash variants + v2 decals);
 ##   src/<id>.vox kept as fallback. Runtime ids: trash_can / trash_snack / trash_coffee.
+## restock_dry: tools/restock_dry/ (smooth GLB bake of empty rack + cartons).
 GLB_BAKED = {
     "door",
     "floor_tile",
@@ -178,6 +179,7 @@ GLB_BAKED = {
     "trash_can",
     "trash_snack",
     "trash_coffee",
+    "restock_dry",
 }
 
 
