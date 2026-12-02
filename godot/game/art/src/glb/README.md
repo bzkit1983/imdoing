@@ -5,3 +5,4 @@
 - `alan_glb.glb`：阿蘭試驗模型（#210 Phase 0）。Look 預覽 id 為 `alan_glb`，**不**取代現役 `alan`。
 - `player_glb.glb`：新主角（已綁 Mixamo 風格骨架與 10 段內建動畫）。Look 預覽 id 為 `player_glb`，**不**取代現役 `player` 或 `player_remake`。Jackson 提供，已授權可商用放入遊戲。此造型單獨使用 `yaw_sign=+1`（面向移動方向），其他角色維持預設 `-1`。
 - `yummy_truck_glb.glb`：妹妹的 Yummy Cat Express 貨車（隱藏 NPC／Look 預覽／小遊戲用）。Jackson 提供，含 `MOTION_RIG` 骨架與 5 段內建動畫（`rollout`／`load`／`unload`／`park`／`arrival`）。Look 預覽 id 為 `yummy_truck_glb`，**不**取代任何現役角色。此造型單獨使用 `yaw_sign=+1`（車頭朝行進方向），站高 `--height 78`（含貓耳約 42.3 px）。現有 `tools/glbkit/bake.py` 的 Mixamo 蒙皮路徑不適用，請用 `tools/glbkit/truck_skinned_bake.py` 重烘，再以 `bake.py --finalize-only` 裁切寫入精靈。
+- `door_glb.glb`：Rodin 生成的店門（雙開玻璃自動門，石框＋綠色門楣，87 個網格、10 種單色材質、無貼圖／無骨架／無動畫）。Jackson 提供，已授權可商用放入遊戲。**取代**現役 `door_0..3`（舊 VOX 版備份於 `art/src/_archive/door_vox_sprites/`，`door.vox` 原檔未動）。用 `tools/door_glb_bake.py` 重烘（本機 Blender，不走 glbkit 骨架路徑）。朝向 0 = 店內面（GLB +Y），朝向 2 = 店外面（GLB -Y）。只烘關門狀態。
