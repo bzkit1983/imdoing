@@ -390,29 +390,29 @@
   },
   "restock_dry_0": {
     "ax": 64.0,
-    "ay": 96.0,
+    "ay": 136.0,
     "fw": 128.0,
-    "fh": 48.0,
+    "fh": 128.0,
     "hires": true
   },
   "restock_dry_1": {
-    "ax": 24.0,
+    "ax": 64.0,
     "ay": 136.0,
-    "fw": 48.0,
+    "fw": 128.0,
     "fh": 128.0,
     "hires": true
   },
   "restock_dry_2": {
     "ax": 64.0,
-    "ay": 96.0,
+    "ay": 136.0,
     "fw": 128.0,
-    "fh": 48.0,
+    "fh": 128.0,
     "hires": true
   },
   "restock_dry_3": {
-    "ax": 24.0,
+    "ax": 64.0,
     "ay": 136.0,
-    "fw": 48.0,
+    "fw": 128.0,
     "fh": 128.0,
     "hires": true
   },
