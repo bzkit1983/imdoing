@@ -98,6 +98,10 @@ for fid in ("restock_frozen", "restock_ice"):
             gap = under - L.RESTOCK_BOARDS[fid]["top_z"][lvl - 1]
             need(gap >= L.RESTOCK_BOX[2], f"{fid} level {lvl}: gap {gap:.1f} voxel < box height")
 
+need(L.RESTOCK_CAPACITY == {"restock_frozen": 9, "restock_ice": 12}, f"restock capacity must be frozen 9 (2 boards) / ice 12, is {L.RESTOCK_CAPACITY}")
+need(len(L.RESTOCK_BOX_ROWS["restock_frozen"]) == 2 and sum(L.RESTOCK_BOARDS["restock_frozen"]["real"]) == 2, "restock_frozen keeps exactly 2 real boards")
+need(len(L.RESTOCK_BOX_ROWS["restock_ice"]) == 3 and all(L.RESTOCK_BOARDS["restock_ice"]["real"]), "restock_ice keeps 3 real boards")
+
 # ---- rebake guard + sources
 vs = (ROOT / "tools" / "voxel_sprites.py").read_text(encoding="utf-8")
 need(re.search(r"GLB_BAKED\s*=\s*\{[^}]*\"restock_frozen\"[^}]*\"restock_ice\"", vs) is not None, "voxel_sprites.py must skip rebaking restock_frozen / restock_ice")

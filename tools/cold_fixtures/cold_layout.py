@@ -78,3 +78,6 @@ RESTOCK_BOX_ROWS = {
     'restock_frozen': [[-91], [-91, -27]],
     'restock_ice': [[-91], [-91], [-91, -27]],
 }
+
+# box capacity per rack = 3 columns x rows over all levels.  Jackson (GB-56): restock_frozen keeps 2 boards -> max 9; restock_ice keeps 3 -> 12.
+RESTOCK_CAPACITY = {fx: len(RESTOCK_BOX_X) * sum(len(r) for r in rows) for fx, rows in RESTOCK_BOX_ROWS.items()}
