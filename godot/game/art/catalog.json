@@ -758,7 +758,7 @@
             256,
             144
           ],
-          "voxels": 299484,
+          "source": "tools/restock_dry/ (GLB 平滑烘焙: restock_dry_empty.glb + carton_kraft.glb)",
           "note": "GLB 平滑烘焙（#待審）：256×256×144，佔格仍 2×2。舊 VOX 精靈備份於 art/src/_archive/restock_dry_vox_sprites/，restock_dry.vox 未動。"
         },
         {

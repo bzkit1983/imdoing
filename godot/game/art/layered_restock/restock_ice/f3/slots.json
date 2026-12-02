@@ -1,0 +1,338 @@
+{
+ "schema": 2,
+ "category": "restock_ice",
+ "facing_k": 3,
+ "units": "sprite px at game size. 0.5 px per voxel. Draw a sprite with its top-left at (slot.anchor - goods.anchor).",
+ "shelf": {
+  "base": "restock_base.png",
+  "size": [
+   128,
+   224
+  ],
+  "ground_origin": [
+   64.0,
+   160.0
+  ]
+ },
+ "boards": [
+  {
+   "board": 0,
+   "z_base_voxel": 35.7,
+   "occluder": "occluder_board0.png"
+  },
+  {
+   "board": 1,
+   "z_base_voxel": 107.2,
+   "occluder": "occluder_board1.png"
+  },
+  {
+   "board": 2,
+   "z_base_voxel": 180.7,
+   "occluder": "occluder_board2.png"
+  }
+ ],
+ "capacities": [
+  12
+ ],
+ "fill_order": [
+  {
+   "n": 1,
+   "board": 0,
+   "row": "front",
+   "slot": 0
+  },
+  {
+   "n": 2,
+   "board": 0,
+   "row": "front",
+   "slot": 1
+  },
+  {
+   "n": 3,
+   "board": 0,
+   "row": "front",
+   "slot": 2
+  },
+  {
+   "n": 4,
+   "board": 1,
+   "row": "front",
+   "slot": 0
+  },
+  {
+   "n": 5,
+   "board": 1,
+   "row": "front",
+   "slot": 1
+  },
+  {
+   "n": 6,
+   "board": 1,
+   "row": "front",
+   "slot": 2
+  },
+  {
+   "n": 7,
+   "board": 2,
+   "row": "front",
+   "slot": 0
+  },
+  {
+   "n": 8,
+   "board": 2,
+   "row": "front",
+   "slot": 1
+  },
+  {
+   "n": 9,
+   "board": 2,
+   "row": "front",
+   "slot": 2
+  },
+  {
+   "n": 10,
+   "board": 2,
+   "row": "back",
+   "slot": 0
+  },
+  {
+   "n": 11,
+   "board": 2,
+   "row": "back",
+   "slot": 1
+  },
+  {
+   "n": 12,
+   "board": 2,
+   "row": "back",
+   "slot": 2
+  }
+ ],
+ "goods": {
+  "carton": {
+   "file": "carton.png",
+   "size": [
+    32,
+    56
+   ],
+   "anchor": [
+    16,
+    40
+   ]
+  }
+ },
+ "layouts": {
+  "carton": {
+   "board0": [
+    {
+     "row": "front",
+     "slot": 0,
+     "local_xy": [
+      -66,
+      -91
+     ],
+     "world_xy": [
+      -91.0,
+      66.0
+     ],
+     "depth": 66.0,
+     "anchor": [
+      18,
+      109
+     ]
+    },
+    {
+     "row": "front",
+     "slot": 1,
+     "local_xy": [
+      0,
+      -91
+     ],
+     "world_xy": [
+      -91.0,
+      0.0
+     ],
+     "depth": 0.0,
+     "anchor": [
+      18,
+      142
+     ]
+    },
+    {
+     "row": "front",
+     "slot": 2,
+     "local_xy": [
+      66,
+      -91
+     ],
+     "world_xy": [
+      -91.0,
+      -66.0
+     ],
+     "depth": -66.0,
+     "anchor": [
+      18,
+      175
+     ]
+    }
+   ],
+   "board1": [
+    {
+     "row": "front",
+     "slot": 0,
+     "local_xy": [
+      -66,
+      -91
+     ],
+     "world_xy": [
+      -91.0,
+      66.0
+     ],
+     "depth": 66.0,
+     "anchor": [
+      18,
+      73
+     ]
+    },
+    {
+     "row": "front",
+     "slot": 1,
+     "local_xy": [
+      0,
+      -91
+     ],
+     "world_xy": [
+      -91.0,
+      0.0
+     ],
+     "depth": 0.0,
+     "anchor": [
+      18,
+      106
+     ]
+    },
+    {
+     "row": "front",
+     "slot": 2,
+     "local_xy": [
+      66,
+      -91
+     ],
+     "world_xy": [
+      -91.0,
+      -66.0
+     ],
+     "depth": -66.0,
+     "anchor": [
+      18,
+      139
+     ]
+    }
+   ],
+   "board2": [
+    {
+     "row": "front",
+     "slot": 0,
+     "local_xy": [
+      -66,
+      -91
+     ],
+     "world_xy": [
+      -91.0,
+      66.0
+     ],
+     "depth": 66.0,
+     "anchor": [
+      18,
+      37
+     ]
+    },
+    {
+     "row": "back",
+     "slot": 0,
+     "local_xy": [
+      -66,
+      -27
+     ],
+     "world_xy": [
+      -27.0,
+      66.0
+     ],
+     "depth": 66.0,
+     "anchor": [
+      50,
+      37
+     ]
+    },
+    {
+     "row": "front",
+     "slot": 1,
+     "local_xy": [
+      0,
+      -91
+     ],
+     "world_xy": [
+      -91.0,
+      0.0
+     ],
+     "depth": 0.0,
+     "anchor": [
+      18,
+      70
+     ]
+    },
+    {
+     "row": "back",
+     "slot": 1,
+     "local_xy": [
+      0,
+      -27
+     ],
+     "world_xy": [
+      -27.0,
+      0.0
+     ],
+     "depth": 0.0,
+     "anchor": [
+      50,
+      70
+     ]
+    },
+    {
+     "row": "front",
+     "slot": 2,
+     "local_xy": [
+      66,
+      -91
+     ],
+     "world_xy": [
+      -91.0,
+      -66.0
+     ],
+     "depth": -66.0,
+     "anchor": [
+      18,
+      103
+     ]
+    },
+    {
+     "row": "back",
+     "slot": 2,
+     "local_xy": [
+      66,
+      -27
+     ],
+     "world_xy": [
+      -27.0,
+      -66.0
+     ],
+     "depth": -66.0,
+     "anchor": [
+      50,
+      103
+     ]
+    }
+   ]
+  }
+ }
+}

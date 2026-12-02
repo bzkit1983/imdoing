@@ -14,7 +14,13 @@ def write(png):
     t = t.replace('shelf_base.png-8348dd9d75a8bb11a517681ab60ba817.ctex', f'{name}-{h}.ctex')
     t = t.replace('res://art/layered_shelf/shelf_dry/f0/shelf_base.png', res); open(png + '.import', 'w').write(t)
 n = 0
-pngs = glob.glob(f'{ART}/art/layered_shelf/shelf_frozen/f*/*.png') + glob.glob(f'{ART}/art/layered_shelf/shelf_ice/f*/*.png') + [f'{ART}/art/sprites/box_frozen_0.png', f'{ART}/art/sprites/box_ice_0.png']
+pngs = (
+    glob.glob(f'{ART}/art/layered_shelf/shelf_frozen/f*/*.png')
+    + glob.glob(f'{ART}/art/layered_shelf/shelf_ice/f*/*.png')
+    + glob.glob(f'{ART}/art/layered_restock/restock_frozen/f*/*.png')
+    + glob.glob(f'{ART}/art/layered_restock/restock_ice/f*/*.png')
+    + [f'{ART}/art/sprites/box_frozen_0.png', f'{ART}/art/sprites/box_ice_0.png']
+)
 for p in sorted(pngs):
     if os.path.exists(p): write(p); n += 1
 for imp in glob.glob(f'{ART}/art/layered_shelf/shelf_*/f*/*.png.import'):   # drop stale stubs (e.g. an overlay that no longer exists)

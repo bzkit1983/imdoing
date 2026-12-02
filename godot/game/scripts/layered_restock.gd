@@ -3,7 +3,7 @@ extends Node2D
 ## Child tree order only (no z_index / no child y_sort) so the parent StaticBody2D sorts as one unit.
 
 const _ROOT := "res://art/layered_restock/"
-const BOARD_COUNT := 2
+const BOARD_COUNT := 3
 const SLOTS_PER_BOARD := 6
 const MAX_SLOTS := 12
 
@@ -14,6 +14,8 @@ var _model_base: String = ""
 var _facing_k: int = -1
 var _slots_data: Dictionary = {}
 var _ground_origin: Vector2 = Vector2.ZERO
+var _board_count: int = 2
+var _max_slots: int = MAX_SLOTS
 var _ready_ok: bool = false
 var _last_sig: String = ""
 
@@ -59,11 +61,15 @@ static func can_render(model_base: String, facing_k: int) -> bool:
 	return true
 
 
-static func display_cartons(remaining: int) -> int:
-	## n = min(12, ceil(remaining / 4)); 0 remaining -> empty rack.
+static func display_cartons(remaining: int, max_slots: int = MAX_SLOTS) -> int:
+	## n = min(max_slots, ceil(remaining / 4)); 0 remaining -> empty rack.
 	if remaining <= 0:
 		return 0
-	return mini(MAX_SLOTS, (remaining + 3) / 4)
+	return mini(maxi(max_slots, 1), (remaining + 3) / 4)
+
+
+func max_cartons() -> int:
+	return _max_slots
 
 
 func _ensure_nodes() -> void:
@@ -115,12 +121,20 @@ func setup(model_base: String, facing_k: int) -> bool:
 	_base_sprite.texture = base_tex
 	_base_sprite.offset = -_ground_origin
 	var boards: Array = data.get("boards", [])
+	_board_count = clampi(boards.size(), 1, BOARD_COUNT)
+	var fo_arr: Array = data.get("fill_order", [])
+	_max_slots = clampi(fo_arr.size(), 1, MAX_SLOTS) if not fo_arr.is_empty() else MAX_SLOTS
 	for b in BOARD_COUNT:
-		var occ_name := "occluder_board%d.png" % b
-		if b < boards.size() and boards[b] is Dictionary:
-			occ_name = String((boards[b] as Dictionary).get("occluder", occ_name))
-		_occluders[b].texture = _load_tex(dir + occ_name)
-		_occluders[b].offset = -_ground_origin
+		if b < _board_count:
+			var occ_name := "occluder_board%d.png" % b
+			if b < boards.size() and boards[b] is Dictionary:
+				occ_name = String((boards[b] as Dictionary).get("occluder", occ_name))
+			_occluders[b].texture = _load_tex(dir + occ_name)
+			_occluders[b].offset = -_ground_origin
+			_occluders[b].visible = _occluders[b].texture != null
+		else:
+			_occluders[b].texture = null
+			_occluders[b].visible = false
 	_model_base = model_base
 	_facing_k = facing_k
 	_slots_data = data
@@ -132,7 +146,7 @@ func setup(model_base: String, facing_k: int) -> bool:
 func update_count(n_cartons: int) -> void:
 	if not _ready_ok:
 		return
-	var shown := mini(maxi(n_cartons, 0), MAX_SLOTS)
+	var shown := mini(maxi(n_cartons, 0), _max_slots)
 	var sig := "%d" % shown
 	if sig == _last_sig:
 		return
@@ -149,12 +163,14 @@ func _render_n(shown: int) -> void:
 	var g_anchor := Vector2(float(g_anchor_arr[0]), float(g_anchor_arr[1])) if g_anchor_arr.size() >= 2 else Vector2.ZERO
 	var carton_tex := _load_tex("%s%s/f%d/carton.png" % [_ROOT, _model_base, _facing_k])
 	var sku_layouts: Variant = layouts.get("carton", null)
-	var per_board: Array = [[], []]
+	var per_board: Array = []
+	for _b in BOARD_COUNT:
+		per_board.append([])
 	var limit := mini(shown, fill_order.size())
 	for i in limit:
 		var fo: Dictionary = fill_order[i]
 		var b := int(fo.get("board", 0))
-		if b < 0 or b >= BOARD_COUNT or not (sku_layouts is Dictionary):
+		if b < 0 or b >= _board_count or not (sku_layouts is Dictionary):
 			continue
 		var want_row := String(fo.get("row", "front"))
 		var want_slot := int(fo.get("slot", 0))

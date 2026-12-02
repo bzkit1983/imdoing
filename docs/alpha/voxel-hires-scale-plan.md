@@ -98,7 +98,7 @@ flowchart LR
 
 - **技能：** 數值與距離不改；只驗「精靈變細緻後」瞄准／讀圖是否仍清楚。  
 - **設定／存檔：** 無新欄位；舊存檔擺設仍合法。  
-- **環境：** 地板／牆／門隨新 tile 重烘；縫線用 anchors 對齊。  
+- **環境：** 地板／牆／門隨新 tile 重烘；縫線用 anchors 對齊。（註：活線 `floor_tile_0` 現役來源其後改為 `art/src/floor/floor_cream_v3`，見 `godot/game/art/src/floor/README.md`；`floor_tile.vox` 只作回退。1 格污物其後改為 64×64 佔地：`trash_can`／`trash_snack`／`trash_coffee` 平滑烘焙（高於 64px 往上延伸）＋`puddle`／`vomit` 64×64 v2 decal，舊 `trash.vox`／`puddle.vox`／`vomit.vox` 保留作回退。）  
 - **多人：** 無協定變更（仍是同一套 PNG id）。
 
 ## 分刀實作
