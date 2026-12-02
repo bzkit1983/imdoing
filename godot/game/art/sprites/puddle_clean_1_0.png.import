@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cy8qggjhs1x60"
-path="res://.godot/imported/puddle_clean_1_0.png-679b56e9b62b797d8190a3555838618a.ctex"
+uid="uid://dq217b7a4ns5yc"
+path="res://.godot/imported/puddle_clean_1_0.png-0f2c6480ac6449fb861bb4ca38923b2b.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://art/sprites/puddle_clean_1_0.png"
-dest_files=["res://.godot/imported/puddle_clean_1_0.png-679b56e9b62b797d8190a3555838618a.ctex"]
+dest_files=["res://.godot/imported/puddle_clean_1_0.png-0f2c6480ac6449fb861bb4ca38923b2b.ctex"]
 
 [params]
 

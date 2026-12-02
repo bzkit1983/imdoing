@@ -57,7 +57,29 @@
     }
   },
   "dirts": {
-    "trash": {
+    "trash_can": {
+      "clean_0": {
+        "frames": 1
+      },
+      "clean_1": {
+        "frames": 1
+      },
+      "clean_2": {
+        "frames": 1
+      }
+    },
+    "trash_snack": {
+      "clean_0": {
+        "frames": 1
+      },
+      "clean_1": {
+        "frames": 1
+      },
+      "clean_2": {
+        "frames": 1
+      }
+    },
+    "trash_coffee": {
       "clean_0": {
         "frames": 1
       },
