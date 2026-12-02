@@ -418,57 +418,57 @@
   },
   "restock_frozen_0": {
     "ax": 64.0,
-    "ay": 96.0,
+    "ay": 136.0,
     "fw": 128.0,
-    "fh": 48.0,
+    "fh": 128.0,
     "hires": true
   },
   "restock_frozen_1": {
-    "ax": 24.0,
+    "ax": 64.0,
     "ay": 136.0,
-    "fw": 48.0,
+    "fw": 128.0,
     "fh": 128.0,
     "hires": true
   },
   "restock_frozen_2": {
     "ax": 64.0,
-    "ay": 96.0,
+    "ay": 136.0,
     "fw": 128.0,
-    "fh": 48.0,
+    "fh": 128.0,
     "hires": true
   },
   "restock_frozen_3": {
-    "ax": 24.0,
+    "ax": 64.0,
     "ay": 136.0,
-    "fw": 48.0,
+    "fw": 128.0,
     "fh": 128.0,
     "hires": true
   },
   "restock_ice_0": {
     "ax": 64.0,
-    "ay": 96.0,
+    "ay": 136.0,
     "fw": 128.0,
-    "fh": 48.0,
+    "fh": 128.0,
     "hires": true
   },
   "restock_ice_1": {
-    "ax": 24.0,
+    "ax": 64.0,
     "ay": 136.0,
-    "fw": 48.0,
+    "fw": 128.0,
     "fh": 128.0,
     "hires": true
   },
   "restock_ice_2": {
     "ax": 64.0,
-    "ay": 96.0,
+    "ay": 136.0,
     "fw": 128.0,
-    "fh": 48.0,
+    "fh": 128.0,
     "hires": true
   },
   "restock_ice_3": {
-    "ax": 24.0,
+    "ax": 64.0,
     "ay": 136.0,
-    "fw": 48.0,
+    "fw": 128.0,
     "fh": 128.0,
     "hires": true
   },
@@ -162057,6 +162057,20 @@
     "ay": 128.0,
     "fw": 10.0,
     "fh": 128.0,
+    "hires": true
+  },
+  "box_frozen_0": {
+    "ax": 16.0,
+    "ay": 40.0,
+    "fw": 32.0,
+    "fh": 32.0,
+    "hires": true
+  },
+  "box_ice_0": {
+    "ax": 16.0,
+    "ay": 40.0,
+    "fw": 32.0,
+    "fh": 32.0,
     "hires": true
   }
 }

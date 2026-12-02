@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""Static contract: GLB-baked cold fixtures (frozen cabinet, ice chest, restock racks, boxes). No Godot needed."""
+from __future__ import annotations
+
+import json
+import re
+import struct
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+ART = ROOT / "godot" / "game" / "art"
+SPR = ART / "sprites"
+LAY = ART / "layered_shelf"
+ARC = ART / "src" / "_archive" / "cold_vox_sprites"
+DOC = ROOT / "docs" / "concepts" / "cold-fixtures"
+fails: list[str] = []
+
+
+def need(ok: bool, msg: str) -> None:
+    if not ok:
+        fails.append(msg)
+
+
+def png_size(p: Path) -> tuple[int, int]:
+    return struct.unpack(">II", p.read_bytes()[16:24])
+
+
+anchors = json.loads((SPR / "anchors.json").read_text(encoding="utf-8"))
+
+# ---- layered fixtures: shelf_frozen (3 boards) and shelf_ice (2 trays), 24 slots each
+for fx, nboards in (("shelf_frozen", 3), ("shelf_ice", 2)):
+    for k in range(4):
+        d = LAY / fx / f"f{k}"
+        sj_p = d / "slots.json"
+        need(sj_p.exists(), f"missing {fx}/f{k}/slots.json")
+        if not sj_p.exists():
+            continue
+        sj = json.loads(sj_p.read_text(encoding="utf-8"))
+        need(len(sj["fill_order"]) == 24, f"{fx} f{k}: fill_order must have 24 entries")
+        need(sj["capacities"] == [4, 8, 12, 24], f"{fx} f{k}: capacities")
+        need(len(sj["boards"]) == nboards, f"{fx} f{k}: boards != {nboards}")
+        need((d / "shelf_base.png").exists(), f"{fx} f{k}: shelf_base.png")
+        need((d / "shelf_base.png.import").exists(), f"{fx} f{k}: shelf_base.png.import")
+        ov = sj["shelf"].get("overlay", "")
+        if ov:
+            need((d / ov).exists() and (d / (ov + ".import")).exists(), f"{fx} f{k}: overlay png/import")
+        else:
+            need(not (d / "overlay.png").exists(), f"{fx} f{k}: stale overlay.png")
+        for b in range(nboards):
+            need((d / f"occluder_board{b}.png").exists(), f"{fx} f{k}: occluder_board{b}.png")
+            need((d / f"occluder_board{b}.png.import").exists(), f"{fx} f{k}: occluder_board{b}.png.import")
+            need(png_size(d / f"occluder_board{b}.png") == png_size(d / "shelf_base.png"), f"{fx} f{k}: occluder size != base size")
+        for sku, g in sj["goods"].items():
+            need((LAY / "goods" / f"f{k}" / f"{sku}.png").exists(), f"{fx} f{k}: goods sprite {sku}")
+            for b in range(nboards):
+                ents = sj["layouts"][sku][f"board{b}"]
+                need(len(ents) in (8, 12), f"{fx} f{k} {sku} board{b}: {len(ents)} slots")
+        w, h = png_size(d / "shelf_base.png")
+        need(w in (65, 66, 129) and h > 60, f"{fx} f{k}: base size {w}x{h}")
+    need(png_size(LAY / fx / "f0" / "shelf_base.png")[0] == 129, f"{fx}: facing 0 must be 2 tiles wide (129 px incl. rounding)")
+
+# ---- the dry shelf must be untouched (same 8 slots per board) and the runtime must know the overlay + 12-slot pool
+gd = (ROOT / "godot" / "game" / "scripts" / "layered_shelf.gd").read_text(encoding="utf-8")
+need(re.search(r"SLOTS_PER_BOARD\s*:=\s*12", gd) is not None, "layered_shelf.gd: SLOTS_PER_BOARD must be 12")
+need('"overlay"' in gd and "_overlay" in gd, "layered_shelf.gd: overlay support missing")
+
+# ---- static sprites
+for fid, w, h, n in (("restock_frozen", 128, 200, 4), ("restock_ice", 128, 200, 4), ("box_frozen", 32, 56, 1), ("box_ice", 32, 56, 1)):
+    for k in range(n):
+        p = SPR / f"{fid}_{k}.png"
+        need(p.exists() and (SPR / f"{fid}_{k}.png.import").exists(), f"missing {fid}_{k}.png(.import)")
+        a = anchors.get(f"{fid}_{k}")
+        need(isinstance(a, dict) and a.get("hires") is True, f"anchors.json missing {fid}_{k}")
+        if p.exists():
+            sw, sh = png_size(p)
+            if k % 2 == 0:
+                need((sw, sh) == (w, h), f"{fid}_{k}.png must be {w}x{h}, is {sw}x{sh}")
+            if isinstance(a, dict):
+                need(0 < a["ax"] <= sw and 0 < a["ay"] <= sh, f"{fid}_{k}: anchor outside sprite")
+for fid in ("restock_frozen", "restock_ice"):
+    a0 = anchors[f"{fid}_0"]
+    need((a0["fw"], a0["fh"]) == (128.0, 128.0), f"{fid}_0 footprint must stay 2x2 tiles (128x128 px)")
+    need((ARC / f"{fid}_0.png").exists() and (ARC / f"{fid}_3.png").exists(), f"old VOX {fid} backup missing")
+need((ARC / ".gdignore").exists(), "archive .gdignore missing")
+
+# ---- rebake guard + sources
+vs = (ROOT / "tools" / "voxel_sprites.py").read_text(encoding="utf-8")
+need(re.search(r"GLB_BAKED\s*=\s*\{[^}]*\"restock_frozen\"[^}]*\"restock_ice\"", vs) is not None, "voxel_sprites.py must skip rebaking restock_frozen / restock_ice")
+for n in ("shelf_frozen_empty", "shelf_ice_empty", "restock_frozen_empty", "restock_ice_empty", "box_frozen", "box_ice"):
+    need((DOC / "src_glb" / f"{n}.glb").exists(), f"missing source glb {n}.glb")
+need((DOC / "README.md").exists() and (DOC / "cold_check_all.jpg").exists(), "missing docs README / check image")
+
+if fails:
+    for f in fails:
+        print("FAIL:", f)
+    sys.exit(1)
+print("OK cold fixtures art")
