@@ -162,9 +162,12 @@ FOUR_WAY = CHAR_WAY | {
 }
 
 
-## Ids whose sprites come from a GLB bake, not from `src/<id>.vox` (the .vox stays as the archived original).
+## Ids whose gameplay sprites are not rebaked from `src/<id>.vox`
+## (the .vox stays as the archived original / fallback).
 ## door: tools/door_glb_bake.py (door, door_o1..o3 x 4 facings).
-GLB_BAKED = {"door"}
+## floor_tile: art/src/floor/floor_cream_v3 (seamless cream vinyl texture);
+##   sprite is floor_tile_0.png only (1 facing).
+GLB_BAKED = {"door", "floor_tile"}
 
 
 def read_vox(path: Path):
