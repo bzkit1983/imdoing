@@ -360,6 +360,34 @@
     "fh": 72.0,
     "hires": true
   },
+  "register_glb_0": {
+    "ax": 64.0,
+    "ay": 102.0,
+    "fw": 128.0,
+    "fh": 64.0,
+    "hires": true
+  },
+  "register_glb_1": {
+    "ax": 32.0,
+    "ay": 134.0,
+    "fw": 64.0,
+    "fh": 128.0,
+    "hires": true
+  },
+  "register_glb_2": {
+    "ax": 64.0,
+    "ay": 102.0,
+    "fw": 128.0,
+    "fh": 64.0,
+    "hires": true
+  },
+  "register_glb_3": {
+    "ax": 32.0,
+    "ay": 134.0,
+    "fw": 64.0,
+    "fh": 128.0,
+    "hires": true
+  },
   "restock_dry_0": {
     "ax": 64.0,
     "ay": 96.0,
