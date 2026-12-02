@@ -66,7 +66,7 @@ func _spawn_customer(ignore_cap: bool = false) -> bool:
 				elite_lv = Tuning.elite_roll_level()
 	var c: CharacterBody2D = CustomerScript.new()
 	host._customers.add_child(c)
-	c.setup(host, host.door_pos(), false, host._day_begin.shopping_list_bonus())
+	c.setup(host, host.door_pos(), false, host._day_begin.shopping_list_bonus(), host._day_begin.seasonal_goods())
 	if make_elite:
 		c.call("become_elite", elite_lv)
 		host.announce_elite_customer(c)

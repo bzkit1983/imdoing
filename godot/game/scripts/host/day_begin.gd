@@ -26,6 +26,13 @@ func no_dirt() -> bool:
 	return bool(sodas.get(Loadout.CLEAN, false))
 
 
+func seasonal_goods() -> Array:
+	for id in Loadout.Season.GOODS:
+		if bool(sodas.get(id, false)):
+			return Loadout.Season.GOODS[id]
+	return []
+
+
 func shopping_list_bonus() -> int:
 	return 2 if bool(sodas.get(Loadout.BLACK_FRIDAY, false)) else 0
 

@@ -98,6 +98,8 @@ func _add_item(menu: CanvasLayer, id: String, blocked: bool = false) -> void:
 		id, Icons.texture(id) if Items.is_known(id) else null)
 	var description := Loc.t("prep.ops_loadout.no_elite_unavailable") if blocked else Loc.t("ops_item.%s.blurb" % id)
 	menu._add(description, "noop")
+	if Loadout.Season.GOODS.has(id) and not Loadout.Season.has_target(id, menu.state.sellable()):
+		menu._add(Loc.t("prep.ops_loadout.season_no_goods"), "noop")
 
 
 func change(menu: CanvasLayer, id: String) -> void:

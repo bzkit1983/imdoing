@@ -64,6 +64,8 @@ var stall: Node2D
 var _stall_queue_idx: int = -1
 var _game: Node
 var _shopping_list_bonus := 0
+var _seasonal_goods: Array = []
+const Season = preload("res://scripts/session/season_cards.gd")
 var register: Node2D
 ## Dark Side temp clerk. Timer is real seconds and is not refreshed by a recast.
 const TEMP_CLERK_SEC := 30.0
@@ -260,9 +262,10 @@ func _sync_puppet_visual(moving: bool = false) -> void:
 		Vox.apply(_body as Sprite2D, _model_id, facing)
 
 
-func setup(game: Node, door: Vector2, thief: bool = false, shopping_list_bonus: int = 0) -> void:
+func setup(game: Node, door: Vector2, thief: bool = false, shopping_list_bonus: int = 0, seasonal_goods: Array = []) -> void:
 	_game = game
 	_shopping_list_bonus = 0 if thief else shopping_list_bonus
+	_seasonal_goods = [] if thief else seasonal_goods
 	is_thief = thief
 	kind = "thief" if thief else ""
 	if thief:
@@ -2378,7 +2381,7 @@ func _roll_list() -> Array[String]:
 	else:
 		## Baseline = what a normal guest would draw, then × level mult (may exceed 15).
 		n = int(ceil(float(n) * Tuning.elite_list_mult(elite_lv)))
-	return _fill_list_from_pool(pool, n + _shopping_list_bonus)
+	return _fill_list_from_pool(pool, n + _shopping_list_bonus, _seasonal_goods)
 
 
 func _roll_list_n(n: int) -> Array[String]:
@@ -2402,38 +2405,14 @@ func _sellable_pool_for_roll() -> Array[String]:
 	return dry
 
 
-func _fill_list_from_pool(pool: Array[String], n: int) -> Array[String]:
+func _fill_list_from_pool(pool: Array[String], n: int, seasonal_goods: Array = []) -> Array[String]:
 	var out: Array[String] = []
 	if pool.is_empty() or n <= 0:
 		return out
 	var historic := PlaceShell.uses_historic_place_shell(_guest_state())
 	for _i in n:
-		out.append(_pick_sku_from_pool(pool, historic))
+		out.append(Season.pick_sku(pool, historic, seasonal_goods))
 	return out
-
-
-func _pick_sku_from_pool(pool: Array[String], historic_cooked_downweight: bool) -> String:
-	if not historic_cooked_downweight or pool.size() <= 1:
-		return pool[randi() % pool.size()]
-	var total := 0.0
-	var weights: Array[float] = []
-	weights.resize(pool.size())
-	for i in pool.size():
-		var sku := String(pool[i])
-		var w := 1.0
-		if Tuning.category_of(sku) == Tuning.CAT_COOKED:
-			w = Tuning.HISTORIC_COOKED_LIST_WEIGHT
-		weights[i] = w
-		total += w
-	if total <= 0.0:
-		return pool[randi() % pool.size()]
-	var roll := randf() * total
-	var acc := 0.0
-	for i in pool.size():
-		acc += weights[i]
-		if roll <= acc:
-			return String(pool[i])
-	return String(pool[pool.size() - 1])
 
 
 func _build_visual() -> void:
