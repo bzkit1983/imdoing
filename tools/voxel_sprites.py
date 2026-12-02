@@ -180,6 +180,8 @@ GLB_BAKED = {
     "trash_snack",
     "trash_coffee",
     "restock_dry",
+    "restock_frozen",
+    "restock_ice",
 }
 
 

@@ -1,0 +1,155 @@
+{
+ "can": {
+  "dims_voxel": [
+   23.3,
+   21.7,
+   31.5
+  ],
+  "y_center": -30.0,
+  "anchor": [
+   13,
+   26
+  ],
+  "size": [
+   19,
+   32
+  ],
+  "scale_ratio": 321.6912
+ },
+ "snack": {
+  "dims_voxel": [
+   23.1,
+   6.6,
+   31.5
+  ],
+  "y_center": -30.0,
+  "anchor": [
+   13,
+   26
+  ],
+  "size": [
+   19,
+   27
+  ],
+  "scale_ratio": 174.2931
+ },
+ "soda": {
+  "dims_voxel": [
+   16.9,
+   16.9,
+   31.5
+  ],
+  "y_center": -30.0,
+  "anchor": [
+   13,
+   26
+  ],
+  "size": [
+   18,
+   30
+  ],
+  "scale_ratio": 269.3919
+ },
+ "icecream": {
+  "dims_voxel": [
+   16.5,
+   16.5,
+   31.5
+  ],
+  "y_center": -30.0,
+  "anchor": [
+   13,
+   26
+  ],
+  "size": [
+   18,
+   27
+  ],
+  "scale_ratio": 195.8432
+ },
+ "cup": {
+  "dims_voxel": [
+   29.4,
+   29.4,
+   31.5
+  ],
+  "y_center": -26.0,
+  "anchor": [
+   13,
+   26
+  ],
+  "size": [
+   21,
+   30
+  ],
+  "scale_ratio": 288.1976
+ },
+ "drink": {
+  "dims_voxel": [
+   10.9,
+   10.9,
+   31.5
+  ],
+  "y_center": -30.0,
+  "anchor": [
+   13,
+   26
+  ],
+  "size": [
+   16,
+   29
+  ],
+  "scale_ratio": 143.133
+ },
+ "milk": {
+  "dims_voxel": [
+   13.0,
+   11.4,
+   31.5
+  ],
+  "y_center": -30.0,
+  "anchor": [
+   13,
+   26
+  ],
+  "size": [
+   17,
+   29
+  ],
+  "scale_ratio": 162.4539
+ },
+ "rice": {
+  "dims_voxel": [
+   44.0,
+   30.5,
+   21.1
+  ],
+  "y_center": -24.0,
+  "anchor": [
+   13,
+   26
+  ],
+  "size": [
+   24,
+   31
+  ],
+  "scale_ratio": 275.0
+ },
+ "meat": {
+  "dims_voxel": [
+   35.9,
+   34.0,
+   11.4
+  ],
+  "y_center": -24.0,
+  "anchor": [
+   13,
+   26
+  ],
+  "size": [
+   22,
+   31
+  ],
+  "scale_ratio": 157.4074
+ }
+}
