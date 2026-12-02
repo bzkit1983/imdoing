@@ -167,7 +167,9 @@ FOUR_WAY = CHAR_WAY | {
 ## door: tools/door_glb_bake.py (door, door_o1..o3 x 4 facings).
 ## floor_tile: art/src/floor/floor_cream_v3 (seamless cream vinyl texture);
 ##   sprite is floor_tile_0.png only (1 facing).
-GLB_BAKED = {"door", "floor_tile"}
+## wall: tools/wall_thick_bake.py (smooth thick box 128x32x128, grey cap; art/src/wall/);
+##   wall_sengoku stays on the VOX bake.
+GLB_BAKED = {"door", "floor_tile", "wall"}
 
 
 def read_vox(path: Path):

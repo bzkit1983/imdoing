@@ -17,6 +17,7 @@ const PlaceShell = preload("res://scripts/session/place_shell.gd")
 const UiFont = preload("res://scripts/ui_font.gd")
 const Vox = preload("res://scripts/voxel_sprite.gd")
 const StoreDoorScript = preload("res://scripts/store_door.gd")
+const SouthWallFadeScript = preload("res://scripts/south_wall_fade.gd")
 ## Cashier counter sprite id (GLB bake, 2x1 tiles). Set to "register" to go back to the VOX counter (files kept).
 const CASHIER_MODEL_ID := "register_glb"
 
@@ -77,11 +78,14 @@ func fit_body(body: StaticBody2D, r: Rect2, model_id: String, rot: int, layer: i
 	col.shape = shape
 	body.add_child(col)
 
-func run_wall(a: Vector2, b: Vector2, k: int) -> void:
+## Lays 1-cell wall sprites along a→b. Back walls go straight into `_world` (z_index -5).
+## `parent` (the y-sorted SouthWalls layer) keeps the sprites at the default z so they sort with actors.
+func run_wall(a: Vector2, b: Vector2, k: int, parent: Node2D = null) -> Array[Sprite2D]:
+	var segs: Array[Sprite2D] = []
 	var delta := b - a
 	var length := delta.length()
 	if length < 8.0:
-		return
+		return segs
 	var dir := delta / length
 	var count := maxi(1, int(round(length / 64.0)))
 	var each := length / float(count)
@@ -90,9 +94,18 @@ func run_wall(a: Vector2, b: Vector2, k: int) -> void:
 		wall_id = "wall"
 	for i in count:
 		var spr := Vox.sprite(wall_id, k)
-		spr.z_index = -5
+		if parent == null:
+			spr.z_index = -5
+			host._world.add_child(spr)
+		else:
+			parent.add_child(spr)
 		spr.position = a + dir * (each * (float(i) + 0.5))
-		host._world.add_child(spr)
+		## The north runs next to the door are not a multiple of 64 px: stretch slightly so the
+		## 64 px wall sprites touch instead of leaving a few px of dark gap between them.
+		if absf(dir.x) > 0.5 and each > 64.5:
+			spr.scale.x = each / 64.0
+		segs.append(spr)
+	return segs
 
 func build_floor() -> void:
 	## One canvas item that draws tiled floor (avoids 100–400 Sprite2D nodes).
@@ -122,7 +135,14 @@ func walls_and_door() -> void:
 	var east_x := o.x + s.x + t * 0.5
 	run_wall(Vector2(o.x, north_y), Vector2(mid - door_w * 0.5, north_y), 0)
 	run_wall(Vector2(mid + door_w * 0.5, north_y), Vector2(o.x + s.x, north_y), 0)
-	run_wall(Vector2(o.x, south_y), Vector2(o.x + s.x, south_y), 2)
+	## South wall: full height, y-sorted with actors / fixtures, and each segment fades locally
+	## while it covers somebody (south_wall_fade.gd). Collision above is unchanged.
+	var south: Node2D = SouthWallFadeScript.new()
+	south.name = "SouthWalls"
+	south.y_sort_enabled = true
+	host._world.add_child(south)
+	var south_segs := run_wall(Vector2(o.x, south_y), Vector2(o.x + s.x, south_y), 2, south)
+	south.call("setup", host, south_segs, o.y + s.y)
 	run_wall(Vector2(west_x, o.y), Vector2(west_x, o.y + s.y), 1)
 	run_wall(Vector2(east_x, o.y), Vector2(east_x, o.y + s.y), 3)
 	## Sliding glass door: opens while someone stands in the doorway (store_door.gd).
