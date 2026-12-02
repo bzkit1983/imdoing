@@ -613,7 +613,7 @@ lobby.client_settle_hint,確認後返回大廳（留房連開）。,Confirm to r
 prep.kind.active,主動,Active,主动,アクティブ
 prep.kind.passive,被動,Passive,被动,パッシブ
 prep.kind.ult,奧義,Ult,奥义,奥義
-prep.chrome.hint,方向移動　行動確定　取消返回　店舖設計：短按拿起　取消調尺寸　補貨架長按／滑鼠長按預設貨　轉向（K／X）,Move · confirm · cancel · layout: tap pick · cancel for size · restock hold/mouse-hold default SKU · rotate (K/X),方向移动　行动确定　取消返回　店铺设计：短按拿起　取消调尺寸　补货架长按／鼠标长按预设货　转向（K／X）,方向で移動　行動で確定　取消で戻る　店舗設計：短押しで拾う　取消でサイズ調整　補充棚は長押し／マウス長押しで既定商品　回転（K／X）
+prep.chrome.hint,方向移動　行動確定　取消返回　店舖設計：短按拿起　取消調尺寸　補貨架長按／滑鼠長按預設貨　轉向（R／Y／LB／RB）,Move · confirm · cancel · layout: tap pick · cancel for size · restock hold/mouse-hold default SKU · rotate (R/Y/LB/RB),方向移动　行动确定　取消返回　店铺设计：短按拿起　取消调尺寸　补货架长按／鼠标长按预设货　转向（R／Y／LB／RB）,方向で移動　行動で確定　取消で戻る　店舗設計：短押しで拾う　取消でサイズ調整　補充棚は長押し／マウス長押しで既定商品　回転（R／Y／LB／RB）
 prep.chrome.back,返回,Back,返回,戻る
 prep.chrome.dialog_yes,確定,OK,确定,確定
 prep.chrome.dialog_no,取消,Cancel,取消,キャンセル

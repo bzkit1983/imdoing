@@ -68,6 +68,7 @@ func _draw() -> void:
 				col = Color("e74c3c") if cidx == 0 else Color("3498db") if cidx == 1 else Color("9b59b6")
 		var rect := Rect2(Vector2(int(it["x"]), int(it["y"])) * cell, Vector2(int(it["w"]), int(it["h"])) * cell - Vector2(2, 2))
 		draw_rect(rect, col)
+		_draw_facing_indicator(rect, int(it.get("rot", 0)), Color("fff4c2", 0.92))
 		if t == "portal":
 			var border := Color("f4d35e") if String(it.get("pair_id", "")) != "" else Color("95a5a6")
 			draw_rect(rect, border, false, 2.0)
@@ -97,6 +98,44 @@ func _draw() -> void:
 	if ghost != "":
 		var fp: Vector2i = st.footprint(ghost, rot)
 		var ok: bool = st.can_place(ghost, host._cursor.x, host._cursor.y, rot, ignore)
-		draw_rect(Rect2(Vector2(host._cursor) * cell, Vector2(fp) * cell), Color("7ec8e3" if ok else "c0392b", 0.65))
+		var ghost_rect := Rect2(Vector2(host._cursor) * cell, Vector2(fp) * cell - Vector2(2, 2))
+		draw_rect(ghost_rect, Color("7ec8e3" if ok else "c0392b", 0.65))
+		_draw_facing_indicator(ghost_rect, rot, Color("ffffff", 0.95))
 	elif not host._drag_on and pick_i < 0:
 		draw_rect(Rect2(Vector2(host._cursor) * cell, Vector2(cell - 1, cell - 1)), Color("f4d35e", 0.8), false, 2.0)
+
+
+func _draw_facing_indicator(rect: Rect2, rot: int, col: Color) -> void:
+	## rot: 0=UP, 1=RIGHT, 2=DOWN, 3=LEFT (matches world_build.facing).
+	var r := posmod(rot, 4)
+	var min_side := minf(rect.size.x, rect.size.y)
+	var tri := clampf(min_side * 0.24, 4.0, 9.0)
+	var pad := 2.0
+	var cx := rect.position.x + rect.size.x * 0.5
+	var cy := rect.position.y + rect.size.y * 0.5
+	var pts: PackedVector2Array
+	var edge_a: Vector2
+	var edge_b: Vector2
+	match r:
+		1: ## RIGHT (East)
+			var ex := rect.end.x - pad
+			pts = PackedVector2Array([Vector2(ex, cy), Vector2(ex - tri, cy - tri * 0.7), Vector2(ex - tri, cy + tri * 0.7)])
+			edge_a = Vector2(rect.end.x - 1.5, rect.position.y + pad)
+			edge_b = Vector2(rect.end.x - 1.5, rect.end.y - pad)
+		2: ## DOWN (South)
+			var ey := rect.end.y - pad
+			pts = PackedVector2Array([Vector2(cx, ey), Vector2(cx - tri * 0.7, ey - tri), Vector2(cx + tri * 0.7, ey - tri)])
+			edge_a = Vector2(rect.position.x + pad, rect.end.y - 1.5)
+			edge_b = Vector2(rect.end.x - pad, rect.end.y - 1.5)
+		3: ## LEFT (West)
+			var lx := rect.position.x + pad
+			pts = PackedVector2Array([Vector2(lx, cy), Vector2(lx + tri, cy - tri * 0.7), Vector2(lx + tri, cy + tri * 0.7)])
+			edge_a = Vector2(rect.position.x + 1.5, rect.position.y + pad)
+			edge_b = Vector2(rect.position.x + 1.5, rect.end.y - pad)
+		_: ## UP (North)
+			var ty := rect.position.y + pad
+			pts = PackedVector2Array([Vector2(cx, ty), Vector2(cx - tri * 0.7, ty + tri), Vector2(cx + tri * 0.7, ty + tri)])
+			edge_a = Vector2(rect.position.x + pad, rect.position.y + 1.5)
+			edge_b = Vector2(rect.end.x - pad, rect.position.y + 1.5)
+	draw_line(edge_a, edge_b, Color(col.r, col.g, col.b, col.a * 0.65), 2.0)
+	draw_colored_polygon(pts, col)

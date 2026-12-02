@@ -80,7 +80,7 @@ func setup(game: Node, at: Vector2, snap: Dictionary) -> void:
 	shape.shape = rect
 	add_child(shape)
 	const SkinCatalog = preload("res://scripts/session/skin_catalog.gd")
-	_model_id = SkinCatalog.normalize(String(snap.get("skin_id", "player")))
+	_model_id = SkinCatalog.normalize(String(snap.get("skin_id", "player_glb")))
 	_sprite = Vox.animated(_model_id)
 	_sprite.name = "Body"
 	_sprite.modulate = Color(1, 1, 1, ShadowCloneCast.ALPHA)

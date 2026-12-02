@@ -4,7 +4,7 @@ extends RefCounted
 ## Add a baked id with one line in ENTRIES plus a strings.csv name_key.
 ## Move a PENDING_ENTRIES row into ENTRIES after that id is baked with idle.
 
-const DEFAULT_SKIN := "player"
+const DEFAULT_SKIN := "player_glb"
 ## Cached once. Safe: voxel_sprite.gd does not preload this script or player_view.gd
 ## (player_view preloads both, which is a diamond, not a cycle).
 const Vox = preload("res://scripts/voxel_sprite.gd")
@@ -84,9 +84,10 @@ static func display_name(skin_id: String) -> String:
 
 static func id_fallback_label(skin_id: String) -> String:
 	## Prefer Loc.t(name_key) so EN/JA UIs never get the Chinese fallback string.
-	var e := entry(skin_id)
+	var resolved := String(skin_id) if String(skin_id) != "" else DEFAULT_SKIN
+	var e := entry(resolved)
 	var key := String(e.get("name_key", "")) if not e.is_empty() else ""
-	if key == "" and (String(skin_id) == "" or String(skin_id) == "player"):
+	if key == "" and resolved == "player":
 		key = "skin.player"
 	if key != "" and Loc != null and Loc.has_method("t"):
 		return Loc.t(key)
@@ -94,9 +95,9 @@ static func id_fallback_label(skin_id: String) -> String:
 		var fb := String(e.get("fallback", ""))
 		if fb != "":
 			return fb
-	if String(skin_id) == "" or String(skin_id) == "player":
+	if resolved == "player":
 		return "標準"
-	return String(skin_id) if skin_id != "" else DEFAULT_SKIN
+	return resolved
 
 
 static func has_idle(skin_id: String) -> bool:

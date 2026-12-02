@@ -131,7 +131,7 @@ var int_stat: int = 10
 ## Appearance palette 0..3 (CharacterSheet.TINT_COUNT).
 var tint: int = 0
 ## Appearance model id (see session/skin_catalog.gd).
-var skin_id: String = "player"
+var skin_id: String = "player_glb"
 ## Unlocked skin ids. Empty ⇒ all catalog skins unlocked (BETA).
 var unlocked_skins: Array = []
 var developed: Dictionary = {}
@@ -620,8 +620,8 @@ func _scenario_mid() -> void:
 	_place("restock_dry", 1, 5, 0)
 	_place("shelf_frozen_12", 5, 2, 0)
 	_place("shelf_frozen_12", 8, 2, 0)
-	_place("shelf_dry_12", 5, 6, 0)
-	_place("shelf_dry_12", 8, 6, 0)
+	_place("shelf_dry_12", 5, 6, 2)
+	_place("shelf_dry_12", 8, 6, 2)
 	_place("cashier", 10, 12, 0)
 	_place("portal", 3, 12, 0, "", "p1")
 	_place("portal", 12, 3, 0, "", "p1")
@@ -658,8 +658,8 @@ func _scenario_late() -> void:
 	_place("shelf_ice_12", 8, 1, 0)
 	_place("shelf_frozen_12", 5, 4, 0)
 	_place("shelf_frozen_12", 8, 4, 0)
-	_place("shelf_dry_12", 5, 8, 0)
-	_place("shelf_dry_12", 8, 8, 0)
+	_place("shelf_dry_12", 5, 8, 2)
+	_place("shelf_dry_12", 8, 8, 2)
 	_place("cashier", 14, 16, 0)
 	_place("cashier", 14, 18, 0)
 	_place("portal", 16, 2, 1, "", "p1")
@@ -705,8 +705,8 @@ func _scenario_skill() -> void:
 	_place("restock_dry", 16, 5, 0, "can")
 	_place("shelf_frozen_12", 4, 3, 0)
 	_place("shelf_frozen_12", 4, 6, 0)
-	_place("shelf_dry_12", 12, 3, 0)
-	_place("shelf_dry_12", 12, 6, 0)
+	_place("shelf_dry_12", 12, 3, 2)
+	_place("shelf_dry_12", 12, 6, 2)
 	## p1: top-left → bottom-right. Face into the floor.
 	_place("portal", 2, 1, 2, "", "p1")
 	_place("portal", 14, 8, 0, "", "p1")
@@ -760,15 +760,15 @@ func _scenario_elite_clerk() -> void:
 	_place("cooked_stall", 4, 2, 0)
 	_place("restock_dry", 1, 3, 0, "grain")
 	_place("cashier", 8, 5, 0)
-	_place("shelf_dry_12", 4, 5, 0)
+	_place("shelf_dry_12", 4, 5, 2)
 	_place("shelf_frozen_24", 12, 5, 0)
 	_place("restock_dry", 1, 6, 0, "soy_sauce")
 	_place("restock_frozen", 15, 3, 0, "drink")
 	_place("restock_frozen", 15, 6, 0, "milk")
-	_place("shelf_dry_12", 4, 7, 0)
+	_place("shelf_dry_12", 4, 7, 2)
 	_place("shelf_frozen_24", 12, 7, 0)
 	_place("restock_dry", 1, 9, 0, "snack")
-	_place("shelf_dry_12", 4, 9, 0)
+	_place("shelf_dry_12", 4, 9, 2)
 	_place("shelf_ice_24", 12, 9, 0)
 	_place("restock_ice", 15, 9, 0, "icecream")
 	## 一對傳送門：右上 ↔ 右下（面向店內）。
@@ -815,8 +815,8 @@ func _scenario_branch() -> void:
 	origin["placed"] = [
 		{"type": "cashier", "x": 4, "y": 4, "rot": 0, "w": 2, "h": 1},
 		{"type": "restock_dry", "x": 1, "y": 2, "rot": 0, "w": 2, "h": 2, "default_sku": "snack"},
-		{"type": "shelf_dry_8", "x": 4, "y": 2, "rot": 0, "w": 2, "h": 1},
-		{"type": "shelf_dry_8", "x": 6, "y": 2, "rot": 0, "w": 2, "h": 1},
+		{"type": "shelf_dry_8", "x": 4, "y": 2, "rot": 2, "w": 2, "h": 1},
+		{"type": "shelf_dry_8", "x": 6, "y": 2, "rot": 2, "w": 2, "h": 1},
 	]
 	origin["clerks"] = [
 		{"role": "cashier", "register": 0},
@@ -902,9 +902,9 @@ func _scenario_historic_cooked() -> void:
 	_place("restock_dry", 16, 2, 0, "snack")
 	_place("restock_dry", 1, 3, 0, "grain")
 	_place("restock_dry", 1, 6, 0, "soy_sauce")
-	_place("shelf_dry_12", 12, 3, 0)
-	_place("shelf_dry_12", 4, 5, 0)
-	_place("shelf_dry_12", 4, 7, 0)
+	_place("shelf_dry_12", 12, 3, 2)
+	_place("shelf_dry_12", 4, 5, 2)
+	_place("shelf_dry_12", 4, 7, 2)
 	_place("cooked_stall", 8, 5, 0)
 	_place("fish_tank", 8, 8, 0)
 	clerks.append({"role": "cashier", "register": 0})
@@ -2507,7 +2507,7 @@ func from_dict(data: Dictionary) -> String:
 	agi_stat = int(data.get("agi_stat", base_agi))
 	int_stat = int(data.get("int_stat", base_int))
 	tint = clampi(int(data.get("tint", 0)), 0, 3)
-	skin_id = _normalize_skin_id(String(data.get("skin_id", "player")))
+	skin_id = _normalize_skin_id(String(data.get("skin_id", "player_glb")))
 	unlocked_skins = _parse_unlocked_skins(data.get("unlocked_skins", []))
 	unlocked_skus = _string_bool_dict(data.get("unlocked_skus", {}))
 	unlocked_furniture = _string_bool_dict(data.get("unlocked_furniture", {}))

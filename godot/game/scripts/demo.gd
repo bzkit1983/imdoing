@@ -1882,7 +1882,7 @@ func _spawn_drop_puppet(aid: int, pos: Vector2, payload: Dictionary) -> void:
 
 func _spawn_shadow_clone_puppet(aid: int, pos: Vector2, payload: Dictionary) -> void:
 	var snap := {
-		"skin_id": String(payload.get("skin_id", "player")),
+		"skin_id": String(payload.get("skin_id", "player_glb")),
 	}
 	var clone: CharacterBody2D = ShadowCloneScript.new()
 	_world.add_child(clone)
@@ -1895,7 +1895,7 @@ func _spawn_shadow_clone_puppet(aid: int, pos: Vector2, payload: Dictionary) -> 
 
 
 func _spawn_elite_guest_specialist_puppet(aid: int, pos: Vector2, payload: Dictionary) -> void:
-	var snap := {"skin_id": String(payload.get("skin_id", "player"))}
+	var snap := {"skin_id": String(payload.get("skin_id", "player_glb"))}
 	var specialist = preload("res://scripts/elite_guest_specialist.gd").new()
 	_world.add_child(specialist)
 	specialist.setup_specialist(
@@ -3304,7 +3304,7 @@ func _play_banner_flash(
 	tw.tween_callback(layer.queue_free)
 
 
-func _make_player(skin_id: String = "player") -> CharacterBody2D:
+func _make_player(skin_id: String = "player_glb") -> CharacterBody2D:
 	var p: CharacterBody2D = PlayerScript.new()
 	p.set("game", self)
 	p.name = "Clerk"
