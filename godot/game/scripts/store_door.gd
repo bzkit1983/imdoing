@@ -21,12 +21,18 @@ var open_t: float = 0.0   ## 0 closed … 1 fully open
 var _hold: float = 0.0
 var _frame: int = 0
 var _spr: Sprite2D = null
+var _cap: Sprite2D = null
 
 
 func setup(day_host: Node) -> void:
 	host = day_host
 	_spr = Vox.sprite("door", 0)
 	add_child(_spr)
+	## Continuous grey wall cap over the lintel (same height as the wall caps). Static: only
+	## the leaves slide. Missing art simply leaves the old open lintel.
+	if Vox.texture("door_cap", 0) != null:
+		_cap = Vox.sprite("door_cap", 0)
+		add_child(_cap)
 
 
 func _process(delta: float) -> void:
@@ -76,6 +82,6 @@ func _anyone_near() -> bool:
 
 
 func _node_in_zone(n: Variant) -> bool:
-	if n is Node2D and is_instance_valid(n):
+	if is_instance_valid(n) and n is Node2D:
 		return in_zone((n as Node2D).global_position)
 	return false
