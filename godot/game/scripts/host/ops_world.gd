@@ -128,6 +128,7 @@ func _blocked_rect(r: Rect2) -> bool:
 	return false
 
 func _spawn_dirt(r: Rect2, dtype: String) -> void:
+	dtype = Tuning.resolve_dirt_type(dtype)
 	var area: Area2D = DirtScript.new()
 	area.setup(dtype, r.size)
 	area.global_position = r.position + r.size * 0.5

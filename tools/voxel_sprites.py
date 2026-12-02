@@ -167,7 +167,20 @@ FOUR_WAY = CHAR_WAY | {
 ## door: tools/door_glb_bake.py (door, door_o1..o3 x 4 facings).
 ## floor_tile: art/src/floor/floor_cream_v3 (seamless cream vinyl texture);
 ##   sprite is floor_tile_0.png only (1 facing).
-GLB_BAKED = {"door", "floor_tile", "restock_dry"}
+## trash / puddle / vomit: 1-tile dirt (smooth-baked trash variants + v2 decals);
+##   src/<id>.vox kept as fallback. Runtime ids: trash_can / trash_snack / trash_coffee.
+## restock_dry: tools/restock_dry/ (smooth GLB bake of empty rack + cartons).
+GLB_BAKED = {
+    "door",
+    "floor_tile",
+    "trash",
+    "puddle",
+    "vomit",
+    "trash_can",
+    "trash_snack",
+    "trash_coffee",
+    "restock_dry",
+}
 
 
 def read_vox(path: Path):
