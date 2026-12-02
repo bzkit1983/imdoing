@@ -11,8 +11,8 @@ FIXTURES = {
     'shelf_frozen': dict(glb='shelf_frozen_empty', src=(0.9149, 0.4909, 1.2274), dst=(256, 128, 307)),
     # ice chest: x = collar width, y = collar depth, z = casing top (front wall) -> 64 voxel = 0.5 tile
     'shelf_ice': dict(glb='shelf_ice_empty', src=(0.3000, 0.1640, 0.1800), dst=(256, 128, 64)),
-    'restock_frozen': dict(glb='restock_frozen_empty', src=(1.2260, 0.9940, 0.9000), dst=(256, 256, 144)),
-    'restock_ice': dict(glb='restock_ice_empty', src=(2.6000, 2.0800, 1.8600), dst=(256, 256, 144)),
+    'restock_frozen': dict(glb='restock_frozen_empty', src=(1.2260, 0.9940, 0.9000), dst=(256, 256, 192)),
+    'restock_ice': dict(glb='restock_ice_empty', src=(2.6000, 2.0800, 1.8600), dst=(256, 256, 192)),
     'box_frozen': dict(glb='box_frozen', src=(0.3038, 0.3038, 0.2635), dst=(64, 64, 48)),
     'box_ice': dict(glb='box_ice', src=(0.2381, 0.2381, 0.2072), dst=(64, 64, 48)),
 }
@@ -61,8 +61,20 @@ def fill_order(fx):
 
 # restock racks (static sprites; box slots are data for the later stack layer): 3 boards, top 3x2 + two lower 3x1 = 12 boxes of 64x64x48
 RESTOCK_BOX = (64, 64, 48)
-RESTOCK_BOARDS = {   # board top z after scaling, boxes (cols, rows)
-    'restock_frozen': dict(top_z=[28.0, 80.5, 135.4], under_z=[None, 65.6, 120.9]),
-    'restock_ice': dict(top_z=[26.8, 80.4, 135.5], under_z=[None, 63.7, 118.8]),
+RESTOCK_BOARDS = {   # board top z after scaling (H=192), z under the next board; the frozen crown deck is hidden at bake time -> level 3 is a virtual surface
+    'restock_frozen': dict(top_z=[37.3, 107.3, 180.5], under_z=[None, 87.5, 161.3], real=[True, True, False]),
+    'restock_ice': dict(top_z=[35.7, 107.2, 180.7], under_z=[None, 85.0, 158.3], real=[True, True, True]),
 }
-RESTOCK_GRID = [(3, 1), (3, 1), (3, 2)]   # lower, middle, top
+# meshes removed at bake time (Blender object-name prefixes).  Jackson's choice (GB-56): the back/top panels hid the boxes at the 45 deg camera.
+HIDE = {
+    'restock_ice': ['Rear closure', 'Left end wall', 'Right end wall'],
+    'restock_frozen': ['Crown deck'],
+}
+RESTOCK_BOX_X = (-66, 0, 66)
+# box rows (y centre of each row of 3) per level, bottom -> top.  At the 45 deg camera a level that has a board above it only shows its
+# FRONT row (the board above hides everything deeper than ~50 voxel), so the covered levels are front-flush (front face at y = -123).
+# The top level has nothing above it and gets two rows.  Frozen: the crown deck is gone, so its middle board is the top level.
+RESTOCK_BOX_ROWS = {
+    'restock_frozen': [[-91], [-91, -27]],
+    'restock_ice': [[-91], [-91], [-91, -27]],
+}

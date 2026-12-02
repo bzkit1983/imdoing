@@ -19,9 +19,13 @@ def layered(fx, n, seq):
 def static(name):
     return Image.open(f'{ART}/sprites/{name}.png').convert('RGBA'), anch[name]
 dry = {'shelf_frozen': 'shelf_frozen_fill_3_0', 'shelf_ice': 'shelf_ice_fill_3_0'}
+BAKE = os.environ.get('COLD_BAKE', '/workspace/imdoing-art/store/glb_in/cold/bake')
+def raw(fx, name):   # check-only renders (restock racks loaded with boxes) live in the bake dir, never in the game art
+    return Image.open(f'{BAKE}/{fx}/{name}.png').convert('RGBA'), json.load(open(f'{BAKE}/{fx}/{fx}_anchors.json'))[name]
 rows = [
  ('舊（main）', [('shelf_frozen 凍櫃（舊 fill3）',) + old('shelf_frozen_fill_3_0'), ('shelf_ice 冰櫃（舊 fill3）',) + old('shelf_ice_fill_3_0'), ('restock_frozen 舊',) + old('restock_frozen_0'), ('restock_ice 舊',) + old('restock_ice_0'), ('box 手持（舊）',) + old('box_0')]),
- ('新（GLB 平滑烘焙）', [('shelf_frozen 24件＋玻璃門',) + layered('shelf_frozen', 24, L.FROZEN_SKUS), ('shelf_ice 24件＋冰蓋',) + layered('shelf_ice', 24, L.ICE_SKUS), ('restock_frozen',) + static('restock_frozen_0'), ('restock_ice',) + static('restock_ice_0'), ('box_frozen（藍）',) + static('box_frozen_0'), ('box_ice（珊瑚）',) + static('box_ice_0')]),
+ ('新：貨架＋貨箱（GLB 平滑烘焙）', [('shelf_frozen 24件＋玻璃門',) + layered('shelf_frozen', 24, L.FROZEN_SKUS), ('shelf_ice 24件＋冰蓋',) + layered('shelf_ice', 24, L.ICE_SKUS), ('box_frozen（藍）',) + static('box_frozen_0'), ('box_ice（珊瑚）',) + static('box_ice_0'), ('box 手持（舊，比例）',) + old('box_0')]),
+ ('新：補貨倉（隱藏後板／頂板；空 → 前 → 側）', [('restock_frozen 空',) + static('restock_frozen_0'), ('frozen 放箱 前(f0)',) + raw('restock_frozen', 'restock_frozen_loaded_0'), ('frozen 放箱 側(f1)',) + raw('restock_frozen', 'restock_frozen_loaded_1'), ('restock_ice 空',) + static('restock_ice_0'), ('ice 放箱 前(f0)',) + raw('restock_ice', 'restock_ice_loaded_0'), ('ice 放箱 側(f1)',) + raw('restock_ice', 'restock_ice_loaded_1')]),
 ]
 def grid(d, x0, y0, gx, gy, fw, fh):
     # footprint rectangle on the ground, drawn at game px x Z

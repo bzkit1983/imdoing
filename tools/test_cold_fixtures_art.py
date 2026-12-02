@@ -66,7 +66,7 @@ need(re.search(r"SLOTS_PER_BOARD\s*:=\s*12", gd) is not None, "layered_shelf.gd:
 need('"overlay"' in gd and "_overlay" in gd, "layered_shelf.gd: overlay support missing")
 
 # ---- static sprites
-for fid, w, h, n in (("restock_frozen", 128, 200, 4), ("restock_ice", 128, 200, 4), ("box_frozen", 32, 56, 1), ("box_ice", 32, 56, 1)):
+for fid, w, h, n in (("restock_frozen", 128, 224, 4), ("restock_ice", 128, 224, 4), ("box_frozen", 32, 56, 1), ("box_ice", 32, 56, 1)):
     for k in range(n):
         p = SPR / f"{fid}_{k}.png"
         need(p.exists() and (SPR / f"{fid}_{k}.png.import").exists(), f"missing {fid}_{k}.png(.import)")
@@ -83,6 +83,20 @@ for fid in ("restock_frozen", "restock_ice"):
     need((a0["fw"], a0["fh"]) == (128.0, 128.0), f"{fid}_0 footprint must stay 2x2 tiles (128x128 px)")
     need((ARC / f"{fid}_0.png").exists() and (ARC / f"{fid}_3.png").exists(), f"old VOX {fid} backup missing")
 need((ARC / ".gdignore").exists(), "archive .gdignore missing")
+
+# ---- restock racks: panels hidden at bake time (the GLBs themselves stay untouched), H = 192 voxel
+sys.path.insert(0, str(ROOT / "tools" / "cold_fixtures"))
+import cold_layout as L  # noqa: E402  (pure python, no Blender)
+
+need(L.HIDE.get("restock_frozen") == ["Crown deck"], "restock_frozen must hide the crown deck at bake time")
+need(set(L.HIDE.get("restock_ice", [])) == {"Rear closure", "Left end wall", "Right end wall"}, "restock_ice must hide rear closure + end walls at bake time")
+for fid in ("restock_frozen", "restock_ice"):
+    need(L.FIXTURES[fid]["dst"] == (256, 256, 192), f"{fid} bake height must be 192 voxel (boxes 48 voxel fit between the boards)")
+    need(anchors[f"{fid}_0"]["ay"] == 160.0, f"{fid}_0 anchor ay must be 160")
+    for lvl, under in enumerate(L.RESTOCK_BOARDS[fid]["under_z"]):
+        if under is not None:
+            gap = under - L.RESTOCK_BOARDS[fid]["top_z"][lvl - 1]
+            need(gap >= L.RESTOCK_BOX[2], f"{fid} level {lvl}: gap {gap:.1f} voxel < box height")
 
 # ---- rebake guard + sources
 vs = (ROOT / "tools" / "voxel_sprites.py").read_text(encoding="utf-8")

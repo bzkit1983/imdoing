@@ -35,16 +35,20 @@ def run_static():
     spec = L.FIXTURES[FX]; DX, DY, DZ = spec['dst']; anchors = {}
     out = os.path.join(ART, 'sprites'); os.makedirs(out, exist_ok=True)
     for f in FACINGS:
-        im = sq(clean(load(f'base_f{f}')))
+      for kind in ('base', 'loaded'):
+        if kind == 'loaded' and not os.path.exists(f'{RAW}/loaded_f{f}.png'): continue
+        im = sq(clean(load(f'{kind}_f{f}')))
         fx, fy = (DX, DY) if f % 2 == 0 else (DY, DX)
         fw, fh = fx / 2, fy / 2; ay = DZ / 2 + fh / 2; h = (fy + DZ) / 2; w = fw
-        x0 = GX - int(w * 2); y0 = GY0 - int(ay * 4)
-        c = im.crop((x0, y0, x0 + int(w * 4), y0 + int(h * 4)))
+        UP = 80 if kind == 'loaded' else 0   # check render: boxes on the top board stick out above the fixture
+        x0 = GX - int(w * 2); y0 = GY0 - int(ay * 4) - UP
+        c = im.crop((x0, y0, x0 + int(w * 4), y0 + int(h * 4) + UP))
         lost = np.array(im.getchannel('A'))[:, :].sum() - np.array(c.getchannel('A')).sum()
         a = c.getchannel('A').point(lambda v: 0 if v < 12 else v); c.putalpha(a)
         px = np.array(c); px[px[..., 3] == 0] = 0; c = Image.fromarray(px)
-        g = game(c); g.save(f'{RAW}/{FX}_{f}.png'); c.save(f'{RAW}/{FX}_{f}_x4.png')
-        anchors[f'{FX}_{f}'] = {'ax': w / 2, 'ay': ay, 'fw': fw, 'fh': fh, 'hires': True}
+        g = game(c); nm = f'{FX}_{f}' if kind == 'base' else f'{FX}_loaded_{f}'   # loaded = check-only render with boxes on the boards, never installed
+        g.save(f'{RAW}/{nm}.png'); c.save(f'{RAW}/{nm}_x4.png')
+        anchors[nm] = {'ax': w / 2, 'ay': ay + UP / 4, 'fw': fw, 'fh': fh, 'hires': True}
         print(FX, f, g.size, g.getbbox(), 'clipped alpha sum', int(lost))
     json.dump(anchors, open(f'{RAW}/{FX}_anchors.json', 'w'), indent=1)
 

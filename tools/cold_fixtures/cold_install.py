@@ -13,7 +13,7 @@ for fx, ks in (('restock_frozen', range(4)), ('restock_ice', range(4)), ('box_fr
         name = f'{fx}_{k}.png'; dst = f'{SPR}/{name}'
         if fx.startswith('restock') and os.path.exists(dst) and not os.path.exists(f'{ARC}/{name}'): shutil.copy(dst, f'{ARC}/{name}')
         shutil.copy(f'{RAWD}/{fx}/{name}', dst)
-    anchors.update(json.load(open(f'{RAWD}/{fx}/{fx}_anchors.json')))
+    anchors.update({k: v for k, v in json.load(open(f'{RAWD}/{fx}/{fx}_anchors.json')).items() if 'loaded' not in k})
 json.dump(anchors, open(f'{SPR}/anchors.json', 'w'), indent=2, ensure_ascii=False); open(f'{SPR}/anchors.json', 'a').write('\n')
 p = f'{ROOT}/tools/voxel_sprites.py'; s = open(p).read()
 s2 = s.replace('GLB_BAKED = {"door", "floor_tile"}', 'GLB_BAKED = {"door", "floor_tile", "restock_frozen", "restock_ice"}')

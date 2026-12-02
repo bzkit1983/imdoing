@@ -19,7 +19,8 @@ os.makedirs(OUT, exist_ok=True)
 spec = L.FIXTURES[FX]; SRC = spec['src']; DST = spec['dst']
 K = tuple(d / s for d, s in zip(DST, SRC))
 TALL = FX == 'shelf_frozen'
-RES = (960, 1440) if TALL else (960, 960); GY0 = 1200 if TALL else 624; ZT = (GY0 - RES[1] / 2) / 2.0
+RACK = FX.startswith('restock_')   # H=192 rack + boxes on top needs a taller canvas
+RES = (960, 1440) if TALL else (960, 1200) if RACK else (960, 960); GY0 = 1200 if TALL else 840 if RACK else 624; ZT = (GY0 - RES[1] / 2) / 2.0
 FACINGS = [0] if FX.startswith('box_') else [0, 1, 2, 3]
 GOODS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'goods_dims.json')))
 print('scale voxel/unit', K, 'canvas', RES, 'GY0', GY0, 'target z', ZT)
@@ -27,9 +28,11 @@ print('scale voxel/unit', K, 'canvas', RES, 'GY0', GY0, 'target z', ZT)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=GLB)
 sc = bpy.context.scene
-world = [o for o in sc.objects if o.name == 'WORLD'][0]
+world = [o for o in sc.objects if o.name.startswith('WORLD')][0]
 pivot = bpy.data.objects.new('PIVOT', None); sc.collection.objects.link(pivot)
 world.parent = pivot; world.scale = K
+for o in [o for o in sc.objects if o.type == 'MESH' and any(o.name.startswith(h) for h in L.HIDE.get(FX, []))]:
+    print('HIDE (removed at bake time):', o.name); bpy.data.objects.remove(o, do_unlink=True)
 body = [o for o in sc.objects if o.type == 'MESH']
 
 def setup(res, ortho_world=240 / 0.7071, el=45.0):
@@ -112,6 +115,36 @@ if overlay:
     for o in body: o.is_holdout = False
     hide(overlay, True)
 if ONLY_OVERLAY: print('DONE overlay only', FX); sys.exit(0)
+json.dump({'scale': K, 'canvas': RES, 'gy0': GY0, 'target_z': ZT, 'dst': DST}, open(f'{OUT}/bake.json', 'w'))
+
+# ---------------- check-only: restock racks loaded with box_* (box GLB at 64x64x48), not shipped
+BOXGLB = os.environ.get('LOADED_BOX_GLB')
+if BOXGLB and FX in L.RESTOCK_BOARDS:
+    before = set(sc.objects); bpy.ops.import_scene.gltf(filepath=BOXGLB); new = [o for o in sc.objects if o not in before]
+    bmesh_ = [o for o in new if o.type == 'MESH']; bw = [o for o in new if o.name.startswith('WORLD')][0]
+    bkey = 'box_frozen' if FX == 'restock_frozen' else 'box_ice'; bsrc, bdst = L.FIXTURES[bkey]['src'], L.FIXTURES[bkey]['dst']
+    bk = tuple(d / s_ for d, s_ in zip(bdst, bsrc))
+    cs = [c for o in bmesh_ for c in (o.matrix_world @ Vector(v) for v in o.bound_box)]
+    cx, cy, zmin = (min(c.x for c in cs) + max(c.x for c in cs)) / 2, (min(c.y for c in cs) + max(c.y for c in cs)) / 2, min(c.z for c in cs)
+    bw.parent = None; bw.location = (-cx * bk[0], -cy * bk[1], -zmin * bk[2]); bw.scale = bk
+    # box meshes keep their glTF-space parenting under WORLD; one holder per slot gets a linked copy of the whole hierarchy
+    holder = bpy.data.objects.new('BOXHOLDER', None); sc.collection.objects.link(holder); holder.parent = pivot
+    bw.parent = holder
+    spec_ = L.RESTOCK_BOARDS[FX]; slots_ = []
+    for lvl, rows in enumerate(L.RESTOCK_BOX_ROWS[FX]):
+        for r in rows:
+            for x in L.RESTOCK_BOX_X: slots_.append((x, r, spec_['top_z'][lvl]))
+    first = True
+    for (x, y, z) in slots_:
+        if first: holder.location = (x, y, z); first = False; continue
+        h2 = bpy.data.objects.new('BH', None); sc.collection.objects.link(h2); h2.parent = pivot; h2.location = (x, y, z)
+        w2 = bpy.data.objects.new('BW', None); sc.collection.objects.link(w2); w2.parent = h2; w2.location = bw.location; w2.scale = bk
+        for o in bmesh_:
+            c = o.copy(); sc.collection.objects.link(c); c.parent = w2; c.matrix_parent_inverse = o.matrix_parent_inverse.copy()
+            c.matrix_local = o.matrix_local.copy()
+    for f in FACINGS:
+        pivot.rotation_euler = (0, 0, math.radians(90 * f)); render(f'{OUT}/loaded_f{f}.png')
+    print('DONE loaded', FX, len(slots_), 'boxes'); sys.exit(0)
 
 # ---------------- occluder masks: red = fixture, green = goods proxy (flat emission, 1 sample)
 if FX in ('shelf_frozen', 'shelf_ice'):
@@ -131,5 +164,4 @@ if FX in ('shelf_frozen', 'shelf_ice'):
                 hide(body, True); render(f'{OUT}/m_goods_b{b}_{sku}_f{f}.png', 1, True)
             hide(body, False)
             for p in prox: bpy.data.objects.remove(p)
-json.dump({'scale': K, 'canvas': RES, 'gy0': GY0, 'target_z': ZT, 'dst': DST}, open(f'{OUT}/bake.json', 'w'))
 print('DONE', FX)
