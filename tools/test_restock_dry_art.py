@@ -64,11 +64,13 @@ for k in range(4):
 need((arch / ".gdignore").exists(), "archive .gdignore missing")
 
 vs = (ROOT / "tools/voxel_sprites.py").read_text(encoding="utf-8")
-need(re.search(r'GLB_BAKED\s*=\s*\{[^}]*"restock_dry"', vs) is not None, "voxel_sprites.py must skip restock_dry")
+need(re.search(r'SKIP_VOX_REBAKE\s*=\s*\{[^}]*"restock_dry"', vs) is not None, "voxel_sprites.py must skip restock_dry")
 
 rp = (ROOT / "godot/game/scripts/restock_point.gd").read_text(encoding="utf-8")
 need("layered_restock.gd" in rp and "LayeredRestock" in rp, "restock_point.gd must hook LayeredRestock")
 need("use_layered_restock" in rp, "restock_point.gd missing use_layered_restock")
+need("Vector2(0, -118) if layered_active else Vector2(0, -48)" in rp, "restock_point.gd must use -118 only when layered_active, else -48")
+need('body.get_meta("vox_k"' in rp, "restock_point.gd must derive facing k from Body vox_k")
 need((ROOT / "godot/game/scripts/layered_restock.gd").exists(), "missing layered_restock.gd")
 lr = (ROOT / "godot/game/scripts/layered_restock.gd").read_text(encoding="utf-8")
 need("display_cartons" in lr and "MAX_SLOTS := 12" in lr, "layered_restock.gd display helpers")

@@ -170,7 +170,7 @@ FOUR_WAY = CHAR_WAY | {
 ## trash / puddle / vomit: 1-tile dirt (smooth-baked trash variants + v2 decals);
 ##   src/<id>.vox kept as fallback. Runtime ids: trash_can / trash_snack / trash_coffee.
 ## restock_dry: tools/restock_dry/ (smooth GLB bake of empty rack + cartons).
-GLB_BAKED = {
+SKIP_VOX_REBAKE = {
     "door",
     "floor_tile",
     "trash",
@@ -449,7 +449,7 @@ def main():
     for path in sorted(SRC.glob("*.vox")):
         if id_filter is not None and path.stem not in id_filter:
             continue
-        if path.stem in GLB_BAKED:
+        if path.stem in SKIP_VOX_REBAKE:
             # GLB-baked id (e.g. tools/door_glb_bake.py): never overwrite its sprites from the old .vox.
             continue
         if (SRC / "rig" / f"{path.stem}.rig.json").exists():

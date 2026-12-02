@@ -286,6 +286,7 @@ func _refresh() -> void:
 		title = Loc.t("world.restock.frozen")
 	elif category == Tuning.CAT_ICE:
 		title = Loc.t("world.restock.ice")
+	var layered_active := _refresh_layered()
 	if _sku_icon == null:
 		_sku_icon = Sprite2D.new()
 		_sku_icon.name = "SkuIcon"
@@ -301,8 +302,7 @@ func _refresh() -> void:
 		## Was 26px logical; double for restock-point readability.
 		var s := 52.0 / float(SkuIcons.SIZE)
 		_sku_icon.scale = Vector2(s, s)
-		_sku_icon.position = Vector2(0, -118)
-	_refresh_layered()
+		_sku_icon.position = Vector2(0, -118) if layered_active else Vector2(0, -48)
 	if label:
 		if sku == "":
 			label.text = (
@@ -319,12 +319,12 @@ func _refresh() -> void:
 		_list.queue_redraw()
 
 
-func _refresh_layered() -> void:
+func _refresh_layered() -> bool:
 	var is_dry := category == Tuning.CAT_DRY
 	var k := 0
 	if body is Sprite2D:
-		## world_build currently always places restock at rot 0; keep k=0 in sync with Body.
-		k = 0
+		## Derive facing k (0..3) from Body's vox_k metadata (set by Vox.sprite from world_build rot).
+		k = clampi(int(body.get_meta("vox_k", 0)), 0, 3)
 	var layered_active := (
 		is_dry and use_layered_restock and LayeredRestock.can_render("restock_dry", k)
 	)
@@ -348,3 +348,4 @@ func _refresh_layered() -> void:
 			_layered.visible = false
 		if body != null:
 			body.visible = true
+	return layered_active

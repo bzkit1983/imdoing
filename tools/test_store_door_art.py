@@ -51,7 +51,7 @@ for sid in IDS:
     need(f'"{sid}"' in door, f"store_door.gd FRAMES missing {sid}")
 
 vs = (ROOT / "tools/voxel_sprites.py").read_text(encoding="utf-8")
-need(re.search(r"GLB_BAKED\s*=\s*\{[^}]*\"door\"", vs) is not None, "voxel_sprites.py must skip the GLB-baked door")
+need(re.search(r"SKIP_VOX_REBAKE\s*=\s*\{[^}]*\"door\"", vs) is not None, "voxel_sprites.py must skip the GLB-baked door")
 need(not re.search(r'FOUR_WAY\s*=\s*CHAR_WAY\s*\|\s*\{[^}]*"door"', vs, re.S), "door must not be in FOUR_WAY")
 need((ROOT / "godot/game/art/src/_archive/door_vox_sprites/door_0.png").exists(), "old VOX door backup missing")
 

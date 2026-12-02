@@ -13,7 +13,7 @@
 - 玩家四套造型（`player`、`player_alt1`、`player_alt2`、`player_alt3`）。`player_alt3`（玩家·學生）是密度與剪影基準。
 - `GameState.CELL = 64`、傢俬佔格、角色碰撞 26×26、店員碰撞 22×22。
 - 技能數值、距離、COST、施放路徑。
-- 店門（`door`）。
+- 店門（`door`）（其後由 PR #222 改為 GLB 烘焙版）。
 
 ## 體素
 
@@ -79,7 +79,7 @@
 - [ ] 玩家四套 Look（`player`／`player_alt1`／`player_alt2`／`player_alt3`）不改
 - [ ] `GameState.CELL = 64`、傢俬佔格、角色碰撞 26×26、店員 22×22 不改
 - [ ] 技能數值、距離、COST、施放路徑不改
-- [ ] 店門（`door`）不改
+- [ ] 店門（`door`）不改（其後由 PR #222 改為 GLB 烘焙版）
 
 ### 預覽
 

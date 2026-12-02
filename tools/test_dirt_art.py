@@ -54,6 +54,16 @@ for kind in TRASH + DECALS:
             need(float(a.get("fh", 0)) == 64.0, f"{key} fh must be 64, got {a.get('fh')}")
             need("ax" in a and "ay" in a, f"{key} missing ax/ay")
 
+# clean_0 must visually differ from fresh (never byte-identical)
+for kind in TRASH + DECALS:
+    fresh = SPR / f"{stem(kind, '')}.png"
+    clean0 = SPR / f"{stem(kind, '_clean_0')}.png"
+    if fresh.exists() and clean0.exists():
+        need(
+            fresh.read_bytes() != clean0.read_bytes(),
+            f"{clean0.name} must not be byte-identical to {fresh.name}",
+        )
+
 # old category sprite must not remain in the live pack
 need(not (SPR / "trash_0.png").exists(), "old trash_0.png should be archived, not left in sprites/")
 need("trash_0" not in anchors, "anchors.json still has trash_0")
@@ -108,15 +118,15 @@ need("resolve_dirt_type" in ops, "_spawn_dirt must resolve trash into a random v
 
 vs = (ROOT / "tools/voxel_sprites.py").read_text(encoding="utf-8")
 need(
-    re.search(r'GLB_BAKED\s*=\s*\{[^}]*"trash_can"', vs, re.S) is not None,
+    re.search(r'SKIP_VOX_REBAKE\s*=\s*\{[^}]*"trash_can"', vs, re.S) is not None,
     "voxel_sprites.py must skip rebaking trash_can",
 )
 need(
-    re.search(r'GLB_BAKED\s*=\s*\{[^}]*"puddle"', vs, re.S) is not None,
+    re.search(r'SKIP_VOX_REBAKE\s*=\s*\{[^}]*"puddle"', vs, re.S) is not None,
     "voxel_sprites.py must skip rebaking puddle",
 )
 need(
-    re.search(r'GLB_BAKED\s*=\s*\{[^}]*"vomit"', vs, re.S) is not None,
+    re.search(r'SKIP_VOX_REBAKE\s*=\s*\{[^}]*"vomit"', vs, re.S) is not None,
     "voxel_sprites.py must skip rebaking vomit",
 )
 
