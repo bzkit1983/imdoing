@@ -4,7 +4,7 @@ description: >-
   imdoing（bzkit1983/imdoing）角色美術總流程入口。當要為任何角色或 NPC 做新外觀、
   重做 VOX、修設計圖、烘焙精靈或把新模型接進遊戲時，先讀這份，決定現在在哪一步、
   下一步讀哪個 imdoing-char-* skill，以及哪裡要等 Jackson 拍板。
-  關鍵字：設計圖、A-pose、VOX、voxkit、rig、bake、焙烘、精英、學生、彌生、NPC 外觀。
+  關鍵字：設計圖、A-pose、VOX、voxkit、GLB、glbkit、rig、bake、焙烘、精英、學生、彌生、NPC 外觀。來源是 GLB 時改走 imdoing-glb-pipeline。
 ---
 
 # imdoing 角色美術流程（總覽）
@@ -12,11 +12,15 @@ description: >-
 這套流程是從彌生 v4、學生重做（T-pose → A-pose，四輪修改加頸後修正）、七位精英、
 PR #181／#182／#183／#184 實際做過的步驟整理出來的。每一步都有自己的 skill，這份只負責排次序和關卡。
 
+## 另一條路：來源是 GLB
+
+當 Jackson 提供角色 GLB（不是 VOX）時，不要走下面步驟 2–5 的 voxkit／`voxel_rig_bake.py`，改走 `imdoing-glb-pipeline`：收件 → 對應／補寫 13 個動作 → 本機 `tools/glbkit` 烘焙 → 以新 id 做 Look 預覽。現役模型仍須他明確同意才可取代。Git 規則同一份 `imdoing-char-git`。
+
 ## 流程與關卡
 
 | # | 步驟 | Skill | 產出 | Jackson 關卡 |
 |---|---|---|---|---|
-| 1 | 設計圖收件／改窄 A-pose／修圖 | `imdoing-char-sheet` | `docs/concepts/elite-apose/NN_<id>_apose.jpg` | 設計圖直接進 main（t55u），但要給他看；圖有錯先改圖再建模 |
+| 1 | 設計圖收件／改窄 A-pose／修圖（沒圖的新角色先用 `imdoing-char-design-sheet` 生成） | `imdoing-char-sheet` | `docs/concepts/elite-apose/NN_<id>_apose.jpg` | 設計圖直接進 main（t55u），但要給他看；圖有錯先改圖再建模 |
 | 2 | VOX 建模（voxkit） | `imdoing-char-vox` | `.vox`＋檢查圖 | 無（自檢全過才交） |
 | 3 | 交付與驗收迴圈 | `imdoing-char-review` | PR＋檢查圖＋報告 | **「收貨」才算過**；「不收貨」回到 2 |
 | 4 | 定義 rig 分件 | `imdoing-char-rig` | `rig/<id>.rig.json` | 無（併入 5 的 PR 一起審） |
@@ -27,7 +31,7 @@ PR #181／#182／#183／#184 實際做過的步驟整理出來的。每一步都
 次序規則：
 - 一個角色走完 2→3 收貨後，才進 4→5。多個角色可以並排做 VOX，但烘焙要等全部收貨再一起做（#184 的做法）。
 - 有圖錯（例如戰國圖的刀、算盤、戒指）一律**先改圖再建模**（Jackson 決定）。
-- 沒有設計圖的角色（小偷、頭目等）先出設計圖，不要直接從舊小模型建模。麻煩客人不另建模型：測試版用該主題客人模型改色；Beta／正式版才為各主題另詳細設計。
+- 沒有設計圖的角色（小偷、頭目等）先出設計圖（做法見 `imdoing-char-design-sheet`），不要直接從舊小模型建模。麻煩客人不另建模型：測試版用該主題客人模型改色；Beta／正式版才為各主題另詳細設計。
 
 ## 不可違反的規則
 

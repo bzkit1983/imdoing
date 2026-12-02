@@ -23,7 +23,8 @@ DEFAULT_BLENDER = os.environ.get("BLENDER", "/tmp/blender")
 
 
 def _run_blender(glb: Path, raw_out: Path, char_id: str, style: str, height: float,
-                 only: str, facings: str, ss: int, engine: str, blender: str) -> dict:
+                 only: str, facings: str, ss: int, engine: str, blender: str,
+                 yaw_sign: str = "") -> dict:
     script = _HERE / "blender_bake.py"
     raw_out.mkdir(parents=True, exist_ok=True)
     cmd = [
@@ -40,6 +41,8 @@ def _run_blender(glb: Path, raw_out: Path, char_id: str, style: str, height: flo
         cmd += ["--only", only]
     if facings:
         cmd += ["--facings", facings]
+    if yaw_sign not in ("", None):
+        cmd += ["--yaw-sign", str(yaw_sign)]
     print("+", " ".join(cmd), flush=True)
     r = subprocess.run(cmd, check=False)
     if r.returncode != 0:
@@ -190,6 +193,12 @@ def main() -> int:
     ap.add_argument("--no-sidecars", action="store_true")
     ap.add_argument("--no-manifest", action="store_true")
     ap.add_argument("--finalize-only", action="store_true", help="Skip blender; finalize an existing --raw-out")
+    ap.add_argument(
+        "--yaw-sign",
+        default="",
+        help="Z-yaw sign: -1 (alan_glb convention) or +1 (face movement). "
+             "Empty = YAW_SIGN_BY_ID (player_glb=+1, else -1).",
+    )
     args = ap.parse_args()
 
     raw_out = Path(args.raw_out) if args.raw_out else Path(f"/tmp/glbkit-{args.id}-{args.style}")
@@ -200,6 +209,7 @@ def main() -> int:
         meta = _run_blender(
             Path(args.glb), raw_out, args.id, args.style, args.height,
             args.only, args.facings, args.ss, args.engine, args.blender,
+            yaw_sign=args.yaw_sign,
         )
     else:
         meta = json.loads((raw_out / "bake_meta.json").read_text(encoding="utf-8"))

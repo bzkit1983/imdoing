@@ -42,6 +42,8 @@ const ENTRIES: Array[Dictionary] = [
 	{"id": "clerk_security", "name_key": "skin.clerk_security", "fallback": "保安員"},
 	{"id": "clerk_cleaner", "name_key": "skin.clerk_cleaner", "fallback": "清潔工"},
 	{"id": "player_remake", "name_key": "skin.player_remake", "fallback": "新主角（預覽）"},
+	{"id": "player_glb", "name_key": "skin.player_glb", "fallback": "新主角（GLB 預覽）"},
+	{"id": "yummy_truck_glb", "name_key": "skin.yummy_truck_glb", "fallback": "Yummy 貨車（GLB 預覽）"},
 	{"id": "customer_remake", "name_key": "skin.customer_remake", "fallback": "普通客人（重做）"},
 	{"id": "customer_sengoku_samurai_remake", "name_key": "skin.customer_sengoku_samurai_remake", "fallback": "安桃山武士（重做）"},
 	{"id": "customer_sengoku_civilian_remake", "name_key": "skin.customer_sengoku_civilian_remake", "fallback": "安桃山平民（重做）"},

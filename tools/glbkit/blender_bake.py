@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Blender 5.2 headless: parent named parts, apply POSES, ortho-bake sprites.
+"""Blender 5.2 headless: bake a character GLB to sprites.
+
+Part-based (named meshes parented to empties) or skinned (Mixamo armature +
+embedded clips / authored poses on the same bones).
 
 Run:
   blender -b -P tools/glbkit/blender_bake.py -- --glb PATH --out DIR --id alan_glb [options]
@@ -45,6 +48,12 @@ def parse_args(argv=None):
     ap.add_argument("--facings", default="", help="Comma k list, empty=all 0..15")
     ap.add_argument("--ss", type=int, default=C.SUPERSAMPLE)
     ap.add_argument("--engine", default="EEVEE", choices=("EEVEE", "CYCLES"))
+    ap.add_argument(
+        "--yaw-sign",
+        default="",
+        help="Z-yaw sign: -1 (default / alan_glb convention) or +1 (face movement; player_glb). "
+             "Empty = look up constants.YAW_SIGN_BY_ID for --id.",
+    )
     return ap.parse_args(argv if argv is not None else _argv())
 
 
@@ -706,6 +715,17 @@ def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=str(glb))
 
+    import skinned as S  # noqa: E402
+    if S.is_skinned_scene():
+        S.bake(
+            args, out,
+            setup_world_and_light=_setup_world_and_light,
+            setup_camera=_setup_camera,
+            render_to=_render_to,
+            make_hold_prop=_make_hold_prop,
+        )
+        return
+
     meshes = [o for o in bpy.data.objects if o.type == "MESH"]
     if not meshes:
         raise SystemExit("no meshes imported from " + str(glb))
@@ -760,9 +780,9 @@ def main():
             continue
         for fi, pose in enumerate(frames):
             for k in facings:
-                # After Khronos import the face looks toward -Y, so game yaw is negated
-                # here (k=0 south/front, k=4 east with left profile, k=8 north/back).
-                jobs.append((anim, fi, k, pose, -C.facing_yaw(k)))
+                # After Khronos import the face looks toward -Y. Default yaw_sign=-1
+                # keeps the alan_glb convention. player_glb uses +1 (face movement).
+                jobs.append((anim, fi, k, pose, C.applied_yaw(k, args.id, getattr(args, "yaw_sign", ""))))
     print(f"RENDER {len(jobs)} frames style={args.style}", flush=True)
 
     raw = out / "raw"

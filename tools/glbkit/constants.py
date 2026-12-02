@@ -14,6 +14,8 @@ DISP = 0.542
 ALAN_GRID_H = 117
 ALAN_GRID_W = 60
 ALAN_GRID_D = 48
+# player_remake live pack is 128 voxels tall; stand height ≈ 128 * disp = 69.376 px.
+PLAYER_GRID_H = 128
 SUPERSAMPLE = 3
 
 # Game / Blender-after-glTF-import: X right-of-facing-you is character's left,
@@ -191,6 +193,31 @@ def facing_yaw(k: int) -> float:
     elif k == 3 * FACINGS // 4:
         deg += SIDE_CARDINAL_BIAS_DEG
     return deg
+
+
+# Z-yaw applied at bake time is yaw_sign * facing_yaw(k). This is a rotation,
+# not a mesh mirror, so left/right laterality (scanner, badge, bats) is kept.
+# Default -1 is the existing alan_glb / voxel-aligned convention (k=4 faces
+# screen-left). player_glb uses +1 so the sprite faces its movement direction
+# (k=4 / Vector2.RIGHT faces screen-right; k=0 front and k=8 back unchanged). yummy_truck_glb also uses +1 so the cab faces the movement direction.
+DEFAULT_YAW_SIGN = -1
+YAW_SIGN_BY_ID = {
+    "player_glb": 1,
+    "yummy_truck_glb": 1,
+}
+
+
+def yaw_sign_for(char_id: str, override=None) -> int:
+    if override is not None and override != "":
+        sign = int(override)
+        if sign not in (-1, 1):
+            raise ValueError(f"yaw_sign must be -1 or +1, got {override!r}")
+        return sign
+    return int(YAW_SIGN_BY_ID.get(str(char_id), DEFAULT_YAW_SIGN))
+
+
+def applied_yaw(k: int, char_id: str = "", override=None) -> float:
+    return yaw_sign_for(char_id, override) * facing_yaw(k)
 
 
 def norm3(v):

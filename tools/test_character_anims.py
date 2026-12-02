@@ -47,6 +47,9 @@ REQUIRED = {
     "thief_sengoku_remake": _PLAYER_ANIMS,
     # New protagonist preview (PR #199). Live player is unchanged.
     "player_remake": _PLAYER_ANIMS,
+    "player_glb": _PLAYER_ANIMS,
+    # Yummy Cat Express truck GLB preview (PR #219).
+    "yummy_truck_glb": _PLAYER_ANIMS,
     # Customer remake previews (art/customer-vox-bake). Live customer ids stay unchanged.
     "customer_remake": _PLAYER_ANIMS,
     "customer_sengoku_samurai_remake": _PLAYER_ANIMS,

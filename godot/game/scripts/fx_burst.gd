@@ -12,6 +12,10 @@ const POOL_CAP := 24
 static var _pool: Array = []
 ## Cache textures per fx_id so reuse does not reload PNGs.
 static var _frames_cache: Dictionary = {}
+## Placeholder fallbacks until dedicated sprite frames land in art/sprites/.
+const FX_FALLBACKS := {
+	"smoke": "spray",
+}
 
 
 static func spawn(parent: Node, fx_id: String, world_pos: Vector2, fps: float = 12.0) -> void:
@@ -50,17 +54,24 @@ func _load_frames(fx_id: String) -> void:
 	if _frames_cache.has(fx_id):
 		_frames = _frames_cache[fx_id]
 	else:
-		_frames = []
-		for i in range(8):
-			var path := "res://art/sprites/fx_%s_%d.png" % [fx_id, i]
-			if not ResourceLoader.exists(path):
-				break
-			_frames.append(load(path) as Texture2D)
+		_frames = _load_frame_seq(fx_id)
+		if _frames.is_empty() and FX_FALLBACKS.has(fx_id):
+			_frames = _load_frame_seq(String(FX_FALLBACKS[fx_id]))
 		_frames_cache[fx_id] = _frames
 	if _frames.is_empty():
 		_recycle()
 		return
 	_spr.texture = _frames[0]
+
+
+static func _load_frame_seq(fx_id: String) -> Array:
+	var seq: Array = []
+	for i in range(8):
+		var path := "res://art/sprites/fx_%s_%d.png" % [fx_id, i]
+		if not ResourceLoader.exists(path):
+			break
+		seq.append(load(path) as Texture2D)
+	return seq
 
 
 func _process(delta: float) -> void:

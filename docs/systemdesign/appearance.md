@@ -35,6 +35,7 @@
 | `clerk_security` | `skin.clerk_security` | 保安員（現役崗位模型；完整玩家動作） |
 | `clerk_cleaner` | `skin.clerk_cleaner` | 清潔工（現役崗位模型；完整玩家動作） |
 | `player_remake` | `skin.player_remake` | 新主角（預覽）：已 bake（無側臉貼花），完整玩家動作；現役 `player` 不變 |
+| `player_glb` | `skin.player_glb` | 新主角（GLB 預覽）：以 Jackson 提供、已綁骨架的 GLB 用本機 Blender 無介面烘焙（13 動作 × 16 向，風格 soft，`disp` 0.542，站高約 69.4 px，對齊 `player_remake`）。此造型單獨使用 `yaw_sign=+1`、面向移動方向；其他角色維持預設 −1。現役 `player` 與 `player_remake` 不變，只在 Look 可另選。不升 `SAVE_VERSION`。 |
 | `customer_remake` | `skin.customer_remake` | 普通客人（重做）：已 bake（無側臉貼花），完整玩家動作；Look 可選。現役普通客人 NPC 預設改用此模型（`USE_CUSTOMER_REMAKE`；舊 `customer` 精靈仍保留） |
 | `customer_sengoku_samurai_remake` | `skin.customer_sengoku_samurai_remake` | 安桃山武士（重做）：已 bake（無側臉貼花），完整玩家動作；Look 可選。現役安桃山武士 NPC 預設改用此模型（`USE_CUSTOMER_REMAKE`；舊精靈仍保留） |
 | `customer_sengoku_civilian_remake` | `skin.customer_sengoku_civilian_remake` | 安桃山平民（重做）：已 bake（無側臉貼花），完整玩家動作；Look 可選。現役安桃山平民 NPC 預設改用此模型（`USE_CUSTOMER_REMAKE`；舊精靈仍保留） |
@@ -48,13 +49,15 @@
 
 - 目錄模組：`godot/game/scripts/session/skin_catalog.gd`（Look 頁只讀 `ENTRIES`；新增可選造型＝在 `ENTRIES` 加一行 `{"id", "name_key", "fallback"}`，並在 `strings.csv` 加 `skin.<id>`。模型 bake 出 idle 之前不要放進 `ENTRIES`，改寫在同檔的 `PENDING_ENTRIES`。）
 - **新主角預覽 `player_remake`** 已烘焙（PR #199：13 動作 × 16 向；後來審核後已拿掉側臉貼花，只用體素本體面容），列入 Look 可選；現役 `player` 不變。
+- **新主角 GLB 預覽 `player_glb`** 已烘焙（Jackson 提供的已綁骨架 GLB，本機 Blender 無介面，13 動作 × 16 向，風格 soft，站高對齊 `player_remake` 約 69.4 px），列入 Look 可選；現役 `player` 與 `player_remake` 不變。不升 `SAVE_VERSION`。
 - **阿蘭 GLB 預覽 `alan_glb`** 已烘焙（#210：本機 Blender 無介面，13 動作 × 16 向，風格 soft；Phase 1 加肘／膝並重調動作，補貨／搬運／交付手部改為胸前持物），列入 Look 可選；現役 `alan` 不變，精英店員 `model_id` 仍是 `alan`。不升 `SAVE_VERSION`。
 - **四個客人重做** `customer_remake`／`customer_sengoku_samurai_remake`／`customer_sengoku_civilian_remake`／`customer_sengoku_merchant_remake` 已烘焙（13 動作 × 16 向；審核後已拿掉側臉貼花，只用體素本體面容），列入 Look 可選；現役客人 NPC 預設改用這四個重做模型（`place_shell.gd` 的 `USE_CUSTOMER_REMAKE`，把開關改 `false` 即還原舊模型；舊 VOX／精靈仍保留）。
 - **待 bake、暫不出現在 Look：** `player_sengoku`（安桃山主角）。`clerk_base` 已 bake，但是崗位來源／預覽，仍不列入 Look。`character_standard_id` 仍為 `player_alt3`（高解析角色標準／現役學生）；`player_alt3_remake` 是另選造型，不是新標準。
 - 缺玩家專用動作時：`SkinCatalog.resolve_player_anim` 把 `run`／`dash`／`walk_carry` 退到 `walk`，其餘退到 `idle`（`Vox.play_anim` 也會退到 idle）。本批新列入的重做小偷、崗位店員、學生重做都已有完整玩家動作集，不必退讓。
 - Bake：`tools/voxel_sprites.py`（`CHAR_WAY`）、`tools/voxel_character_anims.py`（`CHARS`）、`godot/game/art/catalog.json`
 - 分件 rig 烘焙（`player_yayoi`、七位精英、`player_alt3_remake`、`clerk_base` 預覽、現役 `clerk_cashier`／`clerk_restock`／`clerk_security`／`clerk_cleaner`）：`tools/voxel_rig_bake.py`，來源 `godot/game/art/src/rig/{id}.vox`＋`{id}.rig.json`；manifest `sources` 標 `rig_vox`（`voxel_character_anims.py` 重跑時保留）
-- 自建 GLB 烘焙（`alan_glb` 預覽）：`tools/glbkit/`（`intake.py` 收件、`bake.py` 呼叫本機 Blender 無介面 + 裁切／錨點／manifest／`.import`）。來源 `godot/game/art/src/glb/alan_glb.glb`；manifest `sources` 標 `glb_blender`。不上網、不呼叫第三方 API。
+- **Yummy Cat Express 貨車 `yummy_truck_glb`** 精靈與來源 GLB 已進 repo（13 動作 × 16 向，`yaw_sign=+1`，`--height 78`，含貓耳約 42.3 px）。**尚未**列入 Look（`skin_catalog`／`strings.csv`／`test_character_anims` 待 Cursor 接線）。不升 `SAVE_VERSION`。
+- 自建 GLB 烘焙（`alan_glb`、`player_glb` 預覽；車輛見 `yummy_truck_glb`／`tools/glbkit/truck_skinned_bake.py`）：`tools/glbkit/`（`intake.py` 收件、`bake.py` 呼叫本機 Blender 無介面 + 裁切／錨點／manifest／`.import`）。分件模型走空物件骨架；已蒙皮的 GLB（例如 `player_glb`）直接用角色自己的骨骼，適合的內建動畫會對到遊戲動作，其餘在同一套骨骼上自寫。來源在 `godot/game/art/src/glb/`；manifest `sources` 標 `glb_blender`。不上網、不呼叫第三方 API。
   - `rig.json`：`mirror_y`（voxkit 來源臉朝 −Y，烘焙時翻成遊戲的 +Y）、`arm_cut_profile`（隨 A-pose 斜切手臂）、`body_boxes`／`part_boxes`（例：Griffin 尾巴留在身體、Ran 急救箱跟右手）；`source` 可指向 `art/src` 其他檔（學生重做用 `../player_alt3_remake.vox`、一般店員基礎款用 `../clerk_base.vox`、四個現役崗位用 `../clerk_{cashier,restock,security,cleaner}.vox`，不複製）
   - 共用 `disp` 0.542：1 voxel 高 ≈ 0.542 邏輯 px，保留角色間身高差
   - `tools/voxel_sprites.py` 會跳過有 `rig/{id}.rig.json` 的 `art/src/{id}.vox`，避免覆蓋 rig 烘焙的靜態圖

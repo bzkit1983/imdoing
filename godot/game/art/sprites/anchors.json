@@ -151194,5 +151194,10757 @@
     "fh": 19.58,
     "hires": true,
     "disp": 0.542
+  },
+  "player_glb_idle_0_0": {
+    "ax": 47.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_idle_0_1": {
+    "ax": 47.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_0": {
+    "ax": 47.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_idle_1_0": {
+    "ax": 49.0,
+    "ay": 152.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_idle_1_1": {
+    "ax": 49.0,
+    "ay": 152.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_1": {
+    "ax": 49.0,
+    "ay": 152.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_idle_2_0": {
+    "ax": 44.0,
+    "ay": 151.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_idle_2_1": {
+    "ax": 44.0,
+    "ay": 151.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_2": {
+    "ax": 44.0,
+    "ay": 151.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_idle_3_0": {
+    "ax": 34.0,
+    "ay": 151.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_idle_3_1": {
+    "ax": 34.0,
+    "ay": 151.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_3": {
+    "ax": 34.0,
+    "ay": 151.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_idle_4_0": {
+    "ax": 35.0,
+    "ay": 151.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_idle_4_1": {
+    "ax": 35.0,
+    "ay": 151.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_4": {
+    "ax": 35.0,
+    "ay": 151.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_idle_5_0": {
+    "ax": 43.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_idle_5_1": {
+    "ax": 43.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_5": {
+    "ax": 43.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_idle_6_0": {
+    "ax": 50.0,
+    "ay": 157.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_idle_6_1": {
+    "ax": 50.0,
+    "ay": 157.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_6": {
+    "ax": 50.0,
+    "ay": 157.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_idle_7_0": {
+    "ax": 50.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_idle_7_1": {
+    "ax": 50.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_7": {
+    "ax": 50.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_idle_8_0": {
+    "ax": 45.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_idle_8_1": {
+    "ax": 45.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_8": {
+    "ax": 45.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_idle_9_0": {
+    "ax": 49.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_idle_9_1": {
+    "ax": 49.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_9": {
+    "ax": 49.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_idle_10_0": {
+    "ax": 47.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_idle_10_1": {
+    "ax": 47.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_10": {
+    "ax": 47.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_idle_11_0": {
+    "ax": 40.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_idle_11_1": {
+    "ax": 40.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_11": {
+    "ax": 40.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_idle_12_0": {
+    "ax": 42.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_idle_12_1": {
+    "ax": 42.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_12": {
+    "ax": 42.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_idle_13_0": {
+    "ax": 41.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_idle_13_1": {
+    "ax": 41.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_13": {
+    "ax": 41.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_idle_14_0": {
+    "ax": 42.0,
+    "ay": 153.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_idle_14_1": {
+    "ax": 42.0,
+    "ay": 153.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_14": {
+    "ax": 42.0,
+    "ay": 153.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_idle_15_0": {
+    "ax": 40.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_idle_15_1": {
+    "ax": 40.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_15": {
+    "ax": 40.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_0_0": {
+    "ax": 48.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_0_1": {
+    "ax": 48.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_0_2": {
+    "ax": 48.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_0_3": {
+    "ax": 48.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_1_0": {
+    "ax": 49.0,
+    "ay": 153.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_1_1": {
+    "ax": 49.0,
+    "ay": 153.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_1_2": {
+    "ax": 49.0,
+    "ay": 153.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_1_3": {
+    "ax": 49.0,
+    "ay": 153.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_2_0": {
+    "ax": 45.0,
+    "ay": 153.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_2_1": {
+    "ax": 45.0,
+    "ay": 153.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_2_2": {
+    "ax": 45.0,
+    "ay": 153.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_2_3": {
+    "ax": 45.0,
+    "ay": 153.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_3_0": {
+    "ax": 46.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_3_1": {
+    "ax": 46.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_3_2": {
+    "ax": 46.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_3_3": {
+    "ax": 46.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_4_0": {
+    "ax": 46.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_4_1": {
+    "ax": 46.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_4_2": {
+    "ax": 46.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_4_3": {
+    "ax": 46.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_5_0": {
+    "ax": 48.0,
+    "ay": 158.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_5_1": {
+    "ax": 48.0,
+    "ay": 158.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_5_2": {
+    "ax": 48.0,
+    "ay": 158.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_5_3": {
+    "ax": 48.0,
+    "ay": 158.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_6_0": {
+    "ax": 55.0,
+    "ay": 160.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_6_1": {
+    "ax": 55.0,
+    "ay": 160.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_6_2": {
+    "ax": 55.0,
+    "ay": 160.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_6_3": {
+    "ax": 55.0,
+    "ay": 160.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_7_0": {
+    "ax": 57.0,
+    "ay": 162.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_7_1": {
+    "ax": 57.0,
+    "ay": 162.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_7_2": {
+    "ax": 57.0,
+    "ay": 162.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_7_3": {
+    "ax": 57.0,
+    "ay": 162.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_8_0": {
+    "ax": 50.0,
+    "ay": 163.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_8_1": {
+    "ax": 50.0,
+    "ay": 163.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_8_2": {
+    "ax": 50.0,
+    "ay": 163.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_8_3": {
+    "ax": 50.0,
+    "ay": 163.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_9_0": {
+    "ax": 48.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_9_1": {
+    "ax": 48.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_9_2": {
+    "ax": 48.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_9_3": {
+    "ax": 48.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_10_0": {
+    "ax": 57.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_10_1": {
+    "ax": 57.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_10_2": {
+    "ax": 57.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_10_3": {
+    "ax": 57.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_11_0": {
+    "ax": 59.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_11_1": {
+    "ax": 59.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_11_2": {
+    "ax": 59.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_11_3": {
+    "ax": 59.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_12_0": {
+    "ax": 55.0,
+    "ay": 153.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_12_1": {
+    "ax": 55.0,
+    "ay": 153.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_12_2": {
+    "ax": 55.0,
+    "ay": 153.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_12_3": {
+    "ax": 55.0,
+    "ay": 153.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_13_0": {
+    "ax": 56.0,
+    "ay": 152.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_13_1": {
+    "ax": 56.0,
+    "ay": 152.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_13_2": {
+    "ax": 56.0,
+    "ay": 152.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_13_3": {
+    "ax": 56.0,
+    "ay": 152.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_14_0": {
+    "ax": 56.0,
+    "ay": 152.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_14_1": {
+    "ax": 56.0,
+    "ay": 152.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_14_2": {
+    "ax": 56.0,
+    "ay": 152.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_14_3": {
+    "ax": 56.0,
+    "ay": 152.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_15_0": {
+    "ax": 51.0,
+    "ay": 153.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_15_1": {
+    "ax": 51.0,
+    "ay": 153.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_15_2": {
+    "ax": 51.0,
+    "ay": 153.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_15_3": {
+    "ax": 51.0,
+    "ay": 153.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_0_0": {
+    "ax": 47.0,
+    "ay": 166.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_0_1": {
+    "ax": 47.0,
+    "ay": 166.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_0_2": {
+    "ax": 47.0,
+    "ay": 166.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_0_3": {
+    "ax": 47.0,
+    "ay": 166.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_0_4": {
+    "ax": 47.0,
+    "ay": 166.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_0_5": {
+    "ax": 47.0,
+    "ay": 166.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_1_0": {
+    "ax": 53.0,
+    "ay": 165.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_1_1": {
+    "ax": 53.0,
+    "ay": 165.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_1_2": {
+    "ax": 53.0,
+    "ay": 165.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_1_3": {
+    "ax": 53.0,
+    "ay": 165.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_1_4": {
+    "ax": 53.0,
+    "ay": 165.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_1_5": {
+    "ax": 53.0,
+    "ay": 165.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_2_0": {
+    "ax": 52.0,
+    "ay": 163.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_2_1": {
+    "ax": 52.0,
+    "ay": 163.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_2_2": {
+    "ax": 52.0,
+    "ay": 163.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_2_3": {
+    "ax": 52.0,
+    "ay": 163.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_2_4": {
+    "ax": 52.0,
+    "ay": 163.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_2_5": {
+    "ax": 52.0,
+    "ay": 163.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_3_0": {
+    "ax": 52.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_3_1": {
+    "ax": 52.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_3_2": {
+    "ax": 52.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_3_3": {
+    "ax": 52.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_3_4": {
+    "ax": 52.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_3_5": {
+    "ax": 52.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_4_0": {
+    "ax": 51.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_4_1": {
+    "ax": 51.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_4_2": {
+    "ax": 51.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_4_3": {
+    "ax": 51.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_4_4": {
+    "ax": 51.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_4_5": {
+    "ax": 51.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_5_0": {
+    "ax": 57.0,
+    "ay": 157.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_5_1": {
+    "ax": 57.0,
+    "ay": 157.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_5_2": {
+    "ax": 57.0,
+    "ay": 157.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_5_3": {
+    "ax": 57.0,
+    "ay": 157.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_5_4": {
+    "ax": 57.0,
+    "ay": 157.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_5_5": {
+    "ax": 57.0,
+    "ay": 157.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_6_0": {
+    "ax": 62.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_6_1": {
+    "ax": 62.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_6_2": {
+    "ax": 62.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_6_3": {
+    "ax": 62.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_6_4": {
+    "ax": 62.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_6_5": {
+    "ax": 62.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_7_0": {
+    "ax": 58.0,
+    "ay": 158.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_7_1": {
+    "ax": 58.0,
+    "ay": 158.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_7_2": {
+    "ax": 58.0,
+    "ay": 158.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_7_3": {
+    "ax": 58.0,
+    "ay": 158.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_7_4": {
+    "ax": 58.0,
+    "ay": 158.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_7_5": {
+    "ax": 58.0,
+    "ay": 158.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_8_0": {
+    "ax": 47.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_8_1": {
+    "ax": 47.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_8_2": {
+    "ax": 47.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_8_3": {
+    "ax": 47.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_8_4": {
+    "ax": 47.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_8_5": {
+    "ax": 47.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_9_0": {
+    "ax": 54.0,
+    "ay": 158.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_9_1": {
+    "ax": 54.0,
+    "ay": 158.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_9_2": {
+    "ax": 54.0,
+    "ay": 158.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_9_3": {
+    "ax": 54.0,
+    "ay": 158.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_9_4": {
+    "ax": 54.0,
+    "ay": 158.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_9_5": {
+    "ax": 54.0,
+    "ay": 158.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_10_0": {
+    "ax": 58.0,
+    "ay": 158.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_10_1": {
+    "ax": 58.0,
+    "ay": 158.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_10_2": {
+    "ax": 58.0,
+    "ay": 158.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_10_3": {
+    "ax": 58.0,
+    "ay": 158.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_10_4": {
+    "ax": 58.0,
+    "ay": 158.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_10_5": {
+    "ax": 58.0,
+    "ay": 158.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_11_0": {
+    "ax": 55.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_11_1": {
+    "ax": 55.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_11_2": {
+    "ax": 55.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_11_3": {
+    "ax": 55.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_11_4": {
+    "ax": 55.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_11_5": {
+    "ax": 55.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_12_0": {
+    "ax": 50.0,
+    "ay": 162.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_12_1": {
+    "ax": 50.0,
+    "ay": 162.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_12_2": {
+    "ax": 50.0,
+    "ay": 162.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_12_3": {
+    "ax": 50.0,
+    "ay": 162.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_12_4": {
+    "ax": 50.0,
+    "ay": 162.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_12_5": {
+    "ax": 50.0,
+    "ay": 162.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_13_0": {
+    "ax": 51.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_13_1": {
+    "ax": 51.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_13_2": {
+    "ax": 51.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_13_3": {
+    "ax": 51.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_13_4": {
+    "ax": 51.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_13_5": {
+    "ax": 51.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_14_0": {
+    "ax": 55.0,
+    "ay": 162.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_14_1": {
+    "ax": 55.0,
+    "ay": 162.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_14_2": {
+    "ax": 55.0,
+    "ay": 162.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_14_3": {
+    "ax": 55.0,
+    "ay": 162.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_14_4": {
+    "ax": 55.0,
+    "ay": 162.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_14_5": {
+    "ax": 55.0,
+    "ay": 162.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_15_0": {
+    "ax": 52.0,
+    "ay": 164.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_15_1": {
+    "ax": 52.0,
+    "ay": 164.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_15_2": {
+    "ax": 52.0,
+    "ay": 164.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_15_3": {
+    "ax": 52.0,
+    "ay": 164.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_15_4": {
+    "ax": 52.0,
+    "ay": 164.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_run_15_5": {
+    "ax": 52.0,
+    "ay": 164.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_0_0": {
+    "ax": 47.0,
+    "ay": 169.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_0_1": {
+    "ax": 47.0,
+    "ay": 169.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_0_2": {
+    "ax": 47.0,
+    "ay": 169.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_1_0": {
+    "ax": 54.0,
+    "ay": 168.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_1_1": {
+    "ax": 54.0,
+    "ay": 168.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_1_2": {
+    "ax": 54.0,
+    "ay": 168.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_2_0": {
+    "ax": 54.0,
+    "ay": 164.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_2_1": {
+    "ax": 54.0,
+    "ay": 164.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_2_2": {
+    "ax": 54.0,
+    "ay": 164.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_3_0": {
+    "ax": 52.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_3_1": {
+    "ax": 52.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_3_2": {
+    "ax": 52.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_4_0": {
+    "ax": 52.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_4_1": {
+    "ax": 52.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_4_2": {
+    "ax": 52.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_5_0": {
+    "ax": 58.0,
+    "ay": 152.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_5_1": {
+    "ax": 58.0,
+    "ay": 152.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_5_2": {
+    "ax": 58.0,
+    "ay": 152.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_6_0": {
+    "ax": 63.0,
+    "ay": 150.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_6_1": {
+    "ax": 63.0,
+    "ay": 150.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_6_2": {
+    "ax": 63.0,
+    "ay": 150.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_7_0": {
+    "ax": 59.0,
+    "ay": 149.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_7_1": {
+    "ax": 59.0,
+    "ay": 149.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_7_2": {
+    "ax": 59.0,
+    "ay": 149.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_8_0": {
+    "ax": 48.0,
+    "ay": 149.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_8_1": {
+    "ax": 48.0,
+    "ay": 149.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_8_2": {
+    "ax": 48.0,
+    "ay": 149.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_9_0": {
+    "ax": 47.0,
+    "ay": 150.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_9_1": {
+    "ax": 47.0,
+    "ay": 150.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_9_2": {
+    "ax": 47.0,
+    "ay": 150.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_10_0": {
+    "ax": 49.0,
+    "ay": 151.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_10_1": {
+    "ax": 49.0,
+    "ay": 151.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_10_2": {
+    "ax": 49.0,
+    "ay": 151.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_11_0": {
+    "ax": 47.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_11_1": {
+    "ax": 47.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_11_2": {
+    "ax": 47.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_12_0": {
+    "ax": 45.0,
+    "ay": 163.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_12_1": {
+    "ax": 45.0,
+    "ay": 163.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_12_2": {
+    "ax": 45.0,
+    "ay": 163.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_13_0": {
+    "ax": 45.0,
+    "ay": 163.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_13_1": {
+    "ax": 45.0,
+    "ay": 163.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_13_2": {
+    "ax": 45.0,
+    "ay": 163.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_14_0": {
+    "ax": 48.0,
+    "ay": 164.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_14_1": {
+    "ax": 48.0,
+    "ay": 164.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_14_2": {
+    "ax": 48.0,
+    "ay": 164.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_15_0": {
+    "ax": 46.0,
+    "ay": 167.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_15_1": {
+    "ax": 46.0,
+    "ay": 167.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_dash_15_2": {
+    "ax": 46.0,
+    "ay": 167.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_0_0": {
+    "ax": 47.0,
+    "ay": 162.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_0_1": {
+    "ax": 47.0,
+    "ay": 162.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_0_2": {
+    "ax": 47.0,
+    "ay": 162.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_0_3": {
+    "ax": 47.0,
+    "ay": 162.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_1_0": {
+    "ax": 53.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_1_1": {
+    "ax": 53.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_1_2": {
+    "ax": 53.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_1_3": {
+    "ax": 53.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_2_0": {
+    "ax": 52.0,
+    "ay": 160.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_2_1": {
+    "ax": 52.0,
+    "ay": 160.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_2_2": {
+    "ax": 52.0,
+    "ay": 160.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_2_3": {
+    "ax": 52.0,
+    "ay": 160.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_3_0": {
+    "ax": 44.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_3_1": {
+    "ax": 44.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_3_2": {
+    "ax": 44.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_3_3": {
+    "ax": 44.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_4_0": {
+    "ax": 44.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_4_1": {
+    "ax": 44.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_4_2": {
+    "ax": 44.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_4_3": {
+    "ax": 44.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_5_0": {
+    "ax": 56.0,
+    "ay": 155.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_5_1": {
+    "ax": 56.0,
+    "ay": 155.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_5_2": {
+    "ax": 56.0,
+    "ay": 155.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_5_3": {
+    "ax": 56.0,
+    "ay": 155.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_6_0": {
+    "ax": 61.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_6_1": {
+    "ax": 61.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_6_2": {
+    "ax": 61.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_6_3": {
+    "ax": 61.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_7_0": {
+    "ax": 58.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_7_1": {
+    "ax": 58.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_7_2": {
+    "ax": 58.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_7_3": {
+    "ax": 58.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_8_0": {
+    "ax": 47.0,
+    "ay": 157.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_8_1": {
+    "ax": 47.0,
+    "ay": 157.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_8_2": {
+    "ax": 47.0,
+    "ay": 157.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_8_3": {
+    "ax": 47.0,
+    "ay": 157.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_9_0": {
+    "ax": 49.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_9_1": {
+    "ax": 49.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_9_2": {
+    "ax": 49.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_9_3": {
+    "ax": 49.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_10_0": {
+    "ax": 51.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_10_1": {
+    "ax": 51.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_10_2": {
+    "ax": 51.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_10_3": {
+    "ax": 51.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_11_0": {
+    "ax": 46.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_11_1": {
+    "ax": 46.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_11_2": {
+    "ax": 46.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_11_3": {
+    "ax": 46.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_12_0": {
+    "ax": 51.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_12_1": {
+    "ax": 51.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_12_2": {
+    "ax": 51.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_12_3": {
+    "ax": 51.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_13_0": {
+    "ax": 52.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_13_1": {
+    "ax": 52.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_13_2": {
+    "ax": 52.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_13_3": {
+    "ax": 52.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_14_0": {
+    "ax": 54.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_14_1": {
+    "ax": 54.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_14_2": {
+    "ax": 54.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_14_3": {
+    "ax": 54.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_15_0": {
+    "ax": 50.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_15_1": {
+    "ax": 50.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_15_2": {
+    "ax": 50.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_clean_15_3": {
+    "ax": 50.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_0_0": {
+    "ax": 60.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_0_1": {
+    "ax": 60.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_0_2": {
+    "ax": 60.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_0_3": {
+    "ax": 60.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_1_0": {
+    "ax": 69.0,
+    "ay": 158.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_1_1": {
+    "ax": 69.0,
+    "ay": 158.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_1_2": {
+    "ax": 69.0,
+    "ay": 158.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_1_3": {
+    "ax": 69.0,
+    "ay": 158.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_2_0": {
+    "ax": 68.0,
+    "ay": 157.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_2_1": {
+    "ax": 68.0,
+    "ay": 157.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_2_2": {
+    "ax": 68.0,
+    "ay": 157.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_2_3": {
+    "ax": 68.0,
+    "ay": 157.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_3_0": {
+    "ax": 57.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_3_1": {
+    "ax": 57.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_3_2": {
+    "ax": 57.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_3_3": {
+    "ax": 57.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_4_0": {
+    "ax": 55.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_4_1": {
+    "ax": 55.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_4_2": {
+    "ax": 55.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_4_3": {
+    "ax": 55.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_5_0": {
+    "ax": 62.0,
+    "ay": 155.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_5_1": {
+    "ax": 62.0,
+    "ay": 155.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_5_2": {
+    "ax": 62.0,
+    "ay": 155.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_5_3": {
+    "ax": 62.0,
+    "ay": 155.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_6_0": {
+    "ax": 72.0,
+    "ay": 155.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_6_1": {
+    "ax": 72.0,
+    "ay": 155.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_6_2": {
+    "ax": 72.0,
+    "ay": 155.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_6_3": {
+    "ax": 72.0,
+    "ay": 155.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_7_0": {
+    "ax": 71.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_7_1": {
+    "ax": 71.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_7_2": {
+    "ax": 71.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_7_3": {
+    "ax": 71.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_8_0": {
+    "ax": 66.0,
+    "ay": 158.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_8_1": {
+    "ax": 66.0,
+    "ay": 158.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_8_2": {
+    "ax": 66.0,
+    "ay": 158.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_8_3": {
+    "ax": 66.0,
+    "ay": 158.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_9_0": {
+    "ax": 58.0,
+    "ay": 158.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_9_1": {
+    "ax": 58.0,
+    "ay": 158.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_9_2": {
+    "ax": 58.0,
+    "ay": 158.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_9_3": {
+    "ax": 58.0,
+    "ay": 158.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_10_0": {
+    "ax": 56.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_10_1": {
+    "ax": 56.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_10_2": {
+    "ax": 56.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_10_3": {
+    "ax": 56.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_11_0": {
+    "ax": 57.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_11_1": {
+    "ax": 57.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_11_2": {
+    "ax": 57.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_11_3": {
+    "ax": 57.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_12_0": {
+    "ax": 65.0,
+    "ay": 153.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_12_1": {
+    "ax": 65.0,
+    "ay": 153.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_12_2": {
+    "ax": 65.0,
+    "ay": 153.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_12_3": {
+    "ax": 65.0,
+    "ay": 153.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_13_0": {
+    "ax": 65.0,
+    "ay": 153.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_13_1": {
+    "ax": 65.0,
+    "ay": 153.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_13_2": {
+    "ax": 65.0,
+    "ay": 153.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_13_3": {
+    "ax": 65.0,
+    "ay": 153.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_14_0": {
+    "ax": 67.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_14_1": {
+    "ax": 67.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_14_2": {
+    "ax": 67.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_14_3": {
+    "ax": 67.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_15_0": {
+    "ax": 67.0,
+    "ay": 157.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_15_1": {
+    "ax": 67.0,
+    "ay": 157.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_15_2": {
+    "ax": 67.0,
+    "ay": 157.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_fight_15_3": {
+    "ax": 67.0,
+    "ay": 157.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_0_0": {
+    "ax": 47.0,
+    "ay": 158.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_0_1": {
+    "ax": 47.0,
+    "ay": 158.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_0_2": {
+    "ax": 47.0,
+    "ay": 158.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_1_0": {
+    "ax": 51.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_1_1": {
+    "ax": 51.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_1_2": {
+    "ax": 51.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_2_0": {
+    "ax": 49.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_2_1": {
+    "ax": 49.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_2_2": {
+    "ax": 49.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_3_0": {
+    "ax": 40.0,
+    "ay": 155.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_3_1": {
+    "ax": 40.0,
+    "ay": 155.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_3_2": {
+    "ax": 40.0,
+    "ay": 155.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_4_0": {
+    "ax": 38.0,
+    "ay": 155.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_4_1": {
+    "ax": 38.0,
+    "ay": 155.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_4_2": {
+    "ax": 38.0,
+    "ay": 155.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_5_0": {
+    "ax": 51.0,
+    "ay": 157.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_5_1": {
+    "ax": 51.0,
+    "ay": 157.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_5_2": {
+    "ax": 51.0,
+    "ay": 157.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_6_0": {
+    "ax": 58.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_6_1": {
+    "ax": 58.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_6_2": {
+    "ax": 58.0,
+    "ay": 159.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_7_0": {
+    "ax": 56.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_7_1": {
+    "ax": 56.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_7_2": {
+    "ax": 56.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_8_0": {
+    "ax": 47.0,
+    "ay": 162.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_8_1": {
+    "ax": 47.0,
+    "ay": 162.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_8_2": {
+    "ax": 47.0,
+    "ay": 162.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_9_0": {
+    "ax": 47.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_9_1": {
+    "ax": 47.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_9_2": {
+    "ax": 47.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_10_0": {
+    "ax": 47.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_10_1": {
+    "ax": 47.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_10_2": {
+    "ax": 47.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_11_0": {
+    "ax": 42.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_11_1": {
+    "ax": 42.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_11_2": {
+    "ax": 42.0,
+    "ay": 161.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_12_0": {
+    "ax": 53.0,
+    "ay": 157.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_12_1": {
+    "ax": 53.0,
+    "ay": 157.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_12_2": {
+    "ax": 53.0,
+    "ay": 157.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_13_0": {
+    "ax": 54.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_13_1": {
+    "ax": 54.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_13_2": {
+    "ax": 54.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_14_0": {
+    "ax": 56.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_14_1": {
+    "ax": 56.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_14_2": {
+    "ax": 56.0,
+    "ay": 156.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_15_0": {
+    "ax": 51.0,
+    "ay": 157.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_15_1": {
+    "ax": 51.0,
+    "ay": 157.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_checkout_15_2": {
+    "ax": 51.0,
+    "ay": 157.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_slip_0_0": {
+    "ax": 48.0,
+    "ay": 151.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_slip_0_1": {
+    "ax": 48.0,
+    "ay": 151.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_slip_1_0": {
+    "ax": 50.0,
+    "ay": 150.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_slip_1_1": {
+    "ax": 50.0,
+    "ay": 150.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_slip_2_0": {
+    "ax": 45.0,
+    "ay": 150.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_slip_2_1": {
+    "ax": 45.0,
+    "ay": 150.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_slip_3_0": {
+    "ax": 39.0,
+    "ay": 152.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_slip_3_1": {
+    "ax": 39.0,
+    "ay": 152.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_slip_4_0": {
+    "ax": 40.0,
+    "ay": 152.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_slip_4_1": {
+    "ax": 40.0,
+    "ay": 152.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_slip_5_0": {
+    "ax": 52.0,
+    "ay": 157.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_slip_5_1": {
+    "ax": 52.0,
+    "ay": 157.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_slip_6_0": {
+    "ax": 54.0,
+    "ay": 162.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_slip_6_1": {
+    "ax": 54.0,
+    "ay": 162.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_slip_7_0": {
+    "ax": 55.0,
+    "ay": 166.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_slip_7_1": {
+    "ax": 55.0,
+    "ay": 166.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_slip_8_0": {
+    "ax": 50.0,
+    "ay": 167.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_slip_8_1": {
+    "ax": 50.0,
+    "ay": 167.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_slip_9_0": {
+    "ax": 39.0,
+    "ay": 165.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_slip_9_1": {
+    "ax": 39.0,
+    "ay": 165.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_slip_10_0": {
+    "ax": 45.0,
+    "ay": 165.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_slip_10_1": {
+    "ax": 45.0,
+    "ay": 165.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_slip_11_0": {
+    "ax": 49.0,
+    "ay": 162.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_slip_11_1": {
+    "ax": 49.0,
+    "ay": 162.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_slip_12_0": {
+    "ax": 52.0,
+    "ay": 152.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_slip_12_1": {
+    "ax": 52.0,
+    "ay": 152.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_slip_13_0": {
+    "ax": 51.0,
+    "ay": 152.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_slip_13_1": {
+    "ax": 51.0,
+    "ay": 152.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_slip_14_0": {
+    "ax": 48.0,
+    "ay": 150.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_slip_14_1": {
+    "ax": 48.0,
+    "ay": 150.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_slip_15_0": {
+    "ax": 42.0,
+    "ay": 150.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_slip_15_1": {
+    "ax": 42.0,
+    "ay": 150.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_down_0_0": {
+    "ax": 83.0,
+    "ay": 87.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_down_1_0": {
+    "ax": 62.0,
+    "ay": 81.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_down_2_0": {
+    "ax": 77.0,
+    "ay": 80.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_down_3_0": {
+    "ax": 81.0,
+    "ay": 81.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_down_4_0": {
+    "ax": 82.0,
+    "ay": 81.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_down_5_0": {
+    "ax": 89.0,
+    "ay": 65.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_down_6_0": {
+    "ax": 89.0,
+    "ay": 77.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_down_7_0": {
+    "ax": 79.0,
+    "ay": 93.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_down_8_0": {
+    "ax": 62.0,
+    "ay": 106.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_down_9_0": {
+    "ax": 44.0,
+    "ay": 113.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_down_10_0": {
+    "ax": 64.0,
+    "ay": 115.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_down_11_0": {
+    "ax": 85.0,
+    "ay": 109.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_down_12_0": {
+    "ax": 93.0,
+    "ay": 76.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_down_13_0": {
+    "ax": 93.0,
+    "ay": 73.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_down_14_0": {
+    "ax": 93.0,
+    "ay": 81.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_down_15_0": {
+    "ax": 93.0,
+    "ay": 85.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_0_0": {
+    "ax": 45.0,
+    "ay": 145.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_0_1": {
+    "ax": 45.0,
+    "ay": 145.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_0_2": {
+    "ax": 45.0,
+    "ay": 145.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_1_0": {
+    "ax": 46.0,
+    "ay": 143.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_1_1": {
+    "ax": 46.0,
+    "ay": 143.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_1_2": {
+    "ax": 46.0,
+    "ay": 143.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_2_0": {
+    "ax": 42.0,
+    "ay": 142.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_2_1": {
+    "ax": 42.0,
+    "ay": 142.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_2_2": {
+    "ax": 42.0,
+    "ay": 142.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_3_0": {
+    "ax": 34.0,
+    "ay": 141.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_3_1": {
+    "ax": 34.0,
+    "ay": 141.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_3_2": {
+    "ax": 34.0,
+    "ay": 141.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_4_0": {
+    "ax": 35.0,
+    "ay": 141.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_4_1": {
+    "ax": 35.0,
+    "ay": 141.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_4_2": {
+    "ax": 35.0,
+    "ay": 141.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_5_0": {
+    "ax": 43.0,
+    "ay": 144.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_5_1": {
+    "ax": 43.0,
+    "ay": 144.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_5_2": {
+    "ax": 43.0,
+    "ay": 144.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_6_0": {
+    "ax": 48.0,
+    "ay": 146.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_6_1": {
+    "ax": 48.0,
+    "ay": 146.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_6_2": {
+    "ax": 48.0,
+    "ay": 146.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_7_0": {
+    "ax": 47.0,
+    "ay": 148.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_7_1": {
+    "ax": 47.0,
+    "ay": 148.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_7_2": {
+    "ax": 47.0,
+    "ay": 148.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_8_0": {
+    "ax": 42.0,
+    "ay": 151.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_8_1": {
+    "ax": 42.0,
+    "ay": 151.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_8_2": {
+    "ax": 42.0,
+    "ay": 151.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_9_0": {
+    "ax": 45.0,
+    "ay": 150.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_9_1": {
+    "ax": 45.0,
+    "ay": 150.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_9_2": {
+    "ax": 45.0,
+    "ay": 150.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_10_0": {
+    "ax": 44.0,
+    "ay": 151.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_10_1": {
+    "ax": 44.0,
+    "ay": 151.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_10_2": {
+    "ax": 44.0,
+    "ay": 151.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_11_0": {
+    "ax": 37.0,
+    "ay": 150.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_11_1": {
+    "ax": 37.0,
+    "ay": 150.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_11_2": {
+    "ax": 37.0,
+    "ay": 150.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_12_0": {
+    "ax": 39.0,
+    "ay": 145.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_12_1": {
+    "ax": 39.0,
+    "ay": 145.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_12_2": {
+    "ax": 39.0,
+    "ay": 145.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_13_0": {
+    "ax": 38.0,
+    "ay": 145.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_13_1": {
+    "ax": 38.0,
+    "ay": 145.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_13_2": {
+    "ax": 38.0,
+    "ay": 145.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_14_0": {
+    "ax": 39.0,
+    "ay": 144.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_14_1": {
+    "ax": 39.0,
+    "ay": 144.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_14_2": {
+    "ax": 39.0,
+    "ay": 144.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_15_0": {
+    "ax": 37.0,
+    "ay": 145.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_15_1": {
+    "ax": 37.0,
+    "ay": 145.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_restock_15_2": {
+    "ax": 37.0,
+    "ay": 145.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_0_0": {
+    "ax": 46.0,
+    "ay": 144.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_0_1": {
+    "ax": 46.0,
+    "ay": 144.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_0_2": {
+    "ax": 46.0,
+    "ay": 144.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_0_3": {
+    "ax": 46.0,
+    "ay": 144.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_1_0": {
+    "ax": 45.0,
+    "ay": 143.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_1_1": {
+    "ax": 45.0,
+    "ay": 143.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_1_2": {
+    "ax": 45.0,
+    "ay": 143.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_1_3": {
+    "ax": 45.0,
+    "ay": 143.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_2_0": {
+    "ax": 41.0,
+    "ay": 143.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_2_1": {
+    "ax": 41.0,
+    "ay": 143.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_2_2": {
+    "ax": 41.0,
+    "ay": 143.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_2_3": {
+    "ax": 41.0,
+    "ay": 143.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_3_0": {
+    "ax": 41.0,
+    "ay": 143.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_3_1": {
+    "ax": 41.0,
+    "ay": 143.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_3_2": {
+    "ax": 41.0,
+    "ay": 143.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_3_3": {
+    "ax": 41.0,
+    "ay": 143.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_4_0": {
+    "ax": 41.0,
+    "ay": 143.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_4_1": {
+    "ax": 41.0,
+    "ay": 143.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_4_2": {
+    "ax": 41.0,
+    "ay": 143.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_4_3": {
+    "ax": 41.0,
+    "ay": 143.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_5_0": {
+    "ax": 46.0,
+    "ay": 148.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_5_1": {
+    "ax": 46.0,
+    "ay": 148.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_5_2": {
+    "ax": 46.0,
+    "ay": 148.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_5_3": {
+    "ax": 46.0,
+    "ay": 148.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_6_0": {
+    "ax": 53.0,
+    "ay": 152.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_6_1": {
+    "ax": 53.0,
+    "ay": 152.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_6_2": {
+    "ax": 53.0,
+    "ay": 152.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_6_3": {
+    "ax": 53.0,
+    "ay": 152.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_7_0": {
+    "ax": 53.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_7_1": {
+    "ax": 53.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_7_2": {
+    "ax": 53.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_7_3": {
+    "ax": 53.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_8_0": {
+    "ax": 49.0,
+    "ay": 155.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_8_1": {
+    "ax": 49.0,
+    "ay": 155.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_8_2": {
+    "ax": 49.0,
+    "ay": 155.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_8_3": {
+    "ax": 49.0,
+    "ay": 155.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_9_0": {
+    "ax": 45.0,
+    "ay": 153.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_9_1": {
+    "ax": 45.0,
+    "ay": 153.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_9_2": {
+    "ax": 45.0,
+    "ay": 153.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_9_3": {
+    "ax": 45.0,
+    "ay": 153.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_10_0": {
+    "ax": 54.0,
+    "ay": 152.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_10_1": {
+    "ax": 54.0,
+    "ay": 152.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_10_2": {
+    "ax": 54.0,
+    "ay": 152.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_10_3": {
+    "ax": 54.0,
+    "ay": 152.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_11_0": {
+    "ax": 56.0,
+    "ay": 150.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_11_1": {
+    "ax": 56.0,
+    "ay": 150.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_11_2": {
+    "ax": 56.0,
+    "ay": 150.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_11_3": {
+    "ax": 56.0,
+    "ay": 150.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_12_0": {
+    "ax": 57.0,
+    "ay": 143.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_12_1": {
+    "ax": 57.0,
+    "ay": 143.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_12_2": {
+    "ax": 57.0,
+    "ay": 143.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_12_3": {
+    "ax": 57.0,
+    "ay": 143.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_13_0": {
+    "ax": 57.0,
+    "ay": 142.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_13_1": {
+    "ax": 57.0,
+    "ay": 142.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_13_2": {
+    "ax": 57.0,
+    "ay": 142.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_13_3": {
+    "ax": 57.0,
+    "ay": 142.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_14_0": {
+    "ax": 56.0,
+    "ay": 142.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_14_1": {
+    "ax": 56.0,
+    "ay": 142.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_14_2": {
+    "ax": 56.0,
+    "ay": 142.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_14_3": {
+    "ax": 56.0,
+    "ay": 142.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_15_0": {
+    "ax": 48.0,
+    "ay": 143.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_15_1": {
+    "ax": 48.0,
+    "ay": 143.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_15_2": {
+    "ax": 48.0,
+    "ay": 143.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_walk_carry_15_3": {
+    "ax": 48.0,
+    "ay": 143.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_0_0": {
+    "ax": 45.0,
+    "ay": 146.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_0_1": {
+    "ax": 45.0,
+    "ay": 146.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_0_2": {
+    "ax": 45.0,
+    "ay": 146.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_1_0": {
+    "ax": 48.0,
+    "ay": 145.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_1_1": {
+    "ax": 48.0,
+    "ay": 145.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_1_2": {
+    "ax": 48.0,
+    "ay": 145.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_2_0": {
+    "ax": 44.0,
+    "ay": 145.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_2_1": {
+    "ax": 44.0,
+    "ay": 145.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_2_2": {
+    "ax": 44.0,
+    "ay": 145.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_3_0": {
+    "ax": 35.0,
+    "ay": 145.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_3_1": {
+    "ax": 35.0,
+    "ay": 145.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_3_2": {
+    "ax": 35.0,
+    "ay": 145.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_4_0": {
+    "ax": 34.0,
+    "ay": 145.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_4_1": {
+    "ax": 34.0,
+    "ay": 145.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_4_2": {
+    "ax": 34.0,
+    "ay": 145.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_5_0": {
+    "ax": 47.0,
+    "ay": 149.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_5_1": {
+    "ax": 47.0,
+    "ay": 149.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_5_2": {
+    "ax": 47.0,
+    "ay": 149.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_6_0": {
+    "ax": 54.0,
+    "ay": 151.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_6_1": {
+    "ax": 54.0,
+    "ay": 151.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_6_2": {
+    "ax": 54.0,
+    "ay": 151.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_7_0": {
+    "ax": 53.0,
+    "ay": 153.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_7_1": {
+    "ax": 53.0,
+    "ay": 153.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_7_2": {
+    "ax": 53.0,
+    "ay": 153.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_8_0": {
+    "ax": 45.0,
+    "ay": 155.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_8_1": {
+    "ax": 45.0,
+    "ay": 155.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_8_2": {
+    "ax": 45.0,
+    "ay": 155.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_9_0": {
+    "ax": 36.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_9_1": {
+    "ax": 36.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_9_2": {
+    "ax": 36.0,
+    "ay": 154.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_10_0": {
+    "ax": 42.0,
+    "ay": 153.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_10_1": {
+    "ax": 42.0,
+    "ay": 153.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_10_2": {
+    "ax": 42.0,
+    "ay": 153.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_11_0": {
+    "ax": 43.0,
+    "ay": 152.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_11_1": {
+    "ax": 43.0,
+    "ay": 152.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_11_2": {
+    "ax": 43.0,
+    "ay": 152.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_12_0": {
+    "ax": 39.0,
+    "ay": 146.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_12_1": {
+    "ax": 39.0,
+    "ay": 146.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_12_2": {
+    "ax": 39.0,
+    "ay": 146.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_13_0": {
+    "ax": 39.0,
+    "ay": 145.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_13_1": {
+    "ax": 39.0,
+    "ay": 145.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_13_2": {
+    "ax": 39.0,
+    "ay": 145.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_14_0": {
+    "ax": 38.0,
+    "ay": 144.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_14_1": {
+    "ax": 38.0,
+    "ay": 144.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_14_2": {
+    "ax": 38.0,
+    "ay": 144.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_15_0": {
+    "ax": 36.0,
+    "ay": 145.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_15_1": {
+    "ax": 36.0,
+    "ay": 145.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_cast_15_2": {
+    "ax": 36.0,
+    "ay": 145.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_deliver_0_0": {
+    "ax": 45.0,
+    "ay": 144.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_deliver_0_1": {
+    "ax": 45.0,
+    "ay": 144.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_deliver_1_0": {
+    "ax": 47.0,
+    "ay": 142.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_deliver_1_1": {
+    "ax": 47.0,
+    "ay": 142.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_deliver_2_0": {
+    "ax": 42.0,
+    "ay": 141.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_deliver_2_1": {
+    "ax": 42.0,
+    "ay": 141.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_deliver_3_0": {
+    "ax": 33.0,
+    "ay": 141.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_deliver_3_1": {
+    "ax": 33.0,
+    "ay": 141.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_deliver_4_0": {
+    "ax": 33.0,
+    "ay": 141.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_deliver_4_1": {
+    "ax": 33.0,
+    "ay": 141.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_deliver_5_0": {
+    "ax": 42.0,
+    "ay": 144.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_deliver_5_1": {
+    "ax": 42.0,
+    "ay": 144.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_deliver_6_0": {
+    "ax": 48.0,
+    "ay": 146.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_deliver_6_1": {
+    "ax": 48.0,
+    "ay": 146.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_deliver_7_0": {
+    "ax": 48.0,
+    "ay": 148.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_deliver_7_1": {
+    "ax": 48.0,
+    "ay": 148.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_deliver_8_0": {
+    "ax": 42.0,
+    "ay": 151.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_deliver_8_1": {
+    "ax": 42.0,
+    "ay": 151.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_deliver_9_0": {
+    "ax": 45.0,
+    "ay": 150.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_deliver_9_1": {
+    "ax": 45.0,
+    "ay": 150.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_deliver_10_0": {
+    "ax": 43.0,
+    "ay": 151.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_deliver_10_1": {
+    "ax": 43.0,
+    "ay": 151.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_deliver_11_0": {
+    "ax": 37.0,
+    "ay": 150.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_deliver_11_1": {
+    "ax": 37.0,
+    "ay": 150.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_deliver_12_0": {
+    "ax": 38.0,
+    "ay": 144.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_deliver_12_1": {
+    "ax": 38.0,
+    "ay": 144.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_deliver_13_0": {
+    "ax": 38.0,
+    "ay": 144.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_deliver_13_1": {
+    "ax": 38.0,
+    "ay": 144.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_deliver_14_0": {
+    "ax": 39.0,
+    "ay": 143.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_deliver_14_1": {
+    "ax": 39.0,
+    "ay": 143.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_deliver_15_0": {
+    "ax": 37.0,
+    "ay": 144.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "player_glb_deliver_15_1": {
+    "ax": 37.0,
+    "ay": 144.0,
+    "fw": 35.07,
+    "fh": 28.43,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_idle_0_0": {
+    "ax": 46.0,
+    "ay": 98.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_idle_0_1": {
+    "ax": 46.0,
+    "ay": 98.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_0": {
+    "ax": 46.0,
+    "ay": 98.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_idle_1_0": {
+    "ax": 59.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_idle_1_1": {
+    "ax": 59.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_1": {
+    "ax": 59.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_idle_2_0": {
+    "ax": 70.0,
+    "ay": 103.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_idle_2_1": {
+    "ax": 70.0,
+    "ay": 103.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_2": {
+    "ax": 70.0,
+    "ay": 103.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_idle_3_0": {
+    "ax": 72.0,
+    "ay": 110.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_idle_3_1": {
+    "ax": 72.0,
+    "ay": 110.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_3": {
+    "ax": 72.0,
+    "ay": 110.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_idle_4_0": {
+    "ax": 71.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_idle_4_1": {
+    "ax": 71.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_4": {
+    "ax": 71.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_idle_5_0": {
+    "ax": 72.0,
+    "ay": 124.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_idle_5_1": {
+    "ax": 72.0,
+    "ay": 124.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_5": {
+    "ax": 72.0,
+    "ay": 124.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_idle_6_0": {
+    "ax": 70.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_idle_6_1": {
+    "ax": 70.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_6": {
+    "ax": 70.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_idle_7_0": {
+    "ax": 59.0,
+    "ay": 122.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_idle_7_1": {
+    "ax": 59.0,
+    "ay": 122.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_7": {
+    "ax": 59.0,
+    "ay": 122.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_idle_8_0": {
+    "ax": 46.0,
+    "ay": 114.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_idle_8_1": {
+    "ax": 46.0,
+    "ay": 114.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_8": {
+    "ax": 46.0,
+    "ay": 114.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_idle_9_0": {
+    "ax": 61.0,
+    "ay": 122.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_idle_9_1": {
+    "ax": 61.0,
+    "ay": 122.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_9": {
+    "ax": 61.0,
+    "ay": 122.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_idle_10_0": {
+    "ax": 70.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_idle_10_1": {
+    "ax": 70.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_10": {
+    "ax": 70.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_idle_11_0": {
+    "ax": 71.0,
+    "ay": 124.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_idle_11_1": {
+    "ax": 71.0,
+    "ay": 124.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_11": {
+    "ax": 71.0,
+    "ay": 124.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_idle_12_0": {
+    "ax": 70.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_idle_12_1": {
+    "ax": 70.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_12": {
+    "ax": 70.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_idle_13_0": {
+    "ax": 71.0,
+    "ay": 110.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_idle_13_1": {
+    "ax": 71.0,
+    "ay": 110.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_13": {
+    "ax": 71.0,
+    "ay": 110.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_idle_14_0": {
+    "ax": 70.0,
+    "ay": 103.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_idle_14_1": {
+    "ax": 70.0,
+    "ay": 103.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_14": {
+    "ax": 70.0,
+    "ay": 103.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_idle_15_0": {
+    "ax": 61.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_idle_15_1": {
+    "ax": 61.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_15": {
+    "ax": 61.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_0_0": {
+    "ax": 46.0,
+    "ay": 99.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_0_1": {
+    "ax": 46.0,
+    "ay": 99.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_0_2": {
+    "ax": 46.0,
+    "ay": 99.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_0_3": {
+    "ax": 46.0,
+    "ay": 99.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_1_0": {
+    "ax": 59.0,
+    "ay": 105.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_1_1": {
+    "ax": 59.0,
+    "ay": 105.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_1_2": {
+    "ax": 59.0,
+    "ay": 105.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_1_3": {
+    "ax": 59.0,
+    "ay": 105.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_2_0": {
+    "ax": 70.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_2_1": {
+    "ax": 70.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_2_2": {
+    "ax": 70.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_2_3": {
+    "ax": 70.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_3_0": {
+    "ax": 72.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_3_1": {
+    "ax": 72.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_3_2": {
+    "ax": 72.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_3_3": {
+    "ax": 72.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_4_0": {
+    "ax": 71.0,
+    "ay": 112.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_4_1": {
+    "ax": 71.0,
+    "ay": 112.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_4_2": {
+    "ax": 71.0,
+    "ay": 112.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_4_3": {
+    "ax": 71.0,
+    "ay": 112.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_5_0": {
+    "ax": 72.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_5_1": {
+    "ax": 72.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_5_2": {
+    "ax": 72.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_5_3": {
+    "ax": 72.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_6_0": {
+    "ax": 70.0,
+    "ay": 126.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_6_1": {
+    "ax": 70.0,
+    "ay": 126.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_6_2": {
+    "ax": 70.0,
+    "ay": 126.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_6_3": {
+    "ax": 70.0,
+    "ay": 126.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_7_0": {
+    "ax": 59.0,
+    "ay": 123.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_7_1": {
+    "ax": 59.0,
+    "ay": 123.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_7_2": {
+    "ax": 59.0,
+    "ay": 123.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_7_3": {
+    "ax": 59.0,
+    "ay": 123.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_8_0": {
+    "ax": 46.0,
+    "ay": 115.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_8_1": {
+    "ax": 46.0,
+    "ay": 115.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_8_2": {
+    "ax": 46.0,
+    "ay": 115.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_8_3": {
+    "ax": 46.0,
+    "ay": 115.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_9_0": {
+    "ax": 61.0,
+    "ay": 123.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_9_1": {
+    "ax": 61.0,
+    "ay": 123.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_9_2": {
+    "ax": 61.0,
+    "ay": 123.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_9_3": {
+    "ax": 61.0,
+    "ay": 123.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_10_0": {
+    "ax": 70.0,
+    "ay": 126.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_10_1": {
+    "ax": 70.0,
+    "ay": 126.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_10_2": {
+    "ax": 70.0,
+    "ay": 126.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_10_3": {
+    "ax": 70.0,
+    "ay": 126.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_11_0": {
+    "ax": 71.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_11_1": {
+    "ax": 71.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_11_2": {
+    "ax": 71.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_11_3": {
+    "ax": 71.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_12_0": {
+    "ax": 70.0,
+    "ay": 112.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_12_1": {
+    "ax": 70.0,
+    "ay": 112.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_12_2": {
+    "ax": 70.0,
+    "ay": 112.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_12_3": {
+    "ax": 70.0,
+    "ay": 112.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_13_0": {
+    "ax": 71.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_13_1": {
+    "ax": 71.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_13_2": {
+    "ax": 71.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_13_3": {
+    "ax": 71.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_14_0": {
+    "ax": 70.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_14_1": {
+    "ax": 70.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_14_2": {
+    "ax": 70.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_14_3": {
+    "ax": 70.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_15_0": {
+    "ax": 61.0,
+    "ay": 105.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_15_1": {
+    "ax": 61.0,
+    "ay": 105.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_15_2": {
+    "ax": 61.0,
+    "ay": 105.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_15_3": {
+    "ax": 61.0,
+    "ay": 105.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_0_0": {
+    "ax": 46.0,
+    "ay": 100.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_0_1": {
+    "ax": 46.0,
+    "ay": 100.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_0_2": {
+    "ax": 46.0,
+    "ay": 100.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_0_3": {
+    "ax": 46.0,
+    "ay": 100.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_0_4": {
+    "ax": 46.0,
+    "ay": 100.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_0_5": {
+    "ax": 46.0,
+    "ay": 100.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_1_0": {
+    "ax": 58.0,
+    "ay": 106.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_1_1": {
+    "ax": 58.0,
+    "ay": 106.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_1_2": {
+    "ax": 58.0,
+    "ay": 106.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_1_3": {
+    "ax": 58.0,
+    "ay": 106.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_1_4": {
+    "ax": 58.0,
+    "ay": 106.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_1_5": {
+    "ax": 58.0,
+    "ay": 106.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_2_0": {
+    "ax": 70.0,
+    "ay": 106.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_2_1": {
+    "ax": 70.0,
+    "ay": 106.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_2_2": {
+    "ax": 70.0,
+    "ay": 106.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_2_3": {
+    "ax": 70.0,
+    "ay": 106.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_2_4": {
+    "ax": 70.0,
+    "ay": 106.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_2_5": {
+    "ax": 70.0,
+    "ay": 106.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_3_0": {
+    "ax": 71.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_3_1": {
+    "ax": 71.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_3_2": {
+    "ax": 71.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_3_3": {
+    "ax": 71.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_3_4": {
+    "ax": 71.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_3_5": {
+    "ax": 71.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_4_0": {
+    "ax": 71.0,
+    "ay": 112.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_4_1": {
+    "ax": 71.0,
+    "ay": 112.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_4_2": {
+    "ax": 71.0,
+    "ay": 112.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_4_3": {
+    "ax": 71.0,
+    "ay": 112.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_4_4": {
+    "ax": 71.0,
+    "ay": 112.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_4_5": {
+    "ax": 71.0,
+    "ay": 112.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_5_0": {
+    "ax": 71.0,
+    "ay": 126.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_5_1": {
+    "ax": 71.0,
+    "ay": 126.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_5_2": {
+    "ax": 71.0,
+    "ay": 126.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_5_3": {
+    "ax": 71.0,
+    "ay": 126.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_5_4": {
+    "ax": 71.0,
+    "ay": 126.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_5_5": {
+    "ax": 71.0,
+    "ay": 126.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_6_0": {
+    "ax": 70.0,
+    "ay": 128.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_6_1": {
+    "ax": 70.0,
+    "ay": 128.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_6_2": {
+    "ax": 70.0,
+    "ay": 128.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_6_3": {
+    "ax": 70.0,
+    "ay": 128.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_6_4": {
+    "ax": 70.0,
+    "ay": 128.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_6_5": {
+    "ax": 70.0,
+    "ay": 128.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_7_0": {
+    "ax": 58.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_7_1": {
+    "ax": 58.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_7_2": {
+    "ax": 58.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_7_3": {
+    "ax": 58.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_7_4": {
+    "ax": 58.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_7_5": {
+    "ax": 58.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_8_0": {
+    "ax": 46.0,
+    "ay": 118.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_8_1": {
+    "ax": 46.0,
+    "ay": 118.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_8_2": {
+    "ax": 46.0,
+    "ay": 118.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_8_3": {
+    "ax": 46.0,
+    "ay": 118.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_8_4": {
+    "ax": 46.0,
+    "ay": 118.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_8_5": {
+    "ax": 46.0,
+    "ay": 118.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_9_0": {
+    "ax": 61.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_9_1": {
+    "ax": 61.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_9_2": {
+    "ax": 61.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_9_3": {
+    "ax": 61.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_9_4": {
+    "ax": 61.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_9_5": {
+    "ax": 61.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_10_0": {
+    "ax": 70.0,
+    "ay": 128.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_10_1": {
+    "ax": 70.0,
+    "ay": 128.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_10_2": {
+    "ax": 70.0,
+    "ay": 128.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_10_3": {
+    "ax": 70.0,
+    "ay": 128.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_10_4": {
+    "ax": 70.0,
+    "ay": 128.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_10_5": {
+    "ax": 70.0,
+    "ay": 128.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_11_0": {
+    "ax": 71.0,
+    "ay": 126.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_11_1": {
+    "ax": 71.0,
+    "ay": 126.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_11_2": {
+    "ax": 71.0,
+    "ay": 126.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_11_3": {
+    "ax": 71.0,
+    "ay": 126.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_11_4": {
+    "ax": 71.0,
+    "ay": 126.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_11_5": {
+    "ax": 71.0,
+    "ay": 126.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_12_0": {
+    "ax": 71.0,
+    "ay": 112.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_12_1": {
+    "ax": 71.0,
+    "ay": 112.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_12_2": {
+    "ax": 71.0,
+    "ay": 112.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_12_3": {
+    "ax": 71.0,
+    "ay": 112.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_12_4": {
+    "ax": 71.0,
+    "ay": 112.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_12_5": {
+    "ax": 71.0,
+    "ay": 112.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_13_0": {
+    "ax": 71.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_13_1": {
+    "ax": 71.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_13_2": {
+    "ax": 71.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_13_3": {
+    "ax": 71.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_13_4": {
+    "ax": 71.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_13_5": {
+    "ax": 71.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_14_0": {
+    "ax": 70.0,
+    "ay": 106.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_14_1": {
+    "ax": 70.0,
+    "ay": 106.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_14_2": {
+    "ax": 70.0,
+    "ay": 106.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_14_3": {
+    "ax": 70.0,
+    "ay": 106.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_14_4": {
+    "ax": 70.0,
+    "ay": 106.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_14_5": {
+    "ax": 70.0,
+    "ay": 106.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_15_0": {
+    "ax": 61.0,
+    "ay": 106.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_15_1": {
+    "ax": 61.0,
+    "ay": 106.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_15_2": {
+    "ax": 61.0,
+    "ay": 106.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_15_3": {
+    "ax": 61.0,
+    "ay": 106.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_15_4": {
+    "ax": 61.0,
+    "ay": 106.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_run_15_5": {
+    "ax": 61.0,
+    "ay": 106.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_0_0": {
+    "ax": 46.0,
+    "ay": 100.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_0_1": {
+    "ax": 46.0,
+    "ay": 100.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_0_2": {
+    "ax": 46.0,
+    "ay": 100.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_1_0": {
+    "ax": 58.0,
+    "ay": 107.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_1_1": {
+    "ax": 58.0,
+    "ay": 107.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_1_2": {
+    "ax": 58.0,
+    "ay": 107.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_2_0": {
+    "ax": 69.0,
+    "ay": 106.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_2_1": {
+    "ax": 69.0,
+    "ay": 106.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_2_2": {
+    "ax": 69.0,
+    "ay": 106.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_3_0": {
+    "ax": 71.0,
+    "ay": 109.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_3_1": {
+    "ax": 71.0,
+    "ay": 109.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_3_2": {
+    "ax": 71.0,
+    "ay": 109.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_4_0": {
+    "ax": 70.0,
+    "ay": 110.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_4_1": {
+    "ax": 70.0,
+    "ay": 110.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_4_2": {
+    "ax": 70.0,
+    "ay": 110.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_5_0": {
+    "ax": 71.0,
+    "ay": 127.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_5_1": {
+    "ax": 71.0,
+    "ay": 127.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_5_2": {
+    "ax": 71.0,
+    "ay": 127.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_6_0": {
+    "ax": 69.0,
+    "ay": 130.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_6_1": {
+    "ax": 69.0,
+    "ay": 130.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_6_2": {
+    "ax": 69.0,
+    "ay": 130.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_7_0": {
+    "ax": 58.0,
+    "ay": 127.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_7_1": {
+    "ax": 58.0,
+    "ay": 127.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_7_2": {
+    "ax": 58.0,
+    "ay": 127.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_8_0": {
+    "ax": 46.0,
+    "ay": 120.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_8_1": {
+    "ax": 46.0,
+    "ay": 120.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_8_2": {
+    "ax": 46.0,
+    "ay": 120.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_9_0": {
+    "ax": 62.0,
+    "ay": 127.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_9_1": {
+    "ax": 62.0,
+    "ay": 127.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_9_2": {
+    "ax": 62.0,
+    "ay": 127.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_10_0": {
+    "ax": 71.0,
+    "ay": 130.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_10_1": {
+    "ax": 71.0,
+    "ay": 130.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_10_2": {
+    "ax": 71.0,
+    "ay": 130.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_11_0": {
+    "ax": 72.0,
+    "ay": 127.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_11_1": {
+    "ax": 72.0,
+    "ay": 127.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_11_2": {
+    "ax": 72.0,
+    "ay": 127.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_12_0": {
+    "ax": 72.0,
+    "ay": 110.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_12_1": {
+    "ax": 72.0,
+    "ay": 110.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_12_2": {
+    "ax": 72.0,
+    "ay": 110.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_13_0": {
+    "ax": 72.0,
+    "ay": 109.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_13_1": {
+    "ax": 72.0,
+    "ay": 109.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_13_2": {
+    "ax": 72.0,
+    "ay": 109.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_14_0": {
+    "ax": 71.0,
+    "ay": 106.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_14_1": {
+    "ax": 71.0,
+    "ay": 106.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_14_2": {
+    "ax": 71.0,
+    "ay": 106.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_15_0": {
+    "ax": 62.0,
+    "ay": 107.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_15_1": {
+    "ax": 62.0,
+    "ay": 107.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_dash_15_2": {
+    "ax": 62.0,
+    "ay": 107.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_0_0": {
+    "ax": 46.0,
+    "ay": 98.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_0_1": {
+    "ax": 46.0,
+    "ay": 98.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_0_2": {
+    "ax": 46.0,
+    "ay": 98.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_0_3": {
+    "ax": 46.0,
+    "ay": 98.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_1_0": {
+    "ax": 59.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_1_1": {
+    "ax": 59.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_1_2": {
+    "ax": 59.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_1_3": {
+    "ax": 59.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_2_0": {
+    "ax": 70.0,
+    "ay": 103.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_2_1": {
+    "ax": 70.0,
+    "ay": 103.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_2_2": {
+    "ax": 70.0,
+    "ay": 103.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_2_3": {
+    "ax": 70.0,
+    "ay": 103.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_3_0": {
+    "ax": 72.0,
+    "ay": 110.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_3_1": {
+    "ax": 72.0,
+    "ay": 110.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_3_2": {
+    "ax": 72.0,
+    "ay": 110.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_3_3": {
+    "ax": 72.0,
+    "ay": 110.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_4_0": {
+    "ax": 71.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_4_1": {
+    "ax": 71.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_4_2": {
+    "ax": 71.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_4_3": {
+    "ax": 71.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_5_0": {
+    "ax": 72.0,
+    "ay": 124.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_5_1": {
+    "ax": 72.0,
+    "ay": 124.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_5_2": {
+    "ax": 72.0,
+    "ay": 124.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_5_3": {
+    "ax": 72.0,
+    "ay": 124.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_6_0": {
+    "ax": 70.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_6_1": {
+    "ax": 70.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_6_2": {
+    "ax": 70.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_6_3": {
+    "ax": 70.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_7_0": {
+    "ax": 59.0,
+    "ay": 122.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_7_1": {
+    "ax": 59.0,
+    "ay": 122.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_7_2": {
+    "ax": 59.0,
+    "ay": 122.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_7_3": {
+    "ax": 59.0,
+    "ay": 122.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_8_0": {
+    "ax": 46.0,
+    "ay": 115.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_8_1": {
+    "ax": 46.0,
+    "ay": 115.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_8_2": {
+    "ax": 46.0,
+    "ay": 115.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_8_3": {
+    "ax": 46.0,
+    "ay": 115.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_9_0": {
+    "ax": 61.0,
+    "ay": 122.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_9_1": {
+    "ax": 61.0,
+    "ay": 122.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_9_2": {
+    "ax": 61.0,
+    "ay": 122.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_9_3": {
+    "ax": 61.0,
+    "ay": 122.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_10_0": {
+    "ax": 70.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_10_1": {
+    "ax": 70.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_10_2": {
+    "ax": 70.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_10_3": {
+    "ax": 70.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_11_0": {
+    "ax": 71.0,
+    "ay": 124.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_11_1": {
+    "ax": 71.0,
+    "ay": 124.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_11_2": {
+    "ax": 71.0,
+    "ay": 124.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_11_3": {
+    "ax": 71.0,
+    "ay": 124.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_12_0": {
+    "ax": 70.0,
+    "ay": 112.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_12_1": {
+    "ax": 70.0,
+    "ay": 112.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_12_2": {
+    "ax": 70.0,
+    "ay": 112.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_12_3": {
+    "ax": 70.0,
+    "ay": 112.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_13_0": {
+    "ax": 71.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_13_1": {
+    "ax": 71.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_13_2": {
+    "ax": 71.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_13_3": {
+    "ax": 71.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_14_0": {
+    "ax": 70.0,
+    "ay": 103.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_14_1": {
+    "ax": 70.0,
+    "ay": 103.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_14_2": {
+    "ax": 70.0,
+    "ay": 103.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_14_3": {
+    "ax": 70.0,
+    "ay": 103.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_15_0": {
+    "ax": 61.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_15_1": {
+    "ax": 61.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_15_2": {
+    "ax": 61.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_clean_15_3": {
+    "ax": 61.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_0_0": {
+    "ax": 46.0,
+    "ay": 101.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_0_1": {
+    "ax": 46.0,
+    "ay": 101.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_0_2": {
+    "ax": 46.0,
+    "ay": 101.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_0_3": {
+    "ax": 46.0,
+    "ay": 101.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_1_0": {
+    "ax": 59.0,
+    "ay": 107.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_1_1": {
+    "ax": 59.0,
+    "ay": 107.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_1_2": {
+    "ax": 59.0,
+    "ay": 107.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_1_3": {
+    "ax": 59.0,
+    "ay": 107.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_2_0": {
+    "ax": 73.0,
+    "ay": 106.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_2_1": {
+    "ax": 73.0,
+    "ay": 106.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_2_2": {
+    "ax": 73.0,
+    "ay": 106.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_2_3": {
+    "ax": 73.0,
+    "ay": 106.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_3_0": {
+    "ax": 75.0,
+    "ay": 112.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_3_1": {
+    "ax": 75.0,
+    "ay": 112.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_3_2": {
+    "ax": 75.0,
+    "ay": 112.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_3_3": {
+    "ax": 75.0,
+    "ay": 112.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_4_0": {
+    "ax": 74.0,
+    "ay": 113.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_4_1": {
+    "ax": 74.0,
+    "ay": 113.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_4_2": {
+    "ax": 74.0,
+    "ay": 113.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_4_3": {
+    "ax": 74.0,
+    "ay": 113.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_5_0": {
+    "ax": 75.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_5_1": {
+    "ax": 75.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_5_2": {
+    "ax": 75.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_5_3": {
+    "ax": 75.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_6_0": {
+    "ax": 72.0,
+    "ay": 126.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_6_1": {
+    "ax": 72.0,
+    "ay": 126.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_6_2": {
+    "ax": 72.0,
+    "ay": 126.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_6_3": {
+    "ax": 72.0,
+    "ay": 126.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_7_0": {
+    "ax": 59.0,
+    "ay": 123.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_7_1": {
+    "ax": 59.0,
+    "ay": 123.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_7_2": {
+    "ax": 59.0,
+    "ay": 123.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_7_3": {
+    "ax": 59.0,
+    "ay": 123.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_8_0": {
+    "ax": 46.0,
+    "ay": 116.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_8_1": {
+    "ax": 46.0,
+    "ay": 116.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_8_2": {
+    "ax": 46.0,
+    "ay": 116.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_8_3": {
+    "ax": 46.0,
+    "ay": 116.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_9_0": {
+    "ax": 62.0,
+    "ay": 123.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_9_1": {
+    "ax": 62.0,
+    "ay": 123.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_9_2": {
+    "ax": 62.0,
+    "ay": 123.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_9_3": {
+    "ax": 62.0,
+    "ay": 123.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_10_0": {
+    "ax": 74.0,
+    "ay": 126.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_10_1": {
+    "ax": 74.0,
+    "ay": 126.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_10_2": {
+    "ax": 74.0,
+    "ay": 126.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_10_3": {
+    "ax": 74.0,
+    "ay": 126.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_11_0": {
+    "ax": 77.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_11_1": {
+    "ax": 77.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_11_2": {
+    "ax": 77.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_11_3": {
+    "ax": 77.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_12_0": {
+    "ax": 77.0,
+    "ay": 113.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_12_1": {
+    "ax": 77.0,
+    "ay": 113.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_12_2": {
+    "ax": 77.0,
+    "ay": 113.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_12_3": {
+    "ax": 77.0,
+    "ay": 113.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_13_0": {
+    "ax": 77.0,
+    "ay": 112.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_13_1": {
+    "ax": 77.0,
+    "ay": 112.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_13_2": {
+    "ax": 77.0,
+    "ay": 112.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_13_3": {
+    "ax": 77.0,
+    "ay": 112.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_14_0": {
+    "ax": 74.0,
+    "ay": 106.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_14_1": {
+    "ax": 74.0,
+    "ay": 106.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_14_2": {
+    "ax": 74.0,
+    "ay": 106.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_14_3": {
+    "ax": 74.0,
+    "ay": 106.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_15_0": {
+    "ax": 62.0,
+    "ay": 107.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_15_1": {
+    "ax": 62.0,
+    "ay": 107.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_15_2": {
+    "ax": 62.0,
+    "ay": 107.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_fight_15_3": {
+    "ax": 62.0,
+    "ay": 107.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_0_0": {
+    "ax": 46.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_0_1": {
+    "ax": 46.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_0_2": {
+    "ax": 46.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_1_0": {
+    "ax": 66.0,
+    "ay": 110.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_1_1": {
+    "ax": 66.0,
+    "ay": 110.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_1_2": {
+    "ax": 66.0,
+    "ay": 110.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_2_0": {
+    "ax": 85.0,
+    "ay": 107.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_2_1": {
+    "ax": 85.0,
+    "ay": 107.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_2_2": {
+    "ax": 85.0,
+    "ay": 107.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_3_0": {
+    "ax": 91.0,
+    "ay": 110.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_3_1": {
+    "ax": 91.0,
+    "ay": 110.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_3_2": {
+    "ax": 91.0,
+    "ay": 110.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_4_0": {
+    "ax": 91.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_4_1": {
+    "ax": 91.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_4_2": {
+    "ax": 91.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_5_0": {
+    "ax": 91.0,
+    "ay": 124.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_5_1": {
+    "ax": 91.0,
+    "ay": 124.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_5_2": {
+    "ax": 91.0,
+    "ay": 124.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_6_0": {
+    "ax": 85.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_6_1": {
+    "ax": 85.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_6_2": {
+    "ax": 85.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_7_0": {
+    "ax": 66.0,
+    "ay": 122.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_7_1": {
+    "ax": 66.0,
+    "ay": 122.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_7_2": {
+    "ax": 66.0,
+    "ay": 122.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_8_0": {
+    "ax": 46.0,
+    "ay": 114.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_8_1": {
+    "ax": 46.0,
+    "ay": 114.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_8_2": {
+    "ax": 46.0,
+    "ay": 114.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_9_0": {
+    "ax": 61.0,
+    "ay": 122.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_9_1": {
+    "ax": 61.0,
+    "ay": 122.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_9_2": {
+    "ax": 61.0,
+    "ay": 122.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_10_0": {
+    "ax": 70.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_10_1": {
+    "ax": 70.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_10_2": {
+    "ax": 70.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_11_0": {
+    "ax": 71.0,
+    "ay": 124.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_11_1": {
+    "ax": 71.0,
+    "ay": 124.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_11_2": {
+    "ax": 71.0,
+    "ay": 124.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_12_0": {
+    "ax": 70.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_12_1": {
+    "ax": 70.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_12_2": {
+    "ax": 70.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_13_0": {
+    "ax": 71.0,
+    "ay": 110.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_13_1": {
+    "ax": 71.0,
+    "ay": 110.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_13_2": {
+    "ax": 71.0,
+    "ay": 110.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_14_0": {
+    "ax": 70.0,
+    "ay": 107.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_14_1": {
+    "ax": 70.0,
+    "ay": 107.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_14_2": {
+    "ax": 70.0,
+    "ay": 107.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_15_0": {
+    "ax": 61.0,
+    "ay": 110.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_15_1": {
+    "ax": 61.0,
+    "ay": 110.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_checkout_15_2": {
+    "ax": 61.0,
+    "ay": 110.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_slip_0_0": {
+    "ax": 59.0,
+    "ay": 101.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_slip_0_1": {
+    "ax": 59.0,
+    "ay": 101.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_slip_1_0": {
+    "ax": 66.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_slip_1_1": {
+    "ax": 66.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_slip_2_0": {
+    "ax": 72.0,
+    "ay": 109.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_slip_2_1": {
+    "ax": 72.0,
+    "ay": 109.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_slip_3_0": {
+    "ax": 74.0,
+    "ay": 119.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_slip_3_1": {
+    "ax": 74.0,
+    "ay": 119.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_slip_4_0": {
+    "ax": 74.0,
+    "ay": 120.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_slip_4_1": {
+    "ax": 74.0,
+    "ay": 120.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_slip_5_0": {
+    "ax": 74.0,
+    "ay": 128.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_slip_5_1": {
+    "ax": 74.0,
+    "ay": 128.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_slip_6_0": {
+    "ax": 72.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_slip_6_1": {
+    "ax": 72.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_slip_7_0": {
+    "ax": 65.0,
+    "ay": 123.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_slip_7_1": {
+    "ax": 65.0,
+    "ay": 123.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_slip_8_0": {
+    "ax": 60.0,
+    "ay": 120.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_slip_8_1": {
+    "ax": 60.0,
+    "ay": 120.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_slip_9_0": {
+    "ax": 69.0,
+    "ay": 123.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_slip_9_1": {
+    "ax": 69.0,
+    "ay": 123.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_slip_10_0": {
+    "ax": 72.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_slip_10_1": {
+    "ax": 72.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_slip_11_0": {
+    "ax": 71.0,
+    "ay": 128.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_slip_11_1": {
+    "ax": 71.0,
+    "ay": 128.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_slip_12_0": {
+    "ax": 71.0,
+    "ay": 119.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_slip_12_1": {
+    "ax": 71.0,
+    "ay": 119.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_slip_13_0": {
+    "ax": 70.0,
+    "ay": 118.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_slip_13_1": {
+    "ax": 70.0,
+    "ay": 118.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_slip_14_0": {
+    "ax": 72.0,
+    "ay": 108.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_slip_14_1": {
+    "ax": 72.0,
+    "ay": 108.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_slip_15_0": {
+    "ax": 68.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_slip_15_1": {
+    "ax": 68.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_down_0_0": {
+    "ax": 45.0,
+    "ay": 98.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_down_1_0": {
+    "ax": 59.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_down_2_0": {
+    "ax": 70.0,
+    "ay": 103.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_down_3_0": {
+    "ax": 72.0,
+    "ay": 110.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_down_4_0": {
+    "ax": 71.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_down_5_0": {
+    "ax": 72.0,
+    "ay": 124.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_down_6_0": {
+    "ax": 70.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_down_7_0": {
+    "ax": 59.0,
+    "ay": 122.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_down_8_0": {
+    "ax": 45.0,
+    "ay": 114.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_down_9_0": {
+    "ax": 59.0,
+    "ay": 122.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_down_10_0": {
+    "ax": 70.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_down_11_0": {
+    "ax": 71.0,
+    "ay": 124.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_down_12_0": {
+    "ax": 70.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_down_13_0": {
+    "ax": 71.0,
+    "ay": 110.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_down_14_0": {
+    "ax": 70.0,
+    "ay": 103.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_down_15_0": {
+    "ax": 59.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_0_0": {
+    "ax": 46.0,
+    "ay": 102.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_0_1": {
+    "ax": 46.0,
+    "ay": 102.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_0_2": {
+    "ax": 46.0,
+    "ay": 102.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_1_0": {
+    "ax": 66.0,
+    "ay": 107.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_1_1": {
+    "ax": 66.0,
+    "ay": 107.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_1_2": {
+    "ax": 66.0,
+    "ay": 107.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_2_0": {
+    "ax": 86.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_2_1": {
+    "ax": 86.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_2_2": {
+    "ax": 86.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_3_0": {
+    "ax": 92.0,
+    "ay": 110.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_3_1": {
+    "ax": 92.0,
+    "ay": 110.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_3_2": {
+    "ax": 92.0,
+    "ay": 110.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_4_0": {
+    "ax": 92.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_4_1": {
+    "ax": 92.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_4_2": {
+    "ax": 92.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_5_0": {
+    "ax": 92.0,
+    "ay": 124.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_5_1": {
+    "ax": 92.0,
+    "ay": 124.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_5_2": {
+    "ax": 92.0,
+    "ay": 124.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_6_0": {
+    "ax": 86.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_6_1": {
+    "ax": 86.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_6_2": {
+    "ax": 86.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_7_0": {
+    "ax": 66.0,
+    "ay": 122.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_7_1": {
+    "ax": 66.0,
+    "ay": 122.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_7_2": {
+    "ax": 66.0,
+    "ay": 122.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_8_0": {
+    "ax": 46.0,
+    "ay": 114.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_8_1": {
+    "ax": 46.0,
+    "ay": 114.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_8_2": {
+    "ax": 46.0,
+    "ay": 114.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_9_0": {
+    "ax": 61.0,
+    "ay": 122.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_9_1": {
+    "ax": 61.0,
+    "ay": 122.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_9_2": {
+    "ax": 61.0,
+    "ay": 122.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_10_0": {
+    "ax": 70.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_10_1": {
+    "ax": 70.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_10_2": {
+    "ax": 70.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_11_0": {
+    "ax": 71.0,
+    "ay": 124.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_11_1": {
+    "ax": 71.0,
+    "ay": 124.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_11_2": {
+    "ax": 71.0,
+    "ay": 124.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_12_0": {
+    "ax": 70.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_12_1": {
+    "ax": 70.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_12_2": {
+    "ax": 70.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_13_0": {
+    "ax": 71.0,
+    "ay": 110.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_13_1": {
+    "ax": 71.0,
+    "ay": 110.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_13_2": {
+    "ax": 71.0,
+    "ay": 110.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_14_0": {
+    "ax": 70.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_14_1": {
+    "ax": 70.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_14_2": {
+    "ax": 70.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_15_0": {
+    "ax": 61.0,
+    "ay": 107.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_15_1": {
+    "ax": 61.0,
+    "ay": 107.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_restock_15_2": {
+    "ax": 61.0,
+    "ay": 107.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_0_0": {
+    "ax": 46.0,
+    "ay": 99.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_0_1": {
+    "ax": 46.0,
+    "ay": 99.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_0_2": {
+    "ax": 46.0,
+    "ay": 99.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_0_3": {
+    "ax": 46.0,
+    "ay": 99.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_1_0": {
+    "ax": 59.0,
+    "ay": 105.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_1_1": {
+    "ax": 59.0,
+    "ay": 105.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_1_2": {
+    "ax": 59.0,
+    "ay": 105.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_1_3": {
+    "ax": 59.0,
+    "ay": 105.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_2_0": {
+    "ax": 70.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_2_1": {
+    "ax": 70.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_2_2": {
+    "ax": 70.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_2_3": {
+    "ax": 70.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_3_0": {
+    "ax": 72.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_3_1": {
+    "ax": 72.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_3_2": {
+    "ax": 72.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_3_3": {
+    "ax": 72.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_4_0": {
+    "ax": 71.0,
+    "ay": 112.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_4_1": {
+    "ax": 71.0,
+    "ay": 112.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_4_2": {
+    "ax": 71.0,
+    "ay": 112.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_4_3": {
+    "ax": 71.0,
+    "ay": 112.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_5_0": {
+    "ax": 72.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_5_1": {
+    "ax": 72.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_5_2": {
+    "ax": 72.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_5_3": {
+    "ax": 72.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_6_0": {
+    "ax": 70.0,
+    "ay": 126.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_6_1": {
+    "ax": 70.0,
+    "ay": 126.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_6_2": {
+    "ax": 70.0,
+    "ay": 126.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_6_3": {
+    "ax": 70.0,
+    "ay": 126.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_7_0": {
+    "ax": 59.0,
+    "ay": 123.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_7_1": {
+    "ax": 59.0,
+    "ay": 123.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_7_2": {
+    "ax": 59.0,
+    "ay": 123.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_7_3": {
+    "ax": 59.0,
+    "ay": 123.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_8_0": {
+    "ax": 46.0,
+    "ay": 115.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_8_1": {
+    "ax": 46.0,
+    "ay": 115.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_8_2": {
+    "ax": 46.0,
+    "ay": 115.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_8_3": {
+    "ax": 46.0,
+    "ay": 115.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_9_0": {
+    "ax": 61.0,
+    "ay": 123.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_9_1": {
+    "ax": 61.0,
+    "ay": 123.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_9_2": {
+    "ax": 61.0,
+    "ay": 123.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_9_3": {
+    "ax": 61.0,
+    "ay": 123.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_10_0": {
+    "ax": 70.0,
+    "ay": 126.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_10_1": {
+    "ax": 70.0,
+    "ay": 126.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_10_2": {
+    "ax": 70.0,
+    "ay": 126.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_10_3": {
+    "ax": 70.0,
+    "ay": 126.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_11_0": {
+    "ax": 71.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_11_1": {
+    "ax": 71.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_11_2": {
+    "ax": 71.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_11_3": {
+    "ax": 71.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_12_0": {
+    "ax": 70.0,
+    "ay": 112.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_12_1": {
+    "ax": 70.0,
+    "ay": 112.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_12_2": {
+    "ax": 70.0,
+    "ay": 112.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_12_3": {
+    "ax": 70.0,
+    "ay": 112.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_13_0": {
+    "ax": 71.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_13_1": {
+    "ax": 71.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_13_2": {
+    "ax": 71.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_13_3": {
+    "ax": 71.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_14_0": {
+    "ax": 70.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_14_1": {
+    "ax": 70.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_14_2": {
+    "ax": 70.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_14_3": {
+    "ax": 70.0,
+    "ay": 104.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_15_0": {
+    "ax": 61.0,
+    "ay": 105.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_15_1": {
+    "ax": 61.0,
+    "ay": 105.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_15_2": {
+    "ax": 61.0,
+    "ay": 105.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_walk_carry_15_3": {
+    "ax": 61.0,
+    "ay": 105.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_0_0": {
+    "ax": 46.0,
+    "ay": 102.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_0_1": {
+    "ax": 46.0,
+    "ay": 102.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_0_2": {
+    "ax": 46.0,
+    "ay": 102.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_1_0": {
+    "ax": 59.0,
+    "ay": 108.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_1_1": {
+    "ax": 59.0,
+    "ay": 108.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_1_2": {
+    "ax": 59.0,
+    "ay": 108.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_2_0": {
+    "ax": 70.0,
+    "ay": 107.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_2_1": {
+    "ax": 70.0,
+    "ay": 107.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_2_2": {
+    "ax": 70.0,
+    "ay": 107.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_3_0": {
+    "ax": 72.0,
+    "ay": 114.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_3_1": {
+    "ax": 72.0,
+    "ay": 114.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_3_2": {
+    "ax": 72.0,
+    "ay": 114.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_4_0": {
+    "ax": 71.0,
+    "ay": 115.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_4_1": {
+    "ax": 71.0,
+    "ay": 115.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_4_2": {
+    "ax": 71.0,
+    "ay": 115.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_5_0": {
+    "ax": 72.0,
+    "ay": 128.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_5_1": {
+    "ax": 72.0,
+    "ay": 128.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_5_2": {
+    "ax": 72.0,
+    "ay": 128.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_6_0": {
+    "ax": 70.0,
+    "ay": 129.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_6_1": {
+    "ax": 70.0,
+    "ay": 129.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_6_2": {
+    "ax": 70.0,
+    "ay": 129.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_7_0": {
+    "ax": 59.0,
+    "ay": 126.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_7_1": {
+    "ax": 59.0,
+    "ay": 126.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_7_2": {
+    "ax": 59.0,
+    "ay": 126.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_8_0": {
+    "ax": 47.0,
+    "ay": 118.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_8_1": {
+    "ax": 47.0,
+    "ay": 118.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_8_2": {
+    "ax": 47.0,
+    "ay": 118.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_9_0": {
+    "ax": 61.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_9_1": {
+    "ax": 61.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_9_2": {
+    "ax": 61.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_10_0": {
+    "ax": 70.0,
+    "ay": 129.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_10_1": {
+    "ax": 70.0,
+    "ay": 129.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_10_2": {
+    "ax": 70.0,
+    "ay": 129.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_11_0": {
+    "ax": 71.0,
+    "ay": 128.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_11_1": {
+    "ax": 71.0,
+    "ay": 128.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_11_2": {
+    "ax": 71.0,
+    "ay": 128.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_12_0": {
+    "ax": 70.0,
+    "ay": 116.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_12_1": {
+    "ax": 70.0,
+    "ay": 116.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_12_2": {
+    "ax": 70.0,
+    "ay": 116.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_13_0": {
+    "ax": 71.0,
+    "ay": 115.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_13_1": {
+    "ax": 71.0,
+    "ay": 115.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_13_2": {
+    "ax": 71.0,
+    "ay": 115.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_14_0": {
+    "ax": 70.0,
+    "ay": 107.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_14_1": {
+    "ax": 70.0,
+    "ay": 107.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_14_2": {
+    "ax": 70.0,
+    "ay": 107.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_15_0": {
+    "ax": 61.0,
+    "ay": 108.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_15_1": {
+    "ax": 61.0,
+    "ay": 108.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_cast_15_2": {
+    "ax": 61.0,
+    "ay": 108.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_deliver_0_0": {
+    "ax": 46.0,
+    "ay": 106.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_deliver_0_1": {
+    "ax": 46.0,
+    "ay": 106.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_deliver_1_0": {
+    "ax": 66.0,
+    "ay": 107.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_deliver_1_1": {
+    "ax": 66.0,
+    "ay": 107.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_deliver_2_0": {
+    "ax": 85.0,
+    "ay": 103.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_deliver_2_1": {
+    "ax": 85.0,
+    "ay": 103.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_deliver_3_0": {
+    "ax": 91.0,
+    "ay": 110.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_deliver_3_1": {
+    "ax": 91.0,
+    "ay": 110.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_deliver_4_0": {
+    "ax": 91.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_deliver_4_1": {
+    "ax": 91.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_deliver_5_0": {
+    "ax": 91.0,
+    "ay": 124.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_deliver_5_1": {
+    "ax": 91.0,
+    "ay": 124.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_deliver_6_0": {
+    "ax": 85.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_deliver_6_1": {
+    "ax": 85.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_deliver_7_0": {
+    "ax": 66.0,
+    "ay": 122.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_deliver_7_1": {
+    "ax": 66.0,
+    "ay": 122.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_deliver_8_0": {
+    "ax": 46.0,
+    "ay": 114.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_deliver_8_1": {
+    "ax": 46.0,
+    "ay": 114.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_deliver_9_0": {
+    "ax": 61.0,
+    "ay": 122.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_deliver_9_1": {
+    "ax": 61.0,
+    "ay": 122.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_deliver_10_0": {
+    "ax": 70.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_deliver_10_1": {
+    "ax": 70.0,
+    "ay": 125.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_deliver_11_0": {
+    "ax": 71.0,
+    "ay": 124.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_deliver_11_1": {
+    "ax": 71.0,
+    "ay": 124.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_deliver_12_0": {
+    "ax": 70.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_deliver_12_1": {
+    "ax": 70.0,
+    "ay": 111.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_deliver_13_0": {
+    "ax": 71.0,
+    "ay": 110.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_deliver_13_1": {
+    "ax": 71.0,
+    "ay": 110.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_deliver_14_0": {
+    "ax": 70.0,
+    "ay": 103.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_deliver_14_1": {
+    "ax": 70.0,
+    "ay": 103.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_deliver_15_0": {
+    "ax": 61.0,
+    "ay": 107.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
+  },
+  "yummy_truck_glb_deliver_15_1": {
+    "ax": 61.0,
+    "ay": 107.0,
+    "fw": 34.81,
+    "fh": 47.95,
+    "hires": true,
+    "disp": 0.542
   }
 }

@@ -5,6 +5,7 @@
 [character-vox-spec.md](../../systemdesign/character-vox-spec.md)。
 
 逐張設計說明見 [npc_design_notes.md](npc_design_notes.md)。主角：婚戒在左手、打價槍位置以正面為準。
+生成用 prompt 原文見 [prompts/](prompts/)。學生（#15）轉面圖由 Jackson 的 T-pose 改成窄 A-pose，沒有 a5／a6 prompt。
 
 ## 正面預覽
 
