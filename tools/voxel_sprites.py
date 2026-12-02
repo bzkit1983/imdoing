@@ -159,8 +159,12 @@ FOUR_WAY = CHAR_WAY | {
     "portal",
     "wall",
     "wall_sengoku",
-    "door",
 }
+
+
+## Ids whose sprites come from a GLB bake, not from `src/<id>.vox` (the .vox stays as the archived original).
+## door: tools/door_glb_bake.py (door, door_o1..o3 x 4 facings).
+GLB_BAKED = {"door"}
 
 
 def read_vox(path: Path):
@@ -428,6 +432,9 @@ def main():
     baked = 0
     for path in sorted(SRC.glob("*.vox")):
         if id_filter is not None and path.stem not in id_filter:
+            continue
+        if path.stem in GLB_BAKED:
+            # GLB-baked id (e.g. tools/door_glb_bake.py): never overwrite its sprites from the old .vox.
             continue
         if (SRC / "rig" / f"{path.stem}.rig.json").exists():
             # Rig-baked id (tools/voxel_rig_bake.py, e.g. player_alt3_remake): do not overwrite its statics.

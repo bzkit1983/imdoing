@@ -16,6 +16,7 @@ const FloorTilesScript = preload("res://scripts/floor_tiles.gd")
 const PlaceShell = preload("res://scripts/session/place_shell.gd")
 const UiFont = preload("res://scripts/ui_font.gd")
 const Vox = preload("res://scripts/voxel_sprite.gd")
+const StoreDoorScript = preload("res://scripts/store_door.gd")
 
 var host: Node
 var _wall_model_id: String = "wall"
@@ -122,10 +123,13 @@ func walls_and_door() -> void:
 	run_wall(Vector2(o.x, south_y), Vector2(o.x + s.x, south_y), 2)
 	run_wall(Vector2(west_x, o.y), Vector2(west_x, o.y + s.y), 1)
 	run_wall(Vector2(east_x, o.y), Vector2(east_x, o.y + s.y), 3)
-	var door := Vox.sprite("door", 0)
+	## Sliding glass door: opens while someone stands in the doorway (store_door.gd).
+	var door: Node2D = StoreDoorScript.new()
+	door.name = "StoreDoor"
 	door.z_index = -4
 	door.position = Vector2(mid, north_y)
 	host._world.add_child(door)
+	door.call("setup", host)
 	var door_lab := caption(Vector2(mid - 28, o.y + 6), Loc.t("world.door"))
 	door_lab.visible = PlatformServices.is_show_dev_hud()
 	host._door_caption = door_lab
