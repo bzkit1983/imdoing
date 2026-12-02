@@ -12,3 +12,6 @@
 ## Proportions vs. design
 Design (FEED_RODIN.md) W:D:H = 2 : 1 : ~1.1 (256 x 128 x ~140 voxel). GLB = 2 : 0.91 : 1.72. Width and depth are close; **it is ~1.57x too tall** (Rodin ignored the bbox again).
 Chosen bake: x,y uniform x128 (-> 256 x 116.5 voxel, inside the 256 x 128 footprint), z squashed to 140 (x0.635). See tools/cashier_bake.py.
+
+## Bake path
+Default furniture path is now **smooth**: render the GLB mesh as-is with flattened materials (no s=2 voxelize, no black outline). Scale is unchanged: x,y uniform to 256 wide, z squashed to 140 (×0.635). Proportions are temporary until a final-art GLB arrives.
