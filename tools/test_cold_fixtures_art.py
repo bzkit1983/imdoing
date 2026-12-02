@@ -102,9 +102,37 @@ need(L.RESTOCK_CAPACITY == {"restock_frozen": 9, "restock_ice": 12}, f"restock c
 need(len(L.RESTOCK_BOX_ROWS["restock_frozen"]) == 2 and sum(L.RESTOCK_BOARDS["restock_frozen"]["real"]) == 2, "restock_frozen keeps exactly 2 real boards")
 need(len(L.RESTOCK_BOX_ROWS["restock_ice"]) == 3 and all(L.RESTOCK_BOARDS["restock_ice"]["real"]), "restock_ice keeps 3 real boards")
 
+# ---- shelf_ice fill_order: back rows first (1..12), front rows second (13..24)
+for k in range(4):
+    sj = json.loads((LAY / "shelf_ice" / f"f{k}" / "slots.json").read_text(encoding="utf-8"))
+    fo = sj["fill_order"]
+    need(all(e["row"] == "back" for e in fo[:12]), f"shelf_ice f{k}: first 12 slots must be back row")
+    need(all(e["row"] == "front" for e in fo[12:]), f"shelf_ice f{k}: last 12 slots must be front row")
+
+# ---- layered cold restock racks: restock_frozen (2 boards, 9 cartons), restock_ice (3 boards, 12 cartons)
+LAY_R = ART / "layered_restock"
+for fx, nboards, cap in (("restock_frozen", 2, 9), ("restock_ice", 3, 12)):
+    for k in range(4):
+        d = LAY_R / fx / f"f{k}"
+        sj_p = d / "slots.json"
+        need(sj_p.exists(), f"missing layered_restock/{fx}/f{k}/slots.json")
+        if not sj_p.exists():
+            continue
+        sj = json.loads(sj_p.read_text(encoding="utf-8"))
+        need(len(sj["boards"]) == nboards, f"{fx} f{k}: boards != {nboards}")
+        need(len(sj["fill_order"]) == cap, f"{fx} f{k}: fill_order != {cap}")
+        need(sj["capacities"] == [cap], f"{fx} f{k}: capacities != [{cap}]")
+        for fn in ("restock_base.png", "carton.png"):
+            need((d / fn).exists() and (d / (fn + ".import")).exists(), f"{fx} f{k}: missing {fn}(.import)")
+        for b in range(nboards):
+            fn = f"occluder_board{b}.png"
+            need((d / fn).exists() and (d / (fn + ".import")).exists(), f"{fx} f{k}: missing {fn}(.import)")
+            if (d / fn).exists() and (d / "restock_base.png").exists():
+                need(png_size(d / fn) == png_size(d / "restock_base.png"), f"{fx} f{k}: {fn} size != base size")
+
 # ---- rebake guard + sources
 vs = (ROOT / "tools" / "voxel_sprites.py").read_text(encoding="utf-8")
-need(re.search(r"GLB_BAKED\s*=\s*\{[^}]*\"restock_frozen\"[^}]*\"restock_ice\"", vs) is not None, "voxel_sprites.py must skip rebaking restock_frozen / restock_ice")
+need(re.search(r"(?:GLB_BAKED|SKIP_VOX_REBAKE)\s*=\s*\{[^}]*\"restock_frozen\"[^}]*\"restock_ice\"", vs) is not None, "voxel_sprites.py must skip rebaking restock_frozen / restock_ice")
 for n in ("shelf_frozen_empty", "shelf_ice_empty", "restock_frozen_empty", "restock_ice_empty", "box_frozen", "box_ice"):
     need((DOC / "src_glb" / f"{n}.glb").exists(), f"missing source glb {n}.glb")
 need((DOC / "README.md").exists() and (DOC / "cold_check_all.jpg").exists(), "missing docs README / check image")

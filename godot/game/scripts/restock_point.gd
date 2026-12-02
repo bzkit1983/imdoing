@@ -302,7 +302,11 @@ func _refresh() -> void:
 		## Was 26px logical; double for restock-point readability.
 		var s := 52.0 / float(SkuIcons.SIZE)
 		_sku_icon.scale = Vector2(s, s)
-		_sku_icon.position = Vector2(0, -118) if layered_active else Vector2(0, -48)
+		var is_cold := category == Tuning.CAT_FROZEN or category == Tuning.CAT_ICE
+		if is_cold:
+			_sku_icon.position = Vector2(0, -142)
+		else:
+			_sku_icon.position = Vector2(0, -118) if layered_active else Vector2(0, -48)
 	if label:
 		if sku == "":
 			label.text = (
@@ -319,14 +323,22 @@ func _refresh() -> void:
 		_list.queue_redraw()
 
 
+func _restock_model_base() -> String:
+	if category == Tuning.CAT_FROZEN:
+		return "restock_frozen"
+	if category == Tuning.CAT_ICE:
+		return "restock_ice"
+	return "restock_dry"
+
+
 func _refresh_layered() -> bool:
-	var is_dry := category == Tuning.CAT_DRY
+	var model_base := _restock_model_base()
 	var k := 0
 	if body is Sprite2D:
 		## Derive facing k (0..3) from Body's vox_k metadata (set by Vox.sprite from world_build rot).
 		k = clampi(int(body.get_meta("vox_k", 0)), 0, 3)
 	var layered_active := (
-		is_dry and use_layered_restock and LayeredRestock.can_render("restock_dry", k)
+		use_layered_restock and LayeredRestock.can_render(model_base, k)
 	)
 	if layered_active:
 		if _layered == null:
@@ -337,8 +349,9 @@ func _refresh_layered() -> bool:
 				move_child(_layered, body.get_index())
 		if body is Node2D:
 			_layered.scale = (body as Node2D).scale
-		_layered.setup("restock_dry", k)
-		var n := LayeredRestock.display_cartons(remaining(selected_sku()) if selected_sku() != "" else 0)
+		_layered.setup(model_base, k)
+		var rem := remaining(selected_sku()) if selected_sku() != "" else 0
+		var n := LayeredRestock.display_cartons(rem, _layered.max_cartons())
 		_layered.update_count(n)
 		_layered.visible = true
 		if body != null:

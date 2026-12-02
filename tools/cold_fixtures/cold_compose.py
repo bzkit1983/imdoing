@@ -4,13 +4,16 @@ Layered (shelf_frozen, shelf_ice): art/layered_shelf/<fixture>/f<k>/{shelf_base,
   Goods sprites are the shared art/layered_shelf/goods/f<k>/<sku>.png (smooth, already in main); only slot anchors are new.
 Static (restock_*, box_*): art/sprites/<id>_<k>.png (game px) + <id>_anchors.json next to the raw dir (merged into anchors.json by cold_install.py).
 Everything is cropped on multiples of 4 px so the game-size image is an exact nearest-neighbour 1/4 of the x4 render."""
-import sys, os, json, math
-import numpy as np
-from PIL import Image
+import sys, os, json, math, struct, zlib, shutil
+if '--from-sprites' not in sys.argv:
+    import numpy as np
+    from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cold_layout as L
-FX, RAW, ART = sys.argv[1], os.path.abspath(sys.argv[2]), os.path.abspath(sys.argv[3])
-B = json.load(open(f'{RAW}/bake.json')); GY0 = B['gy0']; GX = 340
+FX, RAW, ART = sys.argv[1], sys.argv[2], os.path.abspath(sys.argv[3])
+B = json.load(open(f'{os.path.abspath(RAW)}/bake.json')) if RAW != '--from-sprites' else {'gy0': 0}
+GY0 = B['gy0']; GX = 340
+if RAW != '--from-sprites': RAW = os.path.abspath(RAW)
 GDIMS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'goods_dims.json')))
 GY_NOM = -30.0       # nominal slot depth the shared goods sprites were baked at (tools/layered_shelf/shelf_layout.GY)
 FACINGS = [0] if FX.startswith('box_') else [0, 1, 2, 3]
@@ -117,5 +120,133 @@ def run_layered():
         print(FX, F, stats[F])
     json.dump(stats, open(f'{RAW}/compose_stats.json', 'w'), indent=1)
 
+def _png_read_rgba(path):
+    data = open(path, 'rb').read()
+    assert data[:8] == b'\x89PNG\r\n\x1a\n'
+    pos, idat, w, h = 8, bytearray(), 0, 0
+    while pos < len(data):
+        ln, ctype = struct.unpack('>I4s', data[pos:pos + 8])
+        chunk = data[pos + 8:pos + 8 + ln]
+        pos += 12 + ln
+        if ctype == b'IHDR':
+            w, h, bd, ct = struct.unpack('>IIBB', chunk[:10])
+            assert bd == 8 and ct == 6, (path, bd, ct)
+        elif ctype == b'IDAT':
+            idat.extend(chunk)
+        elif ctype == b'IEND':
+            break
+    raw = zlib.decompress(bytes(idat))
+    stride = w * 4
+    rows = []
+    prev = bytearray(stride)
+    idx = 0
+    for _y in range(h):
+        ft = raw[idx]; idx += 1
+        cur = bytearray(raw[idx:idx + stride]); idx += stride
+        if ft == 1:
+            for i in range(4, stride): cur[i] = (cur[i] + cur[i - 4]) & 0xFF
+        elif ft == 2:
+            for i in range(stride): cur[i] = (cur[i] + prev[i]) & 0xFF
+        elif ft == 3:
+            for i in range(stride):
+                a = cur[i - 4] if i >= 4 else 0
+                cur[i] = (cur[i] + ((a + prev[i]) >> 1)) & 0xFF
+        elif ft == 4:
+            for i in range(stride):
+                a = cur[i - 4] if i >= 4 else 0
+                b = prev[i]
+                c = prev[i - 4] if i >= 4 else 0
+                p = a + b - c
+                pa, pb, pc = abs(p - a), abs(p - b), abs(p - c)
+                pr = a if (pa <= pb and pa <= pc) else (b if pb <= pc else c)
+                cur[i] = (cur[i] + pr) & 0xFF
+        rows.append(cur)
+        prev = cur
+    return w, h, rows
+
+
+def _png_write_rgba(path, w, h, rows):
+    def mk(ctype, payload):
+        crc = zlib.crc32(ctype + payload) & 0xFFFFFFFF
+        return struct.pack('>I4s', len(payload), ctype) + payload + struct.pack('>I', crc)
+    ihdr = struct.pack('>IIBBBBB', w, h, 8, 6, 0, 0, 0)
+    raw = b''.join(b'\x00' + bytes(r) for r in rows)
+    with open(path, 'wb') as fp:
+        fp.write(b'\x89PNG\r\n\x1a\n' + mk(b'IHDR', ihdr) + mk(b'IDAT', zlib.compress(raw, 9)) + mk(b'IEND', b''))
+
+
+def run_layered_restock():
+    """Compose art/layered_restock/<fx>/f{0..3}/ from installed static sprites + cold_layout geometry (stdlib only)."""
+    spr_dir = os.path.join(ART, 'sprites')
+    bkey = 'box_frozen' if FX == 'restock_frozen' else 'box_ice'
+    box_src = os.path.join(spr_dir, f'{bkey}_0.png')
+    bw, bh, _ = _png_read_rgba(box_src)
+    anchors = json.load(open(os.path.join(spr_dir, 'anchors.json')))
+    ba = anchors[f'{bkey}_0']
+    g_anchor = [int(round(ba['ax'])), int(round(ba['ay']))]
+    rows_per_lvl = L.RESTOCK_BOX_ROWS[FX]
+    spec = L.RESTOCK_BOARDS[FX]
+    nb = len(rows_per_lvl)
+    cap = L.RESTOCK_CAPACITY[FX]
+    fill_order = []
+    n = 0
+    for b, rows in enumerate(rows_per_lvl):
+        for r_idx, _y in enumerate(rows):
+            r_name = 'front' if r_idx == 0 else 'back'
+            for i in range(len(L.RESTOCK_BOX_X)):
+                n += 1
+                fill_order.append({'n': n, 'board': b, 'row': r_name, 'slot': i})
+    for F in FACINGS:
+        rot = rot_fn(F)
+        base_src = os.path.join(spr_dir, f'{FX}_{F}.png')
+        w, h, base_rows = _png_read_rgba(base_src)
+        ra = anchors[f'{FX}_{F}']
+        gx, gy = float(ra['ax']), float(ra['ay'])
+        d = os.path.join(ART, 'layered_restock', FX, f'f{F}')
+        os.makedirs(d, exist_ok=True)
+        shutil.copyfile(base_src, os.path.join(d, 'restock_base.png'))
+        shutil.copyfile(box_src, os.path.join(d, 'carton.png'))
+        empty_row = bytearray(w * 4)
+        boards_meta = []
+        layouts_b = {}
+        for b in range(nb):
+            z_top = float(spec['top_z'][b])
+            boards_meta.append({'board': b, 'z_base_voxel': z_top, 'occluder': f'occluder_board{b}.png'})
+            y_cut = 0
+            if b + 1 < nb and spec['under_z'][b + 1] is not None:
+                y_cut = max(0, min(h, int(round(gy - 0.5 * (float(spec['under_z'][b + 1]) - 128.0)))))
+            occ_rows = [base_rows[y] if y < y_cut else empty_row for y in range(h)]
+            _png_write_rgba(os.path.join(d, f'occluder_board{b}.png'), w, h, occ_rows)
+            es = []
+            for r_idx, y_loc in enumerate(rows_per_lvl[b]):
+                r_name = 'front' if r_idx == 0 else 'back'
+                for i, x_loc in enumerate(L.RESTOCK_BOX_X):
+                    wx, wy = rot(x_loc, y_loc)
+                    ax = int(round(gx + 0.5 * wx))
+                    ay = int(round(gy - 0.5 * (z_top + wy)))
+                    es.append({
+                        'row': r_name, 'slot': i,
+                        'local_xy': [x_loc, y_loc], 'world_xy': [float(wx), float(wy)],
+                        'depth': float(wy), 'anchor': [ax, ay],
+                    })
+            es.sort(key=lambda e: (-e['depth'], e['world_xy'][0]))
+            layouts_b[f'board{b}'] = es
+        sj = {
+            'schema': 2, 'category': FX, 'facing_k': F,
+            'units': 'sprite px at game size. 0.5 px per voxel. Draw a sprite with its top-left at (slot.anchor - goods.anchor).',
+            'shelf': {'base': 'restock_base.png', 'size': [w, h], 'ground_origin': [gx, gy]},
+            'boards': boards_meta,
+            'capacities': [cap],
+            'fill_order': fill_order,
+            'goods': {'carton': {'file': 'carton.png', 'size': [bw, bh], 'anchor': g_anchor}},
+            'layouts': {'carton': layouts_b},
+        }
+        with open(os.path.join(d, 'slots.json'), 'w', encoding='utf-8') as fp:
+            json.dump(sj, fp, indent=1)
+            fp.write('\n')
+        print('layered_restock', FX, f'f{F}', (w, h), f'boards={nb}', f'cap={cap}')
+
+
 if FX in ('shelf_frozen', 'shelf_ice'): run_layered()
+elif RAW == '--from-sprites' and FX in ('restock_frozen', 'restock_ice'): run_layered_restock()
 else: run_static()

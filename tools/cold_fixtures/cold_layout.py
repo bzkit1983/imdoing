@@ -53,10 +53,11 @@ def slots(fx):
 def zb(fx): return FROZEN['ZB'] if fx == 'shelf_frozen' else ICE['ZB']
 
 def fill_order(fx):
-    """Front rows first (bottom board up, left->right), then back rows. Selling removes from the END."""
+    """Frozen: front rows first (1..12), then back (13..24). Ice: back rows first (1..12), then front (13..24) so 13..24 are visible at 45 deg. Selling removes from the END."""
     n_b = FROZEN['BOARDS'] if fx == 'shelf_frozen' else ICE['BOARDS']
     per = FROZEN['SLOTS_PER_ROW'] if fx == 'shelf_frozen' else ICE['SLOTS_PER_ROW']
-    seq = [(b, 'front', i) for b in range(n_b) for i in range(per)] + [(b, 'back', i) for b in range(n_b) for i in range(per)]
+    rows = ('back', 'front') if fx == 'shelf_ice' else ('front', 'back')
+    seq = [(b, r, i) for r in rows for b in range(n_b) for i in range(per)]
     return [{'n': k + 1, 'board': b, 'row': r, 'slot': i} for k, (b, r, i) in enumerate(seq)]
 
 # restock racks (static sprites; box slots are data for the later stack layer): 3 boards, top 3x2 + two lower 3x1 = 12 boxes of 64x64x48
