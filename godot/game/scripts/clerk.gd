@@ -131,7 +131,7 @@ func _finish_setup(at: Vector2, model_override: String) -> void:
 	rect.size = Vector2(22, 22)
 	shape.shape = rect
 	add_child(shape)
-	if model_override != "":
+	if model_override != "" and Vox.has_anim(model_override, "idle"):
 		_model_id = model_override
 	else:
 		match role:

@@ -455,6 +455,7 @@ skin.player_alt2,維京人,Viking,维京人,バイキング
 skin.player_alt3,學生,Schoolboy,学生,学生
 skin.player_yayoi,彌生,Yayoi,弥生,弥生
 skin.alan,阿蘭,Alan,阿兰,アラン
+skin.alan_glb,阿蘭（GLB 預覽）,Alan (GLB Preview),阿兰（GLB 预览）,アラン（GLBプレビュー）
 skin.sumi,墨,Sumi,墨,すみ
 skin.griffin,格里芬,Griffin,格里芬,グリフィン
 skin.nul,NUL,NUL,NUL,NUL
@@ -464,11 +465,17 @@ skin.kiko,紀子,Kiko,纪子,きこ
 skin.player_alt3_remake,學生（重做）,Schoolboy (Remake),学生（重做）,学生（リメイク）
 skin.thief_remake,小偷（重做）,Thief (Remake),小偷（重做）,泥棒（リメイク）
 skin.player_remake,新主角（預覽）,New Protagonist (Preview),新主角（预览）,新主人公（プレビュー）
+skin.player_glb,新主角（GLB 預覽）,New Protagonist (GLB Preview),新主角（GLB 预览）,新主人公（GLBプレビュー）
+skin.yummy_truck_glb,Yummy 貨車（GLB 預覽）,Yummy Truck (GLB Preview),Yummy 货车（GLB 预览）,Yummyトラック（GLBプレビュー）
 skin.thief_sengoku_remake,安桃山小偷（重做）,Sengoku Thief (Remake),安桃山小偷（重做）,安桃山の泥棒（リメイク）
 skin.clerk_cashier,收銀店員,Cashier,收银店员,レジ店員
 skin.clerk_restock,補貨店員,Restock Clerk,补货店员,補充店員
 skin.clerk_security,保安員,Security,保安员,警備員
 skin.clerk_cleaner,清潔工,Cleaner,清洁工,清掃員
+skin.customer_remake,普通客人（重做）,Ordinary Customer (Remake),普通客人（重做）,一般客（リメイク）
+skin.customer_sengoku_samurai_remake,安桃山武士（重做）,Sengoku Samurai (Remake),安桃山武士（重做）,安桃山の武士（リメイク）
+skin.customer_sengoku_civilian_remake,安桃山平民（重做）,Sengoku Civilian (Remake),安桃山平民（重做）,安桃山の平民（リメイク）
+skin.customer_sengoku_merchant_remake,安桃山商人（重做）,Sengoku Merchant (Remake),安桃山商人（重做）,安桃山の商人（リメイク）
 prep.confirm.host_look,店主外觀：%s　色調 %d,Host look: %s · tint %d,店主外观：%s　色调 %d,店主の外見：%s　色調 %d
 prep.confirm.guest_look,訪客外觀：%s　色調 %d,Guest look: %s · tint %d,访客外观：%s　色调 %d,ゲストの外見：%s　色調 %d
 prep.stats.title,角色能力,Stats,角色能力,キャラ能力

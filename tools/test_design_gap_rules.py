@@ -55,14 +55,15 @@ def main() -> None:
     assert "不重抽" in cust_doc
     assert "清單清空" in action_doc and "收銀" in action_doc
     assert "thief_sniper" in SKILLS and "guest_sniper" in SKILLS and "shelf_sniper" in SKILLS
-    assert "dark_side" in SKILLS and "Dark Side" in SKILLS
+    data_csv = (ROOT / "godot/game/locale/data.csv").read_text(encoding="utf-8")
+    assert "dark_side" in SKILLS and "Dark Side" in data_csv
     assert "狙擊手（小偷）" in active_doc and "小偷 → 客人 → 貨架" in active_doc
     assert "Dark Side" in active_doc
     assert "多重影分身" in active_doc
     dark = (ROOT / "docs/systemdesign/darkside.md").read_text(encoding="utf-8")
     assert "活線已實作" in dark
     assert "尚未實作" not in dark
-    assert "shadow_clone" in SKILLS and "多重影分身" in SKILLS
+    assert "shadow_clone" in SKILLS and "多重影分身" in data_csv
     clone = (ROOT / "docs/systemdesign/shadowclone.md").read_text(encoding="utf-8")
     assert "已實作" in clone
     assert "尚未實作" not in clone

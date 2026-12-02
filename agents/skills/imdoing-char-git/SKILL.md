@@ -1,7 +1,7 @@
 ---
 name: imdoing-char-git
 description: >-
-  imdoing 角色美術工作的 git／PR 規則：設計圖和文件直推 main、VOX／烘焙／遊戲程式走 PR 待審、
+  imdoing 角色美術工作的 git／PR 規則：設計圖和文件直推 main、VOX／GLB／烘焙／遊戲程式走 PR 待審、
   合併只在 Jackson 明確說之後、不 force-push、不碰髒的主 clone、PR 描述 403 時改用連接器。
   任何角色美術步驟要 commit、push、開 PR、更新 PR 或合併前都要讀。
 ---
@@ -15,6 +15,7 @@ description: >-
 | 設計圖、預覽圖、`docs/` 文件、檢查圖說明 | **直接 push 到 main** | t55u「所有設計圖做好就可以直接放到 REPO」 |
 | `.vox` 來源模型 | **PR**，標「請勿合併，待審」 | t59u 准放進 repo，但要他審 |
 | rig.json、烘焙精靈、`.import`、catalog、`.gd`、`tools/*.py` | **PR**，標「請勿合併，待審」 | 合併權在 Jackson |
+| 角色 GLB 來源、`tools/glbkit/`、GLB 烘焙精靈、Look／locale | **PR**，標「請勿合併，待審」 | 與 VOX／烘焙相同；預覽 id 不覆蓋現役 |
 
 ## 鐵律
 
@@ -65,7 +66,8 @@ gh pr create --base main --head art/<topic> --title "〈中文標題〉（待審
 ```bash
 gh pr merge <N> --merge --subject "Merge PR #<N>: 〈中文說明〉（Jackson 已同意合併）"
 ```
-- 用 merge commit，不 squash（過往 #181–#184 都是 merge commit）。
+- 合併前先確認該 PR 可合併（mergeable），並核對當時的 head SHA；CI 的 G1（tools static）與 Q1（godot headless）要已通過。
+- 用 merge commit，並傳入 head SHA（例如 `gh pr merge <N> --merge --match-head-commit <sha>`），不要 squash（過往 #181–#184、#211–#213 都是 merge commit）。
 - 合併多個 PR 時，先確認每個都 mergeable；有衝突先解再合。
 - 合併後回報合併 commit 連結，並說明哪些後續步驟（取代現役、bake）還要等他。
 - 他要求的後續事項開成 issue（例如 #185–#189），註明何時處理。

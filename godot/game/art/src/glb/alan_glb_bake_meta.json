@@ -1,0 +1,174 @@
+{
+  "id": "alan_glb",
+  "glb": "/workspace/wt-alan-glb/godot/game/art/src/glb/alan_glb.glb",
+  "style": "soft",
+  "scale": 65.16290581450517,
+  "source_height": 1.7955000400543213,
+  "texel_height": 116.99999237060547,
+  "texel_width": 56.11894989013672,
+  "texel_depth": 36.126312255859375,
+  "disp": 0.542,
+  "stand_height_px": 63.41399586486817,
+  "fw": 30.42,
+  "fh": 19.58,
+  "ss": 3,
+  "pivots": {
+    "waist": [
+      0.0,
+      -0.1941678375005722,
+      35.72688293457031
+    ],
+    "head": [
+      0.0,
+      0.2651233673095703,
+      94.41459655761719
+    ],
+    "shoulder_l": [
+      11.472229957580566,
+      -0.15509793162345886,
+      71.22649383544922
+    ],
+    "shoulder_r": [
+      -11.472229957580566,
+      -0.45660164952278137,
+      71.67570495605469
+    ],
+    "elbow_l": [
+      19.136295318603516,
+      -0.18939830362796783,
+      54.853233337402344
+    ],
+    "elbow_r": [
+      -20.807249069213867,
+      -0.39079442620277405,
+      55.07733917236328
+    ],
+    "hip_l": [
+      7.917292594909668,
+      0.14661645889282227,
+      38.41353225708008
+    ],
+    "hip_r": [
+      -7.917292594909668,
+      0.14661645889282227,
+      38.41353225708008
+    ],
+    "knee_l": [
+      8.934722900390625,
+      -0.07064267247915268,
+      20.350374221801758
+    ],
+    "knee_r": [
+      -8.934722900390625,
+      -0.07064267247915268,
+      20.350374221801758
+    ],
+    "ankle_l": [
+      9.969923973083496,
+      -1.3195487260818481,
+      6.451127529144287
+    ],
+    "ankle_r": [
+      -9.969923973083496,
+      -1.3195487260818481,
+      6.451127529144287
+    ],
+    "counts": {
+      "body": 23,
+      "head": 18,
+      "upper_l": 2,
+      "lower_l": 2,
+      "upper_r": 2,
+      "lower_r": 2,
+      "thigh_l": 1,
+      "shin_l": 1,
+      "foot_l": 1,
+      "thigh_r": 1,
+      "shin_r": 1,
+      "foot_r": 1
+    }
+  },
+  "groups": {
+    "body": [
+      "Badge | ALAN_export",
+      "Badge | service mark_export",
+      "Buckle inset_export",
+      "Buckle_export",
+      "Headset | lapel clip_export",
+      "L | folded collar_export",
+      "L | patch pocket_export",
+      "L | pocket welt_export",
+      "Neck_export",
+      "Notepad_export",
+      "Pocket flap_export",
+      "Pocket stud_export",
+      "Poplin shirt_export",
+      "R | folded collar_export",
+      "R | patch pocket_export",
+      "R | pocket welt_export",
+      "Staff badge_export",
+      "Tailored vest | shoulder bridges and armholes_export",
+      "Trouser seat_export",
+      "Waist belt_export",
+      "Zip chain_export",
+      "Zip slider_export",
+      "Zipper tape_export"
+    ],
+    "head": [
+      "Button nose_export",
+      "Face_export",
+      "Hair | swept voxel crop_export",
+      "Headset | communication lead_export",
+      "Headset | earpiece_export",
+      "L | catchlight_export",
+      "L | cheek_export",
+      "L | ear_export",
+      "L | eyebrow_export",
+      "L | pupil_export",
+      "L | sclera_export",
+      "R | catchlight_export",
+      "R | cheek_export",
+      "R | ear_export",
+      "R | eyebrow_export",
+      "R | pupil_export",
+      "R | sclera_export",
+      "Smile_export"
+    ],
+    "upper_l": [
+      "L | short sleeve_export",
+      "L | turned cuff_export"
+    ],
+    "lower_l": [
+      "L | forearm and hand_export",
+      "L | thumb_export"
+    ],
+    "upper_r": [
+      "R | short sleeve_export",
+      "R | turned cuff_export"
+    ],
+    "lower_r": [
+      "R | forearm and hand_export",
+      "R | thumb_export"
+    ],
+    "thigh_l": [
+      "L | trouser thigh"
+    ],
+    "shin_l": [
+      "L | trouser shin"
+    ],
+    "foot_l": [
+      "L | work shoe_export"
+    ],
+    "thigh_r": [
+      "R | trouser thigh"
+    ],
+    "shin_r": [
+      "R | trouser shin"
+    ],
+    "foot_r": [
+      "R | work shoe_export"
+    ]
+  },
+  "engine": "EEVEE",
+  "blender": "5.2.5 LTS"
+}

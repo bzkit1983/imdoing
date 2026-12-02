@@ -1,0 +1,37 @@
+{
+  "id": "register_glb",
+  "glb": "godot/game/art/src/glb/cashier_glb.glb",
+  "kind": "static_prop_smooth",
+  "style": "smooth GLB, flat materials (no voxelize, no outline)",
+  "source_dims_units": [
+    2.0,
+    0.91,
+    1.723
+  ],
+  "scale_xy_voxel_per_unit": 128.0,
+  "scale_z_voxel_per_unit": 81.26,
+  "baked_dims_voxel": [
+    256,
+    116.5,
+    140
+  ],
+  "footprint_voxel": [
+    256,
+    128
+  ],
+  "front_axis": "-Y",
+  "facings": "k=0 front to camera, 1 east, 2 north, 3 west",
+  "canvas_px": {
+    "k0_k2": [
+      128,
+      134
+    ],
+    "k1_k3": [
+      64,
+      198
+    ]
+  },
+  "anchors": "see art/sprites/anchors.json register_glb_*",
+  "blender": "5.2.5 LTS",
+  "tools": "tools/glb_props/cashier_bake.py + cashier_post.py"
+}

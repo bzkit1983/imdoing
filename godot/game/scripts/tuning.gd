@@ -707,6 +707,55 @@ static func dissat_gain(amount: float, easy: bool) -> float:
 	return amount * EASY_DISSAT_MULT if easy else amount
 
 
+## Official 3-tier difficulty multipliers (#151; easy reuses EASY_* constants).
+const HARD_DIRT_INTERVAL_MULT := 0.75
+const HARD_DIRT_START := 3
+const HARD_THIEF_RATE_MULT := 1.25
+const HARD_DISSAT_MULT := 1.25
+const HARD_EXP_MULT := 1.25
+const HARD_MONEY_MULT := 1.15
+
+
+static func difficulty_dirt_interval(sec: float, diff: String) -> float:
+	if diff == "easy":
+		return sec * EASY_DIRT_INTERVAL_MULT
+	if diff == "hard":
+		return sec * HARD_DIRT_INTERVAL_MULT
+	return sec
+
+
+static func difficulty_dirt_start(diff: String) -> int:
+	if diff == "easy":
+		return EASY_DIRT_START
+	if diff == "hard":
+		return HARD_DIRT_START
+	return DIRT_START_COUNT
+
+
+static func difficulty_thief_rate(rate: float, diff: String) -> float:
+	if diff == "easy":
+		return rate * EASY_THIEF_RATE_MULT
+	if diff == "hard":
+		return rate * HARD_THIEF_RATE_MULT
+	return rate
+
+
+static func difficulty_dissat_mult(diff: String) -> float:
+	if diff == "easy":
+		return EASY_DISSAT_MULT
+	if diff == "hard":
+		return HARD_DISSAT_MULT
+	return 1.0
+
+
+static func difficulty_exp_mult(diff: String) -> float:
+	return HARD_EXP_MULT if diff == "hard" else 1.0
+
+
+static func difficulty_money_mult(diff: String) -> float:
+	return HARD_MONEY_MULT if diff == "hard" else 1.0
+
+
 static func dirt_dissat(dtype: String) -> float:
 	match dtype:
 		DIRT_TRASH:

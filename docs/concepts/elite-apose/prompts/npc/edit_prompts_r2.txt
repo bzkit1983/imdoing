@@ -1,0 +1,2 @@
+thief r2 (edit of r1, refs thief_r1.jpg + 10_customer): make hood blocky voxel cubes, keep everything else. Then PIL: TOP-view brown hair recoloured to hood black (r2 TOP wrongly showed hair).
+thief_sengoku r2 (edit of r1, refs thief_sengoku_r1.jpg + old_thief_montage.png): recolour purple-navy to indigo blue #2A5E8E / darker #17395A to match the old in-game blue thief_sengoku; TOP arms tucked.

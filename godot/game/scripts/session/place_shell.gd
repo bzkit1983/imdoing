@@ -14,11 +14,19 @@ const USE_THIEF_REMAKE := true
 const THIEF_DEFAULT := "thief_remake" if USE_THIEF_REMAKE else "thief"
 const THIEF_HISTORIC := "thief_sengoku_remake" if USE_THIEF_REMAKE else "thief_sengoku"
 
-const GUEST_DEFAULT := "customer"
-const GUEST_HISTORIC: Array[String] = [
+## Flip to false to restore live customer / Sengoku customer models.
+## Live .vox and sprites are untouched.
+const USE_CUSTOMER_REMAKE := true
+const GUEST_DEFAULT := "customer_remake" if USE_CUSTOMER_REMAKE else "customer"
+const GUEST_HISTORIC_LIVE: Array[String] = [
 	"customer_sengoku_samurai",
 	"customer_sengoku_civilian",
 	"customer_sengoku_merchant",
+]
+const GUEST_HISTORIC_REMAKE: Array[String] = [
+	"customer_sengoku_samurai_remake",
+	"customer_sengoku_civilian_remake",
+	"customer_sengoku_merchant_remake",
 ]
 
 
@@ -50,11 +58,32 @@ static func thief_model_id(state: Object) -> String:
 	return THIEF_DEFAULT
 
 
-## Random historic archetype, or modern customer. Pace mesh not used.
+static func historic_guest_ids() -> Array[String]:
+	if USE_CUSTOMER_REMAKE:
+		return GUEST_HISTORIC_REMAKE
+	return GUEST_HISTORIC_LIVE
+
+
+## Random historic archetype, or modern customer.
 static func roll_guest_model_id(state: Object) -> String:
 	if uses_historic_place_shell(state):
-		return GUEST_HISTORIC[randi() % GUEST_HISTORIC.size()]
+		var ids := historic_guest_ids()
+		return ids[randi() % ids.size()]
 	return GUEST_DEFAULT
+
+
+## Modern shop: hurry/slow recolor meshes only when remake is off.
+## Pace still changes walk speed either way.
+static func modern_guest_model_id(pace: String) -> String:
+	if USE_CUSTOMER_REMAKE:
+		return GUEST_DEFAULT
+	match pace:
+		"hurry":
+			return "customer_hurry"
+		"slow":
+			return "customer_slow"
+		_:
+			return GUEST_DEFAULT
 
 
 static func resolve_model_with_fallback(preferred: String, fallback: String) -> String:

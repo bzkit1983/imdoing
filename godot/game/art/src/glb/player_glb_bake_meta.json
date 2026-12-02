@@ -1,0 +1,563 @@
+{
+  "id": "player_glb",
+  "glb": "/workspace/wt-player-glb-facing/godot/game/art/src/glb/player_glb.glb",
+  "style": "soft",
+  "mode": "skinned",
+  "scale": 67.72574517129999,
+  "source_height": 1.889975513392244,
+  "texel_height": 128.0000050092085,
+  "texel_width": 64.70889282226562,
+  "texel_depth": 52.45893859863281,
+  "disp": 0.542,
+  "stand_height_px": 69.37600271499102,
+  "fw": 35.07,
+  "fh": 28.43,
+  "ss": 3,
+  "engine": "EEVEE",
+  "blender": "5.2.5 LTS",
+  "bones": [
+    "Hips",
+    "Spine",
+    "Spine1",
+    "Spine2",
+    "Neck",
+    "Head",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "LeftHandThumb1",
+    "LeftHandThumb2",
+    "LeftHandThumb3",
+    "LeftHandIndex1",
+    "LeftHandIndex2",
+    "LeftHandIndex3",
+    "LeftHandMiddle1",
+    "LeftHandMiddle2",
+    "LeftHandMiddle3",
+    "LeftHandRing1",
+    "LeftHandRing2",
+    "LeftHandRing3",
+    "LeftHandPinky1",
+    "LeftHandPinky2",
+    "LeftHandPinky3",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "RightHandThumb1",
+    "RightHandThumb2",
+    "RightHandThumb3",
+    "RightHandIndex1",
+    "RightHandIndex2",
+    "RightHandIndex3",
+    "RightHandMiddle1",
+    "RightHandMiddle2",
+    "RightHandMiddle3",
+    "RightHandRing1",
+    "RightHandRing2",
+    "RightHandRing3",
+    "RightHandPinky1",
+    "RightHandPinky2",
+    "RightHandPinky3",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+  ],
+  "embedded_actions": [
+    "human_000004",
+    "human_000014",
+    "human_000018",
+    "human_000026",
+    "human_000046",
+    "human_000062",
+    "human_000064",
+    "human_000076",
+    "human_000089",
+    "human_000093"
+  ],
+  "anim_sources": {
+    "idle": [
+      {
+        "action": "human_000093",
+        "t": 0.0,
+        "src": "clip"
+      },
+      {
+        "action": "human_000093",
+        "t": 0.5,
+        "bob": -1.0,
+        "src": "clip"
+      }
+    ],
+    "walk": [
+      {
+        "action": "human_000089",
+        "t": 0.0,
+        "src": "clip"
+      },
+      {
+        "action": "human_000089",
+        "t": 0.25,
+        "src": "clip"
+      },
+      {
+        "action": "human_000089",
+        "t": 0.5,
+        "src": "clip"
+      },
+      {
+        "action": "human_000089",
+        "t": 0.75,
+        "src": "clip"
+      }
+    ],
+    "run": [
+      {
+        "leg_l": 24,
+        "leg_r": -24,
+        "knee_l": 10,
+        "knee_r": 48,
+        "arm_l": 20,
+        "arm_r": -20,
+        "elb_l": -36,
+        "elb_r": -36,
+        "abd_l": 4,
+        "abd_r": 4,
+        "bob": 0,
+        "lean": 7,
+        "src": "pose"
+      },
+      {
+        "leg_l": 0,
+        "leg_r": 0,
+        "knee_l": 26,
+        "knee_r": 26,
+        "arm_l": 0,
+        "arm_r": 0,
+        "elb_l": -36,
+        "elb_r": -36,
+        "abd_l": 4,
+        "abd_r": 4,
+        "bob": 3,
+        "lean": 7,
+        "src": "pose"
+      },
+      {
+        "leg_l": -24,
+        "leg_r": 24,
+        "knee_l": 48,
+        "knee_r": 10,
+        "arm_l": -20,
+        "arm_r": 20,
+        "elb_l": -36,
+        "elb_r": -36,
+        "abd_l": 4,
+        "abd_r": 4,
+        "bob": 0,
+        "lean": 7,
+        "src": "pose"
+      },
+      {
+        "leg_l": 0,
+        "leg_r": 0,
+        "knee_l": 26,
+        "knee_r": 26,
+        "arm_l": 0,
+        "arm_r": 0,
+        "elb_l": -36,
+        "elb_r": -36,
+        "abd_l": 4,
+        "abd_r": 4,
+        "bob": 3,
+        "lean": 7,
+        "src": "pose"
+      },
+      {
+        "leg_l": 28,
+        "leg_r": -28,
+        "knee_l": 10,
+        "knee_r": 52,
+        "arm_l": 22,
+        "arm_r": -22,
+        "elb_l": -40,
+        "elb_r": -40,
+        "abd_l": 4,
+        "abd_r": 4,
+        "lean": 9,
+        "bob": 1,
+        "src": "pose"
+      },
+      {
+        "leg_l": -28,
+        "leg_r": 28,
+        "knee_l": 52,
+        "knee_r": 10,
+        "arm_l": -22,
+        "arm_r": 22,
+        "elb_l": -40,
+        "elb_r": -40,
+        "abd_l": 4,
+        "abd_r": 4,
+        "lean": 9,
+        "bob": 3,
+        "src": "pose"
+      }
+    ],
+    "dash": [
+      {
+        "lean": 14,
+        "leg_l": -12,
+        "leg_r": -8,
+        "knee_l": 18,
+        "knee_r": 40,
+        "arm_l": 26,
+        "arm_r": 14,
+        "elb_l": -55,
+        "elb_r": -45,
+        "abd_l": 6,
+        "abd_r": 6,
+        "bob": 0,
+        "src": "pose"
+      },
+      {
+        "lean": 16,
+        "leg_l": -22,
+        "leg_r": 8,
+        "knee_l": 14,
+        "knee_r": 50,
+        "arm_l": 30,
+        "arm_r": 10,
+        "elb_l": -60,
+        "elb_r": -50,
+        "abd_l": 8,
+        "abd_r": 6,
+        "bob": 2,
+        "src": "pose"
+      },
+      {
+        "lean": 14,
+        "leg_l": 8,
+        "leg_r": -22,
+        "knee_l": 50,
+        "knee_r": 14,
+        "arm_l": 10,
+        "arm_r": 30,
+        "elb_l": -50,
+        "elb_r": -60,
+        "abd_l": 6,
+        "abd_r": 8,
+        "bob": 0,
+        "src": "pose"
+      }
+    ],
+    "clean": [
+      {
+        "lean": 6,
+        "arm_r": -28,
+        "arm_l": -8,
+        "abd_r": 12,
+        "abd_l": 4,
+        "elb_r": -70,
+        "elb_l": -24,
+        "knee_l": 4,
+        "knee_r": 4,
+        "src": "pose"
+      },
+      {
+        "lean": 8,
+        "arm_r": -34,
+        "arm_l": -8,
+        "abd_r": 14,
+        "abd_l": 4,
+        "elb_r": -62,
+        "elb_l": -24,
+        "knee_l": 4,
+        "knee_r": 4,
+        "src": "pose"
+      },
+      {
+        "lean": 7,
+        "arm_r": -30,
+        "arm_l": -8,
+        "abd_r": 10,
+        "abd_l": 4,
+        "elb_r": -74,
+        "elb_l": -24,
+        "knee_l": 4,
+        "knee_r": 4,
+        "bob": 1,
+        "src": "pose"
+      },
+      {
+        "lean": 8,
+        "arm_r": -36,
+        "arm_l": -8,
+        "abd_r": 16,
+        "abd_l": 4,
+        "elb_r": -58,
+        "elb_l": -24,
+        "knee_l": 4,
+        "knee_r": 4,
+        "src": "pose"
+      }
+    ],
+    "fight": [
+      {
+        "action": "human_000076",
+        "t": 0.14,
+        "src": "clip"
+      },
+      {
+        "action": "human_000076",
+        "t": 0.35,
+        "src": "clip"
+      },
+      {
+        "action": "human_000076",
+        "t": 0.48,
+        "src": "clip"
+      },
+      {
+        "action": "human_000076",
+        "t": 0.75,
+        "src": "clip"
+      }
+    ],
+    "checkout": [
+      {
+        "arm_r": -28,
+        "abd_r": 8,
+        "elb_r": -55,
+        "arm_l": -6,
+        "abd_l": 4,
+        "elb_l": -22,
+        "knee_l": 4,
+        "knee_r": 4,
+        "src": "pose"
+      },
+      {
+        "arm_r": -34,
+        "abd_r": 10,
+        "elb_r": -45,
+        "arm_l": -6,
+        "abd_l": 4,
+        "elb_l": -22,
+        "knee_l": 4,
+        "knee_r": 4,
+        "bob": 1,
+        "src": "pose"
+      },
+      {
+        "arm_r": -30,
+        "abd_r": 8,
+        "elb_r": -50,
+        "arm_l": -6,
+        "abd_l": 4,
+        "elb_l": -22,
+        "knee_l": 4,
+        "knee_r": 4,
+        "src": "pose"
+      }
+    ],
+    "slip": [
+      {
+        "leg_l": 22,
+        "leg_r": -8,
+        "knee_l": 18,
+        "knee_r": 28,
+        "lean": -8,
+        "arm_l": 8,
+        "arm_r": -16,
+        "abd_l": 16,
+        "abd_r": 16,
+        "elb_l": -40,
+        "elb_r": -50,
+        "src": "pose"
+      },
+      {
+        "leg_l": 28,
+        "leg_r": -12,
+        "knee_l": 20,
+        "knee_r": 36,
+        "lean": -12,
+        "arm_l": 10,
+        "arm_r": -20,
+        "abd_l": 20,
+        "abd_r": 18,
+        "elb_l": -44,
+        "elb_r": -52,
+        "bob": -1,
+        "src": "pose"
+      }
+    ],
+    "down": [
+      {
+        "action": "human_000014",
+        "t": 0.85,
+        "fit_canvas": true,
+        "src": "clip"
+      }
+    ],
+    "restock": [
+      {
+        "action": "human_000093",
+        "t": 0.0,
+        "prop": "box",
+        "prop_off": [
+          0.0,
+          -13.0,
+          -4.0
+        ],
+        "src": "clip"
+      },
+      {
+        "action": "human_000093",
+        "t": 0.35,
+        "prop": "box",
+        "prop_off": [
+          2.0,
+          -15.0,
+          16.0
+        ],
+        "src": "clip"
+      },
+      {
+        "action": "human_000093",
+        "t": 0.7,
+        "prop": "box",
+        "prop_off": [
+          0.0,
+          -13.0,
+          0.0
+        ],
+        "src": "clip"
+      }
+    ],
+    "walk_carry": [
+      {
+        "action": "human_000089",
+        "t": 0.0,
+        "prop": "box",
+        "prop_off": [
+          0.0,
+          -13.0,
+          -4.0
+        ],
+        "src": "clip"
+      },
+      {
+        "action": "human_000089",
+        "t": 0.25,
+        "prop": "box",
+        "prop_off": [
+          0.0,
+          -13.0,
+          -4.0
+        ],
+        "src": "clip"
+      },
+      {
+        "action": "human_000089",
+        "t": 0.5,
+        "prop": "box",
+        "prop_off": [
+          0.0,
+          -13.0,
+          -4.0
+        ],
+        "src": "clip"
+      },
+      {
+        "action": "human_000089",
+        "t": 0.75,
+        "prop": "box",
+        "prop_off": [
+          0.0,
+          -13.0,
+          -4.0
+        ],
+        "src": "clip"
+      }
+    ],
+    "cast": [
+      {
+        "arm_l": -14,
+        "arm_r": -14,
+        "abd_l": 22,
+        "abd_r": 22,
+        "elb_l": -42,
+        "elb_r": -42,
+        "lean": -2,
+        "knee_l": 6,
+        "knee_r": 6,
+        "src": "pose"
+      },
+      {
+        "arm_l": -18,
+        "arm_r": -18,
+        "abd_l": 28,
+        "abd_r": 28,
+        "elb_l": -36,
+        "elb_r": -36,
+        "lean": -4,
+        "knee_l": 8,
+        "knee_r": 8,
+        "bob": 2,
+        "src": "pose"
+      },
+      {
+        "arm_l": -16,
+        "arm_r": -16,
+        "abd_l": 24,
+        "abd_r": 24,
+        "elb_l": -40,
+        "elb_r": -40,
+        "lean": -2,
+        "knee_l": 6,
+        "knee_r": 6,
+        "src": "pose"
+      }
+    ],
+    "deliver": [
+      {
+        "action": "human_000093",
+        "t": 0.15,
+        "prop": "box",
+        "prop_off": [
+          2.0,
+          -16.0,
+          -4.0
+        ],
+        "src": "clip"
+      },
+      {
+        "action": "human_000093",
+        "t": 0.55,
+        "prop": "box",
+        "prop_off": [
+          2.0,
+          -18.0,
+          -4.0
+        ],
+        "src": "clip"
+      }
+    ]
+  },
+  "texel_bbox_min": [
+    -32.33816146850586,
+    -26.39130210876465,
+    1.0249580554955173e-05
+  ],
+  "texel_bbox_max": [
+    32.370731353759766,
+    26.067636489868164,
+    128.00001525878906
+  ],
+  "yaw_sign": 1
+}

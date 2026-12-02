@@ -197,7 +197,7 @@ func setup(host: Node) -> void:
 		_msg = Loc.t("prep.msg.loaded", [state.scenario, state.level, state.money])
 		_show_page("home")
 	else:
-		_show_page("scenario")
+		_enter_new_game_or_scenario()
 	## Cold-start／invite that arrived before Prep was ready.
 	if SessionService.has_pending_steam_invite():
 		_on_steam_invite_pending(SessionService.pending_steam_lobby_id)
@@ -507,6 +507,10 @@ func can_access_cultivation() -> bool:
 
 
 func _show_page(page: String) -> void:
+	## #169: Release／EA／Demo builds never expose scenario select; jump straight into official story.
+	if page == "scenario" and not ProductVersion.test_tools_enabled():
+		_enter_new_game_or_scenario()
+		return
 	if page.begins_with("merchant") and not PrepMerchant.allowed(self):
 		page = "home"
 	var branch_mp_blocked: bool = PrepPages.is_branch_page(page) and PrepPages.branch_entry_blocked()
@@ -1218,7 +1222,7 @@ func _activate() -> void:
 			_guest_store = null
 			_guest_slot_index = -1
 			_msg = Loc.t("prep.msg.save_cleared")
-			_show_page("scenario")
+			_enter_new_game_or_scenario()
 		"go":
 			var dest := String(arg)
 			## Leaving confirm／選單回 home 時清掉麻煩客人測試旗標（未按開始則不生效）。
@@ -1651,6 +1655,16 @@ func _activate() -> void:
 			StoryDebug.apply(self, action, arg)
 		_:
 			pass
+
+
+## #169: Official／EA／Demo builds skip scenario select and start official story (prologue).
+## Dev／test builds (TEST_TOOLS=true) still show the scenario picker for sandbox testing.
+func _enter_new_game_or_scenario() -> void:
+	if ProductVersion.test_tools_enabled():
+		_show_page("scenario")
+		return
+	_apply_scenario_choice(state.SCENARIO_PROLOGUE, true)
+	_msg = ""
 
 
 func _apply_scenario_choice(scenario_id: int, skip_tutorial: bool) -> void:
