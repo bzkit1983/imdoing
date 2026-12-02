@@ -98,7 +98,10 @@ def main() -> int:
                     path = SPRITES / f"shelf_{cat}_fill_{fill}_{facing}.png"
                     if not path.exists():
                         errors.append(f"missing {path.name}")
-        for dirt in ("trash", "puddle", "vomit"):
+        for dirt in ("trash_can", "trash_snack", "trash_coffee", "puddle", "vomit"):
+            path = SPRITES / f"{dirt}_0.png"
+            if not path.exists():
+                errors.append(f"missing {path.name}")
             for stage in range(3):
                 path = SPRITES / f"{dirt}_clean_{stage}_0.png"
                 if not path.exists():

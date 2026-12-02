@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://drd25a3uxjhky"
-path="res://.godot/imported/trash_0.png-d2b7dd1895b95d281c41080de8ca8ce8.ctex"
+uid="uid://dx011hkhjvl3ub"
+path="res://.godot/imported/trash_can_0.png-38e8d372037840c7a7056ed52722e930.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/sprites/trash_0.png"
-dest_files=["res://.godot/imported/trash_0.png-d2b7dd1895b95d281c41080de8ca8ce8.ctex"]
+source_file="res://art/sprites/trash_can_0.png"
+dest_files=["res://.godot/imported/trash_can_0.png-38e8d372037840c7a7056ed52722e930.ctex"]
 
 [params]
 
