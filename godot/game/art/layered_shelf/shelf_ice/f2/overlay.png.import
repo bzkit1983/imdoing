@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c5s550gc3gonh"
-path="res://.godot/imported/trash_clean_1_0.png-982f7cd2a2c2794c215bf4fea9ea6d31.ctex"
+uid="uid://qfnwtt9ol9up5"
+path="res://.godot/imported/overlay.png-e808dff327df2faaef7bbb39637a1452.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/sprites/trash_clean_1_0.png"
-dest_files=["res://.godot/imported/trash_clean_1_0.png-982f7cd2a2c2794c215bf4fea9ea6d31.ctex"]
+source_file="res://art/layered_shelf/shelf_ice/f2/overlay.png"
+dest_files=["res://.godot/imported/overlay.png-e808dff327df2faaef7bbb39637a1452.ctex"]
 
 [params]
 

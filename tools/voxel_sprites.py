@@ -169,7 +169,23 @@ FOUR_WAY = CHAR_WAY | {
 ##   sprite is floor_tile_0.png only (1 facing).
 ## wall: tools/wall_thick_bake.py (smooth thick box 128x32x128, grey cap; art/src/wall/);
 ##   wall_sengoku stays on the VOX bake.
-GLB_BAKED = {"door", "floor_tile", "wall"}
+## trash / puddle / vomit: 1-tile dirt (smooth-baked trash variants + v2 decals);
+##   src/<id>.vox kept as fallback. Runtime ids: trash_can / trash_snack / trash_coffee.
+## restock_dry: tools/restock_dry/ (smooth GLB bake of empty rack + cartons).
+GLB_BAKED = {
+    "door",
+    "floor_tile",
+    "wall",
+    "trash",
+    "puddle",
+    "vomit",
+    "trash_can",
+    "trash_snack",
+    "trash_coffee",
+    "restock_dry",
+    "restock_frozen",
+    "restock_ice",
+}
 
 
 def read_vox(path: Path):

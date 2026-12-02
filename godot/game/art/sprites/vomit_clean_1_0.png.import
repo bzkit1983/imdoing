@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cx3ugsq6kdobh"
-path="res://.godot/imported/vomit_clean_1_0.png-e6d889e9f106bf2b7c26a42ed7c797b2.ctex"
+uid="uid://dj9ag4lf9bdjwd"
+path="res://.godot/imported/vomit_clean_1_0.png-a6aa9fa2121b4e56a3c63ffa2153a77c.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://art/sprites/vomit_clean_1_0.png"
-dest_files=["res://.godot/imported/vomit_clean_1_0.png-e6d889e9f106bf2b7c26a42ed7c797b2.ctex"]
+dest_files=["res://.godot/imported/vomit_clean_1_0.png-a6aa9fa2121b4e56a3c63ffa2153a77c.ctex"]
 
 [params]
 

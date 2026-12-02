@@ -329,7 +329,7 @@
     "ax": 32.0,
     "ay": 32.0,
     "fw": 64.0,
-    "fh": 56.0,
+    "fh": 64.0,
     "hires": true
   },
   "register_0": {
@@ -390,85 +390,85 @@
   },
   "restock_dry_0": {
     "ax": 64.0,
-    "ay": 96.0,
+    "ay": 136.0,
     "fw": 128.0,
-    "fh": 48.0,
+    "fh": 128.0,
     "hires": true
   },
   "restock_dry_1": {
-    "ax": 24.0,
+    "ax": 64.0,
     "ay": 136.0,
-    "fw": 48.0,
+    "fw": 128.0,
     "fh": 128.0,
     "hires": true
   },
   "restock_dry_2": {
     "ax": 64.0,
-    "ay": 96.0,
+    "ay": 136.0,
     "fw": 128.0,
-    "fh": 48.0,
+    "fh": 128.0,
     "hires": true
   },
   "restock_dry_3": {
-    "ax": 24.0,
+    "ax": 64.0,
     "ay": 136.0,
-    "fw": 48.0,
+    "fw": 128.0,
     "fh": 128.0,
     "hires": true
   },
   "restock_frozen_0": {
     "ax": 64.0,
-    "ay": 96.0,
+    "ay": 160.0,
     "fw": 128.0,
-    "fh": 48.0,
+    "fh": 128.0,
     "hires": true
   },
   "restock_frozen_1": {
-    "ax": 24.0,
-    "ay": 136.0,
-    "fw": 48.0,
+    "ax": 64.0,
+    "ay": 160.0,
+    "fw": 128.0,
     "fh": 128.0,
     "hires": true
   },
   "restock_frozen_2": {
     "ax": 64.0,
-    "ay": 96.0,
+    "ay": 160.0,
     "fw": 128.0,
-    "fh": 48.0,
+    "fh": 128.0,
     "hires": true
   },
   "restock_frozen_3": {
-    "ax": 24.0,
-    "ay": 136.0,
-    "fw": 48.0,
+    "ax": 64.0,
+    "ay": 160.0,
+    "fw": 128.0,
     "fh": 128.0,
     "hires": true
   },
   "restock_ice_0": {
     "ax": 64.0,
-    "ay": 96.0,
+    "ay": 160.0,
     "fw": 128.0,
-    "fh": 48.0,
+    "fh": 128.0,
     "hires": true
   },
   "restock_ice_1": {
-    "ax": 24.0,
-    "ay": 136.0,
-    "fw": 48.0,
+    "ax": 64.0,
+    "ay": 160.0,
+    "fw": 128.0,
     "fh": 128.0,
     "hires": true
   },
   "restock_ice_2": {
     "ax": 64.0,
-    "ay": 96.0,
+    "ay": 160.0,
     "fw": 128.0,
-    "fh": 48.0,
+    "fh": 128.0,
     "hires": true
   },
   "restock_ice_3": {
-    "ax": 24.0,
-    "ay": 136.0,
-    "fw": 48.0,
+    "ax": 64.0,
+    "ay": 160.0,
+    "fw": 128.0,
     "fh": 128.0,
     "hires": true
   },
@@ -633,18 +633,11 @@
     "fh": 25.0,
     "hires": true
   },
-  "trash_0": {
-    "ax": 28.0,
-    "ay": 48.0,
-    "fw": 56.0,
-    "fh": 48.0,
-    "hires": true
-  },
   "vomit_0": {
-    "ax": 28.0,
+    "ax": 32.0,
     "ay": 32.0,
-    "fw": 56.0,
-    "fh": 48.0,
+    "fw": 64.0,
+    "fh": 64.0,
     "hires": true
   },
   "wall_0": {
@@ -8163,67 +8156,46 @@
     "fh": 128.0,
     "hires": true
   },
-  "trash_clean_0_0": {
-    "ax": 28.0,
-    "ay": 48.0,
-    "fw": 56.0,
-    "fh": 48.0,
-    "hires": true
-  },
-  "trash_clean_1_0": {
-    "ax": 28.0,
-    "ay": 48.0,
-    "fw": 56.0,
-    "fh": 48.0,
-    "hires": true
-  },
-  "trash_clean_2_0": {
-    "ax": 28.0,
-    "ay": 48.0,
-    "fw": 56.0,
-    "fh": 48.0,
-    "hires": true
-  },
   "puddle_clean_0_0": {
     "ax": 32.0,
     "ay": 32.0,
     "fw": 64.0,
-    "fh": 56.0,
+    "fh": 64.0,
     "hires": true
   },
   "puddle_clean_1_0": {
     "ax": 32.0,
     "ay": 32.0,
     "fw": 64.0,
-    "fh": 56.0,
+    "fh": 64.0,
     "hires": true
   },
   "puddle_clean_2_0": {
     "ax": 32.0,
     "ay": 32.0,
     "fw": 64.0,
-    "fh": 56.0,
+    "fh": 64.0,
     "hires": true
   },
   "vomit_clean_0_0": {
-    "ax": 28.0,
+    "ax": 32.0,
     "ay": 32.0,
-    "fw": 56.0,
-    "fh": 48.0,
+    "fw": 64.0,
+    "fh": 64.0,
     "hires": true
   },
   "vomit_clean_1_0": {
-    "ax": 28.0,
+    "ax": 32.0,
     "ay": 32.0,
-    "fw": 56.0,
-    "fh": 48.0,
+    "fw": 64.0,
+    "fh": 64.0,
     "hires": true
   },
   "vomit_clean_2_0": {
-    "ax": 28.0,
+    "ax": 32.0,
     "ay": 32.0,
-    "fw": 56.0,
-    "fh": 48.0,
+    "fw": 64.0,
+    "fh": 64.0,
     "hires": true
   },
   "fx_suck_0": {
@@ -162071,6 +162043,104 @@
     "ay": 72.0,
     "fw": 128.0,
     "fh": 16.0,
+    "hires": true
+  },
+  "trash_can_0": {
+    "ax": 22.5,
+    "ay": 68.911,
+    "fw": 64.0,
+    "fh": 64.0,
+    "hires": true
+  },
+  "trash_can_clean_0_0": {
+    "ax": 22.5,
+    "ay": 68.911,
+    "fw": 64.0,
+    "fh": 64.0,
+    "hires": true
+  },
+  "trash_can_clean_1_0": {
+    "ax": 17.5,
+    "ay": 67.911,
+    "fw": 64.0,
+    "fh": 64.0,
+    "hires": true
+  },
+  "trash_can_clean_2_0": {
+    "ax": 17.5,
+    "ay": 7.911,
+    "fw": 64.0,
+    "fh": 64.0,
+    "hires": true
+  },
+  "trash_snack_0": {
+    "ax": 35.5,
+    "ay": 31.171,
+    "fw": 64.0,
+    "fh": 64.0,
+    "hires": true
+  },
+  "trash_snack_clean_0_0": {
+    "ax": 35.5,
+    "ay": 31.171,
+    "fw": 64.0,
+    "fh": 64.0,
+    "hires": true
+  },
+  "trash_snack_clean_1_0": {
+    "ax": 35.5,
+    "ay": 31.171,
+    "fw": 64.0,
+    "fh": 64.0,
+    "hires": true
+  },
+  "trash_snack_clean_2_0": {
+    "ax": 1.5,
+    "ay": 31.171,
+    "fw": 64.0,
+    "fh": 64.0,
+    "hires": true
+  },
+  "trash_coffee_0": {
+    "ax": 29.5,
+    "ay": 76.739,
+    "fw": 64.0,
+    "fh": 64.0,
+    "hires": true
+  },
+  "trash_coffee_clean_0_0": {
+    "ax": 26.5,
+    "ay": 76.739,
+    "fw": 64.0,
+    "fh": 64.0,
+    "hires": true
+  },
+  "trash_coffee_clean_1_0": {
+    "ax": 26.5,
+    "ay": 76.739,
+    "fw": 64.0,
+    "fh": 64.0,
+    "hires": true
+  },
+  "trash_coffee_clean_2_0": {
+    "ax": 24.5,
+    "ay": 76.739,
+    "fw": 64.0,
+    "fh": 64.0,
+    "hires": true
+  },
+  "box_frozen_0": {
+    "ax": 16.0,
+    "ay": 40.0,
+    "fw": 32.0,
+    "fh": 32.0,
+    "hires": true
+  },
+  "box_ice_0": {
+    "ax": 16.0,
+    "ay": 40.0,
+    "fw": 32.0,
+    "fh": 32.0,
     "hires": true
   }
 }

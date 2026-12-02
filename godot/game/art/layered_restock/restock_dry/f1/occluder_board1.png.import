@@ -2,18 +2,19 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b8eykecp8aypy"
-path="res://.godot/imported/trash_clean_2_0.png-2f5a2e28d894a978911c270278ca2f7c.ctex"
+uid="uid://rcb9af0b1e559"
+path="res://.godot/imported/occluder_board1.png-4aa38f36f7df9aa041142e8b2042739a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/sprites/trash_clean_2_0.png"
-dest_files=["res://.godot/imported/trash_clean_2_0.png-2f5a2e28d894a978911c270278ca2f7c.ctex"]
+source_file="res://art/layered_restock/restock_dry/f1/occluder_board1.png"
+dest_files=["res://.godot/imported/occluder_board1.png-4aa38f36f7df9aa041142e8b2042739a.ctex"]
 
 [params]
+
 
 compress/mode=0
 compress/high_quality=false

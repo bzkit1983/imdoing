@@ -533,7 +533,12 @@ func _has_dirt_type(dtype: String) -> bool:
 	if dirt_contacts <= 0:
 		return false
 	for a in _dirt_areas:
-		if a != null and is_instance_valid(a) and String(a.get("dirt_type")) == dtype:
+		if a == null or not is_instance_valid(a):
+			continue
+		var dt := String(a.get("dirt_type"))
+		if dt == dtype:
+			return true
+		if dtype == Tuning.DIRT_TRASH and Tuning.is_trash_dirt(dt):
 			return true
 	return false
 

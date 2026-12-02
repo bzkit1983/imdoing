@@ -6,7 +6,7 @@ extends Node2D
 
 const _ROOT := "res://art/layered_shelf/"
 const BOARD_COUNT := 3
-const SLOTS_PER_BOARD := 8
+const SLOTS_PER_BOARD := 12 ## pool per board: dry/frozen use 8 (4 front + 4 back), the ice chest uses 12 per tray
 const MAX_SLOTS := 24
 
 static var _slots_cache: Dictionary = {}
@@ -22,6 +22,7 @@ var _last_sig: String = ""
 var _base_sprite: Sprite2D = null
 var _board_goods: Array = [] ## Array of 3 Arrays, each holding 8 Sprite2D
 var _occluders: Array[Sprite2D] = []
+var _overlay: Sprite2D = null ## optional semi-transparent layer above everything (frozen glass doors / ice-chest lid)
 
 
 static func _load_slots(model_base: String, facing_k: int) -> Dictionary:
@@ -107,6 +108,13 @@ func _ensure_nodes() -> void:
 		add_child(occ)
 		_occluders.append(occ)
 
+	_overlay = Sprite2D.new()
+	_overlay.name = "Overlay"
+	_overlay.centered = false
+	_overlay.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_overlay.visible = false
+	add_child(_overlay)
+
 
 func setup(model_base: String, facing_k: int) -> bool:
 	if _ready_ok and _model_base == model_base and _facing_k == facing_k:
@@ -136,6 +144,12 @@ func setup(model_base: String, facing_k: int) -> bool:
 			occ_name = String((boards[b] as Dictionary).get("occluder", occ_name))
 		_occluders[b].texture = _load_tex(dir + occ_name)
 		_occluders[b].offset = -_ground_origin
+
+	var overlay_name := String(shelf_info.get("overlay", ""))
+	var overlay_tex: Texture2D = _load_tex(dir + overlay_name) if overlay_name != "" else null
+	_overlay.texture = overlay_tex
+	_overlay.offset = -_ground_origin
+	_overlay.visible = overlay_tex != null
 
 	_model_base = model_base
 	_facing_k = facing_k

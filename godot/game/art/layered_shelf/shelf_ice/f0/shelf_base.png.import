@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://drd25a3uxjhky"
-path="res://.godot/imported/trash_0.png-d2b7dd1895b95d281c41080de8ca8ce8.ctex"
+uid="uid://jmecu680eliyp"
+path="res://.godot/imported/shelf_base.png-19333a9534ff6b87728501af14e6cefb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/sprites/trash_0.png"
-dest_files=["res://.godot/imported/trash_0.png-d2b7dd1895b95d281c41080de8ca8ce8.ctex"]
+source_file="res://art/layered_shelf/shelf_ice/f0/shelf_base.png"
+dest_files=["res://.godot/imported/shelf_base.png-19333a9534ff6b87728501af14e6cefb.ctex"]
 
 [params]
 

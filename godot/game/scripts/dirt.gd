@@ -130,11 +130,15 @@ func _broadcast_clean_state() -> void:
 
 
 func _dirt_model() -> String:
+	if Tuning.is_trash_dirt(dirt_type):
+		if dirt_type == Tuning.DIRT_TRASH:
+			return Tuning.DIRT_TRASH_CAN
+		return dirt_type
 	if dirt_type == Tuning.DIRT_PUDDLE:
 		return "puddle"
 	if dirt_type == Tuning.DIRT_VOMIT:
 		return "vomit"
-	return "trash"
+	return Tuning.DIRT_TRASH_CAN
 
 
 func _sync_clean_visual() -> void:
@@ -151,6 +155,8 @@ func _sync_clean_visual() -> void:
 		var path := "res://art/sprites/%s_0.png" % clean_id
 		if ResourceLoader.exists(path):
 			Vox.apply(_spr, clean_id, 0)
+			_spr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+			Vox.apply_canvas_outline(_spr, 0)
 			Vox.fit(_spr, patch_size)
 	# Fade as meter fills (Alpha stand-in for dissolving dirt).
 	_spr.modulate.a = clampf(1.0 - clean_meter / 120.0, 0.35, 1.0)
@@ -159,6 +165,8 @@ func _sync_clean_visual() -> void:
 func _build() -> void:
 	var model := _dirt_model()
 	_spr = Vox.sprite(model, 0)
+	_spr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	Vox.apply_canvas_outline(_spr, 0)
 	Vox.fit(_spr, patch_size)
 	_spr.z_index = -2
 	add_child(_spr)
