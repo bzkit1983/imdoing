@@ -180,6 +180,8 @@ SKIP_VOX_REBAKE = {
     "trash_snack",
     "trash_coffee",
     "restock_dry",
+    "restock_frozen",
+    "restock_ice",
 }
 
 
