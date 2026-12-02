@@ -17,6 +17,8 @@ const PlaceShell = preload("res://scripts/session/place_shell.gd")
 const UiFont = preload("res://scripts/ui_font.gd")
 const Vox = preload("res://scripts/voxel_sprite.gd")
 const StoreDoorScript = preload("res://scripts/store_door.gd")
+## Cashier counter sprite id (GLB bake, 2x1 tiles). Set to "register" to go back to the VOX counter (files kept).
+const CASHIER_MODEL_ID := "register_glb"
 
 var host: Node
 var _wall_model_id: String = "wall"
@@ -176,7 +178,10 @@ func make_shelf(r: Rect2, cat: String, index: int, rot: int, cap: int = Tuning.S
 func make_cashier(r: Rect2, rot: int, index: int) -> Node2D:
 	host._obstacles.append(r)
 	var node: StaticBody2D = CashierScript.new()
-	fit_body(node, r, "register", rot, 2)
+	var model_id := CASHIER_MODEL_ID
+	if Vox.texture(model_id, 0) == null:
+		model_id = "register"
+	fit_body(node, r, model_id, rot, 2)
 	node.register_index = index
 	node.set_facing(facing(rot))
 	node.label = caption(r.position + Vector2(8, 4), "")

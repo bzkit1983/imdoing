@@ -1,0 +1,40 @@
+{
+ "occluder_any_vs_all_pixel_disagreement_per_board": [
+  0,
+  0,
+  11192
+ ],
+ "occluder_shipped": "all",
+ "can_n4": {
+  "mean_abs_err": 1.56,
+  "pct_px_err_gt40": 0.57
+ },
+ "can_n8": {
+  "mean_abs_err": 3.25,
+  "pct_px_err_gt40": 1.37
+ },
+ "can_n12": {
+  "mean_abs_err": 6.48,
+  "pct_px_err_gt40": 2.85
+ },
+ "can_n24": {
+  "mean_abs_err": 10.09,
+  "pct_px_err_gt40": 6.98
+ },
+ "mix24": {
+  "mean_abs_err": 9.59,
+  "pct_px_err_gt40": 5.12
+ },
+ "mix12": {
+  "mean_abs_err": 6.27,
+  "pct_px_err_gt40": 2.7
+ },
+ "rice24": {
+  "mean_abs_err": 11.75,
+  "pct_px_err_gt40": 8.6
+ },
+ "meat24": {
+  "mean_abs_err": 9.83,
+  "pct_px_err_gt40": 6.62
+ }
+}
