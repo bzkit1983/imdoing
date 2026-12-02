@@ -1,19 +1,40 @@
 {
- "occluder_any_vs_all_pixel_disagreement": 0,
- "game/mix": {
-  "mean_abs_err": 2.09,
-  "pct_px_err_gt40": 0.9
- },
- "game/can_fill1": {
-  "mean_abs_err": 0.16,
+ "occluder_any_vs_all_pixel_disagreement_per_board": [
+  0,
+  0,
+  0
+ ],
+ "occluder_shipped": "all",
+ "can_n4": {
+  "mean_abs_err": 0.19,
   "pct_px_err_gt40": 0.0
  },
- "game/can_fill2": {
-  "mean_abs_err": 0.21,
+ "can_n8": {
+  "mean_abs_err": 0.24,
   "pct_px_err_gt40": 0.0
  },
- "game/can_fill3": {
-  "mean_abs_err": 3.11,
+ "can_n12": {
+  "mean_abs_err": 3.14,
   "pct_px_err_gt40": 1.06
+ },
+ "can_n24": {
+  "mean_abs_err": 7.87,
+  "pct_px_err_gt40": 6.06
+ },
+ "mix24": {
+  "mean_abs_err": 7.43,
+  "pct_px_err_gt40": 4.92
+ },
+ "mix12": {
+  "mean_abs_err": 3.02,
+  "pct_px_err_gt40": 1.2
+ },
+ "rice24": {
+  "mean_abs_err": 8.37,
+  "pct_px_err_gt40": 6.74
+ },
+ "meat24": {
+  "mean_abs_err": 6.13,
+  "pct_px_err_gt40": 4.69
  }
 }
