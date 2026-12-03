@@ -30,5 +30,5 @@
 
 1. 把 `src/_archive/wall_vox_sprites/wall_0..3.png` 複製回 `art/sprites/`。
 2. 把 `anchors.json` 的 `wall_0..3` 改回舊值（見上表）。
-3. 從 `tools/voxel_sprites.py` 的 `SKIP_VOX_REBAKE` 拿掉 `"wall"`；也可以直接對 `wall` 跑 `tools/voxel_sprites.py` 從 `src/wall.vox` 重烘。
+3. 刪除 `tools/skip_vox_rebake/wall` 標記檔；也可以直接對 `wall` 跑 `tools/voxel_sprites.py` 從 `src/wall.vox` 重烘。
 4. 若要回到舊的牆層順序，把 `world_build.gd` 南牆那段改回 `run_wall(..., 2)`（不傳 `parent`）。

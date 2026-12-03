@@ -54,7 +54,7 @@ need(
 
 vs = (ROOT / "tools" / "voxel_sprites.py").read_text(encoding="utf-8")
 need(
-    re.search(r"SKIP_VOX_REBAKE\s*=\s*\{[^}]*\"floor_tile\"", vs) is not None,
+    (ROOT / "tools" / "skip_vox_rebake" / "floor_tile").is_file(),
     "voxel_sprites.py must skip rebaking floor_tile",
 )
 need(

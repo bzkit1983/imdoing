@@ -17,6 +17,7 @@ Full document index: [`docs/INDEX.md`](docs/INDEX.md).
 
 - Skills (when to read; moved from this file, wording unchanged): [`docs/agent-skills-table.md`](docs/agent-skills-table.md). Canonical skills live under [`agents/skills/`](agents/skills/). Also [`agents/README.md`](agents/README.md).
 - i18n quick pointers (moved from this file, wording unchanged): [`docs/i18n-quick-pointers.md`](docs/i18n-quick-pointers.md). Spec: [`docs/alpha/i18n.md`](docs/alpha/i18n.md).
+- 找程式位置先查 [`docs/CODE_MAP.md`](docs/CODE_MAP.md)（自動產生）；合併前跑 `tools/premerge_check.sh <分支|PR號>`；GLB 烘焙資產只在 `tools/skip_vox_rebake/` 加一個空檔 `<id>`。
 
 ## Tool adapters (optional)
 

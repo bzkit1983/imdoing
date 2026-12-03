@@ -29,7 +29,7 @@ python3 tools/cold_fixtures/cold_check_all.py . out.jpg                         
 
 ## 補貨倉／貨箱
 **烘焙時隱藏的 mesh（Jackson 選的方案，GLB 檔本身不改，見 `cold_layout.HIDE`）**：`restock_frozen` 隱藏 `Crown deck`（整塊頂板）；`restock_ice` 隱藏 `Rear closure`、`Left end wall`、`Right end wall`（`Lintel` 是第 3 塊板，保留）。45° 視角下，上面有板的那層只看得到最前排（板擋住更深的），所以被蓋住的層放前排靠邊；最上層無遮擋，放兩排。涷櫃隱藏頂板後只剩 2 塊實板（Plinth、Middle），Middle 變成最上層。**Jackson 已確認：`restock_frozen` 保持 2 塊板、最多 9 箱；`restock_ice` 3 塊板、12 箱**（`cold_layout.RESTOCK_CAPACITY`）。`cold_bake.py` 在設 `LOADED_BOX_GLB=<box glb>` 時另出 `loaded_f<k>.png`（放箱檢查圖，只用於檢查、不安裝）。
-`restock_frozen_{0..3}`／`restock_ice_{0..3}`（128×224，2×2 佔地 anchors fw/fh＝128）**取代**舊 VOX 版；舊 PNG 備份於 `godot/game/art/src/_archive/cold_vox_sprites/`，`tools/voxel_sprites.py` 的 `GLB_BAKED` 已加兩個 id，全量重烘不會覆蓋。還原：把備份複製回 `art/sprites/` 並從 `GLB_BAKED` 移除。`box_frozen_0`、`box_ice_0`（32×56）是**新 id**，只有精靈和 anchors，尚未接進遊戲。
+`restock_frozen_{0..3}`／`restock_ice_{0..3}`（128×224，2×2 佔地 anchors fw/fh＝128）**取代**舊 VOX 版；舊 PNG 備份於 `godot/game/art/src/_archive/cold_vox_sprites/`，`tools/skip_vox_rebake/` 已加兩個標記檔，全量重烘不會覆蓋。還原：把備份複製回 `art/sprites/` 並刪除該標記檔。`box_frozen_0`、`box_ice_0`（32×56）是**新 id**，只有精靈和 anchors，尚未接進遊戲。
 
 ## 已知限制
 見 PR 描述。

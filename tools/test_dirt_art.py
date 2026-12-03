@@ -118,15 +118,15 @@ need("resolve_dirt_type" in ops, "_spawn_dirt must resolve trash into a random v
 
 vs = (ROOT / "tools/voxel_sprites.py").read_text(encoding="utf-8")
 need(
-    re.search(r'SKIP_VOX_REBAKE\s*=\s*\{[^}]*"trash_can"', vs, re.S) is not None,
+    (ROOT / "tools" / "skip_vox_rebake" / "trash_can").is_file(),
     "voxel_sprites.py must skip rebaking trash_can",
 )
 need(
-    re.search(r'SKIP_VOX_REBAKE\s*=\s*\{[^}]*"puddle"', vs, re.S) is not None,
+    (ROOT / "tools" / "skip_vox_rebake" / "puddle").is_file(),
     "voxel_sprites.py must skip rebaking puddle",
 )
 need(
-    re.search(r'SKIP_VOX_REBAKE\s*=\s*\{[^}]*"vomit"', vs, re.S) is not None,
+    (ROOT / "tools" / "skip_vox_rebake" / "vomit").is_file(),
     "voxel_sprites.py must skip rebaking vomit",
 )
 

@@ -172,20 +172,9 @@ FOUR_WAY = CHAR_WAY | {
 ## trash / puddle / vomit: 1-tile dirt (smooth-baked trash variants + v2 decals);
 ##   src/<id>.vox kept as fallback. Runtime ids: trash_can / trash_snack / trash_coffee.
 ## restock_dry: tools/restock_dry/ (smooth GLB bake of empty rack + cartons).
-SKIP_VOX_REBAKE = {
-    "door",
-    "floor_tile",
-    "wall",
-    "trash",
-    "puddle",
-    "vomit",
-    "trash_can",
-    "trash_snack",
-    "trash_coffee",
-    "restock_dry",
-    "restock_frozen",
-    "restock_ice",
-}
+SKIP_VOX_DIR = ROOT / "tools" / "skip_vox_rebake"
+## One empty marker file per id in tools/skip_vox_rebake/ (add a file, do not edit this module).
+SKIP_VOX_REBAKE = {f.name for f in SKIP_VOX_DIR.iterdir() if f.is_file() and not f.name.startswith(".") and "." not in f.name}
 
 
 def read_vox(path: Path):

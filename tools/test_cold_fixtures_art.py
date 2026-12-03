@@ -132,7 +132,7 @@ for fx, nboards, cap in (("restock_frozen", 2, 9), ("restock_ice", 3, 12)):
 
 # ---- rebake guard + sources
 vs = (ROOT / "tools" / "voxel_sprites.py").read_text(encoding="utf-8")
-need(re.search(r"(?:GLB_BAKED|SKIP_VOX_REBAKE)\s*=\s*\{[^}]*\"restock_frozen\"[^}]*\"restock_ice\"", vs) is not None, "voxel_sprites.py must skip rebaking restock_frozen / restock_ice")
+need((ROOT / "tools" / "skip_vox_rebake" / "restock_frozen").is_file() and (ROOT / "tools" / "skip_vox_rebake" / "restock_ice").is_file(), "voxel_sprites.py must skip rebaking restock_frozen / restock_ice")
 for n in ("shelf_frozen_empty", "shelf_ice_empty", "restock_frozen_empty", "restock_ice_empty", "box_frozen", "box_ice"):
     need((DOC / "src_glb" / f"{n}.glb").exists(), f"missing source glb {n}.glb")
 need((DOC / "README.md").exists() and (DOC / "cold_check_all.jpg").exists(), "missing docs README / check image")

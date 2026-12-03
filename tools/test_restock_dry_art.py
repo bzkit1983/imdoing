@@ -64,7 +64,7 @@ for k in range(4):
 need((arch / ".gdignore").exists(), "archive .gdignore missing")
 
 vs = (ROOT / "tools/voxel_sprites.py").read_text(encoding="utf-8")
-need(re.search(r'SKIP_VOX_REBAKE\s*=\s*\{[^}]*"restock_dry"', vs) is not None, "voxel_sprites.py must skip restock_dry")
+need((ROOT / "tools" / "skip_vox_rebake" / "restock_dry").is_file(), "voxel_sprites.py must skip restock_dry")
 
 rp = (ROOT / "godot/game/scripts/restock_point.gd").read_text(encoding="utf-8")
 need("layered_restock.gd" in rp and "LayeredRestock" in rp, "restock_point.gd must hook LayeredRestock")

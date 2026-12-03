@@ -10,6 +10,9 @@
 - i18n 速查（從 AGENTS.md 原樣搬出）：[`docs/i18n-quick-pointers.md`](i18n-quick-pointers.md)
 - i18n 規格：[`docs/alpha/i18n.md`](alpha/i18n.md)
 - 本地 CI：[`docs/alpha/ci-local.md`](alpha/ci-local.md)
+- 程式地圖（每個 .gd 的行數與 func／signal／const 行號；自動產生，G1 檢查過期）：[`docs/CODE_MAP.md`](CODE_MAP.md)，重新產生 `python3 tools/gen_code_map.py`
+- 合併前檢查（試合 main、列衝突、跑 G1）：`tools/premerge_check.sh <分支|PR號>`
+- 不重烘 VOX 的資產：`tools/skip_vox_rebake/<id>` 空檔，一資產一檔
 - 巨石合併紀律：[`docs/alpha/monolith-merge-gate.md`](alpha/monolith-merge-gate.md)
 
 ## 版本與缺口
