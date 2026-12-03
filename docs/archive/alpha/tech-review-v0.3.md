@@ -3,10 +3,10 @@
 - **範圍：** 活線 `godot/game`（Godot **4.7** · 產品 **`v1.5.0`**）；設計以 `docs/systemdesign/` 為準
 - **對照 tip：** `origin/main` @ `f301053f`（2026-11-20）
 - **前一輪：** [`tech-review-v0.2.md`](tech-review-v0.2.md)（2026-11-14，`f37a8d73` · 當時產品 `v1.4.0`）
-- **並行證據：** [`runtime-perf-audit.md`](runtime-perf-audit.md) · [`implementation-status.md`](implementation-status.md) · [`systemdesign-gaps.md`](../systemdesign-gaps.md) · [`steam-productization.md`](steam-productization.md) · [`storysystem.md`](../systemdesign/storysystem.md)
+- **並行證據：** [`runtime-perf-audit.md`](../../alpha/runtime-perf-audit.md) · [`implementation-status.md`](../../alpha/implementation-status.md) · [`systemdesign-gaps.md`](../../systemdesign-gaps.md) · [`steam-productization.md`](../../alpha/steam-productization.md) · [`storysystem.md`](../../systemdesign/storysystem.md)
 - **目標平台：** Steam · Nintendo Switch · Xbox（及現行 Web 試玩）
 - **性質：** 工程＋產品可交付性評估；**非**玩法規格。玩法仍以 `docs/systemdesign/` 為準。
-- **後續勘誤（2026-11-27，不改本審查當日分數與行數）：** Q1 的 `godot-checks` job **從未進入** [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml)（§7 已註明需 `workflow` scope 才能推）。現行 CI 只有 `static-tests`（`tools/run_ci_static.py`）；`tools/run_godot_checks.py` 可本地跑，見 [`ci-local.md`](ci-local.md)。另：本 tip 時 `SAVE_VERSION` 為 4，其後已升至 9；序章內容閘與頭目測試其後已進活線。同日稍後 Jackson 決議：遊戲先以**付費 Steam EA** 上市，進程＝序章→第1章→第2章（破局）→自選一章（只有安桃山可選）；**免費 Demo**＝序章＋第1章。此決議**取代**本審查所依據的 H3「EA＝純日循環」（見 [`docs/versioning.md`](../versioning.md)、[`implementation-status.md`](implementation-status.md)）。同日稍後再決：正式／EA／Demo 無劇本選擇、教學改為劇情內體驗式；第1／2章要事件系統；打完安桃山後可開分店並續日循環；失敗可擋事件／劇情任務、不擋日結算。
+- **後續勘誤（2026-11-27，不改本審查當日分數與行數）：** Q1 的 `godot-checks` job **從未進入** [`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml)（§7 已註明需 `workflow` scope 才能推）。現行 CI 只有 `static-tests`（`tools/run_ci_static.py`）；`tools/run_godot_checks.py` 可本地跑，見 [`ci-local.md`](../../alpha/ci-local.md)。另：本 tip 時 `SAVE_VERSION` 為 4，其後已升至 9；序章內容閘與頭目測試其後已進活線。同日稍後 Jackson 決議：遊戲先以**付費 Steam EA** 上市，進程＝序章→第1章→第2章（破局）→自選一章（只有安桃山可選）；**免費 Demo**＝序章＋第1章。此決議**取代**本審查所依據的 H3「EA＝純日循環」（見 [`docs/versioning.md`](../../versioning.md)、[`implementation-status.md`](../../alpha/implementation-status.md)）。同日稍後再決：正式／EA／Demo 無劇本選擇、教學改為劇情內體驗式；第1／2章要事件系統；打完安桃山後可開分店並續日循環；失敗可擋事件／劇情任務、不擋日結算。
 
 ## 總評
 
@@ -104,7 +104,7 @@ demo.gd（GameHost · ~5.4k）──── 日循環 · 生成 · 技能世界�
 
 | 嚴重度 | 問題 | 證據 | 建議 |
 | --- | --- | --- | --- |
-| **高→緩** | `demo.gd` 回脹 | L1 後 **~3784**（曾 5414）；見 [`monolith-merge-gate.md`](monolith-merge-gate.md) | 維持門禁；新世界效果只進 `host/` |
+| **高→緩** | `demo.gd` 回脹 | L1 後 **~3784**（曾 5414）；見 [`monolith-merge-gate.md`](../../alpha/monolith-merge-gate.md) | 維持門禁；新世界效果只進 `host/` |
 | **高→緩** | 技能施放集中於單檔 | L2 後編排器 **~401**＋族模組 | 新招進族檔；禁止只加編排器巨型 `if` |
 | **中** | UI 胖腳本第二波 | L3 首刀：pause −261；prep／hud 小幅 | 可再拆 prep shell／hud chrome |
 | **中** | duck-typing 殘量 | 全庫 ~675；demo 230 | 新 API 必進 `game_host.gd`；demo 內禁止新增字串 `call` |
@@ -139,7 +139,7 @@ v0.2 及格線中：**CI、H2／H3、J1／J2、GameHost 覆蓋**已過；**「pl
 
 | 優先 | 項目 | 狀態／建議 |
 | --- | --- | --- |
-| P0 | 實機／目標硬體幀時間基線 | **配方＋空店＋桌面滿載輔測已有**（[`perf-baseline-j1.md`](perf-baseline-j1.md)）；**Deck／Switch／雙人 Editor Profiler 仍待填** |
+| P0 | 實機／目標硬體幀時間基線 | **配方＋空店＋桌面滿載輔測已有**（[`perf-baseline-j1.md`](../../alpha/perf-baseline-j1.md)）；**Deck／Switch／雙人 Editor Profiler 仍待填** |
 | P1 | 滿載手動 Profiler 一筆桌面數字 | O1：headless `--load` 已入表；雙人 ≥30s Editor Profiler 仍建議補 |
 | P1 | 技能／ops 生成節流 | 部署體與炸彈殘留需有 cap／despawn（對照既有 thief／dirt cap 紀律） |
 | P2 | PC Forward+ vs Compatibility | 仍合理；非阻塞 |
@@ -204,7 +204,7 @@ PlatformServices：Desktop 完整；Steam **磁碟＋Cloud fileWrite／fileRead�
 
 ### 繼承 v0.2（未完）
 
-- [ ] **H1** 正式 Steam App ID（仍 480）— Cloud／成就 API 已接；換 ID＋Partner 表後收尾（見 [`steam-productization.md`](steam-productization.md)）
+- [ ] **H1** 正式 Steam App ID（仍 480）— Cloud／成就 API 已接；換 ID＋Partner 表後收尾（見 [`steam-productization.md`](../../alpha/steam-productization.md)）
 - [ ] **K1** 主機帳號／釘版重查（執行閘門，非玩法）
 
 ### 本輪新增
@@ -212,7 +212,7 @@ PlatformServices：Desktop 完整；Steam **磁碟＋Cloud fileWrite／fileRead�
 - [x] **L1** `demo.gd` 壓回 ≤~3900 行— `host/skill_deploy`／`skill_cast`／`clerk_cast`／`ops_world`／`world_spawn`／`toss_world`；`demo.gd` **~3784**（自 5414）
 - [x] **L2** 拆 `skill_caster`— `skill_cannon`／`sniper`／`clone`／`ultimate`／`range`／`instant`；編排器 **~401**（自 ~1227）；`cast_slot`／`cast_ultimate` 仍在編排器
 - [x] **L3** `prep_menu`／`pause_menu`／`hud` 第二波瘦身— `ui/settings_actions`、`pause/pause_chrome`、`session/task_hud_format`（pause −261 為主）
-- [x] **L4** 合併紀律— [`monolith-merge-gate.md`](monolith-merge-gate.md)；淨增須搬遷對帳或豁免
+- [x] **L4** 合併紀律— [`monolith-merge-gate.md`](../../alpha/monolith-merge-gate.md)；淨增須搬遷對帳或豁免
 - [x] **M2** 重跑 CJK 字型子集（西客炮／源頭減廢／有糧出…；含 Bold／Black）— 三款 `NotoSansTC-Game*.ttf` cmap 已含目標字
 - [x] **N1** 文件閘門：README／`godot/game`／versioning／design／`storysystem` 顯式「劇情框架＝設計；活線未做／EA 不做」
 - [x] **N2** （可選）開 `eventsystem.md` 占位——**不**排活線實作

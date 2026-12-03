@@ -2,7 +2,7 @@
 
 - **範圍：** 活線 `godot/game`（Godot **4.7** · 產品 **`v1.5.0`**）；設計以 `docs/systemdesign/` 為準
 - **對照 tip：** `origin/main` @ `cf016822`（2026-11-27 23:56 UTC；評估日 2026-11-28）
-- **前一輪：** [`tech-review-v0.3.md`](tech-review-v0.3.md)（2026-11-20，`f301053f` · 當時 `SAVE_VERSION` 4）
+- **前一輪：** [`tech-review-v0.3.md`](../archive/alpha/tech-review-v0.3.md)（2026-11-20，`f301053f` · 當時 `SAVE_VERSION` 4）
 - **並行證據：** [`implementation-status.md`](implementation-status.md) · [`monolith-merge-gate.md`](monolith-merge-gate.md) · [`runtime-perf-audit.md`](runtime-perf-audit.md) · [`steam-productization.md`](steam-productization.md) · [`ci-local.md`](ci-local.md) · [`branchstore.md`](../systemdesign/branchstore.md) · [`eventsystem.md`](../systemdesign/eventsystem.md) · [`versioning.md`](../versioning.md)
 - **目標平台：** Steam（付費 Early Access 先上；免費 Demo＝序章＋第1章）· Nintendo Switch · Xbox（及現行 Web 試玩）
 - **性質：** 工程＋產品可交付性評估；**非**玩法規格。玩法仍以 `docs/systemdesign/` 為準。

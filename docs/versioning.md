@@ -1,7 +1,7 @@
 # 版本控制策略（Alpha v0.1 → v1.0+）
 
 - **目的：** 保留可玩的 Alpha v0.1，之後所有 issue／功能只在一條主線上推進，不再整包複製 Godot 專案。
-- **對照：** 技術評估見 `docs/alpha/tech-review-v0.3.md`（現行）；前一輪 `docs/alpha/tech-review-v0.2.md`；v0.1 歷史清單見 `docs/alpha/tech-review-v0.1.md`。
+- **對照：** 技術評估見 `docs/archive/alpha/tech-review-v0.3.md`（現行）；前一輪 `docs/archive/alpha/tech-review-v0.2.md`；v0.1 歷史清單見 `docs/archive/alpha/tech-review-v0.1.md`。
 - **巨石合併紀律（L4）：** 改 `demo.gd`／`player.gd`／`skill_caster.gd` 且淨增時，見 [`docs/alpha/monolith-merge-gate.md`](alpha/monolith-merge-gate.md)。
 - **拍板日：** 2026-10-21
 
@@ -30,7 +30,7 @@
 - **範圍外（EA 與 Demo 都不做；留 Beta／之後）：** 其餘五個可選主題的活線正文、終章／後日談、完整十章選章、完整事件表（第1／2章所需事件 runtime 已列入 EA）、技能解鎖表、長線流量定稿。可重玩當日與資金保留仍依現有結算規則。進度上限數字尚未定。
 - **相關 issue（2026-11-27 設計問題跟進）：** 體驗式教學設計 #168；正式組建移除劇本選擇 #169；安桃山後日循環進度上限 #170；分店落地 #171；第1／2章事件系統 #172。#156（原暫緩分店／事件）已關閉，改為路標。
 - **劇情閘門（N1）：** EA 所需的 `story_slot` 狀態機、顯示六主題但僅安桃山可選的選章畫面、第1／2章內容（含事件系統）、打完安桃山後的分店與續日循環、官方組建無劇本選擇與體驗式教學，現為**已核准的 EA 範圍**（實作另開 issue）。Demo 另需第1章結束後的內容閘（不進第2章）。完整十章與其餘五主題活線、終章仍設計先行。勿把其餘主題正文／終章當成已核准工單。
-- 對照：[`docs/alpha/design.md`](alpha/design.md)、[`docs/alpha/tech-review-v0.3.md`](alpha/tech-review-v0.3.md)（H3 原文見 [`tech-review-v0.2.md`](alpha/tech-review-v0.2.md)；已被本決議取代）、[`docs/beta/design.md`](beta/design.md)。
+- 對照：[`docs/alpha/design.md`](alpha/design.md)、[`docs/archive/alpha/tech-review-v0.3.md`](archive/alpha/tech-review-v0.3.md)（H3 原文見 [`tech-review-v0.2.md`](archive/alpha/tech-review-v0.2.md)；已被本決議取代）、[`docs/beta/design.md`](beta/design.md)。
 
 ## 現在的產品版
 
@@ -135,7 +135,7 @@ godot/game/         ← v1.0 起唯一活線；所有 issue 改這裡
 | **Issue** | 一張一件事；PR 用 `Fixes #n` 連回去 |
 | **Project（可選）** | 看板：Todo / Doing / Done |
 
-v1.0 Milestone 建議直接收錄 `docs/alpha/tech-review-v0.1.md` §6 跟進清單，完成即具備「可連續開發的產品骨架」，不必等 Steam／主機真的送審。
+v1.0 Milestone 建議直接收錄 `docs/archive/alpha/tech-review-v0.1.md` §6 跟進清單，完成即具備「可連續開發的產品骨架」，不必等 Steam／主機真的送審。
 
 ---
 

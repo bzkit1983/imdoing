@@ -3,7 +3,7 @@
 - **Tip audited:** `origin/main` @ `19261b595861d6ccd7fffc3dec86724d9278fbab` (v1.0 living line; Align design docs with toss restock and box-hit KO. #40)
 - **Date:** 2026-10-22
 - **Scope:** Hot paths in `player.gd`, `customer.gd`, `demo.gd`, `pathfinder.gd`, `hud.gd`, `voxel_sprite.gd`, `loc.gd`（審計當日；其後 #148／#175 已抽出，見下「Path remapping」）
-- **Floor:** Switch 1 as performance target (see `docs/alpha/tech-review-v0.1.md` §3)
+- **Floor:** Switch 1 as performance target (see `docs/archive/alpha/tech-review-v0.1.md` §3)
 - **Scale today:** guest cap 10–15 (`game_state.guest_cap`), thief cap 2, dirt cap 6; path grid ~1.2k–4.5k cells depending on shop LV
 - **Path remapping（T1／2026-11-28）：** 下方 Findings 內的**行號仍為 2026-10-22 審計快照**，勿當現行導航；實作／回歸請用下表模組。合併門禁見 [`monolith-merge-gate.md`](monolith-merge-gate.md)。
 
