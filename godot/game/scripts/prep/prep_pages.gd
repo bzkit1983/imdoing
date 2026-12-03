@@ -413,6 +413,7 @@ static func _scenario(menu: CanvasLayer) -> void:
 		menu._add(Loc.t("prep.scenario.s9"), "sc", menu.state.SCENARIO_HISTORIC_COOKED)
 		menu._add(Loc.t("prep.scenario.s10"), "sc", menu.state.SCENARIO_ELITE_CLERK)
 		menu._add(Loc.t("prep.scenario.s11"), "sc", menu.state.SCENARIO_BRANCH)
+		menu._add(Loc.t("prep.scenario.s12"), "sc", menu.state.SCENARIO_ART_TEST)
 
 
 static func _in_room_lobby() -> bool:
