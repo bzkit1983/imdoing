@@ -85,9 +85,8 @@ need((SRC / "wall" / ".gdignore").exists(), "art/src/wall/.gdignore missing")
 need((ROOT / "tools" / "wall_thick_bake.py").exists(), "missing tools/wall_thick_bake.py")
 
 vs = (ROOT / "tools" / "voxel_sprites.py").read_text(encoding="utf-8")
-m = re.search(r"SKIP_VOX_REBAKE\s*=\s*\{([^}]*)\}", vs, re.S)
-need(m is not None and '"wall"' in m.group(1), "voxel_sprites.py must skip rebaking wall")
-need(m is not None and "wall_sengoku" not in m.group(1), "wall_sengoku must keep its VOX bake")
+need((ROOT / "tools" / "skip_vox_rebake" / "wall").is_file(), "voxel_sprites.py must skip rebaking wall")
+need(not (ROOT / "tools" / "skip_vox_rebake" / "wall_sengoku").exists(), "wall_sengoku must keep its VOX bake")
 
 world = (ROOT / "godot/game/scripts/host/world_build.gd").read_text(encoding="utf-8")
 need("south_wall_fade.gd" in world and "SouthWalls" in world, "world_build.gd must build the SouthWalls layer")
