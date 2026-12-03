@@ -6,7 +6,7 @@ v1.0 起唯一維護的 Godot 專案。從凍結的 `godot/alpha_v0_1` 複製一
 - **EA 活線範圍：** **純日循環**（準備／補貨／營運／結算）。`docs/systemdesign/storysystem.md`＝設計框架；**劇情／章節 runtime 未做，EA 不做**（見 `docs/versioning.md`）。
 - 用 Godot **4.7** 打開本目錄的 `project.godot`（主機 middleware 對齊政策見 `docs/alpha/godot-middleware-pin.md`）
 - 版控：`docs/versioning.md`
-- 技術债清單：`docs/alpha/tech-review-v0.1.md`
+- 技術债清單：`docs/archive/alpha/tech-review-v0.1.md`
 - 匯出預設：`export_presets.cfg` — Web → `docs/play/`；Windows／Linux（Steam 候選）→ repo `build/`（說明：`docs/alpha/export-presets.md`）
 - **字串表：** `locale/strings.csv`＋Autoload `Loc`（`docs/alpha/i18n.md`）
 - **存檔：** `user://save.json`（`game_state.SAVE_VERSION`）。關店結算後、準備回合按「開始營業」時各寫一次；啟動時自動讀取。準備選單可「清除存檔並重選劇本」。

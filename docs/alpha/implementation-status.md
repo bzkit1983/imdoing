@@ -2,7 +2,7 @@
 
 - 對照日：2026-11-28（`SAVE_VERSION` **11**；章節機 #161＋劇情存檔欄 #165；分店切片＝10；多人 **M1～M2.9**；產品 **v1.5.0**）
 - 用途：把近期工程變更連回長線／Alpha 設計檔，方便查「文件寫在哪、程式改哪」
-- 版控：`docs/versioning.md` · 技術評估：`docs/alpha/tech-review-v0.3.md`（現行；v0.2 §7 多數已勾見 [`tech-review-v0.2.md`](tech-review-v0.2.md)；v0.1 §6 見 [`tech-review-v0.1.md`](tech-review-v0.1.md)） · 缺口：`docs/systemdesign-gaps.md` · 執行期優化：`docs/alpha/runtime-perf-audit.md`
+- 版控：`docs/versioning.md` · 技術評估：`docs/archive/alpha/tech-review-v0.3.md`（現行；v0.2 §7 多數已勾見 [`tech-review-v0.2.md`](../archive/alpha/tech-review-v0.2.md)；v0.1 §6 見 [`tech-review-v0.1.md`](../archive/alpha/tech-review-v0.1.md)） · 缺口：`docs/systemdesign-gaps.md` · 執行期優化：`docs/alpha/runtime-perf-audit.md`
 - **美術：** v1.5.0 中期規格見 [`art-interim-v1.5.md`](../systemdesign/art-interim-v1.5.md)；**放置／換皮暫交美術成員**（工程維持插座與契約，不改玩法距離／COST／碰撞）
 - **EA 範圍（2026-11-27，Jackson；取代 H3「純日循環」）：** 付費 Steam EA＝序章 → 第1章 → 第2章（破局）→ 自選一章（只有安桃山可選；選章顯示其他主題但鎖定）。**免費 Demo**＝序章 + 第1章＋**劇情內體驗式教學**（**不是**劇本 5），第1章通關後停下；暫不含多人；存檔不轉入 EA。正式組建無劇本選擇。第1／2章要事件系統；打完安桃山後可開分店並續日循環（上限 TBD）。失敗可擋事件／劇情任務、不擋日結算。見 `versioning.md`／`storysystem.md`／`steam-productization.md`。活線已有測試入口：序章內容閘（劇本 8）與頭目測試（劇本 6）；第1／2章、選章 runtime、事件／分店與 Demo 組建尚未做
 

@@ -5,7 +5,7 @@
 - **範圍：** 活線 `godot/game`（Godot **4.7** · 產品 **`v1.4.0`**）；設計以 `docs/systemdesign/` 為準
 - **對照 tip：** `origin/main` @ `f37a8d73`（2026-11-14）
 - **前一輪：** [`tech-review-v0.1.md`](tech-review-v0.1.md)（2026-10-20／21，當時約以 `godot/alpha_v0_1` 為準）
-- **並行證據：** [`runtime-perf-audit.md`](runtime-perf-audit.md) · [`implementation-status.md`](implementation-status.md) · [`systemdesign-gaps.md`](../systemdesign-gaps.md) · [`multiplayer.md`](../systemdesign/multiplayer.md)
+- **並行證據：** [`runtime-perf-audit.md`](../../alpha/runtime-perf-audit.md) · [`implementation-status.md`](../../alpha/implementation-status.md) · [`systemdesign-gaps.md`](../../systemdesign-gaps.md) · [`multiplayer.md`](../../systemdesign/multiplayer.md)
 - **目標平台：** Steam · Nintendo Switch · Xbox（及現行 Web 試玩）
 - **性質：** 工程＋產品可交付性評估；**非**玩法規格。玩法仍以 `docs/systemdesign/` 為準。
 - **狀態：** 審查結論與 §7 清單供對照；現行分數／跟進見 v0.3。
@@ -127,7 +127,7 @@ v0.1 的最低門檻（停複本／存檔／InputMap／拆 prep／PlatformServic
 
 | 優先 | 項目 | 狀態／建議 |
 | --- | --- | --- |
-| P0 | 實機／目標硬體幀時間基線 | **配方＋實驗室首筆已文件化**（[`perf-baseline-j1.md`](perf-baseline-j1.md)）；Deck／Switch 實機列仍待填 |
+| P0 | 實機／目標硬體幀時間基線 | **配方＋實驗室首筆已文件化**（[`perf-baseline-j1.md`](../../alpha/perf-baseline-j1.md)）；Deck／Switch 實機列仍待填 |
 | P1 | drop-flight／VFX 物件池 | **J2 已做**：`drop_flight`／`fx_burst`／`float_text` 池化 |
 | P1 | 多人頻寬與 snapshot 頻率 | **§8.4 已定**固定 30 Hz／agent 15 Hz＋插值；滿座壓力仍可手動（見 smoke checklist） |
 | P2 | PC Forward+ 與 Compatibility 分流 | 仍合理；非阻塞 |
@@ -192,12 +192,12 @@ PlatformServices：Desktop 實作完整；Steam 後端 **磁碟路徑可用、Cl
 - [x] **F2** 從 `player.gd` 抽出技能施放／丟掉／打擊控制器（延續 `interact_scan.gd`）— `player/toss_controller.gd`、`player/fight_controller.gd`、`player/skill_caster.gd`；狀態仍在 player；`_physics_process`／input／puppet 仍在 player；`player.gd` ~4620→~3273 行
 - [x] **F3** GameHost 覆蓋殘餘熱路徑 `call()`；新增 API 必須進 `game_host.gd`— 熱路徑（customer／clerk／shadow_clone／player＋controllers／hud／calm_zone）改 typed 呼叫；`game_host.gd` 補齊貨架／結帳／loot／部署等契約（約 45→90+ API）
 - [x] **G1** GitHub Actions：既有 `tools/test_*.py` 於 PR（`.github/workflows/ci.yml` → `tools/run_ci_static.py`）；Godot `*_check.gd` 仍本機／可選（需 `GODOT=`）；少數過時契約列 quarantine
-- [x] **G2** 最少一條多人煙霧（本機 host＋client intent／開日／日結）— 手動清單 [`multiplayer-smoke-checklist.md`](multiplayer-smoke-checklist.md)＋靜態錨點 `tools/test_multiplayer_smoke_contract.py`
-- [ ] **H1** 正式 Steam App ID（仍 480）— Cloud／成就 **API 已接**（`steam_platform.gd`；見 [`steam-productization.md`](steam-productization.md)）；換正式 ID＋Partner Cloud／成就表後收尾
-- [x] **H2** 完整設定頁＋第一日引導打磨（2026-11-18）— 暫停／準備「設定」殼；新檔開始／跳過教學；模態可跳過；見 [`steam-productization.md`](steam-productization.md)
-- [x] **H3** EA 範圍已文件拍板（2026-11-18）：現行／Steam EA＝**純日循環**；**不做**失敗／過關／提早關店敘事（見 `docs/versioning.md`、`docs/alpha/design.md`、[`steam-productization.md`](steam-productization.md)；敘事／事件留 Beta）
+- [x] **G2** 最少一條多人煙霧（本機 host＋client intent／開日／日結）— 手動清單 [`multiplayer-smoke-checklist.md`](../../alpha/multiplayer-smoke-checklist.md)＋靜態錨點 `tools/test_multiplayer_smoke_contract.py`
+- [ ] **H1** 正式 Steam App ID（仍 480）— Cloud／成就 **API 已接**（`steam_platform.gd`；見 [`steam-productization.md`](../../alpha/steam-productization.md)）；換正式 ID＋Partner Cloud／成就表後收尾
+- [x] **H2** 完整設定頁＋第一日引導打磨（2026-11-18）— 暫停／準備「設定」殼；新檔開始／跳過教學；模態可跳過；見 [`steam-productization.md`](../../alpha/steam-productization.md)
+- [x] **H3** EA 範圍已文件拍板（2026-11-18）：現行／Steam EA＝**純日循環**；**不做**失敗／過關／提早關店敘事（見 `docs/versioning.md`、`docs/alpha/design.md`、[`steam-productization.md`](../../alpha/steam-productization.md)；敘事／事件留 Beta）
 - [x] **I1** 回寫過時 `docs/alpha/design.md`（COMBO／取貨等）— 改標已實作並指向 `customerdelivery.md`／`fetchcombo.md`／`implementation-status`；gaps／animation-pending 交叉引用一併修正
-- [x] **J1** 滿店＋技能＋雙人 Profiler 基線文件化— [`perf-baseline-j1.md`](perf-baseline-j1.md)（手動滿載配方＋`tools/j1_perf_probe.sh` 空店 settle 首筆；Deck／Switch 待補列）
+- [x] **J1** 滿店＋技能＋雙人 Profiler 基線文件化— [`perf-baseline-j1.md`](../../alpha/perf-baseline-j1.md)（手動滿載配方＋`tools/j1_perf_probe.sh` 空店 settle 首筆；Deck／Switch 待補列）
 - [x] **J2** drop-flight／技能 VFX 物件池— `drop_flight.gd`／`fx_burst.gd`／`float_text.gd` 靜態池；demo／net_world 改 `acquire()`；`tools/test_vfx_pool.py`
 - [ ] **K1** 主機帳號／釘版重查（執行閘門，非玩法）
 

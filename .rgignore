@@ -1,0 +1,7 @@
+# Search exclusion for bulky binary art (ripgrep).
+# Files stay in the repo and remain readable; this only skips them in default rg searches.
+*.png
+*.vox
+*.glb
+*.import
+godot/game/art/src/_archive/

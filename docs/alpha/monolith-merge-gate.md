@@ -1,6 +1,6 @@
 # 巨石合併紀律（tech-review L4／T1）
 
-- **對照：** [`tech-review-v0.3.md`](tech-review-v0.3.md) §2／§7 **L4**；[`tech-review-v0.4.md`](tech-review-v0.4.md) §2／§7 **T1**
+- **對照：** [`tech-review-v0.3.md`](../archive/alpha/tech-review-v0.3.md) §2／§7 **L4**；[`tech-review-v0.4.md`](tech-review-v0.4.md) §2／§7 **T1**
 - **目的：** 抽出後禁止再把新功能只堆回已監視巨石；v0.4 起覆蓋重量轉移熱點（`game_state`／`prep_*`／`customer`）
 - **性質：** 工程流程閘門（文件）；非玩法規格
 - **水位 tip（T1）：** 2026-11-28 · `demo` 3608 · `player` 2897 · `skill_caster` 407 · `game_state` 2949 · `prep_menu` 3510 · `prep_pages` 2036 · `customer` 2737
