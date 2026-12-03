@@ -51,7 +51,7 @@ prompt 結構照 `prompt_a6_alan.txt`：
 - 第二段：角色身分、髮型、表情（小點眼、小嘴）。
 - 第三段：服裝逐件寫，含色碼（如 `#2AA8A0`）、道具在哪隻手、哪個視圖看得到。
 - 最後一段：**Colors must match in all four views**，並逐個視圖列出要看到什麼。
-沒有設計圖的角色先出圖給 Jackson 看，不要直接從遊戲裡的小佔位模型建模。
+沒有設計圖的角色先出圖給 Jackson 看，不要直接從遊戲裡的小佔位模型建模。完整的生成流程、prompt 範本和常見失敗見 `imdoing-char-design-sheet`。
 
 ## 一致性檢查（交出前逐項看）
 

@@ -354,6 +354,7 @@ prep.scenario.s7,劇本7　新商店物品測試　藍本同劇本4　自助收�
 prep.scenario.s9,劇本9　安桃山時代　熟食檔測試　藍本同劇本4　米／醬油／零食＋熟食　魚缸　無凍櫃／傳送門　收銀×1,Scenario 9 · Antaoshan · cooked-stall test · same as 4 · grain/soy/snack+cooked · fish tank · no freezer/portals · 1 register,剧本9　安桃山时代　熟食档测试　蓝本同剧本4　米／酱油／零食＋熟食　鱼缸　无冻柜／传送门　收银×1,シナリオ9　安桃山時代　惣菜屋台テスト　シナリオ4構成　米／醤油／おやつ＋惣菜　水槽　冷凍／ポータルなし　レジ×1
 prep.scenario.s10,劇本10　精英店員營運日測試　安桃山　18×13　乾／凍／冰＋熟食／魚缸　傳送門右上↔右下　全員滿級（測試）,Scenario 10 · Elite-clerk ops-day · Antaoshan · 18×13 · dry/frozen/ice+cooked/fish · portals top-right↔bottom-right · max-LV roster (test),剧本10　精英店员营运日测试　安桃山　18×13　干／冻／冰＋熟食／鱼缸　传送门右上↔右下　全员满级（测试）,シナリオ10　エリート店員営業日テスト　安桃山　18×13　乾／冷凍／アイス＋惣菜／水槽　ポータル右上↔右下　全員最大LV（テスト）
 prep.scenario.s11,劇本11　分店測試　本店安桃山＋分店起源　已解鎖背景營運,Scenario 11 · Branch test · HQ Antaoshan + origin branch · background ops unlocked,剧本11　分店测试　本店安桃山＋分店起源　已解锁背景营运,シナリオ11　支店テスト　本店＝安桃山＋支店＝起源　背景営業解除済み
+prep.scenario.s12,劇本12　美術測試　普通店 LV4 19×19　乾／凍／冰 9 品　收銀×2　精英×6（測試）,Scenario 12 · Art test · modern LV4 19×19 · 9 dry/frozen/ice SKUs · 2 cashiers · 6 elites (test),剧本12　美术测试　普通店 LV4 19×19　干／冻／冰 9 品　收银×2　精英×6（测试）,シナリオ12　美術テスト　通常店 LV4 19×19　乾／冷凍／アイス 9品　レジ×2　エリート×6（テスト）
 prep.scenario.s1,劇本1　從新開始　資金 $10000　LV1　空店,Scenario 1 · Fresh start · $10000 · LV1 · empty,剧本1　从新开始　资金 $10000　LV1　空店,シナリオ1　新規スタート　資金 $10000　LV1　空き店
 prep.scenario.s2,劇本2　LV5　資金 $10000　店規模 2　1 名店員,Scenario 2 · LV5 · $10000 · scale 2 · 1 clerk,剧本2　LV5　资金 $10000　店规模 2　1 名店员,シナリオ2　LV5　資金 $10000　店規模 2　店員 1名
 prep.scenario.s3,劇本3　LV10　資金 $99999　三圍 30　店規模 3　2 名店員,Scenario 3 · LV10 · $99999 · stats 30 · scale 3 · 2 clerks,剧本3　LV10　资金 $99999　三围 30　店规模 3　2 名店员,シナリオ3　LV10　資金 $99999　三能力 30　店規模 3　店員 2名
@@ -455,6 +456,7 @@ skin.player_alt2,維京人,Viking,维京人,バイキング
 skin.player_alt3,學生,Schoolboy,学生,学生
 skin.player_yayoi,彌生,Yayoi,弥生,弥生
 skin.alan,阿蘭,Alan,阿兰,アラン
+skin.alan_glb,阿蘭（GLB 預覽）,Alan (GLB Preview),阿兰（GLB 预览）,アラン（GLBプレビュー）
 skin.sumi,墨,Sumi,墨,すみ
 skin.griffin,格里芬,Griffin,格里芬,グリフィン
 skin.nul,NUL,NUL,NUL,NUL
@@ -464,11 +466,17 @@ skin.kiko,紀子,Kiko,纪子,きこ
 skin.player_alt3_remake,學生（重做）,Schoolboy (Remake),学生（重做）,学生（リメイク）
 skin.thief_remake,小偷（重做）,Thief (Remake),小偷（重做）,泥棒（リメイク）
 skin.player_remake,新主角（預覽）,New Protagonist (Preview),新主角（预览）,新主人公（プレビュー）
+skin.player_glb,新主角（GLB 預覽）,New Protagonist (GLB Preview),新主角（GLB 预览）,新主人公（GLBプレビュー）
+skin.yummy_truck_glb,Yummy 貨車（GLB 預覽）,Yummy Truck (GLB Preview),Yummy 货车（GLB 预览）,Yummyトラック（GLBプレビュー）
 skin.thief_sengoku_remake,安桃山小偷（重做）,Sengoku Thief (Remake),安桃山小偷（重做）,安桃山の泥棒（リメイク）
 skin.clerk_cashier,收銀店員,Cashier,收银店员,レジ店員
 skin.clerk_restock,補貨店員,Restock Clerk,补货店员,補充店員
 skin.clerk_security,保安員,Security,保安员,警備員
 skin.clerk_cleaner,清潔工,Cleaner,清洁工,清掃員
+skin.customer_remake,普通客人（重做）,Ordinary Customer (Remake),普通客人（重做）,一般客（リメイク）
+skin.customer_sengoku_samurai_remake,安桃山武士（重做）,Sengoku Samurai (Remake),安桃山武士（重做）,安桃山の武士（リメイク）
+skin.customer_sengoku_civilian_remake,安桃山平民（重做）,Sengoku Civilian (Remake),安桃山平民（重做）,安桃山の平民（リメイク）
+skin.customer_sengoku_merchant_remake,安桃山商人（重做）,Sengoku Merchant (Remake),安桃山商人（重做）,安桃山の商人（リメイク）
 prep.confirm.host_look,店主外觀：%s　色調 %d,Host look: %s · tint %d,店主外观：%s　色调 %d,店主の外見：%s　色調 %d
 prep.confirm.guest_look,訪客外觀：%s　色調 %d,Guest look: %s · tint %d,访客外观：%s　色调 %d,ゲストの外見：%s　色調 %d
 prep.stats.title,角色能力,Stats,角色能力,キャラ能力
@@ -606,7 +614,7 @@ lobby.client_settle_hint,確認後返回大廳（留房連開）。,Confirm to r
 prep.kind.active,主動,Active,主动,アクティブ
 prep.kind.passive,被動,Passive,被动,パッシブ
 prep.kind.ult,奧義,Ult,奥义,奥義
-prep.chrome.hint,方向移動　行動確定　取消返回　店舖設計：短按拿起　取消調尺寸　補貨架長按／滑鼠長按預設貨　轉向（K／X）,Move · confirm · cancel · layout: tap pick · cancel for size · restock hold/mouse-hold default SKU · rotate (K/X),方向移动　行动确定　取消返回　店铺设计：短按拿起　取消调尺寸　补货架长按／鼠标长按预设货　转向（K／X）,方向で移動　行動で確定　取消で戻る　店舗設計：短押しで拾う　取消でサイズ調整　補充棚は長押し／マウス長押しで既定商品　回転（K／X）
+prep.chrome.hint,方向移動　行動確定　取消返回　店舖設計：短按拿起　取消調尺寸　補貨架長按／滑鼠長按預設貨　轉向（R／Y／LB／RB）,Move · confirm · cancel · layout: tap pick · cancel for size · restock hold/mouse-hold default SKU · rotate (R/Y/LB/RB),方向移动　行动确定　取消返回　店铺设计：短按拿起　取消调尺寸　补货架长按／鼠标长按预设货　转向（R／Y／LB／RB）,方向で移動　行動で確定　取消で戻る　店舗設計：短押しで拾う　取消でサイズ調整　補充棚は長押し／マウス長押しで既定商品　回転（R／Y／LB／RB）
 prep.chrome.back,返回,Back,返回,戻る
 prep.chrome.dialog_yes,確定,OK,确定,確定
 prep.chrome.dialog_no,取消,Cancel,取消,キャンセル

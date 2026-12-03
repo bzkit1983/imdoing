@@ -4,6 +4,7 @@ const Tuning = preload("res://scripts/tuning.gd")
 const UiFont = preload("res://scripts/ui_font.gd")
 const Vox = preload("res://scripts/voxel_sprite.gd")
 const SkuIcons = preload("res://scripts/sku_icons.gd")
+const LayeredRestock = preload("res://scripts/layered_restock.gd")
 
 var kind: String = "restock"
 var category: String = Tuning.CAT_DRY
@@ -20,6 +21,9 @@ var body: CanvasItem
 var _list: Node2D
 var _layer: CanvasLayer
 var _sku_icon: Sprite2D
+var _layered: LayeredRestock
+## Dry rack layered cartons; fall back to the static 12-fill sprite if assets are missing.
+static var use_layered_restock: bool = true
 
 
 class ListOverlay extends Node2D:
@@ -282,6 +286,7 @@ func _refresh() -> void:
 		title = Loc.t("world.restock.frozen")
 	elif category == Tuning.CAT_ICE:
 		title = Loc.t("world.restock.ice")
+	var layered_active := _refresh_layered()
 	if _sku_icon == null:
 		_sku_icon = Sprite2D.new()
 		_sku_icon.name = "SkuIcon"
@@ -297,7 +302,11 @@ func _refresh() -> void:
 		## Was 26px logical; double for restock-point readability.
 		var s := 52.0 / float(SkuIcons.SIZE)
 		_sku_icon.scale = Vector2(s, s)
-		_sku_icon.position = Vector2(0, -48)
+		var is_cold := category == Tuning.CAT_FROZEN or category == Tuning.CAT_ICE
+		if is_cold:
+			_sku_icon.position = Vector2(0, -142)
+		else:
+			_sku_icon.position = Vector2(0, -118) if layered_active else Vector2(0, -48)
 	if label:
 		if sku == "":
 			label.text = (
@@ -312,3 +321,44 @@ func _refresh() -> void:
 			label.text = Loc.t("world.restock.count_only", [remaining(sku)])
 	if _list:
 		_list.queue_redraw()
+
+
+func _restock_model_base() -> String:
+	if category == Tuning.CAT_FROZEN:
+		return "restock_frozen"
+	if category == Tuning.CAT_ICE:
+		return "restock_ice"
+	return "restock_dry"
+
+
+func _refresh_layered() -> bool:
+	var model_base := _restock_model_base()
+	var k := 0
+	if body is Sprite2D:
+		## Derive facing k (0..3) from Body's vox_k metadata (set by Vox.sprite from world_build rot).
+		k = clampi(int(body.get_meta("vox_k", 0)), 0, 3)
+	var layered_active := (
+		use_layered_restock and LayeredRestock.can_render(model_base, k)
+	)
+	if layered_active:
+		if _layered == null:
+			_layered = LayeredRestock.new()
+			_layered.name = "LayeredRestock"
+			add_child(_layered)
+			if body != null:
+				move_child(_layered, body.get_index())
+		if body is Node2D:
+			_layered.scale = (body as Node2D).scale
+		_layered.setup(model_base, k)
+		var rem := remaining(selected_sku()) if selected_sku() != "" else 0
+		var n := LayeredRestock.display_cartons(rem, _layered.max_cartons())
+		_layered.update_count(n)
+		_layered.visible = true
+		if body != null:
+			body.visible = false
+	else:
+		if _layered != null:
+			_layered.visible = false
+		if body != null:
+			body.visible = true
+	return layered_active

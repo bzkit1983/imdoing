@@ -1,7 +1,7 @@
 # NPC／外觀設計圖說明（窄 A-pose 轉面圖，GB-18）
 
 模板與八位精英、主角相同：Chibi＋Voxel，上排 FRONT／BACK／SIDE，下方 TOP，淺灰底，窄 A-pose（手臂約 20°）。
-Prompt 在 `/workspace/imdoing-art/npc/`：`prompt_a5_*`（純文字窄姿勢初稿）、`prompt_a6_*`（hybrid，以初稿定外觀、以墨的窄 A-pose 圖定版面）、`*_draft.jpg` 為初稿。
+生成用 prompt 原文見 [prompts/npc/](prompts/npc/)：`prompt_a5_*`（純文字窄姿勢初稿）、`prompt_a6_*`（hybrid，以初稿定外觀、以墨的窄 A-pose 圖定版面）。初稿圖 `*_draft.jpg` 是本機範例，可能不存在。
 文件依據：`origin/main` 的 `docs/systemdesign/{clerksystem,eliteclerk,customer,appearance,art-interim-v1.5}.md`、`story/themes/theme-historic.md`。這些文件**沒有寫任何一般店員／客人的具體造型**，只有以下約束，其餘為設計提案。
 
 共通約束（來自文件）：
@@ -69,7 +69,7 @@ Prompt 在 `/workspace/imdoing-art/npc/`：`prompt_a5_*`（純文字窄姿勢初
 - **剪影：** 兜帽圓頂＋面罩＋背後黑袋，和普通客人（紫外套、長髮、無配件）清楚分開。
 - **一致性：** FRONT／BACK／SIDE／TOP 顏色一致；黑袋在 BACK 正中、SIDE 背後同高、TOP 背後；BACK 兜帽圓、包住後腦和頸後（頸後無膚色、無衣服色）；SIDE 只見半張臉、一隻眼在前緣，沒有第二隻眼；腳在軀幹正下方。窄 A-pose 成立。
 - **修圖紀錄（誠實）：** 第一版（`_v1`）兜帽是平滑布料，跟其他方塊風格不搭 → 第二版用編輯模式改成方塊兜帽；但第二版 TOP 誤畫成棕色頭髮（應是兜帽）→ 用 PIL 只把 TOP 頭部的棕色重上兜帽黑色（保留方塊明暗）。仍有的小差異：SIDE 鞋尖略往前（腳跟仍在軀幹下）；額前瀏海 FRONT／SIDE 有、TOP 被兜帽蓋住看不到（合理）。
-- **Prompt：** `/workspace/imdoing-art/npc/prompt_a6_thief.txt`、`npc/thief/edit_prompts_r2.txt`。
+- **Prompt：** [prompt_a6_thief.txt](prompts/npc/prompt_a6_thief.txt)、[edit_prompts_r2.txt](prompts/npc/edit_prompts_r2.txt)。
 
 ## 17 安桃山小偷 `17_thief_sengoku_apose_narrow.jpg`（`thief_sengoku`）
 - **對應：** `theme-historic.md` §外觀：主題進行中小偷改用 `thief_sengoku`。現役舊 `thief_sengoku.vox` 是藍色（`clerk` #1F4E79）頭巾兜頭＋藍上衣＋深色褲。
@@ -78,4 +78,4 @@ Prompt 在 `/workspace/imdoing-art/npc/`：`prompt_a5_*`（純文字窄姿勢初
 - **與其他安桃山角色區分：** 商人背的是大米色包袱＋森綠羽織；小偷是整身靛藍＋遮臉＋小綠唐草包袱，剪影和配色都不同。平民是米色麻衣＋白頭帶。
 - **一致性：** 四面顏色一致；包袱在 BACK 正中、SIDE 背後同高、TOP 背後；BACK 頭巾圓、包住後腦和頸後；SIDE 只見半張臉、一隻眼，沒有側面第二隻眼；腳在軀幹正下方。腰帶結在 FRONT 正面、SIDE 前緣看得到。窄 A-pose 成立。
 - **修圖紀錄（誠實）：** 第一版（`_v1`）顏色偏紫藍（約 #2C2849），和舊 `thief_sengoku` 的藍差太多 → 第二版用編輯模式只改色成靛藍。仍有的小差異：TOP 的手臂比 FRONT 稍向外伸（平民圖也一樣），仍是短塊、不是 T-pose；頭巾兩側在 FRONT／SIDE 露出少量頭髮。
-- **Prompt：** `/workspace/imdoing-art/npc/prompt_a6_thief_sengoku.txt`、`npc/thief/edit_prompts_r2.txt`。
+- **Prompt：** [prompt_a6_thief_sengoku.txt](prompts/npc/prompt_a6_thief_sengoku.txt)、[edit_prompts_r2.txt](prompts/npc/edit_prompts_r2.txt)。

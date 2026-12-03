@@ -41,7 +41,7 @@ MagicaVoxel 裡：X 向右，Y 向前，Z 向上。
 | 人物 | `player` 玩家、`customer` 客人、`thief` 小偷、`clerk_cashier` 收銀店員、`clerk_restock` 補貨店員 |
 | 店內物件 | `register` 收銀機、`restock_dry`／`restock_frozen`／`restock_ice` 三種補貨架、`shelf_dry`／`shelf_frozen`／`shelf_ice` 三種貨架 |
 | 貨品 | `box` 貨箱，以及罐頭、零食、杯麵、支裝凍飲、牛奶、汽水、雪糕、凍肉、叮叮飯 |
-| 地面與污物 | `floor_tile` 地磚、`wall` 牆、`door` 店門、`trash` 垃圾、`puddle` 水漬、`vomit` 嘔吐物 |
+| 地面與污物 | `floor_tile` 地磚（活線 `floor_tile_0` 現役來源為 `art/src/floor/floor_cream_v3`，見 `art/src/floor/README.md`；`floor_tile.vox` 只作回退）、`wall` 牆、`door` 店門（活線其後由 PR #222 改為 GLB 烘焙版，`tools/door_glb_bake.py`）、`trash` 垃圾、`puddle` 水漬、`vomit` 嘔吐物 |
 
 色盤在 catalog 的 `palette`。初模用這些 index 上色。改某一格的顏色可以，先不要把 index 拿去表示別的東西。
 

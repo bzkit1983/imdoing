@@ -24,6 +24,8 @@ REQUIRED = {
     "player_yayoi": _PLAYER_ANIMS,
     # Elite clerks + student remake preview (tools/voxel_rig_bake.py, rig_vox)
     "alan": _PLAYER_ANIMS,
+    # GLB preview (tools/glbkit, #210). Live alan is unchanged.
+    "alan_glb": _PLAYER_ANIMS,
     "sumi": _PLAYER_ANIMS,
     "griffin": _PLAYER_ANIMS,
     "nul": _PLAYER_ANIMS,
@@ -45,6 +47,14 @@ REQUIRED = {
     "thief_sengoku_remake": _PLAYER_ANIMS,
     # New protagonist preview (PR #199). Live player is unchanged.
     "player_remake": _PLAYER_ANIMS,
+    "player_glb": _PLAYER_ANIMS,
+    # Yummy Cat Express truck GLB preview (PR #219).
+    "yummy_truck_glb": _PLAYER_ANIMS,
+    # Customer remake previews (art/customer-vox-bake). Live customer ids stay unchanged.
+    "customer_remake": _PLAYER_ANIMS,
+    "customer_sengoku_samurai_remake": _PLAYER_ANIMS,
+    "customer_sengoku_civilian_remake": _PLAYER_ANIMS,
+    "customer_sengoku_merchant_remake": _PLAYER_ANIMS,
 }
 
 FX_REQUIRED = ["suck", "spray", "coin", "combo", "timestop", "clean_spark", "skid"]
@@ -88,7 +98,10 @@ def main() -> int:
                     path = SPRITES / f"shelf_{cat}_fill_{fill}_{facing}.png"
                     if not path.exists():
                         errors.append(f"missing {path.name}")
-        for dirt in ("trash", "puddle", "vomit"):
+        for dirt in ("trash_can", "trash_snack", "trash_coffee", "puddle", "vomit"):
+            path = SPRITES / f"{dirt}_0.png"
+            if not path.exists():
+                errors.append(f"missing {path.name}")
             for stage in range(3):
                 path = SPRITES / f"{dirt}_clean_{stage}_0.png"
                 if not path.exists():

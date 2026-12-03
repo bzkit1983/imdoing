@@ -41,13 +41,16 @@ REQUIRED_NEW = [
     "clerk_cleaner",
     "player_alt3_remake",
     "player_remake",
-]
-PENDING_EXPECTED = [
-    "player_sengoku",
     "customer_remake",
     "customer_sengoku_samurai_remake",
     "customer_sengoku_civilian_remake",
     "customer_sengoku_merchant_remake",
+    "alan_glb",
+    "player_glb",
+    "yummy_truck_glb",
+]
+PENDING_EXPECTED = [
+    "player_sengoku",
 ]
 
 errs: list[str] = []

@@ -4,6 +4,7 @@ extends Node
 
 const ClerkScript = preload("res://scripts/clerk.gd")
 const EliteClerkCatalog = preload("res://scripts/session/elite_clerk_catalog.gd")
+const Vox = preload("res://scripts/voxel_sprite.gd")
 
 
 func _ready() -> void:
@@ -25,6 +26,10 @@ func _run() -> void:
 		_need(errors, not defaults.is_empty(), "default_roles %s" % eid)
 		for r in defaults:
 			_need(errors, roles.has(r), "default ⊆ allowed %s/%s" % [eid, r])
+		## #185: every elite model_id must provide all clerk job anims without fallback error.
+		var mid: String = EliteClerkCatalog.model_id(eid)
+		for anim in ["checkout", "restock", "fight", "clean", "walk_carry"]:
+			_need(errors, Vox.has_anim(mid, anim), "elite %s (%s) has anim %s" % [eid, mid, anim])
 
 	## Prefer a multi-role elite if present; else synthesize roles on first id.
 	var pick := ids[0]

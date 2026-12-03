@@ -569,7 +569,23 @@ func set_play_difficulty(id: String) -> void:
 	if state != null and int(state.scenario) == 5:
 		play_difficulty = "easy"
 		return
-	play_difficulty = "easy" if id == "easy" else "normal"
+	var norm: String = "easy" if id == "easy" else ("hard" if id == "hard" else "normal")
+	play_difficulty = norm
+	if state != null and "difficulty" in state:
+		state.difficulty = norm
+		if state.has_method("save_to_disk"):
+			state.save_to_disk()
+
+
+func active_difficulty() -> String:
+	## Scenario 5: locked to Easy regardless of saved difficulty.
+	if state != null and int(state.scenario) == 5:
+		return "easy"
+	if state != null and "difficulty" in state:
+		var d := String(state.difficulty)
+		if d in ["easy", "normal", "hard"]:
+			return d
+	return play_difficulty
 
 
 func play_is_easy() -> bool:
@@ -577,17 +593,17 @@ func play_is_easy() -> bool:
 
 
 func dissat_gain_mult() -> float:
-	return Tuning.EASY_DISSAT_MULT if _play_easy() else 1.0
+	return Tuning.difficulty_dissat_mult(active_difficulty())
 
 
 func dirt_spawn_interval() -> float:
-	return Tuning.dirt_interval(state.dirt_spawn_sec(), _play_easy())
+	return Tuning.difficulty_dirt_interval(state.dirt_spawn_sec(), active_difficulty())
 
 
 func thief_appear_rate() -> float:
 	## Shop-wide haki: any seated loadout with thief_rate applies (design: 全店效果).
 	var rate := _seat_thief_rate()
-	return Tuning.thief_rate(rate, _play_easy())
+	return Tuning.difficulty_thief_rate(rate, active_difficulty())
 
 
 func _seat_thief_rate() -> float:
@@ -616,12 +632,7 @@ func _seat_thief_rate() -> float:
 
 
 func _play_easy() -> bool:
-	if not ProductVersion.test_tools_enabled():
-		return false
-	## Scenario 5: locked to Easy regardless of the prep toggle.
-	if state != null and int(state.scenario) == 5:
-		return true
-	return play_difficulty == "easy"
+	return active_difficulty() == "easy"
 
 
 func queue_dissat_blocked() -> bool:
@@ -1871,7 +1882,7 @@ func _spawn_drop_puppet(aid: int, pos: Vector2, payload: Dictionary) -> void:
 
 func _spawn_shadow_clone_puppet(aid: int, pos: Vector2, payload: Dictionary) -> void:
 	var snap := {
-		"skin_id": String(payload.get("skin_id", "player")),
+		"skin_id": String(payload.get("skin_id", "player_glb")),
 	}
 	var clone: CharacterBody2D = ShadowCloneScript.new()
 	_world.add_child(clone)
@@ -1884,7 +1895,7 @@ func _spawn_shadow_clone_puppet(aid: int, pos: Vector2, payload: Dictionary) -> 
 
 
 func _spawn_elite_guest_specialist_puppet(aid: int, pos: Vector2, payload: Dictionary) -> void:
-	var snap := {"skin_id": String(payload.get("skin_id", "player"))}
+	var snap := {"skin_id": String(payload.get("skin_id", "player_glb"))}
 	var specialist = preload("res://scripts/elite_guest_specialist.gd").new()
 	_world.add_child(specialist)
 	specialist.setup_specialist(
@@ -3293,7 +3304,7 @@ func _play_banner_flash(
 	tw.tween_callback(layer.queue_free)
 
 
-func _make_player(skin_id: String = "player") -> CharacterBody2D:
+func _make_player(skin_id: String = "player_glb") -> CharacterBody2D:
 	var p: CharacterBody2D = PlayerScript.new()
 	p.set("game", self)
 	p.name = "Clerk"

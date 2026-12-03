@@ -159,7 +159,32 @@ FOUR_WAY = CHAR_WAY | {
     "portal",
     "wall",
     "wall_sengoku",
+}
+
+
+## Ids whose gameplay sprites are not rebaked from `src/<id>.vox`
+## (the .vox stays as the archived original / fallback).
+## door: tools/door_glb_bake.py (door, door_o1..o3 x 4 facings).
+## floor_tile: art/src/floor/floor_cream_v3 (seamless cream vinyl texture);
+##   sprite is floor_tile_0.png only (1 facing).
+## wall: tools/wall_thick_bake.py (smooth thick box 128x32x128, grey cap; art/src/wall/);
+##   wall_sengoku stays on the VOX bake.
+## trash / puddle / vomit: 1-tile dirt (smooth-baked trash variants + v2 decals);
+##   src/<id>.vox kept as fallback. Runtime ids: trash_can / trash_snack / trash_coffee.
+## restock_dry: tools/restock_dry/ (smooth GLB bake of empty rack + cartons).
+SKIP_VOX_REBAKE = {
     "door",
+    "floor_tile",
+    "wall",
+    "trash",
+    "puddle",
+    "vomit",
+    "trash_can",
+    "trash_snack",
+    "trash_coffee",
+    "restock_dry",
+    "restock_frozen",
+    "restock_ice",
 }
 
 
@@ -428,6 +453,9 @@ def main():
     baked = 0
     for path in sorted(SRC.glob("*.vox")):
         if id_filter is not None and path.stem not in id_filter:
+            continue
+        if path.stem in SKIP_VOX_REBAKE:
+            # GLB-baked id (e.g. tools/door_glb_bake.py): never overwrite its sprites from the old .vox.
             continue
         if (SRC / "rig" / f"{path.stem}.rig.json").exists():
             # Rig-baked id (tools/voxel_rig_bake.py, e.g. player_alt3_remake): do not overwrite its statics.

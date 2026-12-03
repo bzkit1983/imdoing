@@ -31,7 +31,7 @@ var flags: Dictionary = {}
 ## Appearance palette index 0..TINT_COUNT-1.
 var tint: int = 0
 ## Appearance model id (SkinCatalog). Default standard player.
-var skin_id: String = "player"
+var skin_id: String = "player_glb"
 ## Unlocked skin ids. Empty ⇒ all catalog skins unlocked (BETA).
 var unlocked_skins: Array = []
 var display_name: String = ""
@@ -66,7 +66,7 @@ static func blank() -> RefCounted:
 	sheet.skill_set_index = 0
 	sheet.flags = {}
 	sheet.tint = 0
-	sheet.skin_id = "player"
+	sheet.skin_id = "player_glb"
 	sheet.unlocked_skins = []
 	sheet.display_name = ""
 	sheet.support_rating = 0
@@ -159,7 +159,7 @@ static func from_dict(data: Dictionary) -> RefCounted:
 	sheet.flags.erase("restock_radar")
 	sheet.tint = clampi(int(data.get("tint", 0)), 0, TINT_COUNT - 1)
 	var SkinCatalog = load("res://scripts/session/skin_catalog.gd")
-	sheet.skin_id = SkinCatalog.normalize(String(data.get("skin_id", "player"))) if SkinCatalog else "player"
+	sheet.skin_id = SkinCatalog.normalize(String(data.get("skin_id", "player_glb"))) if SkinCatalog else "player_glb"
 	sheet.unlocked_skins = SkinCatalog.parse_unlocked(data.get("unlocked_skins", [])) if SkinCatalog else []
 	sheet.display_name = String(data.get("display_name", ""))
 	sheet.support_rating = int(data.get("support_rating", 0))
@@ -252,7 +252,7 @@ func summary_line() -> String:
 
 func appearance_skin_id() -> String:
 	var SkinCatalog = load("res://scripts/session/skin_catalog.gd")
-	return SkinCatalog.normalize(skin_id) if SkinCatalog else (skin_id if skin_id != "" else "player")
+	return SkinCatalog.normalize(skin_id) if SkinCatalog else (skin_id if skin_id != "" else "player_glb")
 
 
 func is_skin_unlocked(id: String) -> bool:

@@ -476,5 +476,27 @@
         45.0
       ]
     ]
+  },
+  "customer_remake": {
+    "arm_w": 10
+  },
+  "customer_sengoku_samurai_remake": {
+    "arm_w": 11,
+    "body_boxes": [
+      [
+        52,
+        66,
+        0,
+        32,
+        22,
+        38
+      ]
+    ]
+  },
+  "customer_sengoku_civilian_remake": {
+    "arm_w": 10
+  },
+  "customer_sengoku_merchant_remake": {
+    "arm_w": 12
   }
 }

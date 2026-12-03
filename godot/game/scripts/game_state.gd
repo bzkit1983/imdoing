@@ -48,6 +48,8 @@ const SCENARIO_HISTORIC_COOKED := 9
 const SCENARIO_ELITE_CLERK := 10
 ## Test: branch-store vertical slice — HQ theme_historic, branch origin.
 const SCENARIO_BRANCH := 11
+## Test: art-test sandbox — modern LV4 19×19 shop, 9 SKUs, 2 cashiers, 6 elite clerks.
+const SCENARIO_ART_TEST := 12
 
 const CELL := 64.0
 const WAGE := 100
@@ -131,7 +133,7 @@ var int_stat: int = 10
 ## Appearance palette 0..3 (CharacterSheet.TINT_COUNT).
 var tint: int = 0
 ## Appearance model id (see session/skin_catalog.gd).
-var skin_id: String = "player"
+var skin_id: String = "player_glb"
 ## Unlocked skin ids. Empty ⇒ all catalog skins unlocked (BETA).
 var unlocked_skins: Array = []
 var developed: Dictionary = {}
@@ -282,6 +284,9 @@ func apply_scenario(id: int) -> void:
 		SCENARIO_BRANCH:
 			## 分店垂直切片：本店安桃山、分店起源。
 			_scenario_branch()
+		SCENARIO_ART_TEST:
+			## 美術測試：新版普通店 LV4 19×19、乾／凍／冰 9 品、收銀×2、精英×6。
+			_scenario_art_test()
 		SCENARIO_PROLOGUE:
 			_scenario_prologue()
 		_:
@@ -620,8 +625,8 @@ func _scenario_mid() -> void:
 	_place("restock_dry", 1, 5, 0)
 	_place("shelf_frozen_12", 5, 2, 0)
 	_place("shelf_frozen_12", 8, 2, 0)
-	_place("shelf_dry_12", 5, 6, 0)
-	_place("shelf_dry_12", 8, 6, 0)
+	_place("shelf_dry_12", 5, 6, 2)
+	_place("shelf_dry_12", 8, 6, 2)
 	_place("cashier", 10, 12, 0)
 	_place("portal", 3, 12, 0, "", "p1")
 	_place("portal", 12, 3, 0, "", "p1")
@@ -658,8 +663,8 @@ func _scenario_late() -> void:
 	_place("shelf_ice_12", 8, 1, 0)
 	_place("shelf_frozen_12", 5, 4, 0)
 	_place("shelf_frozen_12", 8, 4, 0)
-	_place("shelf_dry_12", 5, 8, 0)
-	_place("shelf_dry_12", 8, 8, 0)
+	_place("shelf_dry_12", 5, 8, 2)
+	_place("shelf_dry_12", 8, 8, 2)
 	_place("cashier", 14, 16, 0)
 	_place("cashier", 14, 18, 0)
 	_place("portal", 16, 2, 1, "", "p1")
@@ -705,8 +710,8 @@ func _scenario_skill() -> void:
 	_place("restock_dry", 16, 5, 0, "can")
 	_place("shelf_frozen_12", 4, 3, 0)
 	_place("shelf_frozen_12", 4, 6, 0)
-	_place("shelf_dry_12", 12, 3, 0)
-	_place("shelf_dry_12", 12, 6, 0)
+	_place("shelf_dry_12", 12, 3, 2)
+	_place("shelf_dry_12", 12, 6, 2)
 	## p1: top-left → bottom-right. Face into the floor.
 	_place("portal", 2, 1, 2, "", "p1")
 	_place("portal", 14, 8, 0, "", "p1")
@@ -760,15 +765,15 @@ func _scenario_elite_clerk() -> void:
 	_place("cooked_stall", 4, 2, 0)
 	_place("restock_dry", 1, 3, 0, "grain")
 	_place("cashier", 8, 5, 0)
-	_place("shelf_dry_12", 4, 5, 0)
+	_place("shelf_dry_12", 4, 5, 2)
 	_place("shelf_frozen_24", 12, 5, 0)
 	_place("restock_dry", 1, 6, 0, "soy_sauce")
 	_place("restock_frozen", 15, 3, 0, "drink")
 	_place("restock_frozen", 15, 6, 0, "milk")
-	_place("shelf_dry_12", 4, 7, 0)
+	_place("shelf_dry_12", 4, 7, 2)
 	_place("shelf_frozen_24", 12, 7, 0)
 	_place("restock_dry", 1, 9, 0, "snack")
-	_place("shelf_dry_12", 4, 9, 0)
+	_place("shelf_dry_12", 4, 9, 2)
 	_place("shelf_ice_24", 12, 9, 0)
 	_place("restock_ice", 15, 9, 0, "icecream")
 	## 一對傳送門：右上 ↔ 右下（面向店內）。
@@ -783,6 +788,75 @@ func _scenario_elite_clerk() -> void:
 		if i >= 0:
 			## 多數 level_max＝10；個別（如 kiko＝8）夾在目錄上限。
 			elite_clerks[i]["level"] = EliteClerkCatalog.level_max(id)
+
+
+## Scenario 12：美術測試。新版普通店牆／門／地板，規模 LV4（19×19），乾／凍／冰 9 品，2 收銀＋6 精英。
+func _scenario_art_test() -> void:
+	money = 99999
+	level = 10
+	xp = 0
+	unspent = 15
+	base_str = 10
+	base_agi = 10
+	base_int = 10
+	str_stat = 20
+	agi_stat = 20
+	int_stat = 20
+	shop_scale = 4
+	grid_w = 19
+	grid_h = 19
+	active_theme_id = BranchRules.ORIGIN_ID
+	for sku in [
+		"can", "snack", "cup",
+		"drink", "milk", "soda",
+		"icecream", "meat", "rice",
+	]:
+		developed[sku] = true
+		for_sale[sku] = true
+		stock[sku] = 50 * Tuning.BOX_SIZE
+	owned.clear()
+	owned["cashier"] = 2
+	owned["restock_dry"] = 3
+	owned["restock_frozen"] = 3
+	owned["restock_ice"] = 3
+	owned["shelf_dry_24"] = 3
+	owned["shelf_frozen_24"] = 3
+	owned["shelf_ice_24"] = 3
+	## 兩個收銀機（門口中軸兩側，面向下方，留出寬敞通道）。
+	_place("cashier", 5, 3, 2)
+	_place("cashier", 12, 3, 2)
+	## 左牆：三個乾貨補貨架（罐頭、零食、杯麵），面向下方。
+	_place("restock_dry", 0, 6, 2, "can")
+	_place("restock_dry", 0, 10, 2, "snack")
+	_place("restock_dry", 0, 14, 2, "cup")
+	## 右牆：三個凍櫃補貨架（凍飲、牛奶、汽水），面向下方。
+	_place("restock_frozen", 17, 6, 2, "drink")
+	_place("restock_frozen", 17, 10, 2, "milk")
+	_place("restock_frozen", 17, 14, 2, "soda")
+	## 下牆：三個冰櫃補貨架（雪糕、凍肉、叮叮飯），面向下方（留底排走道）。
+	_place("restock_ice", 4, 16, 2, "icecream")
+	_place("restock_ice", 9, 16, 2, "meat")
+	_place("restock_ice", 13, 16, 2, "rice")
+	## 中央賣場：9 個貨架（左乾貨、中凍櫃、右冰櫃，每排 3 個，面向下方，走道 2–3 格）。
+	_place("shelf_dry_24", 4, 7, 2)
+	_place("shelf_dry_24", 4, 10, 2)
+	_place("shelf_dry_24", 4, 13, 2)
+	_place("shelf_frozen_24", 9, 7, 2)
+	_place("shelf_frozen_24", 9, 10, 2)
+	_place("shelf_frozen_24", 9, 13, 2)
+	_place("shelf_ice_24", 13, 7, 2)
+	_place("shelf_ice_24", 13, 10, 2)
+	_place("shelf_ice_24", 13, 13, 2)
+	## 2 個普通店員收銀（各守一台收銀機）。
+	clerks.append({"role": "cashier", "register": 0})
+	clerks.append({"role": "cashier", "register": 1})
+	## 6 個精英店員上班（滿級、使用預設職責）。
+	for eid in ["alan", "yayoi", "sumi", "griffin", "nul", "ran"]:
+		unlock_elite_clerk(eid, "debug")
+		var i := _elite_index(eid)
+		if i >= 0:
+			elite_clerks[i]["level"] = EliteClerkCatalog.level_max(eid)
+			elite_clerks[i]["on_duty"] = true
 
 
 ## Scenario 11：分店垂直切片。本店＝安桃山（theme_historic）；分店＝起源店。
@@ -815,8 +889,8 @@ func _scenario_branch() -> void:
 	origin["placed"] = [
 		{"type": "cashier", "x": 4, "y": 4, "rot": 0, "w": 2, "h": 1},
 		{"type": "restock_dry", "x": 1, "y": 2, "rot": 0, "w": 2, "h": 2, "default_sku": "snack"},
-		{"type": "shelf_dry_8", "x": 4, "y": 2, "rot": 0, "w": 2, "h": 1},
-		{"type": "shelf_dry_8", "x": 6, "y": 2, "rot": 0, "w": 2, "h": 1},
+		{"type": "shelf_dry_8", "x": 4, "y": 2, "rot": 2, "w": 2, "h": 1},
+		{"type": "shelf_dry_8", "x": 6, "y": 2, "rot": 2, "w": 2, "h": 1},
 	]
 	origin["clerks"] = [
 		{"role": "cashier", "register": 0},
@@ -902,9 +976,9 @@ func _scenario_historic_cooked() -> void:
 	_place("restock_dry", 16, 2, 0, "snack")
 	_place("restock_dry", 1, 3, 0, "grain")
 	_place("restock_dry", 1, 6, 0, "soy_sauce")
-	_place("shelf_dry_12", 12, 3, 0)
-	_place("shelf_dry_12", 4, 5, 0)
-	_place("shelf_dry_12", 4, 7, 0)
+	_place("shelf_dry_12", 12, 3, 2)
+	_place("shelf_dry_12", 4, 5, 2)
+	_place("shelf_dry_12", 4, 7, 2)
 	_place("cooked_stall", 8, 5, 0)
 	_place("fish_tank", 8, 8, 0)
 	clerks.append({"role": "cashier", "register": 0})
@@ -2507,7 +2581,7 @@ func from_dict(data: Dictionary) -> String:
 	agi_stat = int(data.get("agi_stat", base_agi))
 	int_stat = int(data.get("int_stat", base_int))
 	tint = clampi(int(data.get("tint", 0)), 0, 3)
-	skin_id = _normalize_skin_id(String(data.get("skin_id", "player")))
+	skin_id = _normalize_skin_id(String(data.get("skin_id", "player_glb")))
 	unlocked_skins = _parse_unlocked_skins(data.get("unlocked_skins", []))
 	unlocked_skus = _string_bool_dict(data.get("unlocked_skus", {}))
 	unlocked_furniture = _string_bool_dict(data.get("unlocked_furniture", {}))

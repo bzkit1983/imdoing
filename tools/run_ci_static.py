@@ -19,6 +19,7 @@ TOOLS = ROOT / "tools"
 ## Need a Godot binary. Skipped unless RUN_GODOT_TESTS=1 and GODOT=… (or macOS app).
 ## Default CI stays Python-only so PRs do not need a Godot install.
 GODOT_REQUIRED = {
+    "test_cold_fixtures_layered.py",
     "test_clerk_anim_whitelist.py",
     "test_cooked_stall.py",
     "test_dark_side.py",
@@ -36,6 +37,8 @@ GODOT_REQUIRED = {
     "test_shelf_sniper.py",
     "test_skill_cast.py",
     "test_skill_scenario.py",
+    "test_south_wall_fade.py",
+    "test_store_door.py",
     "test_thief_sniper.py",
     "test_voxel_canvas_outline.py",
     "test_xbox_pad.py",
@@ -58,11 +61,7 @@ def has_numpy_pillow() -> bool:
 
 
 ## Documented drift — do not block PR until repaired (track in tech-review / issues).
-QUARANTINE = {
-    "test_customized_skillset_design.py": "version/SAVE_VERSION assertions lag product",
-    "test_design_gap_rules.py": "tuning/design anchor drift",
-    "test_sfx_catalog.py": "wav missing for new skill/ult ids",
-}
+QUARANTINE: dict[str, str] = {}
 
 
 def godot_bin() -> str | None:

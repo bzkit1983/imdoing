@@ -5,6 +5,10 @@ extends StaticBody2D
 const Tuning = preload("res://scripts/tuning.gd")
 const Vox = preload("res://scripts/voxel_sprite.gd")
 const SkuIcons = preload("res://scripts/sku_icons.gd")
+const LayeredShelf = preload("res://scripts/layered_shelf.gd")
+
+## Runtime layered shelf toggle (ISSUE #221). Default ON; auto-falls back when assets are missing.
+static var use_layered_shelf: bool = true
 
 ## old_sku / new_sku are "" when the shelf is empty.
 signal stock_sku_changed(shelf: Node, old_sku: String, new_sku: String)
@@ -22,6 +26,7 @@ var net_shelf_id: int = -1
 var label: Label
 var body: CanvasItem
 var _goods: Sprite2D
+var _layered: Node2D = null
 var facing: Vector2 = Vector2.UP
 var _fill_level: int = -1
 
@@ -183,31 +188,54 @@ func _shelf_model_base() -> String:
 
 
 func _refresh() -> void:
-	var level := fill_level()
-	if body is Sprite2D and level != _fill_level:
-		_fill_level = level
-		var k := Vox.k_from_facing(facing, 4)
-		var fill_id := "%s_fill_%d" % [_shelf_model_base(), level]
-		var path := "res://art/sprites/%s_%d.png" % [fill_id, k]
-		if ResourceLoader.exists(path):
-			Vox.apply(body as Sprite2D, fill_id, k)
-		else:
-			Vox.apply(body as Sprite2D, _shelf_model_base(), k)
-	if _goods == null:
-		_goods = Sprite2D.new()
-		_goods.centered = true
-		_goods.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		_goods.z_index = 1
-		add_child(_goods)
-	if sku == "":
-		_goods.visible = false
+	var k := Vox.k_from_facing(facing, 4)
+	var model_base := _shelf_model_base()
+	var layered_active := use_layered_shelf and LayeredShelf.can_render(model_base, k, sku)
+	if layered_active:
+		if _layered == null:
+			_layered = LayeredShelf.new()
+			_layered.name = "LayeredShelf"
+			add_child(_layered)
+			if label != null:
+				move_child(_layered, label.get_index())
+		if body is Node2D:
+			_layered.scale = (body as Node2D).scale
+		_layered.setup(model_base, k)
+		_layered.update_stock(sku, count, capacity)
+		_layered.visible = true
+		if body != null:
+			body.visible = false
+		if _goods != null:
+			_goods.visible = false
 	else:
-		_goods.visible = true
-		_goods.texture = SkuIcons.texture(sku)
-		## Was ~30px; double for shelf-face readability.
-		var s := 60.0 / float(SkuIcons.SIZE)
-		_goods.scale = Vector2(s, s)
-		_goods.position = facing * -8.0 + Vector2(0, -40)
+		if _layered != null:
+			_layered.visible = false
+		if body != null:
+			body.visible = true
+		var level := fill_level()
+		if body is Sprite2D and level != _fill_level:
+			_fill_level = level
+			var fill_id := "%s_fill_%d" % [model_base, level]
+			var path := "res://art/sprites/%s_%d.png" % [fill_id, k]
+			if ResourceLoader.exists(path):
+				Vox.apply(body as Sprite2D, fill_id, k)
+			else:
+				Vox.apply(body as Sprite2D, model_base, k)
+		if _goods == null:
+			_goods = Sprite2D.new()
+			_goods.centered = true
+			_goods.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			_goods.z_index = 1
+			add_child(_goods)
+		if sku == "":
+			_goods.visible = false
+		else:
+			_goods.visible = true
+			_goods.texture = SkuIcons.texture(sku)
+			## Was ~30px; double for shelf-face readability.
+			var s := 60.0 / float(SkuIcons.SIZE)
+			_goods.scale = Vector2(s, s)
+			_goods.position = facing * -8.0 + Vector2(0, -40)
 	if label:
 		## Dev HUD: kind name + index. Players: fill count only (icon carries SKU).
 		var show_names := PlatformServices.is_show_dev_hud()

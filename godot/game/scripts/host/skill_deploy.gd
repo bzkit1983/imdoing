@@ -134,7 +134,7 @@ func deploy_elite_guest_specialist(at: Vector2, level: int, seat: int) -> Node2D
 	host._register_net_agent(specialist, "elite_guest_specialist", {
 		"owner_seat": seat,
 		"level": specialist.level,
-		"skin_id": String(snap.get("skin_id", "player")),
+		"skin_id": String(snap.get("skin_id", "player_glb")),
 	})
 	return specialist
 

@@ -167,9 +167,13 @@ const OVERWEIGHT_AT_CAP_MULT := 0.62
 const OVERWEIGHT_OVER_CAP_MULT := 0.42
 const DIRT_MULT := 0.5
 const DIRT_TRASH := "trash"
+const DIRT_TRASH_CAN := "trash_can"
+const DIRT_TRASH_SNACK := "trash_snack"
+const DIRT_TRASH_COFFEE := "trash_coffee"
+const DIRT_TRASH_VARIANTS: Array[String] = [DIRT_TRASH_CAN, DIRT_TRASH_SNACK, DIRT_TRASH_COFFEE]
 const DIRT_PUDDLE := "puddle"
 const DIRT_VOMIT := "vomit"
-const DIRT_SIZE := Vector2(88, 62)
+const DIRT_SIZE := Vector2(64, 64)
 const DIRT_START_COUNT := 2
 const DIRT_CAP := 6
 const DIRT_SPAWN_SEC := 12.0
@@ -560,10 +564,25 @@ static func hit_damage(str_stat: int = STR) -> float:
 	return HIT_AT_10 + (HIT_AT_50 - HIT_AT_10) * (a - 10.0) / 40.0
 
 
+static func is_trash_dirt(dtype: String) -> bool:
+	return dtype == DIRT_TRASH or dtype in DIRT_TRASH_VARIANTS
+
+
+static func roll_trash_variant() -> String:
+	return DIRT_TRASH_VARIANTS[randi() % DIRT_TRASH_VARIANTS.size()]
+
+
+## Map the category `trash` to a random in-store variant. Other types pass through.
+static func resolve_dirt_type(dtype: String) -> String:
+	if dtype == DIRT_TRASH:
+		return roll_trash_variant()
+	return dtype
+
+
 static func dirt_type_name(dtype: String) -> String:
+	if is_trash_dirt(dtype):
+		return Loc.t("dirt.trash")
 	match dtype:
-		DIRT_TRASH:
-			return Loc.t("dirt.trash")
 		DIRT_PUDDLE:
 			return Loc.t("dirt.puddle")
 		DIRT_VOMIT:
@@ -670,9 +689,9 @@ static func loot_piles_from_cart(cart: Array) -> Array[Dictionary]:
 
 
 static func dirt_color(dtype: String) -> Color:
+	if is_trash_dirt(dtype):
+		return Color(0.34, 0.27, 0.16, 0.88)
 	match dtype:
-		DIRT_TRASH:
-			return Color(0.34, 0.27, 0.16, 0.88)
 		DIRT_PUDDLE:
 			return Color(0.35, 0.62, 0.82, 0.55)
 		DIRT_VOMIT:
@@ -707,10 +726,59 @@ static func dissat_gain(amount: float, easy: bool) -> float:
 	return amount * EASY_DISSAT_MULT if easy else amount
 
 
+## Official 3-tier difficulty multipliers (#151; easy reuses EASY_* constants).
+const HARD_DIRT_INTERVAL_MULT := 0.75
+const HARD_DIRT_START := 3
+const HARD_THIEF_RATE_MULT := 1.25
+const HARD_DISSAT_MULT := 1.25
+const HARD_EXP_MULT := 1.25
+const HARD_MONEY_MULT := 1.15
+
+
+static func difficulty_dirt_interval(sec: float, diff: String) -> float:
+	if diff == "easy":
+		return sec * EASY_DIRT_INTERVAL_MULT
+	if diff == "hard":
+		return sec * HARD_DIRT_INTERVAL_MULT
+	return sec
+
+
+static func difficulty_dirt_start(diff: String) -> int:
+	if diff == "easy":
+		return EASY_DIRT_START
+	if diff == "hard":
+		return HARD_DIRT_START
+	return DIRT_START_COUNT
+
+
+static func difficulty_thief_rate(rate: float, diff: String) -> float:
+	if diff == "easy":
+		return rate * EASY_THIEF_RATE_MULT
+	if diff == "hard":
+		return rate * HARD_THIEF_RATE_MULT
+	return rate
+
+
+static func difficulty_dissat_mult(diff: String) -> float:
+	if diff == "easy":
+		return EASY_DISSAT_MULT
+	if diff == "hard":
+		return HARD_DISSAT_MULT
+	return 1.0
+
+
+static func difficulty_exp_mult(diff: String) -> float:
+	return HARD_EXP_MULT if diff == "hard" else 1.0
+
+
+static func difficulty_money_mult(diff: String) -> float:
+	return HARD_MONEY_MULT if diff == "hard" else 1.0
+
+
 static func dirt_dissat(dtype: String) -> float:
+	if is_trash_dirt(dtype):
+		return DISSAT_DIRT_TRASH
 	match dtype:
-		DIRT_TRASH:
-			return DISSAT_DIRT_TRASH
 		DIRT_PUDDLE:
 			return DISSAT_DIRT_PUDDLE
 		DIRT_VOMIT:
@@ -720,7 +788,7 @@ static func dirt_dissat(dtype: String) -> float:
 
 static func random_dirt_type() -> String:
 	var kinds: Array[String] = [DIRT_TRASH, DIRT_PUDDLE, DIRT_VOMIT]
-	return kinds[randi() % kinds.size()]
+	return resolve_dirt_type(kinds[randi() % kinds.size()])
 
 
 static func elite_spawn_chance() -> float:

@@ -197,7 +197,7 @@ func setup(host: Node) -> void:
 		_msg = Loc.t("prep.msg.loaded", [state.scenario, state.level, state.money])
 		_show_page("home")
 	else:
-		_show_page("scenario")
+		_enter_new_game_or_scenario()
 	## Cold-start／invite that arrived before Prep was ready.
 	if SessionService.has_pending_steam_invite():
 		_on_steam_invite_pending(SessionService.pending_steam_lobby_id)
@@ -507,6 +507,10 @@ func can_access_cultivation() -> bool:
 
 
 func _show_page(page: String) -> void:
+	## #169: Release／EA／Demo builds never expose scenario select; jump straight into official story.
+	if page == "scenario" and not ProductVersion.test_tools_enabled():
+		_enter_new_game_or_scenario()
+		return
 	if page.begins_with("merchant") and not PrepMerchant.allowed(self):
 		page = "home"
 	var branch_mp_blocked: bool = PrepPages.is_branch_page(page) and PrepPages.branch_entry_blocked()
@@ -1218,7 +1222,7 @@ func _activate() -> void:
 			_guest_store = null
 			_guest_slot_index = -1
 			_msg = Loc.t("prep.msg.save_cleared")
-			_show_page("scenario")
+			_enter_new_game_or_scenario()
 		"go":
 			var dest := String(arg)
 			## Leaving confirm／選單回 home 時清掉麻煩客人測試旗標（未按開始則不生效）。
@@ -1651,6 +1655,16 @@ func _activate() -> void:
 			StoryDebug.apply(self, action, arg)
 		_:
 			pass
+
+
+## #169: Official／EA／Demo builds skip scenario select and start official story (prologue).
+## Dev／test builds (TEST_TOOLS=true) still show the scenario picker for sandbox testing.
+func _enter_new_game_or_scenario() -> void:
+	if ProductVersion.test_tools_enabled():
+		_show_page("scenario")
+		return
+	_apply_scenario_choice(state.SCENARIO_PROLOGUE, true)
+	_msg = ""
 
 
 func _apply_scenario_choice(scenario_id: int, skip_tutorial: bool) -> void:
@@ -2561,7 +2575,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		if _page == "look":
 			_cycle_look_preview_facing(1)
 		elif _sku_pick_i < 0:
-			_rotate()
+			_rotate(1)
+	elif _page == "layout" and _sku_pick_i < 0 and event is InputEventJoypadButton:
+		var jb := event as InputEventJoypadButton
+		if jb.button_index == JOY_BUTTON_X or jb.button_index == JOY_BUTTON_RIGHT_SHOULDER:
+			_rotate(1)
+		elif jb.button_index == JOY_BUTTON_LEFT_SHOULDER:
+			_rotate(-1)
+		else:
+			return
 	else:
 		return
 	get_viewport().set_input_as_handled()
@@ -2908,15 +2930,15 @@ func _move_layout(x: int, y: int) -> void:
 	_select_row(_index)
 
 
-func _rotate() -> void:
+func _rotate(step: int = 1) -> void:
 	if _drag_on:
-		_drag_rot = (_drag_rot + 1) % 4
+		_drag_rot = posmod(_drag_rot + step, 4)
 		SfxBus.play("sfx_ui_rotate")
 		_grid.queue_redraw()
 		return
 	if _hold_type == "":
 		return
-	_hold_rot = (_hold_rot + 1) % 4
+	_hold_rot = posmod(_hold_rot + step, 4)
 	SfxBus.play("sfx_ui_rotate")
 	_grid.queue_redraw()
 
@@ -3058,7 +3080,7 @@ func _press_layout(screen: Vector2) -> void:
 		return
 	_drag_on = true
 	_drag_type = String(_rows[row]["arg"])
-	_drag_rot = 0
+	_drag_rot = 2 if _drag_type.begins_with("shelf_") else 0
 	_drag_from = -1
 	_drag_grab = Vector2i.ZERO
 	_drag_press = screen
@@ -3237,7 +3259,7 @@ func _orphan_last_portal_pair(pair_id: String) -> void:
 
 func _begin_hold_from_list(type: String) -> void:
 	_hold_type = type
-	_hold_rot = 0
+	_hold_rot = 2 if type.begins_with("shelf_") else 0
 	_hold_from_map = false
 	_hold_origin = Vector2i.ZERO
 	_hold_default_sku = ""

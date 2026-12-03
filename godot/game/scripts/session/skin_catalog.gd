@@ -4,7 +4,7 @@ extends RefCounted
 ## Add a baked id with one line in ENTRIES plus a strings.csv name_key.
 ## Move a PENDING_ENTRIES row into ENTRIES after that id is baked with idle.
 
-const DEFAULT_SKIN := "player"
+const DEFAULT_SKIN := "player_glb"
 ## Cached once. Safe: voxel_sprite.gd does not preload this script or player_view.gd
 ## (player_view preloads both, which is a diamond, not a cycle).
 const Vox = preload("res://scripts/voxel_sprite.gd")
@@ -27,6 +27,7 @@ const ENTRIES: Array[Dictionary] = [
 	{"id": "player_alt3_remake", "name_key": "skin.player_alt3_remake", "fallback": "學生（重做）"},
 	## Elite clerk models (BETA look preview; same rig packs as elite_clerk_catalog).
 	{"id": "alan", "name_key": "skin.alan", "fallback": "阿蘭"},
+	{"id": "alan_glb", "name_key": "skin.alan_glb", "fallback": "阿蘭（GLB 預覽）"},
 	{"id": "sumi", "name_key": "skin.sumi", "fallback": "墨"},
 	{"id": "griffin", "name_key": "skin.griffin", "fallback": "格里芬"},
 	{"id": "nul", "name_key": "skin.nul", "fallback": "NUL"},
@@ -41,15 +42,17 @@ const ENTRIES: Array[Dictionary] = [
 	{"id": "clerk_security", "name_key": "skin.clerk_security", "fallback": "保安員"},
 	{"id": "clerk_cleaner", "name_key": "skin.clerk_cleaner", "fallback": "清潔工"},
 	{"id": "player_remake", "name_key": "skin.player_remake", "fallback": "新主角（預覽）"},
+	{"id": "player_glb", "name_key": "skin.player_glb", "fallback": "新主角（GLB 預覽）"},
+	{"id": "yummy_truck_glb", "name_key": "skin.yummy_truck_glb", "fallback": "Yummy 貨車（GLB 預覽）"},
+	{"id": "customer_remake", "name_key": "skin.customer_remake", "fallback": "普通客人（重做）"},
+	{"id": "customer_sengoku_samurai_remake", "name_key": "skin.customer_sengoku_samurai_remake", "fallback": "安桃山武士（重做）"},
+	{"id": "customer_sengoku_civilian_remake", "name_key": "skin.customer_sengoku_civilian_remake", "fallback": "安桃山平民（重做）"},
+	{"id": "customer_sengoku_merchant_remake", "name_key": "skin.customer_sengoku_merchant_remake", "fallback": "安桃山商人（重做）"},
 ]
 
 ## VOX-only or not yet baked — hidden from Look until moved into ENTRIES after bake.
 const PENDING_ENTRIES: Array[Dictionary] = [
 	{"id": "player_sengoku", "note": "安桃山主角；PR #199 VOX，未 bake"},
-	{"id": "customer_remake", "note": "普通客人重做；PR #199 VOX，未 bake"},
-	{"id": "customer_sengoku_samurai_remake", "note": "安桃山武士；PR #199 VOX，未 bake"},
-	{"id": "customer_sengoku_civilian_remake", "note": "安桃山平民；PR #199 VOX，未 bake"},
-	{"id": "customer_sengoku_merchant_remake", "note": "安桃山商人；PR #199 VOX，未 bake"},
 ]
 
 
@@ -81,9 +84,10 @@ static func display_name(skin_id: String) -> String:
 
 static func id_fallback_label(skin_id: String) -> String:
 	## Prefer Loc.t(name_key) so EN/JA UIs never get the Chinese fallback string.
-	var e := entry(skin_id)
+	var resolved := String(skin_id) if String(skin_id) != "" else DEFAULT_SKIN
+	var e := entry(resolved)
 	var key := String(e.get("name_key", "")) if not e.is_empty() else ""
-	if key == "" and (String(skin_id) == "" or String(skin_id) == "player"):
+	if key == "" and resolved == "player":
 		key = "skin.player"
 	if key != "" and Loc != null and Loc.has_method("t"):
 		return Loc.t(key)
@@ -91,9 +95,9 @@ static func id_fallback_label(skin_id: String) -> String:
 		var fb := String(e.get("fallback", ""))
 		if fb != "":
 			return fb
-	if String(skin_id) == "" or String(skin_id) == "player":
+	if resolved == "player":
 		return "標準"
-	return String(skin_id) if skin_id != "" else DEFAULT_SKIN
+	return resolved
 
 
 static func has_idle(skin_id: String) -> bool:
