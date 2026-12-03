@@ -4,7 +4,17 @@ const Tuning = preload("res://scripts/tuning.gd")
 
 const SUMMER := "summer_sale_card"
 const WINTER := "winter_warm_food_card"
-const GOODS := {SUMMER: ["drink", "soda"], WINTER: ["cup", "rice"]}
+const SPRING := "spring_picnic_card"
+const DESSERT := "summer_dessert_card"
+const AUTUMN := "autumn_supplies_card"
+const IDS := [SUMMER, WINTER, SPRING, DESSERT, AUTUMN]
+const GOODS := {
+	SUMMER: ["drink", "soda"],
+	WINTER: ["cup", "rice"],
+	SPRING: ["can", "snack"],
+	DESSERT: ["milk", "icecream"],
+	AUTUMN: ["grain", "soy_sauce", "meat"],
+}
 const WEIGHT_MULTIPLIER := 1.15
 
 

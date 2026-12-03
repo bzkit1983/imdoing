@@ -7,7 +7,7 @@ const NO_ELITE := "no_elite_soda"
 const CLEAN := "clean_soda"
 const BLACK_FRIDAY := "black_friday_soda"
 const Season = preload("res://scripts/session/season_cards.gd")
-const SODAS := [OVERTIME, NO_ELITE, CLEAN, BLACK_FRIDAY, Season.SUMMER, Season.WINTER]
+const SODAS := [OVERTIME, NO_ELITE, CLEAN, BLACK_FRIDAY] + Season.IDS
 
 var bag: Array[String] = []
 var sodas: Dictionary = {}
@@ -90,7 +90,10 @@ func commit(state, allow_loadout: bool, allow_no_elite: bool) -> String:
 		return Loc.t("prep.ops_loadout.unavailable")
 	if not allow_no_elite and sodas.has(NO_ELITE):
 		return Loc.t("prep.ops_loadout.no_elite_unavailable")
-	if selected(Season.SUMMER) + selected(Season.WINTER) > 1:
+	var seasonal_count := 0
+	for id in Season.IDS:
+		seasonal_count += selected(id)
+	if seasonal_count > 1:
 		return Loc.t("prep.ops_loadout.one_season")
 	var stock: Dictionary = state.ops_item_stock.duplicate()
 	for id in catalog_ids():

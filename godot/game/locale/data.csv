@@ -555,6 +555,12 @@ ops_item.summer_sale_card.name,夏日熱賣・凍飲世界,Summer Sale · Cold D
 ops_item.summer_sale_card.blurb,下一個營業日，顧客較常選購支裝凍飲同汽水。,Guests are more likely to choose bottled cold drinks and soda on the next business day.,下一个营业日顾客更常选购瓶装冷饮和汽水。,次の営業日は冷たいボトル飲料とソーダが選ばれやすくなります。
 ops_item.winter_warm_food_card.name,冬日暖食・即食世界,Winter Warmers · Ready Meals,冬日暖食・即食世界,冬のあったかフェア・即席食品
 ops_item.winter_warm_food_card.blurb,下一個營業日，顧客較常選購杯麵同叮叮飯。,Guests are more likely to choose cup noodles and microwave rice on the next business day.,下一个营业日顾客更常选购杯面和微波米饭。,次の営業日はカップ麺とレンジご飯が選ばれやすくなります。
+ops_item.spring_picnic_card.name,春日野餐,Spring Picnic,春日野餐,春のピクニック
+ops_item.spring_picnic_card.blurb,下一個營業日，顧客較常選購罐頭同零食。,"Guests are more likely to choose canned goods and snacks on the next business day.",下一个营业日顾客更常选购罐头和零食。,次の営業日は缶詰とスナックが選ばれやすくなります。
+ops_item.summer_dessert_card.name,盛夏甜品,Summer Desserts,盛夏甜品,真夏のデザート
+ops_item.summer_dessert_card.blurb,下一個營業日，顧客較常選購牛奶同雪糕。,"Guests are more likely to choose milk and ice cream on the next business day.",下一个营业日顾客更常选购牛奶和冰淇淋。,次の営業日は牛乳とアイスクリームが選ばれやすくなります。
+ops_item.autumn_supplies_card.name,秋收補給,Autumn Provisions,秋收补给,秋の食材補給
+ops_item.autumn_supplies_card.blurb,下一個營業日，顧客較常選購米、醬油同凍肉。,"Guests are more likely to choose rice grain, soy sauce, and frozen meat on the next business day.",下一个营业日顾客更常选购米、酱油和冻肉。,次の営業日は米・しょうゆ・冷凍肉が選ばれやすくなります。
 mood.ops_happy,開心！,Happy!,开心！,うれしい！
 elite_clerk.alan.name,阿蘭,Alan,阿兰,アラン
 elite_clerk.alan.bio,原對面連鎖離職員工；懂企業話術，擅安撫與識破假促銷客。,Ex-rival chain staff; reads corporate spin and calms guests.,原对面连锁离职员工；懂企业话术，擅安抚与识破假促销客。,向かいのチェーン元店員。企業話術と客なだめが得意。
