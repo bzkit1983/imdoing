@@ -1,6 +1,6 @@
 # 營運 HUD／情境 UI 美術 brief
 
-- 狀態：行為已落地（程式 Flat／`draw_arc`）；**`art/ui/hud/` 待換皮**
+- 狀態：P0＋世界標牌＋結算板已全面換皮落地（`art/ui/hud/` 分類為根目錄、`player/`、`world/`、`panels/`；完整覆蓋目錄見 [`art/ui/hud/README.md`](../../godot/game/art/ui/hud/README.md)）
 - **Gemini 貼上（Ops HUD 自包含）：** [`agents/skills/ops-hud-chrome/imdoing-ops-hud-chrome.md`](../../agents/skills/ops-hud-chrome/imdoing-ops-hud-chrome.md)
 - **色票同源：** [`imdoing-pause-ui-chrome.md`](../../agents/skills/pause-ui-chrome/imdoing-pause-ui-chrome.md)
 - **形狀語彙來源（人眼）：** [Kirby's Dream Buffet @ GUIDB](https://www.gameuidatabase.com/gameData.php?id=1502)；截圖 `godot/game/art/ui/hud/_qa/kirby_dream_buffet_ref/`（**唔餵 AI；唔抄角色面／商標**）
@@ -50,20 +50,30 @@
 
 ---
 
-## P0 — 必做（8 張）
+## P0 — 必做（8 張）＋分類擴充（7 張）
 
-| # | 檔名 | 建議尺寸 | 用途 |
-| --- | --- | --- | --- |
-| 1 | `panel_shared.9.png` | 128×64（中間淨色） | 左上手稿＋任務板；9-slice ~16–24；**簡化版菜單板框** |
-| 2 | `radial_cancel.png` | 64×64 | 圓盤中心 ❌ |
-| 3 | `skill_well.png` | 80×80 | 技能格空井（甜點碟／軟糖邊） |
-| 4 | `bag_well.png` | 80×80 | 道具格空井 |
-| 5 | `stam_track.png` | 96×16 | 耐力槽底 |
-| 6 | `stam_fill.png` | 96×16 | 耐力填充 |
-| 7 | `carry_focus.png` | 48×48 | 持貨焦點空框 |
-| 8 | `pause_fab.png` | 64×64 | VJ 暫停小掣（可复用 pause mini） |
+完整同名覆蓋索引見 [`godot/game/art/ui/hud/README.md`](../../godot/game/art/ui/hud/README.md)。
 
-輸出：`godot/game/art/ui/hud/`。檢收：真 alpha、無烤字、色票跟母本、形似菜單板／食物框（唔似 cyber／唔似空白厚軟膠）。
+| # | 路徑（`art/ui/hud/` 下） | 實作尺寸 | 狀態 | 用途 |
+| --- | --- | --- | --- | --- |
+| 1 | `panel_shared.9.png` | 512×256（中間淨色） | ✅ | 左上手稿＋任務板；9-slice ~24；**簡化版菜單板框** |
+| 2 | `pause_fab.png` | 128×128 | ✅ | VJ 圓形暫停小掣（奶油＋蜜糖細環＋可可雙豎線） |
+| 3 | `player/radial_cancel.png` | 128×128 | ✅ | 圓盤中心 ❌（珊瑚紅軟糖圓鈕） |
+| 4 | `player/skill_well.png` | 160×160 | ✅ | 技能格空井（甜點碟／軟糖邊） |
+| 5 | `player/skill_well_focus.png` | 160×160 | ✅ | 技能瞄準／被動常駐／Buff 暖金圓井 |
+| 6 | `player/bag_well.png` | 160×160 | ✅ | 道具格空井（奶油薄荷圓角小碟） |
+| 7 | `player/stam_track.png` | 192×32 | ✅ | 耐力槽底 |
+| 8 | `player/stam_fill.png` | 192×32 | ✅ | 耐力填充（薄荷健康態） |
+| 9 | `player/stam_fill_low.png` | 192×32 | ✅ | 低耐力警告（`<35%` 暖橙珊瑚填充） |
+| 10 | `player/carry_focus.png` | 96×96 | ✅ | 持貨焦點空框（暖金 1.5D） |
+| 11 | `player/carry_well.png` | 96×96 | ✅ | 持貨五格展開時的非焦點鄰格 |
+| 12 | `world/mood_badge_pill.9.png` | 128×48（2× Retina） | ✅ | 客人／小偷關鍵狀態膠囊（2× 防摺疊 9-slice） |
+| 13 | `world/world_tag_pill.9.png` | 160×56（2× Retina） | ✅ | 補貨倉／熟食檔／魚缸 Cozy 世界標牌 |
+| 14 | `world/world_count_chip.9.png` | 96×40（2× Retina） | ✅ | 持貨 `×n` 與技能槽號 `1–5` 迷你角標 |
+| 15 | `panels/closeout_panel.9.png` | 512×320 | ✅ | 每日結算板主外框（可由 Canva 透明底匯出覆蓋） |
+| 16 | `panels/closeout_card.9.png` | 320×240 | ✅ | 每日結算子卡片（可由 Canva 透明底匯出覆蓋） |
+
+輸出：`godot/game/art/ui/hud/`。檢收：真 alpha（RGBA）、無烤字、色票跟母本、高解析圓弧素材使用 `TEXTURE_FILTER_LINEAR`（`panel_shared.9.png` 維持 `NEAREST`）。
 
 ## P1
 
@@ -71,4 +81,4 @@
 
 ## 工程掛載
 
-`res://art/ui/hud/<檔名>` → `hud.gd`／`skill_menu`／`player_floor_bars`／`player_carry_strip`／`player_bag_diamond`／`player_skill_pips`（行為已落地程式 Flat；此處待換皮）。道具環主路徑已廢，**唔刪**斜十字預視。
+`res://art/ui/hud/<子夾>/<檔名>` 統一由 `scripts/ui/hud_chrome_art.gd` 快取載入 → `hud.gd`（VJ `pause_fab`／每日結算板）／`skill_menu.gd`／`player_floor_bars.gd`／`player_carry_strip.gd`／`player_bag_diamond.gd`／`player_skill_pips.gd`／`customer/customer_mood_badge.gd`／`ui/world_tag_label.gd`（`world_build.gd`）。道具環主路徑已廢，**唔刪**斜十字預視。契約測試：`tools/test_hud_chrome_art.py`。

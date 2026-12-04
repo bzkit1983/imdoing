@@ -9,6 +9,7 @@ const BoxFaceplate = preload("res://scripts/box_faceplate.gd")
 const SkuIcons = preload("res://scripts/sku_icons.gd")
 const SkuPopup = preload("res://scripts/sku_popup.gd")
 const PlaceShell = preload("res://scripts/session/place_shell.gd")
+const CustomerMoodBadge = preload("res://scripts/customer/customer_mood_badge.gd")
 
 enum State {
 	ENTER,
@@ -89,7 +90,7 @@ var _goal: Vector2 = Vector2.ZERO
 var _stuck: float = 0.0
 var _body: CanvasItem
 var _list_label: Label
-var _mood_label: Label
+var _mood_badge: Node2D
 ## Pictogram row for pending shopping (P0 ops SKU UI).
 var _list_icons: Node2D
 var _list_icons_fp: String = "\u0001"
@@ -120,7 +121,6 @@ var _dash_stun_left: float = 0.0
 var _dash_ko_tween: Tween
 ## Cached label / chrome values — only write nodes when these change.
 var _shown_list: String = "\u0001"
-var _shown_mood: String = "\u0001"
 var _shown_bar_w: float = -1.0
 var _shown_bar_t: float = -1.0
 var _shown_fighting: bool = false
@@ -2416,13 +2416,8 @@ func _build_visual() -> void:
 	add_child(shape)
 	_body = Vox.animated(_model_id)
 	add_child(_body)
-	_mood_label = Label.new()
-	_mood_label.position = Vector2(-72, -126)
-	UiFont.apply_label(_mood_label, UiFont.WORLD)
-	_mood_label.add_theme_color_override("font_color", Color("7ecbff"))
-	_mood_label.add_theme_color_override("font_outline_color", Color("121212"))
-	_mood_label.add_theme_constant_override("outline_size", 6)
-	add_child(_mood_label)
+	_mood_badge = CustomerMoodBadge.new()
+	add_child(_mood_badge)
 	_list_label = Label.new()
 	_list_label.position = Vector2(-80, -52)
 	UiFont.apply_label(_list_label, UiFont.WORLD)
@@ -2458,16 +2453,16 @@ func _build_visual() -> void:
 	_request_sku_spr.scale = Vector2(1.35, 1.35)
 	_request_bubble.add_child(_request_sku_spr)
 	_dissat_track = ColorRect.new()
-	_dissat_track.size = Vector2(28, 4)
-	_dissat_track.position = Vector2(-14, 14)
-	_dissat_track.color = Color("1b2420")
+	_dissat_track.size = Vector2(30, 5)
+	_dissat_track.position = Vector2(-15, 14)
+	_dissat_track.color = Color("5C4938")
 	add_child(_dissat_track)
 	if is_thief:
 		_dissat_track.visible = false
 	_bar = ColorRect.new()
-	_bar.size = Vector2(28, 4)
-	_bar.position = Vector2(-14, 14)
-	_bar.color = Color("2a9d8f")
+	_bar.size = Vector2(28, 3)
+	_bar.position = Vector2(-14, 15)
+	_bar.color = Color("35B59B")
 	add_child(_bar)
 	_hp_track = ColorRect.new()
 	_hp_track.size = Vector2(40, 6)
@@ -2642,9 +2637,11 @@ func _sync_labels() -> void:
 	if _list_label and list_txt != _shown_list:
 		_shown_list = list_txt
 		_list_label.text = list_txt
-	if _mood_label and mood != _shown_mood:
-		_shown_mood = mood
-		_mood_label.text = mood
+	if _mood_badge:
+		var has_icons := _list_icons != null and _list_icons.visible and not shopping.is_empty()
+		var has_bubble := _request_bubble != null and _request_bubble.visible
+		var is_angry := not is_thief and dissatisfaction > Tuning.DISSAT_MAX * 0.7
+		_mood_badge.sync(mood, is_thief, state == State.FIGHT, is_angry, has_icons, has_bubble)
 	if temp_clerk:
 		if _dissat_track:
 			_dissat_track.visible = false
@@ -2662,9 +2659,9 @@ func _sync_labels() -> void:
 			_bar.size.x = bar_w
 		if not is_equal_approx(t_q, _shown_bar_t):
 			_shown_bar_t = t_q
-			var green := Color("2a9d8f")
-			var yellow := Color("e8c36a")
-			var red := Color("c45c26")
+			var green := Color("35B59B")
+			var yellow := Color("FFD43B")
+			var red := Color("F0645A")
 			_bar.color = green.lerp(yellow, t_q / 0.5) if t_q < 0.5 else yellow.lerp(red, (t_q - 0.5) / 0.5)
 	if _hp_bar:
 		var fighting := state == State.FIGHT

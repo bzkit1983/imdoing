@@ -18,6 +18,7 @@ const UiFont = preload("res://scripts/ui_font.gd")
 const Vox = preload("res://scripts/voxel_sprite.gd")
 const StoreDoorScript = preload("res://scripts/store_door.gd")
 const SouthWallFadeScript = preload("res://scripts/south_wall_fade.gd")
+const WorldTagLabelScript = preload("res://scripts/ui/world_tag_label.gd")
 ## Cashier counter sprite id (GLB bake, 2x1 tiles). Set to "register" to go back to the VOX counter (files kept).
 const CASHIER_MODEL_ID := "register_glb"
 
@@ -50,6 +51,12 @@ func caption(pos: Vector2, text: String) -> Label:
 	l.add_theme_constant_override("outline_size", 5)
 	host._world.add_child(l)
 	return l
+
+func caption_tag(anchor_center: Vector2, text: String) -> Label:
+	var tag: Label = WorldTagLabelScript.new()
+	tag.call("setup_tag", anchor_center, text)
+	host._world.add_child(tag)
+	return tag
 
 func solid(r: Rect2) -> void:
 	host._obstacles.append(r)
@@ -161,7 +168,7 @@ func restock(r: Rect2, cat: String, default_sku: String = "") -> Node2D:
 	var node: StaticBody2D = RestockScript.new()
 	fit_body(node, r, "restock_" + cat, 0, 2)
 	node.body = node.get_node("Body")
-	node.label = caption(r.position + Vector2(4, 18), "")
+	node.label = caption_tag(Vector2(r.position.x + r.size.x * 0.5, r.position.y + r.size.y - 16.0), "")
 	node.net_restock_id = host._next_net_restock_id
 	host._next_net_restock_id += 1
 	node.setup(cat)
@@ -338,7 +345,7 @@ func make_cooked_stall(r: Rect2, rot: int, cap: int) -> Node2D:
 	node.capacity_total = maxi(1, cap)
 	node.set_facing(facing(rot))
 	fit_body(node, r, "cooked_stall", rot, 2)
-	node.label = caption(r.position + Vector2(8, 4), Loc.t("furniture.cooked_stall"))
+	node.label = caption_tag(Vector2(r.position.x + r.size.x * 0.5, r.position.y + r.size.y - 18.0), Loc.t("furniture.cooked_stall"))
 	node.setup_overlay()
 	node._refresh_label()
 	host._world.add_child(node)
@@ -351,7 +358,7 @@ func make_fish_tank(r: Rect2, rot: int) -> Node2D:
 	host._obstacles.append(r)
 	var node: StaticBody2D = FishTankScript.new()
 	fit_body(node, r, "fish_tank", rot, 2)
-	node.label = caption(r.position + Vector2(8, 4), Loc.t("furniture.fish_tank"))
+	node.label = caption_tag(Vector2(r.position.x + r.size.x * 0.5, r.position.y + r.size.y - 10.0), Loc.t("furniture.fish_tank"))
 	host._world.add_child(node)
 	node.setup_default_fish(host.state)
 	return node

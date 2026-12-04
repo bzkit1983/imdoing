@@ -1,20 +1,20 @@
 extends Node2D
-## Skill radial around the clerk.
+## Cozy skill radial around the clerk.
 ## aim -1 = center cancel (❌); 0–4 = active-only holes:
 ## 1 up, 2 right, 3 down, 4 left, 5 upper-right. Passives omitted.
 
 const UiFont = preload("res://scripts/ui_font.gd")
 const SkillIcons = preload("res://scripts/skill_icons.gd")
+const HudChromeArt = preload("res://scripts/ui/hud_chrome_art.gd")
 
 const AIM_CANCEL := -1
 ## Ring diameter tightened for Ambient Peek (was 300px / OUTER_R 150).
 const OUTER_R := 105.0
-const SLOT_R := 30.0
-const CANCEL_R := 22.0
-const CD_RING_R := 34.0
+const SLOT_R := 32.0
+const CANCEL_R := 24.0
+const CD_RING_R := 36.0
 ## Stick length below this → cancel aim.
 const DEADZONE := 0.42
-const CD_COL := Color("c45c26")
 
 var open: bool = false
 ## -1 cancel; 0–4 ring hole (not raw loadout index).
@@ -36,6 +36,10 @@ const _POS := [
 	Vector2(-OUTER_R, 0),
 	Vector2(OUTER_R * 0.85, -OUTER_R * 0.55),
 ]
+
+
+func _ready() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 
 
 func set_slots(equipped: Array, cd_map: Dictionary) -> void:
@@ -136,66 +140,91 @@ func _process(_delta: float) -> void:
 func _draw() -> void:
 	if not open:
 		return
+	## Subtle warm cream guide ring tying the 5 dessert medallions together.
+	draw_arc(Vector2.ZERO, OUTER_R, 0.0, TAU, 48, Color(HudChromeArt.COL_CREAM, 0.28), 2.5, true)
 	_draw_cancel()
 	for i in 5:
-		_draw_skill_slot(_POS[i], i)
+		if i != aim:
+			_draw_skill_slot(_POS[i], i)
+	## Draw aimed slot last so its focus pop + title pill sit cleanly on top.
+	if aim >= 0 and aim < 5:
+		_draw_skill_slot(_POS[aim], aim)
 
 
 func _draw_cancel() -> void:
 	var chosen := aim == AIM_CANCEL
-	var bg := Color(0.35, 0.12, 0.12, 0.94) if chosen else Color(0.12, 0.08, 0.08, 0.88)
-	var ring := Color("ff6b6b") if chosen else Color("a05050")
-	draw_circle(Vector2.ZERO, CANCEL_R, bg)
-	draw_arc(Vector2.ZERO, CANCEL_R, 0.0, TAU, 32, ring, 3.0 if chosen else 2.0, true)
+	var r := CANCEL_R * (1.12 if chosen else 1.0)
+	if chosen:
+		draw_arc(Vector2.ZERO, r + 3.0, 0.0, TAU, 32, HudChromeArt.COL_GOLD, 3.0, true)
+	var cancel_tex := HudChromeArt.texture("radial_cancel")
+	if cancel_tex != null:
+		var rect := Rect2(Vector2(-r, -r), Vector2(r * 2.0, r * 2.0))
+		var mod := Color.WHITE if chosen else Color(1.0, 1.0, 1.0, 0.88)
+		draw_texture_rect(cancel_tex, rect, false, mod)
+		return
+	var bg := HudChromeArt.COL_CORAL if chosen else Color(HudChromeArt.COL_CORAL, 0.85)
+	draw_circle(Vector2.ZERO, r, bg)
+	draw_arc(Vector2.ZERO, r, 0.0, TAU, 32, HudChromeArt.COL_CREAM, 3.0, true)
 	var font := UiFont.font()
-	draw_string(
-		font,
-		Vector2(-10, 6),
-		"✕",
-		HORIZONTAL_ALIGNMENT_LEFT,
-		24,
-		UiFont.px(22),
-		ring,
-	)
+	draw_string(font, Vector2(-9, 7), "✕", HORIZONTAL_ALIGNMENT_LEFT, 24, UiFont.px(20), HudChromeArt.COL_CREAM)
 
 
 func _draw_skill_slot(p: Vector2, slot: int) -> void:
 	if names[slot] == "" or ids[slot] == "":
 		return
 	var cd := cds[slot]
+	var cooling := cd > 0.05
 	var title := names[slot]
-	var col := Color("f4d35e")
-	if cd > 0.05:
-		col = Color("c45c26")
 	var chosen := slot == aim
-	if chosen and cd <= 0.05:
-		col = Color("fff4c2")
-	var bg := Color(0.16, 0.2, 0.14, 0.94) if chosen else Color(0.05, 0.07, 0.06, 0.88)
-	draw_circle(p, SLOT_R, bg)
-	draw_arc(p, SLOT_R, 0.0, TAU, 28, col, 3.5 if chosen else 2.0, true)
-	if cd > 0.05:
+	var sc := 1.12 if chosen else 1.0
+	var r := SLOT_R * sc
+	var well_tex := HudChromeArt.texture("skill_well_focus" if (chosen and not cooling) else "skill_well")
+	if well_tex != null:
+		var rect := Rect2(p - Vector2(r, r), Vector2(r * 2.0, r * 2.0))
+		var mod := Color(0.92, 0.88, 0.84, 0.92) if cooling else Color.WHITE
+		draw_texture_rect(well_tex, rect, false, mod)
+	else:
+		var bg := HudChromeArt.COL_GOLD if (chosen and not cooling) else HudChromeArt.COL_CREAM
+		var rim := HudChromeArt.COL_HONEY_DEEP if chosen else HudChromeArt.COL_HONEY
+		draw_circle(p, r, bg)
+		draw_arc(p, r, 0.0, TAU, 28, rim, 3.5 if chosen else 2.0, true)
+	if cooling:
 		var frac := clampf(cd / maxf(cd_maxs[slot], 0.01), 0.0, 1.0)
 		var start := deg_to_rad(-90.0)
 		var sweep := -TAU * frac
-		var w := 4.5 if chosen else 3.25
-		draw_arc(p, CD_RING_R, start, start + sweep, 40, CD_COL, w, true)
+		var w := 4.5 if chosen else 3.5
+		draw_arc(p, CD_RING_R * sc, start, start + sweep, 40, HudChromeArt.COL_CORAL, w, true)
 	var icon := SkillIcons.texture(ids[slot])
 	if icon != null:
-		var isz := 28.0
-		draw_texture_rect(icon, Rect2(p - Vector2(isz, isz) * 0.5, Vector2(isz, isz)), false)
+		var isz := 32.0 * sc
+		var imod := Color(1.0, 1.0, 1.0, 0.52) if cooling else Color.WHITE
+		draw_texture_rect(icon, Rect2(p - Vector2(isz, isz) * 0.5 + Vector2(0.0, -1.0), Vector2(isz, isz)), false, imod)
 	var font := UiFont.font()
 	var label := "%d" % (slot + 1)
-	draw_string(font, p + Vector2(-6, SLOT_R + 16), label, HORIZONTAL_ALIGNMENT_LEFT, 20, UiFont.px(16), col)
+	HudChromeArt.draw_count_chip(self, p + Vector2(0.0, r + 9.0), label, font, UiFont.px(12), chosen and not cooling)
 	if chosen and title != "":
 		var shown := title
-		if cd > 0.05:
-			shown = "%s  %.0f" % [title, cd]
-		draw_string(
-			font,
-			p + Vector2(-60, -SLOT_R - 8),
-			shown,
-			HORIZONTAL_ALIGNMENT_LEFT,
-			120,
-			UiFont.px(16),
-			col,
-		)
+		if cooling:
+			shown = "%s  %.0fs" % [title, cd]
+		_draw_title_banner(p + Vector2(0.0, -r - 18.0), shown, font, cooling)
+
+
+func _draw_title_banner(center: Vector2, text: String, font: Font, cooling: bool) -> void:
+	if font == null or text == "":
+		return
+	var fpx := UiFont.px(15)
+	var tsz := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fpx)
+	var pad_x := 14.0
+	var pad_y := 5.0
+	var w := tsz.x + pad_x * 2.0
+	var h := tsz.y + pad_y * 2.0
+	var rect := Rect2(center - Vector2(w, h) * 0.5, Vector2(w, h))
+	var fill := HudChromeArt.COL_CORAL if cooling else HudChromeArt.COL_CREAM
+	var bevel := HudChromeArt.COL_CORAL_DEEP if cooling else HudChromeArt.COL_HONEY_DEEP
+	var border := HudChromeArt.COL_CREAM if cooling else HudChromeArt.COL_HONEY
+	var txt_col := HudChromeArt.COL_CREAM if cooling else HudChromeArt.COL_COCOA
+	HudChromeArt.draw_cozy_pill(self, rect, fill, bevel, border, int(round(h * 0.48)), 3, 2)
+	var ascent := font.get_ascent(fpx)
+	var baseline_y := rect.position.y + (h - tsz.y) * 0.5 + ascent - 1.0
+	var tx := rect.position.x + (w - tsz.x) * 0.5
+	draw_string(font, Vector2(tx, baseline_y), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fpx, txt_col)

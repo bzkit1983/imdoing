@@ -1,21 +1,21 @@
 extends Node2D
-## Overhead skill ambient: passives first (always), then active CD/buff pips.
+## Overhead Cozy skill medallions: passives first (always), then active CD/buff pips.
 
 const SkillIcons = preload("res://scripts/skill_icons.gd")
 const Skills = preload("res://scripts/skills.gd")
+const HudChromeArt = preload("res://scripts/ui/hud_chrome_art.gd")
 
 var host: CharacterBody2D
 
-const ICON := 20.0
-const GAP := 24.0
-const Y := -110.0
-const GOLD := Color("f4d35e")
-const CD_COL := Color("c45c26")
+const ICON := 26.0
+const GAP := 30.0
+const Y := -112.0
 
 
 func setup(p_host: CharacterBody2D) -> void:
 	host = p_host
 	z_index = 31
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 
 
 func _process(_delta: float) -> void:
@@ -90,18 +90,27 @@ func _draw() -> void:
 func _draw_pip(p: Vector2, e: Dictionary) -> void:
 	var sid := String(e.get("id", ""))
 	var passive: bool = bool(e.get("passive", false))
+	var buff_on: bool = bool(e.get("buff", false))
+	var highlight := passive or buff_on
 	var r := Rect2(p - Vector2(ICON, ICON) * 0.5, Vector2(ICON, ICON))
-	draw_rect(r, Color(0.07, 0.09, 0.1, 0.92))
-	var ring := GOLD if passive or bool(e.get("buff", false)) else Color(0.55, 0.55, 0.55, 0.9)
-	draw_rect(r, ring, false, 1.5)
+	var well_tex := HudChromeArt.texture("skill_well_focus" if highlight else "skill_well")
+	if well_tex != null:
+		draw_texture_rect(well_tex, r, false)
+	else:
+		var fill := HudChromeArt.COL_GOLD if highlight else HudChromeArt.COL_CREAM
+		var rim := HudChromeArt.COL_HONEY_DEEP if highlight else HudChromeArt.COL_HONEY
+		draw_circle(p, ICON * 0.5, fill)
+		draw_arc(p, ICON * 0.5, 0.0, TAU, 24, rim, 2.0, true)
+	var cd := float(e.get("cd", 0.0))
+	var cooling := (not passive) and (not buff_on) and cd > 0.05
 	var tex := SkillIcons.texture(sid)
 	if tex != null:
-		var pad := ICON * 0.12
-		draw_texture_rect(tex, Rect2(r.position + Vector2(pad, pad), r.size * 0.76), false)
+		var isz := ICON * 0.54
+		var mod := Color(1.0, 1.0, 1.0, 0.55) if cooling else Color.WHITE
+		draw_texture_rect(tex, Rect2(p - Vector2(isz, isz) * 0.5 + Vector2(0.0, -0.5), Vector2(isz, isz)), false, mod)
 	if not passive:
-		var cd := float(e.get("cd", 0.0))
 		var cd_max := float(e.get("cd_max", 1.0))
 		if cd > 0.05 and cd_max > 0.05:
 			var t := clampf(cd / cd_max, 0.0, 1.0)
-			## Sweep veil: remaining fraction as arc.
-			draw_arc(p, ICON * 0.55, -PI * 0.5, -PI * 0.5 + TAU * t, 24, CD_COL, 2.5, true)
+			## Warm coral cooldown sweep around medallion rim.
+			draw_arc(p, ICON * 0.56, -PI * 0.5, -PI * 0.5 + TAU * t, 28, HudChromeArt.COL_CORAL, 3.0, true)

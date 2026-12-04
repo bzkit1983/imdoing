@@ -290,7 +290,8 @@ func _refresh_label(state: RefCounted = null) -> void:
 		_fish_icon.texture = SkuIcons.texture(fid)
 		var s := 52.0 / float(SkuIcons.SIZE)
 		_fish_icon.scale = Vector2(s, s)
-		_fish_icon.position = Vector2(0, -48)
+		## Centered inside the bright glass window, clear of the bottom Cozy tag.
+		_fish_icon.position = Vector2(0, -24)
 	if label == null:
 		return
 	if state == null:
@@ -300,6 +301,6 @@ func _refresh_label(state: RefCounted = null) -> void:
 		label.text = Loc.t("world.fish_tank.empty")
 		return
 	var n := int(state.fish_count(fid))
-	label.text = Loc.t("world.fish_tank.count", [Tuning.fish_name(fid), n])
+	label.text = Loc.t("world.fish_tank.count", [Tuning.fish_name(fid), n]).replace("\n", " ")
 	if _list:
 		_list.queue_redraw()
