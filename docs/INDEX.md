@@ -193,6 +193,7 @@
 
 - [`docs/Bzho_log/`](Bzho_log/)
 
+- [2026-12-04　營運 UI 全面 Cozy 化與圖示分類整理](Bzho_log/20261204_營運UI全面Cozy化與圖示分類整理.md) — `docs/Bzho_log/20261204_營運UI全面Cozy化與圖示分類整理.md`
 - [2026-11-18　收銀取消 Circle ＋ INT／技能重做](Bzho_log/20261118_收銀取消Circle與INT技能重做.md) — `docs/Bzho_log/20261118_收銀取消Circle與INT技能重做.md`
 - [Fix `bool()` crash in crowd / temp_clerk checks](Bzho_log/fix_bool_constructor_6529256b.plan.md) — `docs/Bzho_log/fix_bool_constructor_6529256b.plan.md`
 - [Fix `_dash_guests` `bool()` crash](Bzho_log/fix_dash_guests_bool_21ed24b6.plan.md) — `docs/Bzho_log/fix_dash_guests_bool_21ed24b6.plan.md`

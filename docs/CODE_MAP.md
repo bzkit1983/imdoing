@@ -696,6 +696,10 @@ const: Tuning:4 UiFont:5 SkuIcons:6
 cls: ListOverlay:37
 fn: setup_overlay:59 set_facing:70 stand_position:75 front_customer:80 enqueue:86 dequeue:92 queue_index_of:97 slot_position:101 _compact_queue_stands:105 face_total:120 can_accept_face:128 add_face:134 take_face:149 face_count_of:168 pantry_total:175 ingredient_count:182 can_accept_ingredient:186 add_ingredient:192 take_ingredient:206 take_all_pantry:222 take_all_face:229 can_afford_from_pantry:244 consume_from_pantry:266 refund_to_pantry:285 _first_pantry_fish:297 _game_state:304 craftable_skus:312 has_craftable:323 selected_sku:327 available_fish:335 selected_fish:343 _craft_player:350 begin_pick:361 _waiting_order_sku:384 move_pick:398 move_fish:408 _sync_fish_cursor:419 abort_pick:427 commit_craft:438 try_begin_craft:454 tick_craft:475 craft_progress:487 cancel_craft:493 _finish_craft:509 _list_anchor:531 _ingredient_line:548 _draw_craft_list:566 _draw_craft_progress:650 _refresh_label:676
 
+## godot/game/scripts/customer/customer_mood_badge.gd (219)
+const: UiFont:6 HudChromeArt:7 Y_WITH_ICONS:15 Y_COMPACT:16 MAX_TEXT_W:17
+fn: _ready:31 sync:37 _draw:85 _ensure_locale_sets:130 _add_pattern:193 _matches_patterns:200 _is_routine:210 _is_alert:214 _is_positive:218
+
 ## godot/game/scripts/customer.gd (2708)
 const: Tuning:5 UiFont:6 Vox:7 BoxFaceplate:8 SkuIcons:9 SkuPopup:10 PlaceShell:11 CustomerMoodBadge:12 Season:69 TEMP_CLERK_SEC:72 REQUEST_BUBBLE_TEX:101 LEAVE_TIMEOUT_SEC:110
 fn: is_net_puppet:137 apply_net_pose:141 apply_net_fight_clear:150 apply_net_shopping:164 apply_net_self_service_resume:184 apply_net_checkout_seq:209 broadcast_checkout_seq_state:229 _sync_puppet_visual:246 setup:265 become_elite:291 become_boss:316 _swap_body_model:344 boss_start_list_stage:366 blocks_auto_checkout:381 has_elite_affix:385 elite_effect_lv:389 payout_total:398 apply_combo_bonus:407 _roll_pace:413 _guest_state:427 _roll_guest_appearance:433 _resolve_thief_model:444 add_dirt:450 exit_dirt:454 enter_dirt:460 on_dirt:467 gain_dissat:474 _dirt_dissat_rate:482 _dirt_mood:490 cart_total:503 begin_paying:510 cancel_pay:516 finish_paid:522 apply_close_gate:544 unsold_checkout_cart:571 clear_unsold_checkout_cart:584 occupies_store:591 can_receive_delivery:596 is_active_thief:611 apply_kind_cannon_conversion:617 resume_unpaid_leave_for_self_service:664 _broadcast_self_service_resume:692 in_fight:707 _reg:711 is_at_register:717 _physics_process:734 _tick_seek:826 _tick_seek_cooked:859 _skip_cooked_want_as_thief:897 _join_stall:910 _leave_stall_queue:924 snap_to_stall_slot:931 _tick_queue_stall:936 _stall_face_has:970 _tick_waiting_craft:978 _resolve_stall_queue_idx:1002 receive_stall_craft:1016 _take_current:1040 _take_current_cooked:1069 _after_think:1111 _try_finish_shopping:1136 _begin_checkout:1150 _lord_pull:1178 grab_items:1186 _tick_raid:1194 _end_raid:1208 _join_register:1212 _tick_queue:1223 _resolve_queue_idx:1245 _queue_index_guess:1260 _follow_queue_slot:1268 _follow_checkout_slot:1292 _follow_to:1300 _clear_route:1348 _leave:1355 _tick_leave:1390 _leave_near_exit:1399 begin_fight:1408 take_hit:1426 drop_loot_and_leave:1432 escape_with_loot:1439 _finish_thief_exit:1448 ko_scatter_and_flee:1460 ko_box_hit_and_flee:1470 dash_knock_away:1479 dash_knock_guest:1492 _play_dash_ko_hop:1558 accept_must_deliver:1569 accept_force_sell:1596 accept_toss_box:1621 _after_delivery_resume:1655 _resume_seek_after_delivery:1663 apply_toss_reject:1671 _scatter_cart:1688 _drop_cart_inplace:1704 begin_temp_clerk:1720 end_temp_clerk:1755 apply_net_temp_state:1780 _broadcast_temp_state:1798 apply_soothe:1810 apply_calm_zone:1816 _tick_temp:1822 _tick_temp_cashier:1848 _tick_temp_restock:1882 _temp_find_job:1951 _temp_missing_sku:2005 _temp_clear_plan:2023 _refresh_temp_held_carton:2028 _drop_temp_box:2032 _begin_flee:2048 _broadcast_fight_clear:2064 _tick_flee:2077 _tick_elite_affixes:2086 _elite_try_cd_affix:2097 _elite_incite:2109 _elite_contact_shelf:2134 _elite_try_smash_shelf:2151 _elite_nearby_normal_guest:2167 _elite_try_ruck_cart:2192 _elite_try_drive_off:2203 _elite_try_litter:2213 _tick_elite_passive_wander:2228 _pick_elite_wander_point:2240 _pick_boss_wander_point:2250 elite_ruck_cart:2310 elite_drive_off:2346 _roll_list:2358 _roll_list_n:2380 _sellable_pool_for_roll:2388 _fill_list_from_pool:2401 _build_visual:2411 _visual_anim:2491 _refresh_labels:2506 _bump_list:2510 _broadcast_shopping_state:2515 _list_label_text:2527 _notify_unoccupy:2550 _sku_popup:2560 _sync_list_icons:2569 _sync_request_bubble:2617 _sync_labels:2633
@@ -1347,6 +1351,10 @@ fn: _ready:28 is_open:56 open_pages:61 _flush_queued_open:79 _apply_open:86 clos
 const: UiFont:8 COLOR_GOOD:10 COLOR_BAD:11 COLOR_OUTLINE:12 FONT_SIZE:14 RISE_PX:15 DURATION:17 HOLD_FRAC:18 POP_SCALE:19 STAGGER_Y:21 STACK_GROUP:22 STACK_X:24 STACK_Y:25 POOL_CAP:27
 fn: spawn:34 _acquire:54 spawn_on:62 spawn_xp:72 spawn_money:78 spawn_dissat:85 spawn_rating:91 _stack_index:98 _begin:109 _recycle:138 _format:153
 
+## godot/game/scripts/ui/hud_chrome_art.gd (238)
+const: COL_CREAM:5 COL_PARCHMENT:6 COL_SAND:7 COL_SAND_DEEP:8 COL_HONEY:9 COL_HONEY_DEEP:10 COL_GOLD:11 COL_GOLD_BEVEL:12 COL_MINT:13 COL_MINT_DEEP:14 COL_CORAL:15 COL_CORAL_DEEP:16 COL_COCOA:17 COL_TAUPE:18 ASSET_PATHS:21
+fn: texture:44 make_panel_stylebox:67 draw_cozy_pill:97 draw_nine_slice_2x:150 draw_nine_slice_pill:193 draw_world_tag_pill:207 draw_count_chip:215
+
 ## godot/game/scripts/ui/loading_screen.gd (178)
 const: UiFont:5 PauseChrome:6 LOADING_DIR:8 VALID_EXTS:9
 fn: _ready:19 is_busy:26 _build_ui:30 _collect_image_paths:95 _pick_random_texture:113 _set_progress:128 run_transition:136
@@ -1362,6 +1370,11 @@ fn: _ready:34 _build:40 setup:92 set_timers:101 _process:109 _wants_gold_ring:11
 ## godot/game/scripts/ui/title_screen.gd (262)
 const: UiFont:7 PauseChrome:8 BG_PATH:10 STICK_DEAD:11
 fn: setup:31 is_open:39 open_title:43 close_title:53 _load_bg_texture:58 _build_ui:69 _rebuild_view:128 _add_pill:156 _refresh_focus:169 _activate:193 _process:221 _step_focus:232 _unhandled_input:240
+
+## godot/game/scripts/ui/world_tag_label.gd (81)
+const: UiFont:6 HudChromeArt:7
+cls: _PillBackdrop:14
+fn: setup_tag:22 _ready:51 _process:56 _sync_layout:61 _recenter:72
 
 ## godot/game/scripts/ui_font.gd (165)
 const: FACE:7 FACE_BOLD:8 FACE_BLACK:9 WEIGHT_REGULAR:11 WEIGHT_BOLD:12 WEIGHT_BLACK:13 SIZE_DISPLAY:16 SIZE_HEADING:17 SIZE_HEADING_SM:18 SIZE_BODY:19 SIZE_BODY_SM:20 SIZE_CAPTION:21 SIZE_MICRO:22 SIZE_UI:24 SIZE_TITLE:26 SIZE_COMPACT:28 SIZE_BUTTON:31 SIZE_BTN:33 SIZE_DENSE:35 SIZE_HERO:37 BODY:40 TITLE:41 WORLD:42 BUTTON:43 HUGE:44 OUTLINE_UI:47 OUTLINE_COMPACT:48 OUTLINE_BUTTON:49
