@@ -1336,7 +1336,12 @@ func _activate() -> void:
 				var game := CashierDuel.instantiate()
 				game.exited.connect(_return_from_prep_minigame)
 				hide()
-				add_child(game)
+				## Sibling of Prep (not child) so hidden CanvasLayer does not block pad input.
+				var host := get_parent()
+				if host != null:
+					host.add_child(game)
+				else:
+					add_child(game)
 		"bun_duel":
 			if can_access_cultivation():
 				var game := BunDuel.instantiate()

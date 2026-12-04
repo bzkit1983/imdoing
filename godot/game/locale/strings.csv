@@ -1005,6 +1005,15 @@ prep.cashier_duel.failed,挑戰失敗,Challenge failed,挑战失败,チャレン
 prep.cashier_duel.result,本局答對 %d／%d 題,Correct answers: %d/%d,本局答对 %d／%d 题,正解数：%d／%d
 prep.cashier_duel.reward_title,獲得技能,Skill acquired,获得技能,スキル獲得
 prep.cashier_duel.reward,已獲得技能：%s,Skill acquired: %s,已获得技能：%s,スキルを獲得：%s
+prep.cashier_duel.mode_standard,標準模式,Standard,标准模式,標準モード
+prep.cashier_duel.mode_primary,小學生模式,Primary Mode,小学生模式,小学生モード
+prep.cashier_duel.year1,Year 1,Year 1,Year 1,Year 1
+prep.cashier_duel.year2,Year 2,Year 2,Year 2,Year 2
+prep.cashier_duel.year3,Year 3,Year 3,Year 3,Year 3
+prep.cashier_duel.year4,Year 4,Year 4,Year 4,Year 4
+prep.cashier_duel.primary_rules,小學生模式（UK %s）：每題 20 秒內作答，連續答對 10 題通關。可用鍵盤輸入，亦可用下方數字鍵盤；按確認送出。,Primary Mode (UK %s): Answer each arithmetic question within 20 seconds. Get 10 in a row to pass. Type on the keyboard or use the keypad below, then submit.,小学生模式（UK %s）：每题 20 秒内作答，连续答对 10 题通关。可用键盘输入，也可用下方数字键盘；按确认提交。,小学生モード（UK %s）：各問20秒以内に解答し、10問連続正解でクリア。キーボードまたは下の数字キーで入力し、決定してください。
+prep.cashier_duel.primary_prompt,%s 算術題（第 %d／%d 題）\n%s = ?,%s Arithmetic (%d/%d)\n%s = ?,%s 算术题（第 %d／%d 题）\n%s = ?,%s 算数問題（%d／%d問目）\n%s = ?
+prep.cashier_duel.primary_answer,答案,Answer,答案,答え
 prep.light_quiz.q1,神說「要有光」之後，發生咩事？,"What happened after God said, “Let there be light”?",神说「要有光」之后，发生了什么？,神が「光あれ」と言った後、何が起きましたか？
 prep.light_quiz.q1.a,陸地出現,Dry land appeared,陆地出现,陸地が現れた
 prep.light_quiz.q1.b,就有了光,There was light,就有了光,光があった
