@@ -1,5 +1,6 @@
 extends RefCounted
-## SKU icons. Prefer art/ui/sku/<id>.png (v1.5 product drawings). Procedural
+## SKU icons. Prefer art/layered_shelf/goods/f0/<id>.png (new goods sprites)
+## when present, then art/ui/sku/<id>.png (v1.5 product drawings). Procedural
 ## silhouettes remain the fallback when a file is missing.
 ## Contract: docs/systemdesign/ops-sku-icon-ui.md and art-interim-v1.5.md
 
@@ -22,6 +23,14 @@ static func texture(sku: String) -> Texture2D:
 	sku = String(sku)
 	if _tex.has(sku):
 		return _tex[sku]
+	var goods_path := "res://art/layered_shelf/goods/f0/%s.png" % sku
+	if FileAccess.file_exists(goods_path):
+		var loaded := Image.new()
+		if loaded.load(goods_path) == OK:
+			var fitted := _fit_square(loaded, SIZE)
+			var from_goods := ImageTexture.create_from_image(fitted)
+			_tex[sku] = from_goods
+			return from_goods
 	var path := "res://art/ui/sku/%s.png" % sku
 	if FileAccess.file_exists(path):
 		var loaded := Image.new()
@@ -38,6 +47,29 @@ static func texture(sku: String) -> Texture2D:
 	var tex := ImageTexture.create_from_image(img)
 	_tex[sku] = tex
 	return tex
+
+
+static func _fit_square(src: Image, side: int) -> Image:
+	var w := src.get_width()
+	var h := src.get_height()
+	if w <= 0 or h <= 0:
+		var empty := Image.create(side, side, false, Image.FORMAT_RGBA8)
+		empty.fill(Color(0, 0, 0, 0))
+		return empty
+	var copy := src.duplicate()
+	if copy.get_format() != Image.FORMAT_RGBA8:
+		copy.convert(Image.FORMAT_RGBA8)
+	var scale := minf(float(side) / float(w), float(side) / float(h))
+	var tw := maxi(1, int(round(float(w) * scale)))
+	var th := maxi(1, int(round(float(h) * scale)))
+	if tw != w or th != h:
+		copy.resize(tw, th, Image.INTERPOLATE_NEAREST)
+	var out := Image.create(side, side, false, Image.FORMAT_RGBA8)
+	out.fill(Color(0, 0, 0, 0))
+	var ox := int((side - tw) / 2)
+	var oy := int((side - th) / 2)
+	out.blit_rect(copy, Rect2i(0, 0, tw, th), Vector2i(ox, oy))
+	return out
 
 
 static func badge_texture(kind: String) -> Texture2D:
