@@ -1,17 +1,18 @@
 extends Node2D
-## Ambient ops-bag preview: diamond of 4 wells (up/right/down/left).
-## TasksPanel-style Flat wells; show when bag has ≥1 item; linger after last use.
+## Ambient ops-bag preview: diamond of 4 Cozy dessert-dish wells (up/right/down/left).
+## Show when bag has ≥1 item; linger after last use.
 
 const OpsItems = preload("res://scripts/ops_items.gd")
 const OpsItemIcons = preload("res://scripts/ops_item_icons.gd")
+const HudChromeArt = preload("res://scripts/ui/hud_chrome_art.gd")
 
 var host: CharacterBody2D
 var _linger_until: float = 0.0
 
-const WELL := 16.0
-const ARM := 18.0
-## Hip / side offset (left of clerk); kept tight to the body.
-const ORIGIN := Vector2(-30.0, 4.0)
+const WELL := 26.0
+const ARM := 25.0
+## Hip / side offset (left of clerk); clear of held cartons while staying compact.
+const ORIGIN := Vector2(-42.0, 2.0)
 ## up, right, down, left — matches bag slot indices 0–3.
 const _OFF: Array[Vector2] = [
 	Vector2(0.0, -ARM),
@@ -20,16 +21,12 @@ const _OFF: Array[Vector2] = [
 	Vector2(-ARM, 0.0),
 ]
 
-const BG := Color(0.07, 0.09, 0.1, 0.94)
-const BORDER := Color(0.42, 0.78, 0.68, 0.9)
-const GHOST := Color(0.35, 0.4, 0.42, 0.35)
-const GHOST_BORDER := Color(0.42, 0.78, 0.68, 0.35)
-
 
 func setup(p_host: CharacterBody2D) -> void:
 	host = p_host
 	z_index = 28
 	position = Vector2.ZERO
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 
 
 func pulse_empty() -> void:
@@ -80,17 +77,23 @@ func _draw() -> void:
 	var now := Time.get_ticks_msec() / 1000.0
 	if filled <= 0 and now > _linger_until:
 		return
+	var well_tex := HudChromeArt.texture("bag_well")
 	for i in 4:
 		var id := String(ids[i]) if i < ids.size() else ""
 		var p := ORIGIN + _OFF[i]
 		var empty := id == ""
-		var bg := GHOST if empty else BG
-		var border := GHOST_BORDER if empty else BORDER
-		var r := Rect2(p - Vector2(WELL, WELL) * 0.5, Vector2(WELL, WELL))
-		draw_rect(r, bg)
-		draw_rect(r, border, false, 2.0)
+		var sz := WELL * (0.86 if empty else 1.0)
+		var r := Rect2(p - Vector2(sz, sz) * 0.5, Vector2(sz, sz))
+		if well_tex != null:
+			var mod := Color(1.0, 1.0, 1.0, 0.36) if empty else Color.WHITE
+			draw_texture_rect(well_tex, r, false, mod)
+		else:
+			var fill_col := Color(HudChromeArt.COL_CREAM, 0.35) if empty else HudChromeArt.COL_CREAM
+			var bev_col := Color(HudChromeArt.COL_SAND_DEEP, 0.35) if empty else HudChromeArt.COL_SAND_DEEP
+			var rim_col := Color(HudChromeArt.COL_MINT, 0.35) if empty else HudChromeArt.COL_MINT
+			HudChromeArt.draw_cozy_pill(self, r, fill_col, bev_col, rim_col, 7, 2, 2)
 		if not empty:
 			var tex := OpsItemIcons.texture(id)
 			if tex != null:
-				var pad := WELL * 0.15
-				draw_texture_rect(tex, Rect2(r.position + Vector2(pad, pad), r.size * 0.7), false)
+				var isz := sz * 0.58
+				draw_texture_rect(tex, Rect2(p - Vector2(isz, isz) * 0.5, Vector2(isz, isz)), false)

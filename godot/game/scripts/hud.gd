@@ -8,6 +8,7 @@ const SkillHudChip = preload("res://scripts/ui/skill_hud_chip.gd")
 const OpsItems = preload("res://scripts/ops_items.gd")
 const OpsItemIcons = preload("res://scripts/ops_item_icons.gd")
 const TaskHudFormat = preload("res://scripts/session/task_hud_format.gd")
+const HudChromeArt = preload("res://scripts/ui/hud_chrome_art.gd")
 
 ## Ops HUD palette — dark shop plate + warm gold accent (not purple / cream-serif clichés).
 const COL_INK := Color(0.045, 0.055, 0.06, 1.0)
@@ -683,13 +684,16 @@ func _flat_panel(bg: Color, border: Color, radius: int = 10, border_w: int = 1) 
 	return sb
 
 
-func _style_closeout_label(lab: Label, size: int, color: Color, outline: int = 5) -> void:
+func _style_closeout_label(lab: Label, size: int, color: Color, bold: bool = false) -> void:
 	if lab == null:
 		return
-	UiFont.apply_label(lab, size)
+	if bold:
+		UiFont.apply_title_bold(lab, size)
+	else:
+		UiFont.apply_label(lab, size)
 	lab.add_theme_color_override("font_color", color)
-	lab.add_theme_color_override("font_outline_color", Color(0.04, 0.05, 0.06, 1))
-	lab.add_theme_constant_override("outline_size", outline)
+	lab.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0))
+	lab.add_theme_constant_override("outline_size", 0)
 	lab.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 
@@ -697,28 +701,37 @@ func _style_closeout() -> void:
 	if _closeout_styled or _close == null:
 		return
 	_closeout_styled = true
-	## Outer shell — near-opaque so shop floor never bleeds through type.
-	_close.add_theme_stylebox_override(
-		"panel",
-		_flat_panel(Color(0.07, 0.09, 0.10, 0.98), Color(0.42, 0.48, 0.44, 0.95), 14, 2)
-	)
-	if _close_tasks_card:
-		_close_tasks_card.add_theme_stylebox_override(
+	## Cozy dessert-menu outer shell (overwrite art/ui/hud/panels/closeout_panel.9.png to reskin).
+	var outer_sb := HudChromeArt.make_panel_stylebox("closeout_panel", 48.0, 48.0, 48.0, 52.0)
+	if outer_sb != null:
+		_close.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		_close.add_theme_stylebox_override("panel", outer_sb)
+	else:
+		_close.add_theme_stylebox_override(
 			"panel",
-			_flat_panel(Color(0.11, 0.13, 0.14, 1.0), Color(0.28, 0.32, 0.30, 0.85), 10, 1)
+			_flat_panel(HudChromeArt.COL_PARCHMENT, HudChromeArt.COL_HONEY, 20, 4)
 		)
-	if _close_settle_card:
-		_close_settle_card.add_theme_stylebox_override(
-			"panel",
-			_flat_panel(Color(0.12, 0.14, 0.13, 1.0), Color(0.55, 0.48, 0.28, 0.75), 10, 1)
-		)
-	## Headers: warm accent; body: high-contrast cream + outline.
-	_style_closeout_label(_close_tasks_header, UiFont.TITLE, Color(0.96, 0.83, 0.37, 1), 6)
-	_style_closeout_label(_close_settle_header, UiFont.TITLE, Color(0.96, 0.83, 0.37, 1), 6)
-	_style_closeout_label(_close_tasks, UiFont.BODY, Color(0.96, 0.95, 0.92, 1), 5)
-	_style_closeout_label(_close_text, UiFont.BODY, Color(0.96, 0.95, 0.92, 1), 5)
+	var card_sb := HudChromeArt.make_panel_stylebox("closeout_card", 28.0, 28.0, 28.0, 32.0)
+	for card in [_close_tasks_card, _close_settle_card, _close_branch_card]:
+		if card == null:
+			continue
+		card.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		if card_sb != null:
+			card.add_theme_stylebox_override("panel", card_sb)
+		else:
+			card.add_theme_stylebox_override(
+				"panel",
+				_flat_panel(HudChromeArt.COL_CREAM, HudChromeArt.COL_SAND, 14, 2)
+			)
+	## Cozy typography: Honey Deep bold headers + Cocoa Ink body text (no harsh black outline).
+	_style_closeout_label(_close_tasks_header, UiFont.TITLE, HudChromeArt.COL_HONEY_DEEP, true)
+	_style_closeout_label(_close_settle_header, UiFont.TITLE, HudChromeArt.COL_HONEY_DEEP, true)
+	_style_closeout_label(_close_branch_header, UiFont.TITLE, HudChromeArt.COL_HONEY_DEEP, true)
+	_style_closeout_label(_close_tasks, UiFont.BODY, HudChromeArt.COL_COCOA, false)
+	_style_closeout_label(_close_text, UiFont.BODY, HudChromeArt.COL_COCOA, false)
+	_style_closeout_label(_close_branch_text, UiFont.BODY, HudChromeArt.COL_COCOA, false)
 	if _close_dim:
-		_close_dim.color = Color(0.02, 0.03, 0.04, 0.74)
+		_close_dim.color = Color(0.08, 0.06, 0.04, 0.56)
 		_close_dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_close_dim.z_index = 7
 
@@ -846,7 +859,7 @@ func _apply_dev_hud_visibility() -> void:
 
 
 func _build_pause() -> void:
-	## Top-right pause control — required for Web / touch (no Esc / Start).
+	## Top-right Cozy circular pause FAB — shown when virtual stick is active.
 	var layer := CanvasLayer.new()
 	layer.layer = 25
 	add_child(layer)
@@ -855,31 +868,45 @@ func _build_pause() -> void:
 	layer.add_child(host)
 	host.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var btn := Button.new()
-	btn.text = Loc.t("hud.pause")
 	btn.focus_mode = Control.FOCUS_NONE
+	btn.tooltip_text = Loc.t("hud.pause")
 	host.add_child(btn)
 	btn.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	btn.offset_left = -156.0
+	btn.offset_left = -76.0
 	btn.offset_top = 12.0
 	btn.offset_right = -12.0
 	btn.offset_bottom = 76.0
-	UiFont.apply_button(btn, 20)
-	var normal := StyleBoxFlat.new()
-	normal.bg_color = COL_PANEL
-	normal.border_color = COL_GOLD
-	normal.set_border_width_all(2)
-	normal.set_corner_radius_all(10)
-	normal.content_margin_left = 12
-	normal.content_margin_right = 12
-	var hover := normal.duplicate()
-	hover.bg_color = Color(0.12, 0.15, 0.14, 0.96)
-	var pressed := normal.duplicate()
-	pressed.bg_color = Color(0.05, 0.07, 0.07, 0.98)
-	btn.add_theme_stylebox_override("normal", normal)
-	btn.add_theme_stylebox_override("hover", hover)
-	btn.add_theme_stylebox_override("pressed", pressed)
-	btn.add_theme_stylebox_override("focus", hover)
-	btn.add_theme_color_override("font_color", COL_TEXT)
+	var fab_tex := HudChromeArt.texture("pause_fab")
+	if fab_tex != null:
+		btn.text = ""
+		btn.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		var normal := StyleBoxTexture.new()
+		normal.texture = fab_tex
+		var hover := normal.duplicate() as StyleBoxTexture
+		hover.modulate_color = Color(1.0, 0.96, 0.80, 1.0)
+		var pressed := normal.duplicate() as StyleBoxTexture
+		pressed.modulate_color = Color(0.95, 0.85, 0.62, 1.0)
+		pressed.expand_margin_top = -2.0
+		btn.add_theme_stylebox_override("normal", normal)
+		btn.add_theme_stylebox_override("hover", hover)
+		btn.add_theme_stylebox_override("pressed", pressed)
+		btn.add_theme_stylebox_override("focus", hover)
+	else:
+		btn.text = Loc.t("hud.pause")
+		UiFont.apply_button(btn, 18)
+		var normal_fb := StyleBoxFlat.new()
+		normal_fb.bg_color = HudChromeArt.COL_CREAM
+		normal_fb.border_color = HudChromeArt.COL_HONEY
+		normal_fb.set_border_width_all(2)
+		normal_fb.border_width_bottom = 4
+		normal_fb.set_corner_radius_all(32)
+		var hover_fb := normal_fb.duplicate() as StyleBoxFlat
+		hover_fb.bg_color = HudChromeArt.COL_GOLD
+		btn.add_theme_stylebox_override("normal", normal_fb)
+		btn.add_theme_stylebox_override("hover", hover_fb)
+		btn.add_theme_stylebox_override("pressed", hover_fb)
+		btn.add_theme_stylebox_override("focus", hover_fb)
+		btn.add_theme_color_override("font_color", HudChromeArt.COL_COCOA)
 	btn.pressed.connect(_on_pause_pressed)
 	_pause_btn = btn
 

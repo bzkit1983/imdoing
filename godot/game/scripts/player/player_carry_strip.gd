@@ -4,21 +4,23 @@ extends Node2D
 
 const SkuIcons = preload("res://scripts/sku_icons.gd")
 const UiFont = preload("res://scripts/ui_font.gd")
+const HudChromeArt = preload("res://scripts/ui/hud_chrome_art.gd")
 
 var host: CharacterBody2D
 var _expand: bool = false
 var _expand_until: float = 0.0
 var _focus_boost: bool = false
 
-const ICON := 26.0
-## Below floor stamina bar (Y0=28, BAR_H=6 → strip under ~40).
-const Y := 46.0
-const GAP := 30.0
+const ICON := 34.0
+## Cleanly separated below floor stamina bar (Y0=24, BAR_H=12 → bottom=36; strip top≈41).
+const Y := 58.0
+const GAP := 40.0
 
 
 func setup(p_host: CharacterBody2D) -> void:
 	host = p_host
 	z_index = 26
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 
 
 func pulse() -> void:
@@ -61,7 +63,7 @@ func _draw() -> void:
 	if not show_five:
 		_draw_well(0.0, focus_i, true, 1.0)
 		return
-	## Five wells: [−2][−1][FOCUS][+1][+2]; wrap when kind count > 5 (or always via mod).
+	## Five wells: [−2][−1][FOCUS][+1][+2]; wrap when kind count > 5.
 	for k in range(-2, 3):
 		var idx: int
 		if n > 5:
@@ -78,17 +80,30 @@ func _draw() -> void:
 		if dist == 0:
 			sc = 1.08 if _focus_boost else 1.0
 		elif dist == 1:
-			sc = 0.82
+			sc = 0.84
 		else:
-			sc = 0.68
+			sc = 0.70
 		_draw_well(x, idx, dist == 0, sc)
 
 
 func _draw_ghost(x: float) -> void:
 	var p := Vector2(x, Y)
-	var sz := ICON * 0.68
-	draw_rect(Rect2(p - Vector2(sz, sz) * 0.5, Vector2(sz, sz)), Color(0.07, 0.09, 0.1, 0.35))
-	draw_rect(Rect2(p - Vector2(sz, sz) * 0.5, Vector2(sz, sz)), Color(0.42, 0.78, 0.68, 0.35), false, 1.25)
+	var sz := ICON * 0.70
+	var r := Rect2(p - Vector2(sz, sz) * 0.5, Vector2(sz, sz))
+	var well_tex := HudChromeArt.texture("carry_well")
+	if well_tex != null:
+		draw_texture_rect(well_tex, r, false, Color(1.0, 1.0, 1.0, 0.34))
+	else:
+		HudChromeArt.draw_cozy_pill(
+			self,
+			r,
+			Color(HudChromeArt.COL_CREAM, 0.32),
+			Color(HudChromeArt.COL_SAND_DEEP, 0.32),
+			Color(HudChromeArt.COL_SAND, 0.45),
+			7,
+			2,
+			1,
+		)
 
 
 func _draw_well(x: float, slot_i: int, focus: bool, sc: float) -> void:
@@ -98,22 +113,21 @@ func _draw_well(x: float, slot_i: int, focus: bool, sc: float) -> void:
 	var cnt := int(slot.get("count", 0))
 	var p := Vector2(x, Y)
 	var sz := ICON * sc
-	var bg := Color(0.07, 0.09, 0.1, 0.94) if focus else Color(0.07, 0.09, 0.1, 0.75)
-	var ring := Color(0.95, 0.83, 0.37, 1.0) if focus else Color(0.42, 0.78, 0.68, 0.7)
-	draw_rect(Rect2(p - Vector2(sz, sz) * 0.5, Vector2(sz, sz)), bg)
-	draw_rect(Rect2(p - Vector2(sz, sz) * 0.5, Vector2(sz, sz)), ring, false, 2.0 if focus else 1.5)
+	var r := Rect2(p - Vector2(sz, sz) * 0.5, Vector2(sz, sz))
+	var frame_tex := HudChromeArt.texture("carry_focus" if focus else "carry_well")
+	if frame_tex != null:
+		draw_texture_rect(frame_tex, r, false, Color.WHITE)
+	else:
+		var fill := HudChromeArt.COL_PARCHMENT if focus else HudChromeArt.COL_CREAM
+		var bevel := HudChromeArt.COL_HONEY_DEEP if focus else HudChromeArt.COL_SAND_DEEP
+		var rim := HudChromeArt.COL_GOLD if focus else HudChromeArt.COL_SAND
+		HudChromeArt.draw_cozy_pill(self, r, fill, bevel, rim, 9, 3, 2)
 	if sid != "":
 		var tex := SkuIcons.texture(sid)
 		if tex != null:
-			draw_texture_rect(tex, Rect2(p - Vector2(sz, sz) * 0.4, Vector2(sz, sz) * 0.8), false)
+			var isz := sz * 0.62
+			draw_texture_rect(tex, Rect2(p - Vector2(isz, isz) * 0.5 + Vector2(0.0, -1.0), Vector2(isz, isz)), false)
 	if cnt > 0:
 		var font := UiFont.font()
-		draw_string(
-			font,
-			p + Vector2(2, sz * 0.38),
-			"×%d" % cnt,
-			HORIZONTAL_ALIGNMENT_LEFT,
-			40,
-			UiFont.px(12),
-			Color.WHITE,
-		)
+		var chip_pos := p + Vector2(sz * 0.38, sz * 0.36)
+		HudChromeArt.draw_count_chip(self, chip_pos, "×%d" % cnt, font, UiFont.px(11), focus)
