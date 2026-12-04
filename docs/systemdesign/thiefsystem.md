@@ -1,5 +1,6 @@
 #小偷系統設定
 - 此檔案包含小偷系統設定
+- 歸屬：小偷歸類為**敵人系統**成員（總覽見 [`enemysystem.md`](enemysystem.md)）
 - 活線：`godot/game`（`customer.gd` 小偷狀態、`player.gd` 打擊／丟掉砸中 KO、`demo.gd` 散落／原地掉落與橫幅）
 
 #**小偷定義**
