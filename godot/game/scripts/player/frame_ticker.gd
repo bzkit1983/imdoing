@@ -44,6 +44,8 @@ func ready() -> void:
 	host._interact.bind(host)
 	host._work.bind(host)
 	host._input_ctrl.bind(host)
+	if host.game != null and host.game.has_method("is_interactive_prep") and bool(host.game.is_interactive_prep()):
+		return
 	host._bags = BagCasterScript.new(host)
 	host._bags.ensure_menu()
 	host._carries = CarryCasterScript.new(host)
@@ -88,6 +90,13 @@ func physics_process(delta: float) -> void:
 	if host.game != null and host.game.has_method("tutorial_freezes_play") and bool(host.game.tutorial_freezes_play()):
 		host.velocity = Vector2.ZERO
 		host._sync_interact_glow()
+		host._update_visuals()
+		return
+	if host.game != null and host.game.has_method("is_interactive_prep") and bool(host.game.is_interactive_prep()):
+		if host.game.has_method("prep_freezes_player") and bool(host.game.prep_freezes_player()):
+			host.velocity = Vector2.ZERO
+		else:
+			tick_move(delta)
 		host._update_visuals()
 		return
 	if host._asking_early():

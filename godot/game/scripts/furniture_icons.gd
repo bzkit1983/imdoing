@@ -56,6 +56,8 @@ static func row_texture(type: String) -> Texture2D:
 
 static func _sprite_path(type: String) -> String:
 	if type == "cashier":
+		if FileAccess.file_exists("res://art/sprites/register_glb_0.png"):
+			return "res://art/sprites/register_glb_0.png"
 		return "res://art/sprites/register_0.png"
 	if type == "self_cashier":
 		return "res://art/sprites/self_cashier_0.png"
@@ -63,9 +65,16 @@ static func _sprite_path(type: String) -> String:
 		return "res://art/sprites/portal_0.png"
 	if type.begins_with("restock_"):
 		var cat := _category(type)
+		var layered := "res://art/layered_restock/restock_%s/f0/restock_base.png" % cat
+		if FileAccess.file_exists(layered):
+			return layered
 		return "res://art/sprites/restock_%s_0.png" % cat
 	if type.begins_with("shelf_"):
-		return "res://art/sprites/shelf_%s_0.png" % _category(type)
+		var cat := _category(type)
+		var layered := "res://art/layered_shelf/shelf_%s/f0/shelf_base.png" % cat
+		if FileAccess.file_exists(layered):
+			return layered
+		return "res://art/sprites/shelf_%s_0.png" % cat
 	if type == "cooked_stall":
 		return "res://art/sprites/cooked_stall_0.png"
 	if type == "fish_tank":

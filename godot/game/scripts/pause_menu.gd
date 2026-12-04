@@ -350,7 +350,10 @@ func _refresh_copy() -> void:
 	if _settings_btn:
 		_settings_btn.text = Loc.t("pause.settings")
 	_refresh_lang_row()
-	_end_btn.text = Loc.t("pause.end_day")
+	if game != null and game.has_method("is_interactive_prep") and bool(game.call("is_interactive_prep")):
+		_end_btn.text = Loc.t("pause.legacy_prep")
+	else:
+		_end_btn.text = Loc.t("pause.end_day")
 	## Do not refresh settings-only rows here — that would re-show them on the main list.
 	_refresh_hint_visibility()
 
@@ -1140,6 +1143,11 @@ func _activate_lang_pick() -> void:
 
 
 func _on_end_day() -> void:
+	if game != null and game.has_method("is_interactive_prep") and bool(game.call("is_interactive_prep")):
+		close_menu()
+		if game.has_method("open_legacy_prep_from_pause"):
+			game.call("open_legacy_prep_from_pause")
+		return
 	if game != null and game.has_method("tutorial_blocks_settle") and bool(game.call("tutorial_blocks_settle")):
 		SfxBus.play("sfx_ui_cancel")
 		if game.has_method("play_skill_banner"):

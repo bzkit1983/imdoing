@@ -1238,3 +1238,57 @@ merchant.slots,出行已用 %d / %d,Trip slots used %d / %d,出行已用 %d / %d
 merchant.in_transit,出行中,Away,出行中,行商中
 merchant.trip_row,%s・%s・%s・%s,%s · %s · %s · %s,%s・%s・%s・%s,%s・%s・%s・%s
 merchant.unnamed_clerk,店員,Clerk,店员,店員
+pause.legacy_prep,準備營運頁,Legacy Prep Page,准备营运页,準備ページ（旧）
+prep.world.closed_sign,Closed,Closed,Closed,Closed
+prep.world.status_banner,店鋪準備中,Store Prep,店铺准备中,開店準備中
+prep.world.design_hint_enter,按視圖鍵進入設計模式,Press View to enter Design Mode,按视图键进入设计模式,Viewボタンで設計モードへ
+prep.world.design_hint_exit,按視圖鍵離開設計模式,Press View to exit Design Mode,按视图键离开设计模式,Viewボタンで設計モード終了
+prep.world.door_action,商店大門,Store Entrance,商店大门,店舗入口
+prep.world.interact_prompt,[A/H] %s,[A/H] %s,[A/H] %s,[A/H] %s
+prep.world.open_confirm_title,開始營業,Open Store,开始营业,営業開始
+prep.world.open_confirm_body,準備好開始營業？,Ready to open the store?,准备好开始营业？,営業を開始しますか？
+prep.world.open_blocked_title,尚未達標,Cannot Open Yet,尚未达标,開店できません
+prep.world.confirm_yes,確定,Confirm,确定,はい
+prep.world.confirm_no,取消,Cancel,取消,キャンセル
+prep.world.ok,確定,OK,确定,OK
+prep.world.overlay_hint,"↑↓ 選擇　A/H 確定　B/J 關閉","↑↓ Select · A/H Confirm · B/J Close","↑↓ 选择　A/H 确定　B/J 关闭","↑↓ 選択・A/H 決定・B/J 閉じる"
+prep.prop.computer,辦工枱電腦,Office Computer,办公桌电脑,オフィスPC
+prep.prop.roster,掛牆員工更表,Staff Roster,挂墙员工更表,シフト表
+prep.prop.phone,掛牆電話,Wall Phone,挂墙电话,壁掛け電話
+prep.prop.arcade,復古街機,Retro Arcade,复古街机,レトロ筐体
+prep.prop.dressing,更衣室,Dressing Room,更衣室,更衣室
+prep.prop.gym,健身器材,Gym Equipment,健身器材,トレーニング器具
+prep.prop.plant,盆栽,Potted Plant,盆栽,観葉植物
+prep.prop.gacha,日式復古抽卡機,NT Gacha Machine,日式复古抽卡机,レトロガチャ機
+prep.prop.crystal,水晶球,Crystal Ball,水晶球,水晶玉
+prep.fn.branch,分店管理,Branch Management,分店管理,支店管理
+prep.fn.rating,評價記錄,Rating Record,评价记录,評価記録
+prep.fn.rating_body,"商店評價：%d　支援評價：%d","Shop Rating: %d · Support Rating: %d","商店评价：%d　支援评价：%d","店舗評価：%d・支援評価：%d"
+prep.fn.buy_shop,購入商店物品,Buy Shop Furniture,购入商店物品,設備購入
+prep.fn.expand,擴張店舖,Expand Store,扩张店铺,店舗拡張
+prep.fn.expand_ok,"已擴張至規模 LV%d！","Expanded to Scale LV%d!","已扩张至规模 LV%d！","規模 LV%d に拡張しました！"
+prep.fn.clerk,員工管理,Staff Management,员工管理,店員管理
+prep.fn.merchant,行商人,Traveling Merchant,行商人,行商人
+prep.fn.goods,貨品管理,Goods Management,货品管理,商品管理
+prep.fn.stats,角色能力,Character Stats,角色能力,ステータス
+prep.fn.skills,裝備技能,Equip Skills,装备技能,スキル装備
+prep.fn.gacha_wip,NT 扭卡機即將開放。,NT Gacha Machine coming soon.,NT 扭卡机即将开放。,NTガチャは近日公開予定です。
+prep.npc.staff_name,店員,Staff Member,店员,店員
+prep.npc.staff_greeting,"今天準備得如何？走到大門就可以開始營業喔！","How is prep going? Walk to the front door when you are ready to open!","今天准备得如何？走到大门就可以开始营业哦！","準備はどうですか？入口のドアから営業を始められますよ！"
+prep.layout.entered,已進入店舖管理模式,Entered Shop Layout Mode,已进入店铺管理模式,店舗レイアウトモード開始
+prep.layout.stored,已放入商店物品倉,Stored in Shop Warehouse,已放入商店物品仓,倉庫にしまいました
+prep.layout.storage_title,商店物品倉,Shop Storage,商店物品仓,設備倉庫
+prep.layout.storage_body,選擇物品按行動鍵（A/H）拿上手,Select an item and press Interact (A/H) to hold,选择物品按行动键（A/H）拿上手,選んで決定（A/H）で手に取ります
+prep.layout.storage_empty,目前沒有未放置的商店物品。,No unplaced shop items in storage.,目前没有未放置的商店物品。,倉庫に未配置の設備がありません。
+prep.layout.sku_title,選擇補貨倉預設貨品,Select Default Restock SKU,选择补货仓默认货品,補充棚の初期商品を選択
+prep.layout.sku_auto,自動,Auto,自动,自動
+prep.layout.resized,"店舖尺寸已更新為 %d × %d","Shop size updated to %d × %d","店铺尺寸已更新为 %d × %d","店舗サイズを %d × %d に変更しました"
+prep.layout.hud_empty,"店舖管理 (%d×%d)｜A 拿起｜X 物品倉｜Y 補貨預設｜D-Pad 調長闊｜View 返回","Layout (%d×%d) | A Pick | X Storage | Y Default SKU | D-Pad Resize | View Exit","店铺管理 (%d×%d)｜A 拿起｜X 物品仓｜Y 补货默认｜D-Pad 调长阔｜View 返回","レイアウト (%d×%d)｜A 持つ｜X 倉庫｜Y 商品設定｜十字キー サイズ｜View 終了"
+prep.layout.hud_holding,"手持：%s｜A 放低｜LB/RB 旋轉｜B 收倉｜D-Pad 調長闊｜View 返回","Holding: %s | A Place | LB/RB Rotate | B Store | D-Pad Resize | View Exit","手持：%s｜A 放低｜LB/RB 旋转｜B 收仓｜D-Pad 调长阔｜View 返回","所持：%s｜A 置く｜LB/RB 回転｜B しまう｜十字キー サイズ｜View 終了"
+title.new_game,開始新遊戲,Start New Game,开始新游戏,ニューゲーム
+title.continue,繼續遊戲,Continue Game,继续游戏,つづきから
+title.clear_save,清除記錄,Clear Save,清除记录,セーブデータ削除
+title.clear_confirm_title,清除記錄,Clear Save Data,清除记录,セーブデータ削除
+title.clear_confirm_body,確定要清除目前的遊戲記錄嗎？此操作無法復原。,Are you sure you want to clear your current save? This cannot be undone.,确定要清除目前的游戏记录吗？此操作无法复原。,現在のセーブデータを削除しますか？この操作は取り消せません。
+title.hint,"↑↓ 選擇　A/H 確定","↑↓ Select · A/H Confirm","↑↓ 选择　A/H 确定","↑↓ 選択・A/H 決定"
+loading.label,載入中…,Loading...,载入中…,読み込み中…

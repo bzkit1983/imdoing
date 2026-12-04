@@ -237,6 +237,7 @@ func _refresh() -> void:
 			_goods.scale = Vector2(s, s)
 			_goods.position = facing * -8.0 + Vector2(0, -40)
 	if label:
+		label.visible = false
 		## Dev HUD: kind name + index. Players: fill count only (icon carries SKU).
 		var show_names := PlatformServices.is_show_dev_hud()
 		if sku == "":
@@ -258,3 +259,23 @@ func _refresh() -> void:
 			label.text = "%s %d\n%d/%d" % [kind_name2, shelf_index, count, capacity]
 		else:
 			label.text = Loc.t("world.shelf.fill", [count, capacity])
+
+
+func _process(delta: float) -> void:
+	var occluded := false
+	var tree := get_tree()
+	if tree != null:
+		var g := tree.get_first_node_in_group("game")
+		if g != null:
+			var plist: Variant = g.get("_players")
+			if plist is Array:
+				for p in plist:
+					if is_instance_valid(p) and p is Node2D:
+						var ppos := (p as Node2D).global_position
+						var dy := global_position.y - ppos.y
+						if dy > 4.0 and dy < 110.0 and absf(ppos.x - global_position.x) <= 72.0:
+							occluded = true
+							break
+	var target_a := 0.42 if occluded else 1.0
+	if not is_equal_approx(modulate.a, target_a):
+		modulate.a = move_toward(modulate.a, target_a, delta * 5.0)

@@ -1,5 +1,5 @@
 #營運準備設定
-- 此檔案包含營運準備設定
+- 此檔案包含營運準備設定（測試版表單式準備頁；EA 與正式版以互動版取代，詳見 [`interactiveprep.md`](interactiveprep.md)）
 - 工程活線：`godot/game`。版控見 `docs/versioning.md`。存檔見 `docs/systemdesign/savesystem.md`
 
 

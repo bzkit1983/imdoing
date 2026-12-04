@@ -12,6 +12,8 @@ func bind(player: CharacterBody2D) -> void:
 
 
 func set_hold(action: String, pressed: bool) -> void:
+	if host != null and host.game != null and host.game.has_method("is_interactive_prep") and bool(host.game.is_interactive_prep()):
+		return
 	## LAN Host applies intents every tick as levels — must edge-trigger.
 	## Otherwise interact=false spam calls _do_short_interact every frame (auto-loot).
 	match action:
@@ -171,6 +173,8 @@ func move_state() -> String:
 	return "IDLE"
 
 func input(event: InputEvent) -> void:
+	if host != null and host.game != null and host.game.has_method("is_interactive_prep") and bool(host.game.is_interactive_prep()):
+		return
 	if event.is_echo():
 		return
 	if not host.controls_locally():

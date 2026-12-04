@@ -308,6 +308,9 @@ func _refresh() -> void:
 		else:
 			_sku_icon.position = Vector2(0, -118) if layered_active else Vector2(0, -48)
 	if label:
+		var g := get_tree().get_first_node_in_group("game") if get_tree() != null else null
+		var in_prep := g != null and g.has_method("is_interactive_prep") and bool(g.call("is_interactive_prep"))
+		label.visible = (not picking) and (not in_prep)
 		if sku == "":
 			label.text = (
 				Loc.t("world.restock.undeveloped", [title])
@@ -362,3 +365,23 @@ func _refresh_layered() -> bool:
 		if body != null:
 			body.visible = true
 	return layered_active
+
+
+func _process(delta: float) -> void:
+	var occluded := false
+	var tree := get_tree()
+	if tree != null:
+		var g := tree.get_first_node_in_group("game")
+		if g != null:
+			var plist: Variant = g.get("_players")
+			if plist is Array:
+				for p in plist:
+					if is_instance_valid(p) and p is Node2D:
+						var ppos := (p as Node2D).global_position
+						var dy := global_position.y - ppos.y
+						if dy > 4.0 and dy < 110.0 and absf(ppos.x - global_position.x) <= 72.0:
+							occluded = true
+							break
+	var target_a := 0.42 if occluded else 1.0
+	if not is_equal_approx(modulate.a, target_a):
+		modulate.a = move_toward(modulate.a, target_a, delta * 5.0)

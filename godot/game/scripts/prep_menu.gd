@@ -47,6 +47,8 @@ var _steam_lobby_edit: LineEdit = null
 var _steam_join_from_invite: bool = false
 
 var _page: String = "scenario"
+var _overlay_mode: bool = false
+var _overlay_root_page: String = ""
 var _index: int = 0
 var _skill_set: int = 0
 var _rename_draft: String = ""
@@ -195,6 +197,11 @@ func setup(host: Node) -> void:
 		if state.has_method("sync_prologue_progress_grants"):
 			state.sync_prologue_progress_grants()
 		_msg = Loc.t("prep.msg.loaded", [state.scenario, state.level, state.money])
+	if demo != null and demo.has_method("show_title_screen"):
+		visible = false
+		set_process_unhandled_input(false)
+		demo.call_deferred("show_title_screen", load_err == "")
+	elif load_err == "":
 		_show_page("home")
 	else:
 		_enter_new_game_or_scenario()
@@ -207,6 +214,59 @@ func _tutorial() -> Node:
 	if demo != null and demo.has_method("tutorial"):
 		return demo.tutorial()
 	return null
+
+
+func open_from_interactive_prep(page: String, as_overlay: bool) -> void:
+	const PauseChrome = preload("res://scripts/pause/pause_chrome.gd")
+	_overlay_mode = as_overlay
+	_overlay_root_page = page if as_overlay else ""
+	visible = true
+	set_process_unhandled_input(true)
+	var bg := get_node_or_null("Bg") as ColorRect
+	if bg != null:
+		bg.color = Color(0.05, 0.04, 0.03, 0.36) if as_overlay else Color(0.0705882, 0.0941176, 0.0862745, 1.0)
+	if _card != null:
+		_card.color = Color("faf3e3") if as_overlay else Color(0.109804, 0.156863, 0.133333, 1.0)
+	if _title != null:
+		_title.add_theme_color_override("font_color", PauseChrome.COL_COCOA if as_overlay else Color(0.956863, 0.827451, 0.368627, 1.0))
+		UiFont.apply_label(_title, 30 if as_overlay else PREP_TITLE)
+	if _info != null:
+		_info.add_theme_color_override("font_color", PauseChrome.COL_TAUPE if as_overlay else Color(0.956863, 0.945098, 0.917647, 1.0))
+		UiFont.apply_label(_info, 22 if as_overlay else PREP_INFO)
+	if _list != null:
+		_list.add_theme_font_size_override("font_size", UiFont.px(24 if as_overlay else PREP_LIST))
+		if as_overlay:
+			_list.add_theme_color_override("font_color", PauseChrome.COL_COCOA)
+			_list.add_theme_color_override("font_hovered_color", PauseChrome.COL_COCOA)
+			_list.add_theme_color_override("font_selected_color", PauseChrome.COL_COCOA)
+			var panel_sb := StyleBoxFlat.new()
+			panel_sb.bg_color = Color("f4ead5")
+			panel_sb.border_color = Color("cbbca0")
+			panel_sb.set_border_width_all(1)
+			panel_sb.set_corner_radius_all(10)
+			panel_sb.set_content_margin_all(8)
+			_list.add_theme_stylebox_override("panel", panel_sb)
+			var sel_sb := StyleBoxFlat.new()
+			sel_sb.bg_color = Color("f6d55c")
+			sel_sb.border_color = PauseChrome.COL_COCOA
+			sel_sb.set_border_width_all(2)
+			sel_sb.set_corner_radius_all(8)
+			_list.add_theme_stylebox_override("selected", sel_sb)
+			_list.add_theme_stylebox_override("selected_focus", sel_sb)
+		else:
+			_list.add_theme_color_override("font_color", Color(0.956863, 0.945098, 0.917647, 1.0))
+			_list.add_theme_color_override("font_hovered_color", Color(0.956863, 0.827451, 0.368627, 1.0))
+			_list.add_theme_color_override("font_selected_color", Color(0.109804, 0.141176, 0.121569, 1.0))
+			_list.remove_theme_stylebox_override("panel")
+			_list.remove_theme_stylebox_override("selected")
+			_list.remove_theme_stylebox_override("selected_focus")
+	_show_page(page)
+
+
+func trigger_open_day_from_world() -> void:
+	if state != null and state.has_method("save_game"):
+		state.save_game()
+	start_day.emit()
 
 
 func _tutorial_blocks_open() -> bool:
@@ -1683,6 +1743,8 @@ func _apply_scenario_choice(scenario_id: int, skip_tutorial: bool) -> void:
 		demo.call("set_play_difficulty", "easy")
 	_msg = Loc.t("tut.skip.done") if skip_tutorial else ""
 	_show_page("home")
+	if demo != null and demo.has_method("enter_interactive_prep"):
+		demo.call_deferred("enter_interactive_prep")
 
 
 func _toggle_virtual_stick() -> void:
@@ -2969,6 +3031,19 @@ func _back() -> void:
 	if _qty_sku != "":
 		_qty_sku = ""
 		_refresh()
+		return
+	if _overlay_mode and (_page == _overlay_root_page or PrepPages.parent_page(_page) == "home"):
+		_overlay_mode = false
+		_overlay_root_page = ""
+		if demo != null and demo.get("_prep_world") != null:
+			demo.get("_prep_world").on_legacy_prep_closed()
+		else:
+			visible = false
+			set_process_unhandled_input(false)
+		return
+	if not _overlay_mode and _page == "home" and demo != null and demo.has_method("is_interactive_prep") and bool(demo.call("is_interactive_prep")):
+		if demo.get("_prep_world") != null:
+			demo.get("_prep_world").on_legacy_prep_closed()
 		return
 	if _page != "home" and _page != "scenario":
 		_show_page(PrepPages.parent_page(_page))

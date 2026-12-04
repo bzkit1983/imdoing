@@ -45,6 +45,9 @@ const CookedWorldScript = preload("res://scripts/host/cooked_world.gd")
 const BossWorldScript = preload("res://scripts/host/boss_world.gd")
 const DayBeginScript = preload("res://scripts/host/day_begin.gd")
 const EarlyCloseScript = preload("res://scripts/host/early_close.gd")
+const PrepWorldScript = preload("res://scripts/host/prep_world.gd")
+const TitleScreenScript = preload("res://scripts/ui/title_screen.gd")
+const LoadingScreenScript = preload("res://scripts/ui/loading_screen.gd")
 const NetPresentationScript = preload("res://scripts/session/net_presentation.gd")
 const TaskCatalog = preload("res://scripts/session/task_catalog.gd")
 const TaskTrackerScript = preload("res://scripts/session/task_tracker.gd")
@@ -204,6 +207,9 @@ var _cooked_world = CookedWorldScript.new()
 var _boss_world = BossWorldScript.new()
 var _day_begin = DayBeginScript.new()
 var _early_close = EarlyCloseScript.new()
+var _prep_world = PrepWorldScript.new()
+var _title_screen: CanvasLayer = null
+var _loading_screen: CanvasLayer = null
 
 
 func _ready() -> void:
@@ -237,6 +243,7 @@ func _ready() -> void:
 	_boss_world.bind(self)
 	_day_begin.bind(self)
 	_early_close.bind(self)
+	_prep_world.bind(self)
 	_net.connect_session()
 	SessionService.ops_bag_use_requested.connect(_ops_world.on_ops_bag_use_requested)
 	_day_chrome.connect_session()
@@ -263,6 +270,53 @@ func tutorial() -> Node:
 ## True while tutorial explain modal is up — freeze day clock／player input (no tree pause).
 func tutorial_freezes_play() -> bool:
 	return _tutorial != null and is_instance_valid(_tutorial) and _tutorial.is_modal_open()
+
+
+func is_interactive_prep() -> bool:
+	return _prep_world != null and _prep_world.is_active()
+
+
+func prep_freezes_player() -> bool:
+	return _prep_world != null and _prep_world.is_modal_open()
+
+
+func enter_interactive_prep() -> void:
+	if _prep_world != null:
+		_prep_world.enter()
+
+
+func open_legacy_prep_from_pause() -> void:
+	if _prep_world != null:
+		_prep_world.open_legacy_prep_page("home", false)
+
+
+func show_title_screen(has_save: bool) -> void:
+	if _title_screen == null or not is_instance_valid(_title_screen):
+		_title_screen = TitleScreenScript.new()
+		_title_screen.name = "TitleScreen"
+		add_child(_title_screen)
+		_title_screen.setup(self, has_save)
+	else:
+		_title_screen.open_title(has_save)
+
+
+func on_title_continue() -> void:
+	run_with_loading(func() -> void: enter_interactive_prep())
+
+
+func run_with_loading(work: Callable) -> void:
+	if _loading_screen == null or not is_instance_valid(_loading_screen):
+		_loading_screen = LoadingScreenScript.new()
+		_loading_screen.name = "LoadingScreen"
+		add_child(_loading_screen)
+	_loading_screen.call("run_transition", work)
+
+
+func on_title_new_game() -> void:
+	if _prep != null:
+		_prep.visible = true
+		_prep.set_process_unhandled_input(true)
+		_prep._enter_new_game_or_scenario()
 
 
 func _on_show_dev_hud_changed(_enabled: bool) -> void:
@@ -305,7 +359,7 @@ func refresh_world_dev_labels() -> void:
 
 
 func _begin_day() -> void:
-	_day_begin.begin_day()
+	run_with_loading(func() -> void: _day_begin.begin_day())
 
 
 func _clear_world() -> void:
@@ -318,7 +372,7 @@ func _clear_world() -> void:
 		_tutorial.close_modal_if_open()
 	var kill: Array[Node] = []
 	for c in get_children():
-		if c == _prep or c == _pause or c == _tutorial:
+		if c == _prep or c == _pause or c == _tutorial or c == _title_screen or c == _loading_screen or (_prep_world != null and (c == _prep_world.overlay or c == _prep_world._status_layer)):
 			continue
 		kill.append(c)
 	for c in kill:
@@ -860,6 +914,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _early_open:
 		_early_input(event)
 		return
+	if is_interactive_prep():
+		if _prep_world.handle_input(event):
+			get_viewport().set_input_as_handled()
+		return
 	if phase != "closed":
 		return
 	if event.is_echo() or not event.is_pressed():
@@ -897,14 +955,14 @@ func _return_to_prep() -> void:
 	## Client still holds Host world in `state` until we restore home save.
 	_reload_local_save_for_prep(settled_ok)
 	_clear_world()
-	_prep.visible = true
-	_prep.set_process_unhandled_input(true)
 	if keep_room:
+		_prep.visible = true
+		_prep.set_process_unhandled_input(true)
 		if _prep.has_method("refresh_room_sheets_from_state"):
 			_prep.call("refresh_room_sheets_from_state")
 		_prep._show_page("lobby")
 	else:
-		_prep._show_page("home")
+		run_with_loading(func() -> void: enter_interactive_prep())
 		if _prep.has_method("maybe_offer_difficulty_prompt"):
 			_prep.call("maybe_offer_difficulty_prompt")
 	var bgm_prep := BgmBusScript.bus()
@@ -1044,7 +1102,7 @@ func can_open_pause() -> bool:
 		return false
 	if _tutorial != null and _tutorial.is_modal_open():
 		return false
-	return phase == "restock" or phase == "open"
+	return phase == "restock" or phase == "open" or is_interactive_prep()
 
 
 func request_pause() -> void:
@@ -1402,6 +1460,9 @@ func customer_move_mult() -> float:
 
 
 func _process(delta: float) -> void:
+	if is_interactive_prep():
+		_prep_world.tick(delta)
+		return
 	if phase == "prep" or phase == "closed":
 		return
 	## Early-close dialog freezes clock via world_delta=0 but keeps net ticks (boss pattern).
