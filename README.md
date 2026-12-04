@@ -10,7 +10,7 @@ Repository for game project
 
 **本地 CI（減少遠端 FAIL）：** push 前跑 `python3 tools/run_ci_static.py`。啟用 pre-push：`git config core.hooksPath tools/githooks`。無頭 Godot：`GODOT=… python3 tools/run_godot_checks.py`／`run_ops_checks.py`（見 [`docs/alpha/ci-local.md`](docs/alpha/ci-local.md)）。
 
-**產品版：** `v1.5.0`（中期美術；見 [`VERSION`](VERSION)、[`docs/versioning.md`](docs/versioning.md)、[`docs/systemdesign/art-interim-v1.5.md`](docs/systemdesign/art-interim-v1.5.md)；上一錨點 `v1.4.0`）  
+**產品版：** `v1.6.0`（見 [`VERSION`](VERSION)、[`docs/versioning.md`](docs/versioning.md)；上一錨點 `v1.5.0`（中期美術，見 [`docs/systemdesign/art-interim-v1.5.md`](docs/systemdesign/art-interim-v1.5.md)））  
 **網頁試玩：** https://bzkit1983.github.io/imdoing/play/
 
 **EA 產品範圍：** 活線＝**純日循環**（準備 → 補貨 → 營運 → 結算）。[`storysystem.md`](docs/systemdesign/storysystem.md)／[`story/`](docs/systemdesign/story/)＝**設計框架先行**；**活線未做**，EA **不做**章節 runtime／失敗敘事（見 [`docs/versioning.md`](docs/versioning.md)）。預設拒收敘事 PR，除非 milestone 改範圍。

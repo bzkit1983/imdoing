@@ -806,6 +806,16 @@ fn: bind:11 connect_session:15 clear_runtime:28 alloc_agent_id:43 register_net_a
 const: Tuning:4 DirtScript:5 OpsItemPickupScript:6 OpsItems:7 CustomerScript:8
 fn: bind:13 _dirt_cell_key:16 _mark_dirt_rect_cells:21 _rebuild_dirt_block_cells:39 _tutorial_blocks_dirt_spawn:51 seed_dirt_if_tutorial_allows:59 _try_spawn_dirt:65 _can_spawn_dirt:86 spawn_dirt_at:95 _blocked_rect:113 _spawn_dirt:130 _on_dirt_gone:149 _try_spawn_ops_item:155 _spawn_ops_item:173 _on_ops_item_gone:183 _prune_ops_items:187 clear_ops_items_world:194 on_ops_bag_use_requested:208 use_ops_item:217 _use_comfort_bomb:245 _use_clean_bomb:264 _use_villain_bomb:277 _play_ops_bomb_flash:299 _add_interactable:302 _remove_interactable:308
 
+## godot/game/scripts/host/prep_layout_controller.gd (487)
+const: StateScript:6 Tuning:7 UiFont:8 Vox:9
+cls: _GridOverlayNode:398 _GhostPreviewNode:419
+fn: bind:31 is_active:36 is_holding:40 toggle:44 enter_mode:51 exit_mode:62 cleanup:76 _clear_hold_vars:82 _set_other_actors_visible:91 _ensure_visuals:101 _destroy_visuals:153 show_toast:167 tick:175 target_cell:191 player_in_shop_area:216 handle_input:223 _try_pickup_at_target:272 _try_place_held:291 _store_held_item:306 _open_storage_picker:315 _try_open_restock_sku_picker:342 _try_resize:369 _refresh_hud:382 _redraw_preview:391
+
+## godot/game/scripts/host/prep_world.gd (754)
+const: StateScript:7 ProductVersion:8 StoreDoorScript:9 FloorTilesScript:10 SouthWallFadeScript:11 PlaceShell:12 UiFont:13 Vox:14 EliteClerkCatalog:15 PlayerScript:16 OverlayShellScript:17 LayoutCtrlScript:18 LOUNGE_W:20 LOUNGE_H:21 STAFF_DOOR_W:22 INTERACT_RANGE:23
+cls: _ClosedSignNode:645 _LoungePropNode:661 _PrepNpcNode:694
+fn: bind:39 is_active:45 is_modal_open:49 enter:57 exit_to_ops:71 open_legacy_prep_page:86 on_legacy_prep_closed:98 rebuild_shop_area:106 set_npcs_visible:130 _ensure_overlay:136 _ensure_status_banner:145 refresh_design_hint:202 _build_prep_world:209 _build_shop_walls_and_doors:276 _build_staff_lounge:350 _spawn_prep_npcs:415 _add_prep_npc:475 tick:493 _update_nearest_interactable:508 handle_input:535 _activate_interactable:556 _route_prop_page:619 _open_start_day_confirm:623 _try_start_day:631
+
 ## godot/game/scripts/host/skill_cast.gd (232)
 const: Fundraise:4 Skills:5 CustomerScript:6 ThreeVolleyVisualScript:7
 fn: bind:12 cast_fundraise:15 cast_harvest_chives:34 play_skill_banner:69 cast_summon_guest:81 cast_guest_dusk:96 clear_guest_dusk:108 cast_close_gate:113 cast_three_volley:147 _track_three_volley_visual:171 _on_three_volley_visual_exiting:175 _clear_three_volley:178 _tick_three_volley:185 _resolve_three_volley_wave:209
@@ -1091,6 +1101,11 @@ fn: allowed:12 parent:16 fill:25 activate:89 format_result:125
 const: Loadout:3 Items:4 Icons:5 UiFont:6 Tasks:7 Story:8
 fn: available:14 no_elite_available:23 style_list:38 fill:71 _item_allowed:88 _add_item:92 change:105 confirm:111 request_open:132 open_confirmed:142
 
+## godot/game/scripts/prep/prep_overlay_shell.gd (252)
+sig: closed:8
+const: UiFont:5 PauseChrome:6 STICK_DEAD:18
+fn: setup:30 is_open:37 close_overlay:41 open_menu:53 open_confirm:62 open_info:74 _show_panel:84 _build_ui:93 _rebuild_buttons:149 _refresh_focus:167 _activate:193 _process:213 _step_focus:224 _unhandled_input:231
+
 ## godot/game/scripts/prep/prep_pages.gd (2090)
 const: Merchant:4 PrepMerchant:5 Tuning:6 Skills:7 UiFont:8 PrepWidgets:9 ProductVersion:10 SfxCatalog:11 SkillIcons:12 SkuIcons:13 FurnitureIcons:14 PrepIcons:15 BgmBusScript:16
 fn: is_hub_page:19 parent_page:23 apply_panel_layout:77 _layout_lobby_panels:159 _lock_info:187 is_branch_page:201 branch_entry_blocked:206 _branch_mp_blocked:210 fill:216 fill_skill_pick:341 _scenario:396 _in_room_lobby:419 _home:427 _pending_test_pack:518 _format_task_row:535 _add_pack_task_rows:555 _tasks:589 _test_story:640 _test_tasks:663 _rating_history:689 _hub_char:731 _hub_goods:750 _hub_shop:779 _hub_sys:810 _settings:831 _locale:864 _stats:879 _add_stat_row:891 _look:901 _skills:921 _add_skill_row:935 _skill_set:943 _skill_rename:986 _ult_label:1006 _light_quiz:1013 _cultivate:1040 _cultivate_rewards:1067 _cultivate_pick:1080 _fish_tank_gallery:1106 _develop:1115 _buy:1137 _for_sale:1184 _build_qty:1199 _qty_figure:1233 _qty_button:1256 _prep_row_icon:1263 _furn:1275 _expand:1320 _layout:1335 _compact_step:1390 _add_size_row:1398 _staff_tabs:1422 _role_label:1433 _clerks:1445 _elite_clerks:1487 _elite_roles_text:1510 _elite_assignment_dict:1520 _elite_place_text:1531 _elite_clerk_detail:1544 _confirm:1613 _lobby:1669 _lan_join:1719 _steam_join:1764 _confirm_host_look_line:1819 _confirm_guest_look_line:1825 _elite_test:1834 _sfx:1843 _kind_label:1859 _branches:1871 _branch_detail:1898 _branch_buy:1924 _branch_sale:1958 _branch_posts:1987 _branch_post_pick:2012 _branch_post_of_ref:2084
@@ -1332,6 +1347,10 @@ fn: _ready:28 is_open:56 open_pages:61 _flush_queued_open:79 _apply_open:86 clos
 const: UiFont:8 COLOR_GOOD:10 COLOR_BAD:11 COLOR_OUTLINE:12 FONT_SIZE:14 RISE_PX:15 DURATION:17 HOLD_FRAC:18 POP_SCALE:19 STAGGER_Y:21 STACK_GROUP:22 STACK_X:24 STACK_Y:25 POOL_CAP:27
 fn: spawn:34 _acquire:54 spawn_on:62 spawn_xp:72 spawn_money:78 spawn_dissat:85 spawn_rating:91 _stack_index:98 _begin:109 _recycle:138 _format:153
 
+## godot/game/scripts/ui/loading_screen.gd (178)
+const: UiFont:5 PauseChrome:6 LOADING_DIR:8 VALID_EXTS:9
+fn: _ready:19 is_busy:26 _build_ui:30 _collect_image_paths:95 _pick_random_texture:113 _set_progress:128 run_transition:136
+
 ## godot/game/scripts/ui/settings_actions.gd (160)
 const: BgmBusScript:4
 fn: _bgm:7 toggle_sfx:11 nudge_sfx_volume:20 pause_preview_sfx_volume:28 prep_toggle_sfx:32 prep_nudge_sfx_volume:37 pause_sfx_mute_label:42 pause_sfx_volume_label:46 prep_toggle_bgm:50 pause_toggle_bgm:59 nudge_bgm_volume:71 prep_nudge_bgm_volume:84 pause_preview_bgm_volume:92 pause_bgm_mute_label:99 pause_bgm_volume_label:106 prep_toggle_virtual_stick:113 pause_toggle_virtual_stick:119 camera_view_msg:124 prep_cycle_camera:134 pause_cycle_camera:140 prep_toggle_dev_hud:145 prep_set_locale:151 pause_set_locale:158
@@ -1339,6 +1358,10 @@ fn: _bgm:7 toggle_sfx:11 nudge_sfx_volume:20 pause_preview_sfx_volume:28 prep_to
 ## godot/game/scripts/ui/skill_hud_chip.gd (165)
 const: SkillIcons:5 UiFont:6 ICON:8 PAD:9 RING_W:10 RING_INK_W:11 PLATE:12 PLATE_EDGE:13 GOLD:14 GOLD_DIM:15 RING_INK:16
 fn: _ready:34 _build:40 setup:92 set_timers:101 _process:109 _wants_gold_ring:115 _cd_progress:121 _buff_frac:130 _apply_visuals:139 _draw_ring:148
+
+## godot/game/scripts/ui/title_screen.gd (262)
+const: UiFont:7 PauseChrome:8 BG_PATH:10 STICK_DEAD:11
+fn: setup:31 is_open:39 open_title:43 close_title:53 _load_bg_texture:58 _build_ui:69 _rebuild_view:128 _add_pill:156 _refresh_focus:169 _activate:193 _process:221 _step_focus:232 _unhandled_input:240
 
 ## godot/game/scripts/ui_font.gd (165)
 const: FACE:7 FACE_BOLD:8 FACE_BLACK:9 WEIGHT_REGULAR:11 WEIGHT_BOLD:12 WEIGHT_BLACK:13 SIZE_DISPLAY:16 SIZE_HEADING:17 SIZE_HEADING_SM:18 SIZE_BODY:19 SIZE_BODY_SM:20 SIZE_CAPTION:21 SIZE_MICRO:22 SIZE_UI:24 SIZE_TITLE:26 SIZE_COMPACT:28 SIZE_BUTTON:31 SIZE_BTN:33 SIZE_DENSE:35 SIZE_HERO:37 BODY:40 TITLE:41 WORLD:42 BUTTON:43 HUGE:44 OUTLINE_UI:47 OUTLINE_COMPACT:48 OUTLINE_BUTTON:49
