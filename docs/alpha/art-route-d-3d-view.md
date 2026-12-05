@@ -30,7 +30,7 @@
 
 ## 鏡頭
 
-- 透視 `Camera3D`，**固定偏航（不旋轉）**，俯角約 50–55°，FOV 約 30–35°（窄 FOV 減少邊緣變形）。
+- 透視 `Camera3D`，**固定偏航（不旋轉）**。**預設 B 組：俯角 50°、FOV 28°**（Jackson 2026-12-05 選定）；開發時 F10 可即時換組比較。
 - 注視點＝現行 `Camera2D` 的畫面中心；距離由 `Camera2D.zoom` 換算。所以跟隨主角、Overview、雙人中點、技能鏡頭縮放全部自動沿用，不另寫鏡頭邏輯。
 - 固定偏航是刻意的：角色 16 向烘焙圖在固定偏航下永遠正確；操作方向也不用改。
 
@@ -39,7 +39,7 @@
 | 部分 | 做法 | Phase 0 |
 | --- | --- | --- |
 | 地板 | 依 `grid_w × grid_h` 生成一張平面，貼現役地磚（`floor_tile_0`，Z=0 的斜投影就是俯視圖，可直接當貼圖） | ✓ |
-| 牆 | 依 `FLOOR_ORIGIN／FLOOR_SIZE` 逐格生成牆段模組（北牆留門洞）。南牆做矮牆（切面），不擋視線 | ✓（方塊模組，之後換美術模組件） |
+| 牆 | 依 `FLOOR_ORIGIN／FLOOR_SIZE` 逐格生成牆段模組（北牆留門洞）。南牆**全高**，每 1 m 一段，擋到角色時該段淡出到 25%（Jackson 2026-12-05 選定） | ✓（方塊模組，之後換美術模組件） |
 | 門 | `door_glb.glb` 放在北牆門洞 | ✓（靜態；開關動畫 Phase 1） |
 | 傢俬 | 有 GLB 的直接載入，依碰撞矩形縮放、置中、轉向；沒有 GLB 的暫用烘焙圖立牌 | ✓ |
 | 角色／客人／店員 | `Sprite3D` 看板，每幀複製 2D 精靈的當前幀（沿用 16 向） | ✓ |
@@ -84,18 +84,18 @@
 ## 美術資源需求
 
 - 傢俬：沿用 Jackson 提供的 GLB 原檔（直接執行時載入，不再需要 4 向烘焙）。原型先放進 `art/glb3d/`：收銀台、乾貨補架、乾貨貨架、冰櫃、門。其餘傢俬在 GLB 到位前用立牌回退。
-- 牆、地板：沒有 GLB，Phase 1 生成模組件（直牆、轉角、門框、矮牆 4 種，各 1 m 寬），用格子資料拼接。
+- 牆、地板：沒有 GLB，Phase 1 生成模組件（直牆、轉角、門框 3 種，各 1 m 寬），用格子資料拼接。
 - 角色：Phase 0 用現有 16 向烘焙圖做看板。GLB 角色烘焙原本缺的 X × 1/√2 在 3D 看板下**不需要補**（看板本來就該是不壓縮的正常視圖）；反而 VOX 舊角色若有壓縮，要在 3D 模式取消。是否改成即時骨架 GLB 留到 Phase 2 再決定。
 
 ## 分階段
 
 1. **Phase 0（原型）**：一間店，地板＋牆模組＋門＋有 GLB 的傢俬＋看板角色，跟隨鏡頭，開關切換。驗證視覺方向、幀率、多人不受影響。
-2. **Phase 1（可玩）**：頭頂 UI 投影層；分層商品 3D 化；門開關動畫；南牆遮擋時淡出；牆地板正式模組件；所有傢俬 GLB 對照補齊。
+2. **Phase 1（可玩）**：頭頂 UI 投影層；分層商品 3D 化；門開關動畫；牆地板正式模組件；所有傢俬 GLB 對照補齊。
 3. **Phase 2（定案）**：預設開啟 3D；角色決定看板或骨架 GLB；Prep 擺放頁改 3D 預覽（射線打地板取格子）；停用 2D 傢俬烘焙流程。
 
 ## Phase 0 原型結果（2026-12-05）
 
-- 截圖：[`../concepts/route-d/compare_overview.webp`](../concepts/route-d/compare_overview.webp)（總覽）、[`compare_follow.webp`](../concepts/route-d/compare_follow.webp)（跟隨）、[`camera_presets.webp`](../concepts/route-d/camera_presets.webp)（4 組鏡頭預設）。
+- 截圖：[`../concepts/route-d/compare_overview.webp`](../concepts/route-d/compare_overview.webp)（總覽）、[`compare_follow.webp`](../concepts/route-d/compare_follow.webp)（跟隨）、[`camera_presets.webp`](../concepts/route-d/camera_presets.webp)（4 組鏡頭預設）、[`south_wall_fade.webp`](../concepts/route-d/south_wall_fade.webp)（南牆淡出）。
 - 已跑通：scenario 3 整間店，地板、牆模組、門、收銀台／乾貨補架／乾貨貨架（GLB）、其餘傢俬立牌、角色與客人看板、跟隨鏡頭與總覽鏡頭都正常。
 - 雲端軟體渲染（llvmpipe，無 GPU）下 12–28 fps，不代表桌面實際幀率；要在 Jackson 的桌面機量。
 - 已知缺口（全部列在 Phase 1）：頭頂標籤仍照 2D 位置畫（畫面中心附近對位、越往邊緣越偏）；貨架商品未顯示；門不會開；冰櫃／冷凍櫃仍是立牌。
@@ -103,8 +103,8 @@
 
 ## 需要 Jackson 定的事
 
-- 俯角與 FOV（原型提供 F10 循環幾組數值截圖比較）。
-- 牆高與南牆處理（矮牆／全高淡出）。
+- ~~俯角與 FOV~~：已定 B 組（50°／28°）。
+- ~~南牆處理~~：已定全高、擋到人時淡出。
 - Phase 2 角色：繼續 16 向看板，還是改即時骨架 GLB。
 
 ## 不做

@@ -6,18 +6,18 @@ extends Node
 const OUT_DIR := "user://view3d_shots"
 var _game: Node
 var _t := 0.0
-## [time, file, camera preset, 3D on, camera view]
+## [time, file, camera preset, 3D on, camera view, player y (fraction of floor depth)]
 var _shots := [
-	[6.0, "3d_normal_p0", 0, true, "normal"],
-	[6.1, "2d_normal", 0, false, "normal"],
-	[6.6, "3d_overview_p0", 0, true, "overview"],
-	[6.7, "2d_overview", 0, false, "overview"],
-	[7.2, "3d_overview_p1", 1, true, "overview"],
-	[7.6, "3d_overview_p2", 2, true, "overview"],
-	[8.0, "3d_overview_p3", 3, true, "overview"],
-	[8.4, "3d_far_p0", 0, true, "far"],
+	[6.0, "3d_normal_p1", 1, true, "normal", 0.45],
+	[6.1, "2d_normal", 1, false, "normal", 0.45],
+	[6.6, "3d_overview_p1", 1, true, "overview", 0.45],
+	[6.7, "2d_overview", 1, false, "overview", 0.45],
+	[7.2, "3d_overview_p0", 0, true, "overview", 0.45],
+	[7.6, "3d_overview_p2", 2, true, "overview", 0.45],
+	[8.0, "3d_overview_p3", 3, true, "overview", 0.45],
+	[9.0, "3d_south_wall_fade", 1, true, "normal", 0.97],
+	[10.0, "3d_south_wall_solid", 1, true, "normal", 0.6],
 ]
-var _moved := false
 var _i := 0
 var _started := false
 var _busy := false
@@ -55,11 +55,9 @@ func _process(delta: float) -> void:
 	if _t < float(shot[0]):
 		return
 	_busy = true
-	if not _moved:
-		_moved = true
-		var pl = _game.get("_player")
-		if pl != null:
-			pl.global_position = _game.get("FLOOR_ORIGIN") + _game.get("FLOOR_SIZE") * Vector2(0.5, 0.45)
+	var pl = _game.get("_player")
+	if pl != null:
+		pl.global_position = _game.get("FLOOR_ORIGIN") + _game.get("FLOOR_SIZE") * Vector2(0.5, float(shot[5]))
 	PlatformServices.set_camera_view(String(shot[4]))
 	var mirror = load("res://scripts/view3d/view3d_mirror.gd")
 	mirror.camera_preset = int(shot[2])

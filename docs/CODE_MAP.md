@@ -1395,9 +1395,9 @@ fn: font:52 font_bold:56 font_black:60 _face_for_weight:64 fit:74 px:81 px_btn:8
 const: Tuning:3 UiFont:4 Shot:5 RADIUS:6
 fn: is_net_puppet:23 apply_net_pose:27 apply_net_ammo:31 _broadcast_ammo_state:43 capacity:54 interval:57 _ready:60 refresh:82 available_for:92 load_from:95 retrieve_to:108 reset_aim:117 _nearest:121 choose_target:144 _physics_process:158 tick_fire:171 dismiss:208
 
-## godot/game/scripts/view3d/view3d_mirror.gd (531)
-const: StateScript:7 Props:8 Vox:9 PX:11 RESCAN_SEC:12 WALL_H:13 SOUTH_WALL_H:14 WALL_T:15 DOOR_W:16 CAMERA_PRESETS:18 AMBIENT_ENERGY:21 SUN_ENERGY:22
-fn: is_enabled:43 attach_if_enabled:51 setup:61 _exit_tree:80 _process:84 _input:97 _set_showing_3d:108 _env_f:122 to3:129 _build_environment:135 _build_shell:156 _wall_run:212 _floor_texture:239 _crop_tile:254 _flat_mat:269 _hide_named:279 _hide_tree:286 _hide_item:293 _restore_2d:303 _rescan:313 _try_prop:352 _make_sprite_proxy:380 _sync_sprites:392 _copy_sprite:402 _ground_of:478 _effective_z:487 _global_modulate:500 _sync_camera:513
+## godot/game/scripts/view3d/view3d_mirror.gd (576)
+const: StateScript:7 Props:8 Vox:9 PX:11 RESCAN_SEC:12 WALL_H:13 SOUTH_FADE_ALPHA:15 SOUTH_FADE_SPEED:16 WALL_T:17 DOOR_W:18 CAMERA_PRESETS:20 AMBIENT_ENERGY:23 SUN_ENERGY:24
+fn: is_enabled:47 attach_if_enabled:55 setup:65 _exit_tree:84 _process:88 _input:102 _set_showing_3d:113 _env_f:127 to3:134 _build_environment:140 _build_shell:161 _wall_run:220 _fade_south_wall:251 _floor_texture:284 _crop_tile:299 _flat_mat:314 _hide_named:324 _hide_tree:331 _hide_item:338 _restore_2d:348 _rescan:358 _try_prop:397 _make_sprite_proxy:425 _sync_sprites:437 _copy_sprite:447 _ground_of:523 _effective_z:532 _global_modulate:545 _sync_camera:558
 
 ## godot/game/scripts/view3d/view3d_props.gd (106)
 const: GLB_BY_ID:7 DOOR_GLB:13 DOOR_YAW:14
@@ -1573,7 +1573,7 @@ const: Cannon:2 Shot:3 Shelf:4 Skills:5 Tuning:6 Sheet:7
 cls: LiveHost:9 TestPlayer:17 Guest:21
 fn: need:47 make_guest:51 flights:59 finish_flights:66 _ready:70 run:73
 
-## tools/view3d_shot.gd (78)
+## tools/view3d_shot.gd (76)
 const: OUT_DIR:6
 fn: _ready:26 _process:34
 

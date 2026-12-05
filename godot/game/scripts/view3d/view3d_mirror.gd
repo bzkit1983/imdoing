@@ -11,7 +11,9 @@ const Vox = preload("res://scripts/voxel_sprite.gd")
 const PX := 64.0 ## 1 格 = 64 px = 1 m
 const RESCAN_SEC := 0.25
 const WALL_H := 1.5
-const SOUTH_WALL_H := 0.35
+## South wall is full height and fades per 1 m segment while it hides someone (Jackson 12/5).
+const SOUTH_FADE_ALPHA := 0.25
+const SOUTH_FADE_SPEED := 6.0
 const WALL_T := 18.0 / PX
 const DOOR_W := 90.0 / PX
 ## 鏡頭預設：[俯角°, 垂直 FOV°]。F10 循環。
@@ -22,7 +24,7 @@ const AMBIENT_ENERGY := 0.45
 const SUN_ENERGY := 0.1
 
 static var enabled_flag := -1 ## -1 未讀、0 關、1 開
-static var camera_preset := 0
+static var camera_preset := 1 ## B 組（Jackson 12/5）
 
 var host: Node
 var _world: Node2D
@@ -38,6 +40,8 @@ var _hidden: Dictionary = {}
 var _showing_3d := true
 ## 2D shell nodes (floor, walls, door) replaced by static 3D geometry; re-hidden on F9 back to 3D.
 var _shell_2d: Array[Node] = []
+## South wall segments: [{x, z, mats: [StandardMaterial3D], alpha}]
+var _south_segs: Array[Dictionary] = []
 
 
 static func is_enabled() -> bool:
@@ -91,6 +95,7 @@ func _process(delta: float) -> void:
 		_rescan_in = RESCAN_SEC
 		_rescan()
 	_sync_sprites()
+	_fade_south_wall(delta)
 	_sync_camera()
 
 
@@ -196,7 +201,9 @@ func _build_shell() -> void:
 	_wall_run(Vector3(o3.x + mid + DOOR_W * 0.5, 0, o3.z - t * 0.5), Vector3(o3.x + w, 0, o3.z - t * 0.5), WALL_H, wall_mat, trim_mat)
 	_wall_run(Vector3(o3.x - t * 0.5, 0, o3.z - t), Vector3(o3.x - t * 0.5, 0, o3.z + d + t), WALL_H, wall_mat, trim_mat)
 	_wall_run(Vector3(o3.x + w + t * 0.5, 0, o3.z - t), Vector3(o3.x + w + t * 0.5, 0, o3.z + d + t), WALL_H, wall_mat, trim_mat)
-	_wall_run(Vector3(o3.x, 0, o3.z + d + t * 0.5), Vector3(o3.x + w, 0, o3.z + d + t * 0.5), SOUTH_WALL_H, wall_mat, trim_mat)
+	var south := _wall_run(Vector3(o3.x, 0, o3.z + d + t * 0.5), Vector3(o3.x + w, 0, o3.z + d + t * 0.5), WALL_H, wall_mat, trim_mat, true)
+	for seg in south:
+		_south_segs.append({"x": seg[0].position.x, "z": seg[0].position.z, "mats": [seg[0].material_override, seg[1].material_override], "alpha": 1.0})
 	## Hide the 2D wall sprites / door / south wall layer.
 	for c in _world.get_children():
 		if (c is Sprite2D and String(c.get_meta("vox_id", "")).begins_with("wall")) or c.name == "SouthWalls" or c.name == "StoreDoor":
@@ -209,11 +216,13 @@ func _build_shell() -> void:
 		add_child(door)
 
 
-func _wall_run(a: Vector3, b: Vector3, h: float, mat: Material, trim: Material) -> void:
+## Returns [[segment, cap], …]. `own_mats` gives every segment its own materials (for fading).
+func _wall_run(a: Vector3, b: Vector3, h: float, mat: Material, trim: Material, own_mats: bool = false) -> Array:
+	var out := []
 	var delta := b - a
 	var length := delta.length()
 	if length < 0.05:
-		return
+		return out
 	var along_x := absf(delta.x) > absf(delta.z)
 	var count := maxi(1, int(round(length)))
 	var each := length / float(count)
@@ -226,14 +235,50 @@ func _wall_run(a: Vector3, b: Vector3, h: float, mat: Material, trim: Material) 
 		var p := a + dir * (each * (float(i) + 0.5))
 		var seg := MeshInstance3D.new()
 		seg.mesh = bm
-		seg.material_override = mat
+		seg.material_override = mat.duplicate() if own_mats else mat
 		seg.position = p + Vector3(0, h * 0.5, 0)
 		add_child(seg)
 		var top := MeshInstance3D.new()
 		top.mesh = cap
-		top.material_override = trim
+		top.material_override = trim.duplicate() if own_mats else trim
 		top.position = p + Vector3(0, h + 0.03, 0)
 		add_child(top)
+		out.append([seg, top])
+	return out
+
+
+## Fade each south wall segment while an actor stands in the strip it hides from the camera.
+func _fade_south_wall(delta: float) -> void:
+	if _south_segs.is_empty():
+		return
+	var pitch := deg_to_rad(float(CAMERA_PRESETS[camera_preset][0]))
+	## Floor depth hidden behind a WALL_H wall, plus a body height of margin.
+	var reach := (WALL_H + 1.2) / maxf(tan(pitch), 0.2)
+	var feet: Array[Vector3] = []
+	for id in _sprite_proxies.keys():
+		var src := instance_from_id(id) as Node2D
+		if src == null or not is_instance_valid(src):
+			continue
+		var body := src.get_parent()
+		while body != null and body != _world and not (body is CharacterBody2D):
+			body = body.get_parent()
+		if body is CharacterBody2D:
+			feet.append(to3((body as Node2D).global_position))
+	for seg in _south_segs:
+		var hide := false
+		for f in feet:
+			if absf(f.x - float(seg["x"])) < 0.9 and f.z < float(seg["z"]) and f.z > float(seg["z"]) - reach:
+				hide = true
+				break
+		var target := SOUTH_FADE_ALPHA if hide else 1.0
+		var a := move_toward(float(seg["alpha"]), target, delta * SOUTH_FADE_SPEED)
+		if is_equal_approx(a, float(seg["alpha"])):
+			continue
+		seg["alpha"] = a
+		for m in seg["mats"]:
+			var sm := m as StandardMaterial3D
+			sm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA if a < 0.99 else BaseMaterial3D.TRANSPARENCY_DISABLED
+			sm.albedo_color.a = a
 
 
 func _floor_texture() -> Texture2D:
