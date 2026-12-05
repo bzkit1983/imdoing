@@ -95,6 +95,7 @@
 
 ## Phase 0 原型結果（2026-12-05）
 
+- 截圖：[`../concepts/route-d/compare_overview.webp`](../concepts/route-d/compare_overview.webp)（總覽）、[`compare_follow.webp`](../concepts/route-d/compare_follow.webp)（跟隨）、[`camera_presets.webp`](../concepts/route-d/camera_presets.webp)（4 組鏡頭預設）。
 - 已跑通：scenario 3 整間店，地板、牆模組、門、收銀台／乾貨補架／乾貨貨架（GLB）、其餘傢俬立牌、角色與客人看板、跟隨鏡頭與總覽鏡頭都正常。
 - 雲端軟體渲染（llvmpipe，無 GPU）下 12–28 fps，不代表桌面實際幀率；要在 Jackson 的桌面機量。
 - 已知缺口（全部列在 Phase 1）：頭頂標籤仍照 2D 位置畫（畫面中心附近對位、越往邊緣越偏）；貨架商品未顯示；門不會開；冰櫃／冷凍櫃仍是立牌。
