@@ -61,7 +61,8 @@
 
 - 預設**關閉**，2D 畫面不變。
 - 啟動參數 `-- --view3d` 或環境變數 `IMDOING_VIEW3D=1` 開啟。
-- 開發用 F9 在 3D／2D 之間即時切換（方便對照；不進 InputMap，不給玩家）；F10 循環 4 組鏡頭預設（俯角／FOV：55／32、50／28、60／36、45／24）。
+- 開發版（編輯器按播放、debug 匯出）不加參數也會掛上 3D 層，但先顯示 2D，第一次按 F9 才建 3D 場景；正式版沒有參數就完全不掛。
+- 開發用 F9 在 3D／2D 之間即時切換（Mac 筆電要按 fn＋F9；選擇保留到下一天；不進 InputMap，不給玩家）；F10 循環 4 組鏡頭預設（俯角／FOV：55／32、50／28、60／36、45／24）。
 - 燈光調校：環境變數 `IMDOING_VIEW3D_AMB`、`IMDOING_VIEW3D_SUN` 覆寫環境光與太陽強度（預設 0.45／0.1；GL Compatibility 下太陽比數字看起來強很多，這組數值讓地板顏色接近現行 2D）。
 - 截圖工具（不進 CI）：`GODOT=… xvfb-run -a python3 tools/view3d_shot.py`，用 scenario 3 開一天，存 2D／3D、跟隨／總覽、各鏡頭預設截圖到 Godot user 目錄 `view3d_shots/`。
 

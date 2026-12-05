@@ -25,7 +25,8 @@ var _busy := false
 
 func _ready() -> void:
 	var mirror = load("res://scripts/view3d/view3d_mirror.gd")
-	mirror.enabled_flag = 1
+	## `--start2d`: like a plain debug run (3D layer attached but hidden until toggled).
+	mirror.enabled_flag = 0 if OS.get_cmdline_user_args().has("--start2d") else 1
 	_game = load("res://scenes/demo.tscn").instantiate()
 	get_tree().root.call_deferred("add_child", _game)
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT_DIR))

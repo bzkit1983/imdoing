@@ -2,7 +2,8 @@ extends Node3D
 ## D 路線 Phase 0：2D 模擬＋3D 呈現（docs/alpha/art-route-d-3d-view.md）。
 ## 只讀 host._world（2D 權威／複本狀態），自己建 3D 畫面；不寫回任何玩法或網路狀態。
 ## 被 3D 取代的 2D 畫面節點只設 visibility_layer = 0（不畫；物理與 _process 照跑）。
-## 開關：啟動參數 `-- --view3d` 或環境變數 IMDOING_VIEW3D=1；開發用 F9 切 2D／3D、F10 換鏡頭預設。
+## 開關：啟動參數 `-- --view3d` 或環境變數 IMDOING_VIEW3D=1 一開始就顯示 3D；開發版（編輯器執行／debug 匯出）
+## 不加參數也會掛上，先顯示 2D，按 F9（Mac：fn＋F9）切 2D／3D，選擇保留到下一天。F10 換鏡頭預設。
 
 const StateScript = preload("res://scripts/game_state.gd")
 const Props = preload("res://scripts/view3d/view3d_props.gd")
@@ -25,6 +26,8 @@ const SUN_ENERGY := 0.1
 
 static var enabled_flag := -1 ## -1 未讀、0 關、1 開
 static var camera_preset := 1 ## B 組（Jackson 12/5）
+## F9 的選擇跨天保留：-1 未切過（依 is_enabled()）、0 2D、1 3D。
+static var show_pref := -1
 
 var host: Node
 var _world: Node2D
@@ -37,7 +40,8 @@ var _sprite_proxies: Dictionary = {}
 var _prop_proxies: Dictionary = {}
 ## 被隱藏的 2D CanvasItem instance id → 原本的 visibility_layer
 var _hidden: Dictionary = {}
-var _showing_3d := true
+var _showing_3d := false
+var _built := false
 ## 2D shell nodes (floor, walls, door) replaced by static 3D geometry; re-hidden on F9 back to 3D.
 var _shell_2d: Array[Node] = []
 ## South wall segments: [{x, z, mats: [StandardMaterial3D], alpha}]
@@ -52,8 +56,9 @@ static func is_enabled() -> bool:
 
 
 ## Called from host/day_begin.gd after the 2D world and Camera2D exist.
+## Release builds without the flag get nothing; debug builds always attach (hidden until F9).
 static func attach_if_enabled(day_host: Node) -> Node3D:
-	if not is_enabled():
+	if not is_enabled() and not OS.is_debug_build():
 		return null
 	var m: Node3D = load("res://scripts/view3d/view3d_mirror.gd").new()
 	m.name = "View3D"
@@ -65,6 +70,15 @@ static func attach_if_enabled(day_host: Node) -> Node3D:
 func setup(day_host: Node) -> void:
 	host = day_host
 	_world = host._world
+	visible = false
+	var want := show_pref == 1 if show_pref >= 0 else is_enabled()
+	if want:
+		_set_showing_3d(true)
+
+
+## Builds the 3D scene the first time 3D is shown (debug builds that stay in 2D pay nothing).
+func _build() -> void:
+	_built = true
 	_build_environment()
 	_build_shell()
 	_props_root = Node3D.new()
@@ -76,7 +90,6 @@ func setup(day_host: Node) -> void:
 	_cam = Camera3D.new()
 	_cam.name = "Camera3D"
 	add_child(_cam)
-	_cam.make_current()
 	_rescan()
 	_sync_camera()
 
@@ -105,14 +118,20 @@ func _input(event: InputEvent) -> void:
 		return
 	if k.keycode == KEY_F9:
 		_set_showing_3d(not _showing_3d)
+		show_pref = 1 if _showing_3d else 0
+		print("[view3d] %s" % ("3D" if _showing_3d else "2D"))
 	elif k.keycode == KEY_F10:
 		camera_preset = (camera_preset + 1) % CAMERA_PRESETS.size()
 		print("[view3d] camera preset %d pitch=%.0f fov=%.0f" % [camera_preset, CAMERA_PRESETS[camera_preset][0], CAMERA_PRESETS[camera_preset][1]])
 
 
 func _set_showing_3d(on: bool) -> void:
+	if on and not _built:
+		_build()
 	_showing_3d = on
 	visible = on
+	if not _built:
+		return
 	if on:
 		_cam.make_current()
 		for n in _shell_2d:
