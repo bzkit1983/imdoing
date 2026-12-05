@@ -1395,9 +1395,9 @@ fn: font:52 font_bold:56 font_black:60 _face_for_weight:64 fit:74 px:81 px_btn:8
 const: Tuning:3 UiFont:4 Shot:5 RADIUS:6
 fn: is_net_puppet:23 apply_net_pose:27 apply_net_ammo:31 _broadcast_ammo_state:43 capacity:54 interval:57 _ready:60 refresh:82 available_for:92 load_from:95 retrieve_to:108 reset_aim:117 _nearest:121 choose_target:144 _physics_process:158 tick_fire:171 dismiss:208
 
-## godot/game/scripts/view3d/view3d_mirror.gd (576)
-const: StateScript:7 Props:8 Vox:9 PX:11 RESCAN_SEC:12 WALL_H:13 SOUTH_FADE_ALPHA:15 SOUTH_FADE_SPEED:16 WALL_T:17 DOOR_W:18 CAMERA_PRESETS:20 AMBIENT_ENERGY:23 SUN_ENERGY:24
-fn: is_enabled:47 attach_if_enabled:55 setup:65 _exit_tree:84 _process:88 _input:102 _set_showing_3d:113 _env_f:127 to3:134 _build_environment:140 _build_shell:161 _wall_run:220 _fade_south_wall:251 _floor_texture:284 _crop_tile:299 _flat_mat:314 _hide_named:324 _hide_tree:331 _hide_item:338 _restore_2d:348 _rescan:358 _try_prop:397 _make_sprite_proxy:425 _sync_sprites:437 _copy_sprite:447 _ground_of:523 _effective_z:532 _global_modulate:545 _sync_camera:558
+## godot/game/scripts/view3d/view3d_mirror.gd (595)
+const: StateScript:8 Props:9 Vox:10 PX:12 RESCAN_SEC:13 WALL_H:14 SOUTH_FADE_ALPHA:16 SOUTH_FADE_SPEED:17 WALL_T:18 DOOR_W:19 CAMERA_PRESETS:21 AMBIENT_ENERGY:24 SUN_ENERGY:25
+fn: is_enabled:51 attach_if_enabled:60 setup:70 _build:80 _exit_tree:97 _process:101 _input:115 _set_showing_3d:128 _env_f:146 to3:153 _build_environment:159 _build_shell:180 _wall_run:239 _fade_south_wall:270 _floor_texture:303 _crop_tile:318 _flat_mat:333 _hide_named:343 _hide_tree:350 _hide_item:357 _restore_2d:367 _rescan:377 _try_prop:416 _make_sprite_proxy:444 _sync_sprites:456 _copy_sprite:466 _ground_of:542 _effective_z:551 _global_modulate:564 _sync_camera:577
 
 ## godot/game/scripts/view3d/view3d_props.gd (106)
 const: GLB_BY_ID:7 DOOR_GLB:13 DOOR_YAW:14
@@ -1573,9 +1573,9 @@ const: Cannon:2 Shot:3 Shelf:4 Skills:5 Tuning:6 Sheet:7
 cls: LiveHost:9 TestPlayer:17 Guest:21
 fn: need:47 make_guest:51 flights:59 finish_flights:66 _ready:70 run:73
 
-## tools/view3d_shot.gd (76)
+## tools/view3d_shot.gd (77)
 const: OUT_DIR:6
-fn: _ready:26 _process:34
+fn: _ready:26 _process:35
 
 ## tools/voxel_canvas_outline_check.gd (51)
 const: Vox:5
