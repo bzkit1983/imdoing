@@ -166,6 +166,11 @@ def setup(res,ortho_world,az=0.0,el=45.0,target=(0,0,0)):
     cd=bpy.data.cameras.new('c'); cd.type='ORTHO'; cd.ortho_scale=ortho_world; cd.clip_start=0.01; cd.clip_end=8000
     cam=bpy.data.objects.new('c',cd); sc.collection.objects.link(cam); sc.camera=cam
     t=Vector(target); r=3000; a=az
+    # 輕量 E 試驗：LS_PERSP_DIST>0 時改用局部透視相機（docs/alpha/art-perspective-lite-e.md）。
+    # 透視強弱只由相機距離決定；視角只用來讓畫面範圍與正交版相同。預設 0＝原本的正交。
+    pd=float(os.environ.get('LS_PERSP_DIST','0') or 0)
+    if pd>0:
+        cd.type='PERSP'; cd.sensor_fit='HORIZONTAL'; cd.angle=2*math.atan((ortho_world/2)/pd); r=pd
     d=Vector((math.sin(a)*math.cos(math.radians(el)),-math.cos(a)*math.cos(math.radians(el)),math.sin(math.radians(el))))
     cam.location=t+d*r; cam.rotation_euler=(-d).to_track_quat('-Z','Y').to_euler()
     sun=bpy.data.objects.new('s',bpy.data.lights.new('s','SUN')); sc.collection.objects.link(sun)

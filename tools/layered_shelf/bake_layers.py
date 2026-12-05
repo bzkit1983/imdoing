@@ -98,12 +98,18 @@ def depth(name, fn):
     im = bpy.data.images.load(f'{OUT}/{name}.exr'); a = np.empty(960 * 960 * 4, np.float32); im.pixels.foreach_get(a)
     a = a.reshape(960, 960, 4)[::-1]; np.save(f'{OUT}/{name}_depth.npy', np.stack([a[..., 0], a[..., 3]], -1)); os.remove(f'{OUT}/{name}.exr')
 
+REF_ONLY = [r for r in os.environ.get('LS_REFS_ONLY', '').split(',') if r]   # 試驗用：只出 base＋指定 ref（跳過深度與單件精靈）
 for n in GOODS: measure(n)
 rgba('base', add_shelf)
-depth('d_shelf', add_shelf)
-for n in GOODS:
-    for b in range(3): depth(f'd_{n}{b}', lambda p, b=b, n=n: goods(p, full_board(n, b), [b]))
-for n in GOODS: rgba(f'spr_{n}', lambda p, n=n: add_good(p, n, 0, PARAMS[n]['y_center'], 0, ybase=GY), pos=(0, GY, 0))   # pivot at the nominal slot centre, rotated with the facing
+if not REF_ONLY:
+    depth('d_shelf', add_shelf)
+    for n in GOODS:
+        for b in range(3): depth(f'd_{n}{b}', lambda p, b=b, n=n: goods(p, full_board(n, b), [b]))
+    for n in GOODS: rgba(f'spr_{n}', lambda p, n=n: add_good(p, n, 0, PARAMS[n]['y_center'], 0, ybase=GY), pos=(0, GY, 0))   # pivot at the nominal slot centre, rotated with the facing
+if REF_ONLY:
+    _rgba = rgba
+    def rgba(name, fn, pos=(0, 0, 0)):
+        if name in REF_ONLY: _rgba(name, fn, pos)
 if REFS:
     def ref(name, cs): rgba(name, lambda p: (add_shelf(p), goods(p, cs, [0, 1, 2])))
     NARROW = [n for n in GOODS if PARAMS[n]['back_layout_lower_boards'] == 'gap']
