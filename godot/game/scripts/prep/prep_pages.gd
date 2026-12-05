@@ -245,6 +245,7 @@ static func fill(menu: CanvasLayer, page: String) -> void:
 			menu._add_hub(Loc.t("skill.hoop_ace.name"), "hoop_ace_trial", null, "skills")
 			menu._add_hub(Loc.t("prep.metal_trial.title"), "metal_rush_trial", null, "skills")
 			menu._add_hub(Loc.t("prep.fishing_taro.title"), "fishing_taro", null, "fishing_taro")
+			menu._add_hub(Loc.t("prep.can_defense.title"), "can_defense_trial", null, "skills")
 			if int(menu.state.owned.get("fish_tank", 0)) > 0:
 				menu._add_hub(Loc.t("prep.fish_tank_gallery.title"), "go", "fish_tank_gallery", "fish_tank_gallery")
 			menu._rebuild_hub_tiles()

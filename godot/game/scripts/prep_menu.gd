@@ -10,6 +10,7 @@ const PrepWidgets = preload("res://scripts/prep/prep_widgets.gd")
 const SkillIcons = preload("res://scripts/skill_icons.gd")
 const PrepPages = preload("res://scripts/prep/prep_pages.gd")
 const DasherTrial = preload("res://scenes/dasher_trial.tscn")
+const CanDefenseTrial = preload("res://scenes/can_defense_trial.tscn")
 const CashierDuel = preload("res://scenes/cashier_duel.tscn")
 const BunDuel = preload("res://scenes/bun_duel.tscn")
 const HoopAceTrial = preload("res://scenes/hoop_ace_trial.tscn")
@@ -1331,6 +1332,12 @@ func _activate() -> void:
 				trial.exited.connect(_return_from_dasher)
 				hide()
 				add_child(trial)
+		"can_defense_trial":
+			if can_access_cultivation():
+				var game := CanDefenseTrial.instantiate()
+				game.exited.connect(_return_from_prep_minigame)
+				hide()
+				get_parent().add_child(game)
 		"cashier_duel":
 			if can_access_cultivation():
 				var game := CashierDuel.instantiate()
