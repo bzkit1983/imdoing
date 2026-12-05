@@ -778,9 +778,9 @@ fn: bind:11 cast_dark_side:14 cast_shadow_clone:49 dismiss_shadow_clones:99 dism
 ## godot/game/scripts/host/cooked_world.gd (39)
 fn: bind:7 find_cooked_stall:12 stall_has:34
 
-## godot/game/scripts/host/day_begin.gd (282)
-const: Tuning:4 StateScript:5 PathfinderScript:6 OpsItems:7 Loadout:8 RatingRules:9 BgmBusScript:10
-fn: overtime:17 no_elite:21 no_dirt:25 seasonal_goods:29 shopping_list_bonus:36 close_hour:40 open_seconds:44 bind:48 begin_day:52 _local_touch_player:278
+## godot/game/scripts/host/day_begin.gd (285)
+const: Tuning:4 StateScript:5 PathfinderScript:6 OpsItems:7 Loadout:8 RatingRules:9 BgmBusScript:10 View3DMirror:11
+fn: overtime:18 no_elite:22 no_dirt:26 seasonal_goods:30 shopping_list_bonus:37 close_hour:41 open_seconds:45 bind:49 begin_day:53 _local_touch_player:281
 
 ## godot/game/scripts/host/day_phase.gd (73)
 const: Tuning:4
@@ -1026,6 +1026,17 @@ fn: _ready:30 _label:86 _button:96 reset_round:104 advance:114 _process:131 _bun
 
 ## godot/game/scripts/prep/bun_duel_art.gd (84)
 fn: reset:7 bite:13 _process:19 _box:26 _draw:30 _fighter:59 _bun:81
+
+## godot/game/scripts/prep/can_defense_round.gd (404)
+const: MAP:3 CROSSING:4 ROUTE:5 SHELVES:9 TERMINALS:10 WAVES:12 SECOND_WAVES:20 THIRD_WAVES:30 STAGES:44 WARMUP_SPEED_MULTIPLIER:45 THIEF_SPEED_MULTIPLIER:46 ROAD_HALF:47 BASE:48 SHOT_RANGE:49 BOTTLE_RANGE:50 BOTTLE_INTERVAL:51 BOTTLE_SPEED:52 ICE_RANGE:53 ICE_INTERVAL:54 ICE_DAMAGE:55 ICE_SLOW_TIME:56 ICE_SPEED_MULTIPLIER:57 BLAST:58 FLIGHT:59 INTERVAL:60 START_CASH:61 BOUNTIES:62 COST:63 BOTTLE_COST:64 ICE_COST:65 START_LIVES:66
+cls: Walker:70 Tower:91 Shot:100
+fn: _init:136 next_level:142 _capture_opening:150 retry:158 start_wave:174 can_place:186 cannon_cost:200 cannon_range:204 can_buy:208 place:212 tick:227 _finish:300 _impact:306 _damage:321 _pick_bottle_target:331 _pick_target:349 _circle_crossings:395
+
+## godot/game/scripts/prep/can_defense_trial.gd (366)
+sig: exited:3
+const: Round:5 UiFont:6 PREFIX:7 TOWER_COLORS:8
+cls: Board:10
+fn: _ready:125 _label:166 _button:175 _physics_process:198 _refresh:224 _board_input:251 _input:260 _select:305 _drop:315 _toggle_buy:322 _cancel_placement:328 _next_level:333 _begin:340 _retry_if_finished:347 _restart:352 _exit:359
 
 ## godot/game/scripts/prep/cashier_duel.gd (666)
 sig: exited:3
@@ -1384,6 +1395,14 @@ fn: font:52 font_bold:56 font_black:60 _face_for_weight:64 fit:74 px:81 px_btn:8
 const: Tuning:3 UiFont:4 Shot:5 RADIUS:6
 fn: is_net_puppet:23 apply_net_pose:27 apply_net_ammo:31 _broadcast_ammo_state:43 capacity:54 interval:57 _ready:60 refresh:82 available_for:92 load_from:95 retrieve_to:108 reset_aim:117 _nearest:121 choose_target:144 _physics_process:158 tick_fire:171 dismiss:208
 
+## godot/game/scripts/view3d/view3d_mirror.gd (531)
+const: StateScript:7 Props:8 Vox:9 PX:11 RESCAN_SEC:12 WALL_H:13 SOUTH_WALL_H:14 WALL_T:15 DOOR_W:16 CAMERA_PRESETS:18 AMBIENT_ENERGY:21 SUN_ENERGY:22
+fn: is_enabled:43 attach_if_enabled:51 setup:61 _exit_tree:80 _process:84 _input:97 _set_showing_3d:108 _env_f:122 to3:129 _build_environment:135 _build_shell:156 _wall_run:212 _floor_texture:239 _crop_tile:254 _flat_mat:269 _hide_named:279 _hide_tree:286 _hide_item:293 _restore_2d:303 _rescan:313 _try_prop:352 _make_sprite_proxy:380 _sync_sprites:392 _copy_sprite:402 _ground_of:478 _effective_z:487 _global_modulate:500 _sync_camera:513
+
+## godot/game/scripts/view3d/view3d_props.gd (106)
+const: GLB_BY_ID:7 DOOR_GLB:13 DOOR_YAW:14
+fn: glb_for:19 load_scene:23 yaw_for_k:34 place_glb:48 merged_aabb:79 _local_to:99
+
 ## godot/game/scripts/vox_mesh.gd (91)
 const: VOXEL_METERS:5 _FACE_SHADE:7
 fn: load_mesh:17 _chunk:46 _build:55 _quad:87
@@ -1553,6 +1572,10 @@ fn: _ready:10 _run:14 _thief:91 _need:100 _stats_with_thief_sniper:105 _stats_sc
 const: Cannon:2 Shot:3 Shelf:4 Skills:5 Tuning:6 Sheet:7
 cls: LiveHost:9 TestPlayer:17 Guest:21
 fn: need:47 make_guest:51 flights:59 finish_flights:66 _ready:70 run:73
+
+## tools/view3d_shot.gd (78)
+const: OUT_DIR:6
+fn: _ready:26 _process:34
 
 ## tools/voxel_canvas_outline_check.gd (51)
 const: Vox:5

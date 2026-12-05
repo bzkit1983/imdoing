@@ -148,6 +148,7 @@
 - [Runtime performance audit — `godot/game/scripts`](alpha/runtime-perf-audit.md) — `docs/alpha/runtime-perf-audit.md`
 - [Steam 產品化衝刺（H1–H3）](alpha/steam-productization.md) — `docs/alpha/steam-productization.md`
 - [技術評估 v0.4（可持續／效能／遊戲設計／平台；現行）](alpha/tech-review-v0.4.md) — `docs/alpha/tech-review-v0.4.md`
+- [店內畫面 D 路線 — 2D 模擬＋3D 呈現](alpha/art-route-d-3d-view.md) — `docs/alpha/art-route-d-3d-view.md`
 - [店內透視感改善 — 輕量 E 路線](alpha/art-perspective-lite-e.md) — `docs/alpha/art-perspective-lite-e.md`
 - [真 3D 遊玩相機／Skeleton3D — 延後里程碑](alpha/voxel-3d-play-deferred.md) — `docs/alpha/voxel-3d-play-deferred.md`
 - [Voxel Cartoon Shading（活線＝烘焙端）](alpha/voxel-cartoon-shading.md) — `docs/alpha/voxel-cartoon-shading.md`

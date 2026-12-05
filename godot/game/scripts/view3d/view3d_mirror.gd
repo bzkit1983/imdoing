@@ -1,0 +1,531 @@
+extends Node3D
+## D 路線 Phase 0：2D 模擬＋3D 呈現（docs/alpha/art-route-d-3d-view.md）。
+## 只讀 host._world（2D 權威／複本狀態），自己建 3D 畫面；不寫回任何玩法或網路狀態。
+## 被 3D 取代的 2D 畫面節點只設 visibility_layer = 0（不畫；物理與 _process 照跑）。
+## 開關：啟動參數 `-- --view3d` 或環境變數 IMDOING_VIEW3D=1；開發用 F9 切 2D／3D、F10 換鏡頭預設。
+
+const StateScript = preload("res://scripts/game_state.gd")
+const Props = preload("res://scripts/view3d/view3d_props.gd")
+const Vox = preload("res://scripts/voxel_sprite.gd")
+
+const PX := 64.0 ## 1 格 = 64 px = 1 m
+const RESCAN_SEC := 0.25
+const WALL_H := 1.5
+const SOUTH_WALL_H := 0.35
+const WALL_T := 18.0 / PX
+const DOOR_W := 90.0 / PX
+## 鏡頭預設：[俯角°, 垂直 FOV°]。F10 循環。
+const CAMERA_PRESETS := [[55.0, 32.0], [50.0, 28.0], [60.0, 36.0], [45.0, 24.0]]
+
+## Compatibility renderer: the sun is much stronger than its number suggests; tuned against the 2D floor colour.
+const AMBIENT_ENERGY := 0.45
+const SUN_ENERGY := 0.1
+
+static var enabled_flag := -1 ## -1 未讀、0 關、1 開
+static var camera_preset := 0
+
+var host: Node
+var _world: Node2D
+var _cam: Camera3D
+var _props_root: Node3D
+var _sprites_root: Node3D
+var _rescan_in := 0.0
+## 2D 節點 instance id → 3D 代理
+var _sprite_proxies: Dictionary = {}
+var _prop_proxies: Dictionary = {}
+## 被隱藏的 2D CanvasItem instance id → 原本的 visibility_layer
+var _hidden: Dictionary = {}
+var _showing_3d := true
+## 2D shell nodes (floor, walls, door) replaced by static 3D geometry; re-hidden on F9 back to 3D.
+var _shell_2d: Array[Node] = []
+
+
+static func is_enabled() -> bool:
+	if enabled_flag < 0:
+		var on := OS.get_cmdline_user_args().has("--view3d") or OS.get_environment("IMDOING_VIEW3D") == "1"
+		enabled_flag = 1 if on else 0
+	return enabled_flag == 1
+
+
+## Called from host/day_begin.gd after the 2D world and Camera2D exist.
+static func attach_if_enabled(day_host: Node) -> Node3D:
+	if not is_enabled():
+		return null
+	var m: Node3D = load("res://scripts/view3d/view3d_mirror.gd").new()
+	m.name = "View3D"
+	day_host.add_child(m)
+	m.call("setup", day_host)
+	return m
+
+
+func setup(day_host: Node) -> void:
+	host = day_host
+	_world = host._world
+	_build_environment()
+	_build_shell()
+	_props_root = Node3D.new()
+	_props_root.name = "Props"
+	add_child(_props_root)
+	_sprites_root = Node3D.new()
+	_sprites_root.name = "Sprites"
+	add_child(_sprites_root)
+	_cam = Camera3D.new()
+	_cam.name = "Camera3D"
+	add_child(_cam)
+	_cam.make_current()
+	_rescan()
+	_sync_camera()
+
+
+func _exit_tree() -> void:
+	_restore_2d()
+
+
+func _process(delta: float) -> void:
+	if _world == null or not is_instance_valid(_world) or not _world.is_inside_tree():
+		return
+	if not _showing_3d:
+		return
+	_rescan_in -= delta
+	if _rescan_in <= 0.0:
+		_rescan_in = RESCAN_SEC
+		_rescan()
+	_sync_sprites()
+	_sync_camera()
+
+
+func _input(event: InputEvent) -> void:
+	var k := event as InputEventKey
+	if k == null or not k.pressed or k.echo:
+		return
+	if k.keycode == KEY_F9:
+		_set_showing_3d(not _showing_3d)
+	elif k.keycode == KEY_F10:
+		camera_preset = (camera_preset + 1) % CAMERA_PRESETS.size()
+		print("[view3d] camera preset %d pitch=%.0f fov=%.0f" % [camera_preset, CAMERA_PRESETS[camera_preset][0], CAMERA_PRESETS[camera_preset][1]])
+
+
+func _set_showing_3d(on: bool) -> void:
+	_showing_3d = on
+	visible = on
+	if on:
+		_cam.make_current()
+		for n in _shell_2d:
+			if is_instance_valid(n):
+				_hide_tree(n)
+		_rescan()
+	else:
+		_cam.clear_current(false)
+		_restore_2d()
+
+
+static func _env_f(key: String, fallback: float) -> float:
+	var raw := OS.get_environment(key)
+	return float(raw) if raw.is_valid_float() else fallback
+
+
+# --- coordinates -------------------------------------------------------------
+
+static func to3(p: Vector2, h: float = 0.0) -> Vector3:
+	return Vector3(p.x / PX, h, p.y / PX)
+
+
+# --- static scene -------------------------------------------------------------
+
+func _build_environment() -> void:
+	var env := Environment.new()
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color("2b2622")
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color("ffffff")
+	env.ambient_light_energy = _env_f("IMDOING_VIEW3D_AMB", AMBIENT_ENERGY)
+	var we := WorldEnvironment.new()
+	we.environment = env
+	add_child(we)
+	var sun := DirectionalLight3D.new()
+	sun.name = "Sun"
+	sun.light_energy = _env_f("IMDOING_VIEW3D_SUN", SUN_ENERGY)
+	sun.light_color = Color("fff8ee")
+	sun.shadow_enabled = true
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+	sun.directional_shadow_max_distance = 40.0
+	sun.rotation_degrees = Vector3(-58.0, -28.0, 0.0)
+	add_child(sun)
+
+
+func _build_shell() -> void:
+	var o: Vector2 = host.FLOOR_ORIGIN
+	var s: Vector2 = host.FLOOR_SIZE
+	var o3 := to3(o)
+	var w := s.x / PX
+	var d := s.y / PX
+	## Street / outside ground so the shop does not float in a void.
+	var ground := MeshInstance3D.new()
+	var gm := PlaneMesh.new()
+	gm.size = Vector2(w + 40.0, d + 40.0)
+	ground.mesh = gm
+	ground.position = o3 + Vector3(w * 0.5, -0.02, d * 0.5)
+	ground.material_override = _flat_mat(Color("5a534c"))
+	add_child(ground)
+	## Floor: one plane, current floor tile cropped to its top face and tiled per cell.
+	var floor := MeshInstance3D.new()
+	floor.name = "Floor"
+	var pm := PlaneMesh.new()
+	pm.size = Vector2(w, d)
+	floor.mesh = pm
+	floor.position = o3 + Vector3(w * 0.5, 0.0, d * 0.5)
+	var fmat := StandardMaterial3D.new()
+	var ftex := _floor_texture()
+	if ftex != null:
+		fmat.albedo_texture = ftex
+		fmat.uv1_scale = Vector3(w, d, 1.0)
+		fmat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	else:
+		fmat.albedo_color = Color("e8dcc4")
+	fmat.roughness = 1.0
+	fmat.metallic_specular = 0.0
+	floor.material_override = fmat
+	add_child(floor)
+	_hide_named("Floor")
+	## Walls: 1 m modules from the grid edges (north keeps a door gap, south is a low cut-away).
+	var wall_mat := _flat_mat(Color("efe4d2"))
+	var trim_mat := _flat_mat(Color("8c6f55"))
+	var mid := w * 0.5
+	var t := WALL_T
+	_wall_run(Vector3(o3.x, 0, o3.z - t * 0.5), Vector3(o3.x + mid - DOOR_W * 0.5, 0, o3.z - t * 0.5), WALL_H, wall_mat, trim_mat)
+	_wall_run(Vector3(o3.x + mid + DOOR_W * 0.5, 0, o3.z - t * 0.5), Vector3(o3.x + w, 0, o3.z - t * 0.5), WALL_H, wall_mat, trim_mat)
+	_wall_run(Vector3(o3.x - t * 0.5, 0, o3.z - t), Vector3(o3.x - t * 0.5, 0, o3.z + d + t), WALL_H, wall_mat, trim_mat)
+	_wall_run(Vector3(o3.x + w + t * 0.5, 0, o3.z - t), Vector3(o3.x + w + t * 0.5, 0, o3.z + d + t), WALL_H, wall_mat, trim_mat)
+	_wall_run(Vector3(o3.x, 0, o3.z + d + t * 0.5), Vector3(o3.x + w, 0, o3.z + d + t * 0.5), SOUTH_WALL_H, wall_mat, trim_mat)
+	## Hide the 2D wall sprites / door / south wall layer.
+	for c in _world.get_children():
+		if (c is Sprite2D and String(c.get_meta("vox_id", "")).begins_with("wall")) or c.name == "SouthWalls" or c.name == "StoreDoor":
+			_shell_2d.append(c)
+			_hide_tree(c)
+	## Door GLB in the gap.
+	var door := Props.place_glb(Props.DOOR_GLB, Vector3(o3.x + mid, 0, o3.z - t * 0.5), Vector2(DOOR_W * 1.25, t * 2.0), 0, Props.DOOR_YAW)
+	if door != null:
+		door.name = "Door"
+		add_child(door)
+
+
+func _wall_run(a: Vector3, b: Vector3, h: float, mat: Material, trim: Material) -> void:
+	var delta := b - a
+	var length := delta.length()
+	if length < 0.05:
+		return
+	var along_x := absf(delta.x) > absf(delta.z)
+	var count := maxi(1, int(round(length)))
+	var each := length / float(count)
+	var dir := delta / length
+	var bm := BoxMesh.new()
+	bm.size = Vector3(each if along_x else WALL_T, h, WALL_T if along_x else each)
+	var cap := BoxMesh.new()
+	cap.size = Vector3((each if along_x else WALL_T) + 0.02, 0.06, (WALL_T if along_x else each) + 0.02)
+	for i in count:
+		var p := a + dir * (each * (float(i) + 0.5))
+		var seg := MeshInstance3D.new()
+		seg.mesh = bm
+		seg.material_override = mat
+		seg.position = p + Vector3(0, h * 0.5, 0)
+		add_child(seg)
+		var top := MeshInstance3D.new()
+		top.mesh = cap
+		top.material_override = trim
+		top.position = p + Vector3(0, h + 0.03, 0)
+		add_child(top)
+
+
+func _floor_texture() -> Texture2D:
+	var id := "floor_tile"
+	for c in _world.get_children():
+		if c.name == "Floor" and c.get("_tex") != null:
+			var tex: Texture2D = c.get("_tex")
+			var ax := float(c.get("_tile_ax"))
+			var ay := float(c.get("_tile_ay"))
+			return _crop_tile(tex, ax, ay)
+	var t := Vox.texture(id, 0)
+	if t == null:
+		return null
+	var info := Vox.anchor_info(id, 0)
+	return _crop_tile(t, float(info.get("ax", 32.0)), float(info.get("ay", 36.0)))
+
+
+func _crop_tile(tex: Texture2D, ax: float, ay: float) -> Texture2D:
+	var img := tex.get_image()
+	if img == null:
+		return tex
+	if img.is_compressed():
+		img.decompress()
+	var r := Rect2i(int(ax - PX * 0.5), int(ay - PX * 0.5), int(PX), int(PX))
+	r = r.intersection(Rect2i(Vector2i.ZERO, img.get_size()))
+	if r.size.x < 8 or r.size.y < 8:
+		return tex
+	var sub := img.get_region(r)
+	sub.generate_mipmaps()
+	return ImageTexture.create_from_image(sub)
+
+
+func _flat_mat(c: Color) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = c
+	m.roughness = 1.0
+	m.metallic_specular = 0.1
+	return m
+
+
+# --- 2D visibility bookkeeping ------------------------------------------------
+
+func _hide_named(n: String) -> void:
+	var node := _world.get_node_or_null(n)
+	if node != null:
+		_shell_2d.append(node)
+		_hide_tree(node)
+
+
+func _hide_tree(n: Node) -> void:
+	if n is CanvasItem:
+		_hide_item(n as CanvasItem)
+	for c in n.get_children():
+		_hide_tree(c)
+
+
+func _hide_item(ci: CanvasItem) -> void:
+	var id := ci.get_instance_id()
+	if _hidden.has(id):
+		if ci.visibility_layer != 0:
+			ci.visibility_layer = 0
+		return
+	_hidden[id] = ci.visibility_layer
+	ci.visibility_layer = 0
+
+
+func _restore_2d() -> void:
+	for id in _hidden.keys():
+		var ci := instance_from_id(id) as CanvasItem
+		if ci != null and is_instance_valid(ci):
+			ci.visibility_layer = int(_hidden[id])
+	_hidden.clear()
+
+
+# --- dynamic mirroring ----------------------------------------------------------
+
+func _rescan() -> void:
+	if _world == null or not is_instance_valid(_world):
+		return
+	var seen: Dictionary = {}
+	var stack: Array[Node] = [_world]
+	while not stack.is_empty():
+		var n: Node = stack.pop_back()
+		if n is CanvasItem and not (n as CanvasItem).visible:
+			continue
+		if n is StaticBody2D and n.get_node_or_null("Body") is Sprite2D:
+			if _try_prop(n as StaticBody2D, seen):
+				continue
+		if n is Sprite2D or n is AnimatedSprite2D:
+			var ci := n as Node2D
+			if _hidden.has(ci.get_instance_id()) and not _sprite_proxies.has(ci.get_instance_id()):
+				pass ## static shell sprite already replaced (walls, door, floor)
+			else:
+				seen[ci.get_instance_id()] = true
+				if not _sprite_proxies.has(ci.get_instance_id()):
+					_sprite_proxies[ci.get_instance_id()] = _make_sprite_proxy(ci)
+				_hide_item(ci)
+		for c in n.get_children():
+			stack.append(c)
+	## Drop proxies whose 2D node is gone or hidden.
+	for id in _sprite_proxies.keys():
+		if not seen.has(id):
+			var p: Node = _sprite_proxies[id]
+			if is_instance_valid(p):
+				p.queue_free()
+			_sprite_proxies.erase(id)
+	for id in _prop_proxies.keys():
+		if not seen.has(id):
+			var p2: Node = _prop_proxies[id]
+			if is_instance_valid(p2):
+				p2.queue_free()
+			_prop_proxies.erase(id)
+
+
+## Furniture with a GLB: replace the whole 2D subtree with the model. Returns true when handled.
+func _try_prop(body: StaticBody2D, seen: Dictionary) -> bool:
+	var spr := body.get_node("Body") as Sprite2D
+	var vox_id := String(spr.get_meta("vox_id", ""))
+	var entry := Props.glb_for(vox_id)
+	if entry.is_empty():
+		return false
+	var id := body.get_instance_id()
+	seen[id] = true
+	if not _prop_proxies.has(id):
+		var size := Vector2(PX, PX)
+		for c in body.get_children():
+			if c is CollisionShape2D and (c as CollisionShape2D).shape is RectangleShape2D:
+				size = ((c as CollisionShape2D).shape as RectangleShape2D).size
+		var k := int(spr.get_meta("vox_k", 0))
+		var model := Props.place_glb(String(entry["glb"]), to3(body.global_position), size / PX, k, float(entry.get("yaw", 0.0)))
+		if model == null:
+			_prop_proxies[id] = null
+			return false
+		_props_root.add_child(model)
+		_prop_proxies[id] = model
+	elif _prop_proxies[id] == null:
+		return false
+	else:
+		(_prop_proxies[id] as Node3D).position = to3(body.global_position)
+	_hide_tree(body)
+	return true
+
+
+func _make_sprite_proxy(src: Node2D) -> Sprite3D:
+	var s := Sprite3D.new()
+	s.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+	s.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	s.shaded = false
+	s.double_sided = true
+	s.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	s.centered = true
+	_sprites_root.add_child(s)
+	return s
+
+
+func _sync_sprites() -> void:
+	var cam_back := _cam.global_transform.basis.z
+	for id in _sprite_proxies.keys():
+		var src := instance_from_id(id) as Node2D
+		var s: Sprite3D = _sprite_proxies[id]
+		if src == null or not is_instance_valid(src) or not is_instance_valid(s):
+			continue
+		_copy_sprite(src, s, cam_back)
+
+
+func _copy_sprite(src: Node2D, s: Sprite3D, cam_back: Vector3) -> void:
+	var tex: Texture2D = null
+	var offset := Vector2.ZERO
+	var centered := false
+	var flip_h := false
+	var region := Rect2()
+	var use_region := false
+	var hf := 1
+	var vf := 1
+	var fr := 0
+	if src is AnimatedSprite2D:
+		var a := src as AnimatedSprite2D
+		if a.sprite_frames != null and a.sprite_frames.has_animation(a.animation):
+			var fc := a.sprite_frames.get_frame_count(a.animation)
+			if fc > 0:
+				tex = a.sprite_frames.get_frame_texture(a.animation, clampi(a.frame, 0, fc - 1))
+		offset = a.offset
+		centered = a.centered
+		flip_h = a.flip_h
+	else:
+		var sp := src as Sprite2D
+		tex = sp.texture
+		offset = sp.offset
+		centered = sp.centered
+		flip_h = sp.flip_h
+		use_region = sp.region_enabled
+		region = sp.region_rect
+		hf = sp.hframes
+		vf = sp.vframes
+		fr = sp.frame
+	if tex == null:
+		s.visible = false
+		return
+	s.visible = true
+	if s.texture != tex:
+		s.texture = tex
+	s.region_enabled = use_region
+	if use_region:
+		s.region_rect = region
+	s.hframes = hf
+	s.vframes = vf
+	s.frame = clampi(fr, 0, hf * vf - 1)
+	s.flip_h = flip_h
+	## Frame size in texels.
+	var fsize := region.size if use_region else tex.get_size() / Vector2(hf, vf)
+	## Centre of the drawn rect in the sprite's local px (2D: +y down).
+	var local_c := offset + (Vector2.ZERO if centered else fsize * 0.5)
+	var gscale := src.global_transform.get_scale()
+	## Ground point: nearest physics body (actor / fixture), else the sprite's own origin.
+	var ground := _ground_of(src)
+	var origin := src.global_position
+	## Oblique contract v = y − z: px above the ground point = height.
+	var lift_px := ground.y - origin.y
+	var flat := _effective_z(src) < 0
+	s.pixel_size = absf(gscale.y) / PX
+	s.modulate = _global_modulate(src)
+	if flat:
+		## Floor decal (dirt, puddles, markers): lie on the floor, no billboard.
+		s.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+		s.axis = Vector3.AXIS_Y
+		s.rotation = Vector3.ZERO
+		s.offset = Vector2(local_c.x, -local_c.y)
+		s.scale = Vector3(absf(gscale.x) / absf(gscale.y), 1.0, 1.0)
+		s.position = to3(origin, 0.01)
+		## AXIS_Y maps texture +y to -Z, which matches 2D +y → +Z after the offset flip.
+		return
+	s.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	s.axis = Vector3.AXIS_Z
+	s.offset = Vector2(local_c.x, -local_c.y)
+	s.scale = Vector3(absf(gscale.x) / absf(gscale.y), 1.0, 1.0)
+	var p := to3(Vector2(origin.x, ground.y), lift_px / PX)
+	## Small nudge toward the camera by draw order so stacked parts (carried boxes, bubbles) do not z-fight.
+	p += cam_back * (0.004 * float(_effective_z(src) + src.get_index() % 8))
+	s.position = p
+
+
+func _ground_of(n: Node) -> Vector2:
+	var cur := n.get_parent()
+	while cur != null and cur != _world:
+		if cur is CollisionObject2D:
+			return (cur as Node2D).global_position
+		cur = cur.get_parent()
+	return (n as Node2D).global_position
+
+
+func _effective_z(n: Node) -> int:
+	var z := 0
+	var cur: Node = n
+	while cur != null and cur is CanvasItem:
+		if cur is Node2D:
+			var nd := cur as Node2D
+			z += nd.z_index
+			if not nd.z_as_relative:
+				break
+		cur = cur.get_parent()
+	return z
+
+
+func _global_modulate(n: Node) -> Color:
+	var c := Color.WHITE
+	if n is CanvasItem:
+		c = (n as CanvasItem).self_modulate
+	var cur: Node = n
+	while cur != null and cur is CanvasItem:
+		c *= (cur as CanvasItem).modulate
+		cur = cur.get_parent()
+	return c
+
+
+# --- camera -------------------------------------------------------------------
+
+func _sync_camera() -> void:
+	var cam2 := get_viewport().get_camera_2d()
+	var center := Vector2.ZERO
+	var zoom := 1.0
+	if cam2 != null:
+		center = cam2.get_screen_center_position()
+		zoom = maxf(cam2.zoom.y, 0.05)
+	else:
+		center = host.FLOOR_ORIGIN + host.FLOOR_SIZE * 0.5
+	var view_h := get_viewport().get_visible_rect().size.y / zoom / PX
+	var preset: Array = CAMERA_PRESETS[camera_preset]
+	var pitch := deg_to_rad(float(preset[0]))
+	_cam.fov = float(preset[1])
+	## Same floor width in frame as the 2D camera at the look-at point.
+	var dist := view_h / (2.0 * tan(deg_to_rad(_cam.fov) * 0.5))
+	var target := to3(center)
+	var eye := target + Vector3(0.0, sin(pitch), cos(pitch)) * dist
+	_cam.global_position = eye
+	_cam.look_at(target, Vector3.UP)

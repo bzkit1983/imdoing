@@ -8,6 +8,7 @@ const OpsItems = preload("res://scripts/ops_items.gd")
 const Loadout = preload("res://scripts/session/ops_loadout.gd")
 const RatingRules = preload("res://scripts/session/rating_rules.gd")
 const BgmBusScript = preload("res://scripts/bgm_bus.gd")
+const View3DMirror = preload("res://scripts/view3d/view3d_mirror.gd")
 
 var host: Node
 var pending_loadout: Dictionary = {}
@@ -197,6 +198,8 @@ func begin_day() -> void:
 	if not PlatformServices.camera_view_changed.is_connected(host._on_camera_view_changed):
 		PlatformServices.camera_view_changed.connect(host._on_camera_view_changed)
 	host.apply_camera_view()
+	## D 路線 3D 呈現（預設關閉；docs/alpha/art-route-d-3d-view.md）。
+	View3DMirror.attach_if_enabled(host)
 	host._hud = preload("res://scenes/hud.tscn").instantiate()
 	host.add_child(host._hud)
 	## setup binds every seat in `_players` (right panes + cast/log); primary = local seat.
