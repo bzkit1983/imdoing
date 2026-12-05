@@ -2,22 +2,33 @@ extends RefCounted
 ## D 路線 3D 呈現：傢俬 vox_id → GLB 對照與擺放（docs/alpha/art-route-d-3d-view.md）。
 ## 只讀 2D 傢俬節點（StaticBody2D＋"Body" 精靈＋矩形碰撞），不改任何玩法狀態。
 
-## vox_id → { glb, yaw }。yaw（度）把 GLB 正面轉到 +Z（南，k=0）。
+## vox_id → { glb, yaw, boards }。yaw（度）把 GLB 正面轉到 +Z（南，k=0）。
+## boards：分層貨架層板頂面高度（GLB 模型單位），給 view3d_goods.gd 放商品；model_base 對 art/layered_shelf/。
+## goods_ratio：商品放大倍數（不填就用層板間距比；冰櫃兩層幾乎同高，要手動給）。
 ## 沒有列在這裡的傢俬用烘焙圖立牌回退（view3d_mirror.gd）。
 const GLB_BY_ID := {
 	"register_glb": {"glb": "res://art/src/glb/cashier_glb.glb", "yaw": 0.0},
 	"restock_dry": {"glb": "res://art/src/glb/restock_dry_empty.glb", "yaw": 0.0},
-	"shelf_dry": {"glb": "res://art/glb3d/shelf_dry_empty.glb", "yaw": 0.0},
-	"shelf_ice": {"glb": "res://art/glb3d/shelf_ice_empty.glb", "yaw": 0.0},
+	"restock_frozen": {"glb": "res://art/glb3d/restock_frozen_empty.glb", "yaw": 0.0},
+	"restock_ice": {"glb": "res://art/glb3d/restock_ice_empty.glb", "yaw": 0.0},
+	"shelf_dry": {"glb": "res://art/glb3d/shelf_dry_empty.glb", "yaw": 0.0, "model_base": "shelf_dry", "boards": [0.13, 0.48, 0.83]},
+	"shelf_frozen": {"glb": "res://art/glb3d/shelf_frozen_empty.glb", "yaw": 0.0, "model_base": "shelf_frozen", "boards": [0.40, 0.65, 0.89]},
+	"shelf_ice": {"glb": "res://art/glb3d/shelf_ice_empty.glb", "yaw": 0.0, "model_base": "shelf_ice", "boards": [0.15, 0.16], "goods_ratio": 1.6},
 }
 const DOOR_GLB := "res://art/src/glb/door_glb.glb"
 const DOOR_YAW := 180.0
+## Door leaves slide apart in model space (door_glb: leaves ~1.04 wide, East +X / West −X).
+const DOOR_LEAF_PREFIX := {"East | ": 1.0, "West | ": -1.0}
+const DOOR_SLIDE := 1.0
 
 static var _scene_cache: Dictionary = {}
 
 
 static func glb_for(vox_id: String) -> Dictionary:
-	return GLB_BY_ID.get(vox_id, {})
+	## Non-layered shelves swap the body to `<base>_fill_<n>`; same model.
+	var i := vox_id.find("_fill_")
+	var id := vox_id.substr(0, i) if i > 0 else vox_id
+	return GLB_BY_ID.get(id, {})
 
 
 static func load_scene(path: String) -> PackedScene:

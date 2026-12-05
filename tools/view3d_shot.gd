@@ -17,6 +17,8 @@ var _shots := [
 	[8.0, "3d_overview_p3", 3, true, "overview", 0.45],
 	[9.0, "3d_south_wall_fade", 1, true, "normal", 0.97],
 	[10.0, "3d_south_wall_solid", 1, true, "normal", 0.6],
+	[11.0, "3d_door_open", 1, true, "normal", 0.02],
+	[12.0, "2d_door_open", 1, false, "normal", 0.02],
 ]
 var _i := 0
 var _started := false
@@ -56,6 +58,8 @@ func _process(delta: float) -> void:
 	if _t < float(shot[0]):
 		return
 	_busy = true
+	if _i == 0:
+		_stock_shelves()
 	var pl = _game.get("_player")
 	if pl != null:
 		pl.global_position = _game.get("FLOOR_ORIGIN") + _game.get("FLOOR_SIZE") * Vector2(0.5, float(shot[5]))
@@ -99,3 +103,25 @@ func _tap_key(key: Key, with_ctrl: bool) -> void:
 		Input.flush_buffered_events()
 		for _f in 3:
 			await get_tree().process_frame
+
+
+## Fill every shelf with its category's first SKU so the 3D goods show up in the shots.
+func _stock_shelves() -> void:
+	var T = load("res://scripts/tuning.gd")
+	var shelves: Variant = _game.get("shelves")
+	if not (shelves is Array):
+		return
+	for sh in shelves:
+		if sh == null or not is_instance_valid(sh):
+			continue
+		var cat := String(sh.get("category"))
+		var list: Array = T.DRY_SKUS if cat == T.CAT_DRY else (T.FROZEN_SKUS if cat == T.CAT_FROZEN else T.ICE_SKUS)
+		sh.set("sku", String(list[0]))
+		sh.set("count", int(sh.get("capacity")))
+		sh.call("_refresh")
+		print("[view3d_shot] stocked ", cat, " ", list[0], " x", sh.get("count"))
+	var v3 := _game.get_node_or_null("View3D")
+	if v3 != null:
+		var props := v3.get_node_or_null("Props")
+		if props != null:
+			print("[view3d_shot] GLB props: ", props.get_child_count())
