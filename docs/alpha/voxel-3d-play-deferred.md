@@ -4,6 +4,8 @@
 - **活線：** `godot/game`
 - **對照：** [`voxel-v0.1.md`](voxel-v0.1.md)、[`voxel-hires-scale-plan.md`](voxel-hires-scale-plan.md)（高解析包絡 90×40×130／畫面格不變，與本文件解綁）、[`animation-v1.0.md`](animation-v1.0.md)、[`tech-review-v0.1.md`](../archive/alpha/tech-review-v0.1.md)、[`voxel-cartoon-shading.md`](voxel-cartoon-shading.md)（活線卡通＝**烘焙精靈**，不是本文件的立體店 Toon）
 
+> 2026-12-05：美術透視感改善先走 [輕量 E](art-perspective-lite-e.md)（維持 Camera2D）；「2D 模擬＋3D 呈現」（D-lite）列為該文件的備用設計。
+
 ## 決議
 
 | 項目 | 決定 |
