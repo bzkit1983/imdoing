@@ -64,7 +64,12 @@ func _process(delta: float) -> void:
 	mirror.camera_preset = int(shot[2])
 	var v3 := _game.get_node_or_null("View3D")
 	if v3 != null and bool(v3.get("_showing_3d")) != bool(shot[3]):
-		v3.call("_set_showing_3d", bool(shot[3]))
+		if OS.get_cmdline_user_args().has("--start2d"):
+			## Exercise the real dev key path (polled F9 / Ctrl+9) instead of calling the toggle directly.
+			await _tap_key(KEY_F9 if _i % 2 == 0 else KEY_9, _i % 2 == 1)
+			print("[view3d_shot] key toggle -> showing_3d=", v3.get("_showing_3d"), " want=", shot[3])
+		else:
+			v3.call("_set_showing_3d", bool(shot[3]))
 	for _f in 4:
 		await RenderingServer.frame_post_draw
 	var img := get_viewport().get_texture().get_image()
@@ -75,3 +80,22 @@ func _process(delta: float) -> void:
 	_busy = false
 	if _i >= _shots.size():
 		get_tree().quit()
+
+
+func _tap_key(key: Key, with_ctrl: bool) -> void:
+	for pressed in [true, false]:
+		if with_ctrl:
+			var c := InputEventKey.new()
+			c.keycode = KEY_CTRL
+			c.physical_keycode = KEY_CTRL
+			c.pressed = pressed
+			Input.parse_input_event(c)
+		var e := InputEventKey.new()
+		e.keycode = key
+		e.physical_keycode = key
+		e.ctrl_pressed = with_ctrl
+		e.pressed = pressed
+		Input.parse_input_event(e)
+		Input.flush_buffered_events()
+		for _f in 3:
+			await get_tree().process_frame
