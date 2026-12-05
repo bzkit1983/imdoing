@@ -1,0 +1,114 @@
+# 店內畫面 D 路線 — 2D 模擬＋3D 呈現
+
+- **狀態：** 方向已定（Jackson 團隊 2026-12-05 晚），Phase 0 原型完成待驗收
+- **活線：** `godot/game`
+- **取代：** [輕量 E](art-perspective-lite-e.md)（保留作參考）；草稿 PR 232 貨架透視烘焙試驗只作參考
+- **解除：** [`voxel-3d-play-deferred.md`](voxel-3d-play-deferred.md) 對「立體店」的延後決議（僅限本文件範圍）
+- **分析頁：** <https://claude.ai/artifact/TnvvriFbJUU7WybbZexQ8p>
+
+## 一句話
+
+玩法、碰撞、尋路、輸入、網路同步**全部留在現有 2D**；畫面改由一個跟隨鏡頭的透視 `Camera3D` 繪製。3D 層只「讀」2D 世界，不寫回任何狀態。
+
+## 為甚麼是 D-lite，不是完整真 3D
+
+| | D-lite（採用） | 完整真 3D |
+| --- | --- | --- |
+| 模擬 | 2D 不變（`CharacterBody2D`、`Pathfinder`、`_obstacles`） | 全改 `CharacterBody3D`、NavMesh |
+| 網路 | 不改協定 | 同步欄位全改 Vector3 |
+| 擺放／店擴大 | 照舊用格子資料 | 照舊，但碰撞要重寫 |
+| 工程量 | 一個呈現層＋美術資源 | 等於重寫大部分 `demo.gd`／`player.gd`／`customer.gd` |
+
+店內玩法本來就是平面（沒有跳躍、樓層），2D 模擬已足夠。若日後需要真 3D 物理，D-lite 的 3D 場景可以直接沿用。
+
+## 座標合約（新）
+
+- 1 格 = `CELL` = 64 px = **1 m**。
+- 2D 世界點 `(x, y)` → 3D 點 `(x / 64, 0, y / 64)`；3D 的 +X 向東、+Z 向南、+Y 向上。
+- 傢俬朝向：`k = 0` 正面朝南（+Z），`k = 1` 東，`k = 2` 北，`k = 3` 西；對應繞 Y 軸 0°／90°／180°／−90°。
+- 舊合約 `u = x, v = y − z` 只剩 2D 回退模式和 Prep 擺放頁使用。
+
+## 鏡頭
+
+- 透視 `Camera3D`，**固定偏航（不旋轉）**。**預設 B 組：俯角 50°、FOV 28°**（Jackson 2026-12-05 選定）；開發時 F10 可即時換組比較。
+- 注視點＝現行 `Camera2D` 的畫面中心；距離由 `Camera2D.zoom` 換算。所以跟隨主角、Overview、雙人中點、技能鏡頭縮放全部自動沿用，不另寫鏡頭邏輯。
+- 固定偏航是刻意的：角色 16 向烘焙圖在固定偏航下永遠正確；操作方向也不用改。
+
+## 場景組成
+
+| 部分 | 做法 | Phase 0 |
+| --- | --- | --- |
+| 地板 | 依 `grid_w × grid_h` 生成一張平面，貼現役地磚（`floor_tile_0`，Z=0 的斜投影就是俯視圖，可直接當貼圖） | ✓ |
+| 牆 | 依 `FLOOR_ORIGIN／FLOOR_SIZE` 逐格生成牆段模組（北牆留門洞）。南牆**全高**，每 1 m 一段，擋到角色時該段淡出到 25%（Jackson 2026-12-05 選定） | ✓（方塊模組，之後換美術模組件） |
+| 門 | `door_glb.glb` 放在北牆門洞 | ✓（靜態；開關動畫 Phase 1） |
+| 傢俬 | 有 GLB 的直接載入，依碰撞矩形縮放、置中、轉向；沒有 GLB 的暫用烘焙圖立牌 | ✓ |
+| 角色／客人／店員 | `Sprite3D` 看板，每幀複製 2D 精靈的當前幀（沿用 16 向） | ✓ |
+| 地上物（污物、紙箱、特效） | 同上，看板回退 | ✓ |
+| 頭頂 UI（名字、進度圈、提示） | `Camera3D.unproject_position()` 投到 `CanvasLayer` | ✗（Phase 1）；原型暫時照 2D 位置畫，畫面中心對位、邊緣有偏差 |
+| 分層商品 | 每格位放商品 GLB 或 `Sprite3D` | ✗（Phase 1）；原型貨架顯示空架 |
+| 燈光 | 一盞 `DirectionalLight3D`（陰影）＋環境光 | ✓ |
+
+## 實作結構
+
+- `scripts/view3d/view3d_mirror.gd`：呈現層主節點（`Node3D`）。由 `host/day_begin.gd` 在建好世界和鏡頭後掛上；`_world` 被清掉時自己跟著釋放。
+  - 建場：地板、牆、門、燈、鏡頭。
+  - 每 0.25 秒掃一次 `_world` 樹，登記新節點；每幀只更新已登記節點的位置與貼圖。
+  - 被 3D 取代的 2D 畫面節點設 `visibility_layer = 0`（只是不畫；物理、`_process` 照跑）。
+- `scripts/view3d/view3d_props.gd`：傢俬 `vox_id → GLB` 對照表、GLB 縮放擺放。
+- 不改 `demo.gd`／`player.gd`／`customer.gd` 的玩法程式；`day_begin.gd` 只加一行掛載。
+
+### 開關
+
+- 預設**關閉**，2D 畫面不變。
+- 啟動參數 `-- --view3d` 或環境變數 `IMDOING_VIEW3D=1` 開啟。
+- 開發用 F9 在 3D／2D 之間即時切換（方便對照；不進 InputMap，不給玩家）；F10 循環 4 組鏡頭預設（俯角／FOV：55／32、50／28、60／36、45／24）。
+- 燈光調校：環境變數 `IMDOING_VIEW3D_AMB`、`IMDOING_VIEW3D_SUN` 覆寫環境光與太陽強度（預設 0.45／0.1；GL Compatibility 下太陽比數字看起來強很多，這組數值讓地板顏色接近現行 2D）。
+- 截圖工具（不進 CI）：`GODOT=… xvfb-run -a python3 tools/view3d_shot.py`，用 scenario 3 開一天，存 2D／3D、跟隨／總覽、各鏡頭預設截圖到 Godot user 目錄 `view3d_shots/`。
+
+## 多人同步
+
+完全不受影響：
+
+- 3D 層是純呈現，不產生 Intent、不改任何同步欄位。
+- 每台機器各自從本機的 2D 世界（Host 權威狀態或 Client 複本）建自己的 3D 畫面。
+- 雙人同畫面時鏡頭跟現有 `coop_camera_midpoint()` 走。
+
+## 效能（桌面）
+
+- 目標：1080p 60 fps，渲染器沿用 GL Compatibility。
+- 牆段數 ≈ 周長格數（12×12 店約 50 段），之後量大改 `MultiMeshInstance3D`。
+- 看板只在節點出現／消失時建立／釋放；每幀只改 transform 與貼圖。
+- 只有一盞方向光開陰影；GLB 傢俬以同一 `PackedScene` 實例化（共用網格）。
+- Phase 0 驗收時量 12×12 店、20 客人、4 店員的幀時間。
+
+## 美術資源需求
+
+- 傢俬：沿用 Jackson 提供的 GLB 原檔（直接執行時載入，不再需要 4 向烘焙）。原型先放進 `art/glb3d/`：收銀台、乾貨補架、乾貨貨架、冰櫃、門。其餘傢俬在 GLB 到位前用立牌回退。
+- 牆、地板：沒有 GLB，Phase 1 生成模組件（直牆、轉角、門框 3 種，各 1 m 寬），用格子資料拼接。
+- 角色：Phase 0 用現有 16 向烘焙圖做看板。GLB 角色烘焙原本缺的 X × 1/√2 在 3D 看板下**不需要補**（看板本來就該是不壓縮的正常視圖）；反而 VOX 舊角色若有壓縮，要在 3D 模式取消。是否改成即時骨架 GLB 留到 Phase 2 再決定。
+
+## 分階段
+
+1. **Phase 0（原型）**：一間店，地板＋牆模組＋門＋有 GLB 的傢俬＋看板角色，跟隨鏡頭，開關切換。驗證視覺方向、幀率、多人不受影響。
+2. **Phase 1（可玩）**：頭頂 UI 投影層；分層商品 3D 化；門開關動畫；牆地板正式模組件；所有傢俬 GLB 對照補齊。
+3. **Phase 2（定案）**：預設開啟 3D；角色決定看板或骨架 GLB；Prep 擺放頁改 3D 預覽（射線打地板取格子）；停用 2D 傢俬烘焙流程。
+
+## Phase 0 原型結果（2026-12-05）
+
+- 截圖：[`../concepts/route-d/compare_overview.webp`](../concepts/route-d/compare_overview.webp)（總覽）、[`compare_follow.webp`](../concepts/route-d/compare_follow.webp)（跟隨）、[`camera_presets.webp`](../concepts/route-d/camera_presets.webp)（4 組鏡頭預設）、[`south_wall_fade.webp`](../concepts/route-d/south_wall_fade.webp)（南牆淡出）。
+- 已跑通：scenario 3 整間店，地板、牆模組、門、收銀台／乾貨補架／乾貨貨架（GLB）、其餘傢俬立牌、角色與客人看板、跟隨鏡頭與總覽鏡頭都正常。
+- 雲端軟體渲染（llvmpipe，無 GPU）下 12–28 fps，不代表桌面實際幀率；要在 Jackson 的桌面機量。
+- 已知缺口（全部列在 Phase 1）：頭頂標籤仍照 2D 位置畫（畫面中心附近對位、越往邊緣越偏）；貨架商品未顯示；門不會開；冰櫃／冷凍櫃仍是立牌。
+- 關閉時（預設）行為與現行完全相同：`run_ci_static.py`、`run_godot_checks.py` 全過。
+
+## 需要 Jackson 定的事
+
+- ~~俯角與 FOV~~：已定 B 組（50°／28°）。
+- ~~南牆處理~~：已定全高、擋到人時淡出。
+- Phase 2 角色：繼續 16 向看板，還是改即時骨架 GLB。
+
+## 不做
+
+- 不旋轉鏡頭。
+- 不改網路協定、不改玩法數值。
+- 不做網頁版。

@@ -5,6 +5,8 @@
 - **對照：** [`voxel-v0.1.md`](voxel-v0.1.md)、[`voxel-hires-scale-plan.md`](voxel-hires-scale-plan.md)（高解析包絡 90×40×130／畫面格不變，與本文件解綁）、[`animation-v1.0.md`](animation-v1.0.md)、[`tech-review-v0.1.md`](../archive/alpha/tech-review-v0.1.md)、[`voxel-cartoon-shading.md`](voxel-cartoon-shading.md)（活線卡通＝**烘焙精靈**，不是本文件的立體店 Toon）
 
 > 2026-12-05：美術透視感改善先走 [輕量 E](art-perspective-lite-e.md)（維持 Camera2D）；「2D 模擬＋3D 呈現」（D-lite）列為該文件的備用設計。
+>
+> 2026-12-05 晚：團隊改走 D 路線，見 [`art-route-d-3d-view.md`](art-route-d-3d-view.md)。該文件範圍內（2D 模擬＋`Camera3D` 呈現、執行期載入 GLB 傢俬）解除本延後決議；Skeleton3D 角色仍待 Phase 2 決定。
 
 ## 決議
 

@@ -1,6 +1,6 @@
 # 店內透視感改善 — 輕量 E 路線
 
-- **狀態：** 方向已定（Jackson 2026-12-05），尚未實作
+- **狀態：** 已被 [D 路線](art-route-d-3d-view.md) 取代（Jackson 團隊 2026-12-05 晚），保留作參考
 - **活線：** `godot/game`
 - **分析頁（含所有 mockup）：** <https://claude.ai/artifact/TnvvriFbJUU7WybbZexQ8p>
 - **對照：** [`voxel-3d-play-deferred.md`](voxel-3d-play-deferred.md)（真 3D 延後）、[`voxel-cartoon-shading.md`](voxel-cartoon-shading.md)（烘焙端卡通明暗）

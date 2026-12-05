@@ -1,0 +1,76 @@
+extends Node
+## Dev tool (not a CI check): boot the live demo into a day with the D-route 3D view on,
+## let it run a few seconds, and save screenshots. Needs a real display (xvfb-run), not --headless.
+## Run via tools/view3d_shot.py.
+
+const OUT_DIR := "user://view3d_shots"
+var _game: Node
+var _t := 0.0
+## [time, file, camera preset, 3D on, camera view, player y (fraction of floor depth)]
+var _shots := [
+	[6.0, "3d_normal_p1", 1, true, "normal", 0.45],
+	[6.1, "2d_normal", 1, false, "normal", 0.45],
+	[6.6, "3d_overview_p1", 1, true, "overview", 0.45],
+	[6.7, "2d_overview", 1, false, "overview", 0.45],
+	[7.2, "3d_overview_p0", 0, true, "overview", 0.45],
+	[7.6, "3d_overview_p2", 2, true, "overview", 0.45],
+	[8.0, "3d_overview_p3", 3, true, "overview", 0.45],
+	[9.0, "3d_south_wall_fade", 1, true, "normal", 0.97],
+	[10.0, "3d_south_wall_solid", 1, true, "normal", 0.6],
+]
+var _i := 0
+var _started := false
+var _busy := false
+
+
+func _ready() -> void:
+	var mirror = load("res://scripts/view3d/view3d_mirror.gd")
+	mirror.enabled_flag = 1
+	_game = load("res://scenes/demo.tscn").instantiate()
+	get_tree().root.call_deferred("add_child", _game)
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT_DIR))
+
+
+func _process(delta: float) -> void:
+	_t += delta
+	if not _started and _t > 1.0:
+		_started = true
+		var sc := 3
+		for a in OS.get_cmdline_user_args():
+			if a.begins_with("--scenario="):
+				sc = int(a.get_slice("=", 1))
+		_game.get("state").apply_scenario(sc)
+		_game.call("_begin_day")
+		_t = 0.0
+		return
+	for n in ["TitleScreen", "LoadingScreen"]:
+		var layer := _game.get_node_or_null(n)
+		if layer is CanvasLayer:
+			(layer as CanvasLayer).visible = false
+	if _game.get("_tutorial") != null and _game.get("_tutorial").has_method("close_modal_if_open"):
+		_game.get("_tutorial").close_modal_if_open()
+	if not _started or _busy or _i >= _shots.size():
+		return
+	var shot: Array = _shots[_i]
+	if _t < float(shot[0]):
+		return
+	_busy = true
+	var pl = _game.get("_player")
+	if pl != null:
+		pl.global_position = _game.get("FLOOR_ORIGIN") + _game.get("FLOOR_SIZE") * Vector2(0.5, float(shot[5]))
+	PlatformServices.set_camera_view(String(shot[4]))
+	var mirror = load("res://scripts/view3d/view3d_mirror.gd")
+	mirror.camera_preset = int(shot[2])
+	var v3 := _game.get_node_or_null("View3D")
+	if v3 != null and bool(v3.get("_showing_3d")) != bool(shot[3]):
+		v3.call("_set_showing_3d", bool(shot[3]))
+	for _f in 4:
+		await RenderingServer.frame_post_draw
+	var img := get_viewport().get_texture().get_image()
+	var path := ProjectSettings.globalize_path(OUT_DIR + "/" + String(shot[1]) + ".png")
+	img.save_png(path)
+	print("[view3d_shot] saved ", path, " fps=", Engine.get_frames_per_second())
+	_i += 1
+	_busy = false
+	if _i >= _shots.size():
+		get_tree().quit()
