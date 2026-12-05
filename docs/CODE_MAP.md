@@ -1395,13 +1395,21 @@ fn: font:52 font_bold:56 font_black:60 _face_for_weight:64 fit:74 px:81 px_btn:8
 const: Tuning:3 UiFont:4 Shot:5 RADIUS:6
 fn: is_net_puppet:23 apply_net_pose:27 apply_net_ammo:31 _broadcast_ammo_state:43 capacity:54 interval:57 _ready:60 refresh:82 available_for:92 load_from:95 retrieve_to:108 reset_aim:117 _nearest:121 choose_target:144 _physics_process:158 tick_fire:171 dismiss:208
 
-## godot/game/scripts/view3d/view3d_mirror.gd (607)
-const: StateScript:8 Props:9 Vox:10 PX:12 RESCAN_SEC:13 WALL_H:14 SOUTH_FADE_ALPHA:16 SOUTH_FADE_SPEED:17 WALL_T:18 DOOR_W:19 CAMERA_PRESETS:21 AMBIENT_ENERGY:24 SUN_ENERGY:25
-fn: is_enabled:51 attach_if_enabled:60 setup:70 _build:82 _exit_tree:99 _process:103 _poll_dev_keys:123 _key_edge:134 _set_showing_3d:140 _env_f:158 to3:165 _build_environment:171 _build_shell:192 _wall_run:251 _fade_south_wall:282 _floor_texture:315 _crop_tile:330 _flat_mat:345 _hide_named:355 _hide_tree:362 _hide_item:369 _restore_2d:379 _rescan:389 _try_prop:428 _make_sprite_proxy:456 _sync_sprites:468 _copy_sprite:478 _ground_of:554 _effective_z:563 _global_modulate:576 _sync_camera:589
+## godot/game/scripts/view3d/view3d_goods.gd (132)
+const: LayeredShelf:6 VOX_PER_M:8 MAX_SLOTS:9 GLB_BY_SKU:11
+fn: signature:27 rebuild:34 _find_slot:85 _board_ratio:92 _board_gap:101 _goods_scene:107 _fit:117
 
-## godot/game/scripts/view3d/view3d_props.gd (106)
-const: GLB_BY_ID:7 DOOR_GLB:13 DOOR_YAW:14
-fn: glb_for:19 load_scene:23 yaw_for_k:34 place_glb:48 merged_aabb:79 _local_to:99
+## godot/game/scripts/view3d/view3d_mirror.gd (698)
+const: StateScript:8 Props:9 Vox:10 Goods:11 Overlays:12 PX:14 RESCAN_SEC:15 WALL_H:16 SOUTH_FADE_ALPHA:18 SOUTH_FADE_SPEED:19 WALL_T:20 DOOR_W:21 CAMERA_PRESETS:23 AMBIENT_ENERGY:26 SUN_ENERGY:27
+fn: is_enabled:62 attach_if_enabled:71 setup:81 _build:93 _exit_tree:110 _process:115 _poll_dev_keys:137 _key_edge:148 _set_showing_3d:154 _env_f:173 to3:180 _build_environment:186 _build_shell:207 _collect_door_leaves:268 _sync_door:280 _wall_run:291 _fade_south_wall:322 _floor_texture:355 _crop_tile:370 _flat_mat:385 _hide_named:395 _hide_tree:402 _hide_item:409 _restore_2d:419 _rescan:429 _try_prop:484 _sync_goods:517 _has_body_child:538 _make_sprite_proxy:545 _sync_sprites:557 _copy_sprite:567 _ground_of:643 _effective_z:654 _global_modulate:667 _sync_camera:680
+
+## godot/game/scripts/view3d/view3d_overlays.gd (83)
+const: PX:6
+fn: sync:13 restore:55 _restore_one:60 _get_pos:71 _set_pos:79
+
+## godot/game/scripts/view3d/view3d_props.gd (117)
+const: GLB_BY_ID:9 DOOR_GLB:18 DOOR_YAW:19 DOOR_LEAF_PREFIX:21 DOOR_SLIDE:22
+fn: glb_for:27 load_scene:34 yaw_for_k:45 place_glb:59 merged_aabb:90 _local_to:110
 
 ## godot/game/scripts/vox_mesh.gd (91)
 const: VOXEL_METERS:5 _FACE_SHADE:7
@@ -1573,9 +1581,9 @@ const: Cannon:2 Shot:3 Shelf:4 Skills:5 Tuning:6 Sheet:7
 cls: LiveHost:9 TestPlayer:17 Guest:21
 fn: need:47 make_guest:51 flights:59 finish_flights:66 _ready:70 run:73
 
-## tools/view3d_shot.gd (101)
+## tools/view3d_shot.gd (127)
 const: OUT_DIR:6
-fn: _ready:26 _process:35 _tap_key:85
+fn: _ready:28 _process:37 _tap_key:89 _stock_shelves:109
 
 ## tools/voxel_canvas_outline_check.gd (51)
 const: Vox:5

@@ -8,6 +8,8 @@ extends Node3D
 const StateScript = preload("res://scripts/game_state.gd")
 const Props = preload("res://scripts/view3d/view3d_props.gd")
 const Vox = preload("res://scripts/voxel_sprite.gd")
+const Goods = preload("res://scripts/view3d/view3d_goods.gd")
+const Overlays = preload("res://scripts/view3d/view3d_overlays.gd")
 
 const PX := 64.0 ## 1 格 = 64 px = 1 m
 const RESCAN_SEC := 0.25
@@ -38,6 +40,15 @@ var _rescan_in := 0.0
 ## 2D 節點 instance id → 3D 代理
 var _sprite_proxies: Dictionary = {}
 var _prop_proxies: Dictionary = {}
+## shelf body instance id → goods signature (rebuild goods only when stock changes)
+var _goods_sig: Dictionary = {}
+var _no_glb_logged: Dictionary = {}
+## 2D overlay roots (labels, rings, prompts) re-placed over their 3D position each frame.
+var _overlay_nodes: Array = []
+var _overlays = Overlays.new()
+## Door: 2D StoreDoor (open_t) and the GLB leaves [[mesh, rest position, sign]].
+var _door_2d: Node
+var _door_leaves: Array = []
 ## 被隱藏的 2D CanvasItem instance id → 原本的 visibility_layer
 var _hidden: Dictionary = {}
 var _showing_3d := false
@@ -97,6 +108,7 @@ func _build() -> void:
 
 
 func _exit_tree() -> void:
+	_overlays.restore()
 	_restore_2d()
 
 
@@ -113,6 +125,8 @@ func _process(delta: float) -> void:
 	_sync_sprites()
 	_fade_south_wall(delta)
 	_sync_camera()
+	_overlays.sync(_overlay_nodes, _cam, get_viewport(), _ground_of)
+	_sync_door()
 
 
 ## Polled, not _input: gameplay / HUD input handlers mark key events handled before they reach us.
@@ -152,6 +166,7 @@ func _set_showing_3d(on: bool) -> void:
 		_rescan()
 	else:
 		_cam.clear_current(false)
+		_overlays.restore()
 		_restore_2d()
 
 
@@ -240,11 +255,36 @@ func _build_shell() -> void:
 		if (c is Sprite2D and String(c.get_meta("vox_id", "")).begins_with("wall")) or c.name == "SouthWalls" or c.name == "StoreDoor":
 			_shell_2d.append(c)
 			_hide_tree(c)
+		if c.name == "StoreDoor":
+			_door_2d = c
 	## Door GLB in the gap.
 	var door := Props.place_glb(Props.DOOR_GLB, Vector3(o3.x + mid, 0, o3.z - t * 0.5), Vector2(DOOR_W * 1.25, t * 2.0), 0, Props.DOOR_YAW)
 	if door != null:
 		door.name = "Door"
 		add_child(door)
+		_collect_door_leaves(door)
+
+
+func _collect_door_leaves(root: Node) -> void:
+	var stack: Array[Node] = [root]
+	while not stack.is_empty():
+		var n: Node = stack.pop_back()
+		if n is Node3D:
+			for prefix in Props.DOOR_LEAF_PREFIX.keys():
+				if String(n.name).begins_with(prefix):
+					_door_leaves.append([n, (n as Node3D).position, float(Props.DOOR_LEAF_PREFIX[prefix])])
+		for c in n.get_children():
+			stack.append(c)
+
+
+func _sync_door() -> void:
+	if _door_leaves.is_empty() or _door_2d == null or not is_instance_valid(_door_2d):
+		return
+	var t := clampf(float(_door_2d.get("open_t")), 0.0, 1.0)
+	for leaf in _door_leaves:
+		var n := leaf[0] as Node3D
+		if is_instance_valid(n):
+			n.position = (leaf[1] as Vector3) + Vector3(float(leaf[2]) * t * Props.DOOR_SLIDE, 0.0, 0.0)
 
 
 ## Returns [[segment, cap], …]. `own_mats` gives every segment its own materials (for fading).
@@ -390,25 +430,38 @@ func _rescan() -> void:
 	if _world == null or not is_instance_valid(_world):
 		return
 	var seen: Dictionary = {}
-	var stack: Array[Node] = [_world]
+	var shell: Dictionary = {}
+	for n in _shell_2d:
+		if is_instance_valid(n):
+			shell[n.get_instance_id()] = true
+	_overlay_nodes.clear()
+	## [node, inside a GLB prop]
+	var stack: Array = [[_world, false]]
 	while not stack.is_empty():
-		var n: Node = stack.pop_back()
+		var top: Array = stack.pop_back()
+		var n: Node = top[0]
+		var in_prop: bool = top[1]
 		if n is CanvasItem and not (n as CanvasItem).visible:
 			continue
-		if n is StaticBody2D and n.get_node_or_null("Body") is Sprite2D:
-			if _try_prop(n as StaticBody2D, seen):
-				continue
+		if shell.has(n.get_instance_id()):
+			continue
+		if not in_prop and n is StaticBody2D and n.get_node_or_null("Body") is Sprite2D:
+			in_prop = _try_prop(n as StaticBody2D, seen)
 		if n is Sprite2D or n is AnimatedSprite2D:
 			var ci := n as Node2D
-			if _hidden.has(ci.get_instance_id()) and not _sprite_proxies.has(ci.get_instance_id()):
-				pass ## static shell sprite already replaced (walls, door, floor)
+			if in_prop:
+				_hide_item(ci) ## drawn by the GLB (body, layered goods, occluders)
 			else:
 				seen[ci.get_instance_id()] = true
 				if not _sprite_proxies.has(ci.get_instance_id()):
 					_sprite_proxies[ci.get_instance_id()] = _make_sprite_proxy(ci)
 				_hide_item(ci)
+		elif n != _world and n is CanvasItem and not (n is CollisionObject2D) and n.name != "LayeredShelf" and not _has_body_child(n):
+			## Labels, rings, prompts: keep them 2D but follow the 3D position.
+			_overlay_nodes.append(n)
+			continue
 		for c in n.get_children():
-			stack.append(c)
+			stack.append([c, in_prop])
 	## Drop proxies whose 2D node is gone or hidden.
 	for id in _sprite_proxies.keys():
 		if not seen.has(id):
@@ -416,6 +469,9 @@ func _rescan() -> void:
 			if is_instance_valid(p):
 				p.queue_free()
 			_sprite_proxies.erase(id)
+	for id in _goods_sig.keys():
+		if not seen.has(id):
+			_goods_sig.erase(id)
 	for id in _prop_proxies.keys():
 		if not seen.has(id):
 			var p2: Node = _prop_proxies[id]
@@ -430,6 +486,9 @@ func _try_prop(body: StaticBody2D, seen: Dictionary) -> bool:
 	var vox_id := String(spr.get_meta("vox_id", ""))
 	var entry := Props.glb_for(vox_id)
 	if entry.is_empty():
+		if OS.is_debug_build() and not _no_glb_logged.has(vox_id):
+			_no_glb_logged[vox_id] = true
+			print("[view3d] no GLB for '%s' — billboard fallback" % vox_id)
 		return false
 	var id := body.get_instance_id()
 	seen[id] = true
@@ -449,8 +508,38 @@ func _try_prop(body: StaticBody2D, seen: Dictionary) -> bool:
 		return false
 	else:
 		(_prop_proxies[id] as Node3D).position = to3(body.global_position)
-	_hide_tree(body)
+	if entry.has("boards") and body.get("sku") != null:
+		_sync_goods(body, _prop_proxies[id] as Node3D, entry, int(spr.get_meta("vox_k", 0)))
 	return true
+
+
+## Rebuild the shelf's 3D goods when its stock changes.
+func _sync_goods(body: Node, holder: Node3D, entry: Dictionary, k: int) -> void:
+	var id := body.get_instance_id()
+	var sig := Goods.signature(body, k)
+	if String(_goods_sig.get(id, "")) == sig:
+		return
+	_goods_sig[id] = sig
+	var pivot := holder.get_node_or_null("Pivot") as Node3D
+	if pivot == null or pivot.get_child_count() == 0:
+		return
+	var root := pivot.get_node_or_null("Goods") as Node3D
+	if root == null:
+		root = Node3D.new()
+		root.name = "Goods"
+		pivot.add_child(root)
+	var model_scale := (pivot.get_child(0) as Node3D).scale.y
+	var boards_m: Array = []
+	for h in entry["boards"]:
+		boards_m.append(float(h) * model_scale)
+	Goods.rebuild(root, body, String(entry.get("model_base", "")), boards_m, float(entry.get("goods_ratio", 0.0)))
+
+
+func _has_body_child(n: Node) -> bool:
+	for c in n.get_children():
+		if c is CollisionObject2D:
+			return true
+	return false
 
 
 func _make_sprite_proxy(src: Node2D) -> Sprite3D:
@@ -557,7 +646,9 @@ func _ground_of(n: Node) -> Vector2:
 		if cur is CollisionObject2D:
 			return (cur as Node2D).global_position
 		cur = cur.get_parent()
-	return (n as Node2D).global_position
+	if n is CanvasItem:
+		return (n as CanvasItem).get_global_transform().origin
+	return Vector2.ZERO
 
 
 func _effective_z(n: Node) -> int:

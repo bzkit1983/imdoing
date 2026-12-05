@@ -40,12 +40,12 @@
 | --- | --- | --- |
 | 地板 | 依 `grid_w × grid_h` 生成一張平面，貼現役地磚（`floor_tile_0`，Z=0 的斜投影就是俯視圖，可直接當貼圖） | ✓ |
 | 牆 | 依 `FLOOR_ORIGIN／FLOOR_SIZE` 逐格生成牆段模組（北牆留門洞）。南牆**全高**，每 1 m 一段，擋到角色時該段淡出到 25%（Jackson 2026-12-05 選定） | ✓（方塊模組，之後換美術模組件） |
-| 門 | `door_glb.glb` 放在北牆門洞 | ✓（靜態；開關動畫 Phase 1） |
+| 門 | `door_glb.glb` 放在北牆門洞；左右門扇依 2D `StoreDoor.open_t` 滑開 | ✓ |
 | 傢俬 | 有 GLB 的直接載入，依碰撞矩形縮放、置中、轉向；沒有 GLB 的暫用烘焙圖立牌 | ✓ |
 | 角色／客人／店員 | `Sprite3D` 看板，每幀複製 2D 精靈的當前幀（沿用 16 向） | ✓ |
 | 地上物（污物、紙箱、特效） | 同上，看板回退 | ✓ |
-| 頭頂 UI（名字、進度圈、提示） | `Camera3D.unproject_position()` 投到 `CanvasLayer` | ✗（Phase 1）；原型暫時照 2D 位置畫，畫面中心對位、邊緣有偏差 |
-| 分層商品 | 每格位放商品 GLB 或 `Sprite3D` | ✗（Phase 1）；原型貨架顯示空架 |
+| 頭頂 UI（名字、價錢牌、進度圈、提示） | 照舊由 2D 畫；每幀用 `Camera3D.unproject_position()` 算出 3D 位置，給這些 2D 節點加一個位移（玩法自己改位置時當新基準；切回 2D 還原） | ✓ |
+| 分層商品 | 讀 `art/layered_shelf/<貨架>/f0/slots.json` 的格位與貨架 sku／count，在 GLB 層板上放商品 GLB（`art/glb3d/goods/`）；層板高度寫在 `view3d_props.gd` | ✓（乾貨、冷凍、冰櫃；grain／soy_sauce 沒有商品 GLB，不顯示） |
 | 燈光 | 一盞 `DirectionalLight3D`（陰影）＋環境光 | ✓ |
 
 ## 實作結構
@@ -56,6 +56,9 @@
   - 被 3D 取代的 2D 畫面節點設 `visibility_layer = 0`（只是不畫；物理、`_process` 照跑）。
 - `scripts/view3d/view3d_props.gd`：傢俬 `vox_id → GLB` 對照表、GLB 縮放擺放。
 - 不改 `demo.gd`／`player.gd`／`customer.gd` 的玩法程式；`day_begin.gd` 只加一行掛載。
+
+- `scripts/view3d/view3d_overlays.gd`：頭頂 UI 跟 3D 位置對齊。
+- `scripts/view3d/view3d_goods.gd`：貨架商品 3D 化。
 
 ### 開關
 
@@ -91,7 +94,7 @@
 ## 分階段
 
 1. **Phase 0（原型）**：一間店，地板＋牆模組＋門＋有 GLB 的傢俬＋看板角色，跟隨鏡頭，開關切換。驗證視覺方向、幀率、多人不受影響。
-2. **Phase 1（可玩）**：頭頂 UI 投影層；分層商品 3D 化；門開關動畫；牆地板正式模組件；所有傢俬 GLB 對照補齊。
+2. **Phase 1（可玩）**：頭頂 UI 對齊 ✓；分層商品 3D 化 ✓；門開關動畫 ✓；冷凍櫃／冰櫃／冷凍補架 GLB ✓（2026-12-05）。剩：補貨架紙箱 3D 化（現在 3D 補貨架顯示空架）、牆地板正式模組件、其餘傢俬 GLB（傳送門等，啟動時 console 會印 `no GLB for …`）。
 3. **Phase 2（定案）**：預設開啟 3D；角色決定看板或骨架 GLB；Prep 擺放頁改 3D 預覽（射線打地板取格子）；停用 2D 傢俬烘焙流程。
 
 ## Phase 0 原型結果（2026-12-05）
