@@ -3,7 +3,7 @@ extends Node3D
 ## 只讀 host._world（2D 權威／複本狀態），自己建 3D 畫面；不寫回任何玩法或網路狀態。
 ## 被 3D 取代的 2D 畫面節點只設 visibility_layer = 0（不畫；物理與 _process 照跑）。
 ## 開關：啟動參數 `-- --view3d` 或環境變數 IMDOING_VIEW3D=1 一開始就顯示 3D；開發版（編輯器執行／debug 匯出）
-## 不加參數也會掛上，先顯示 2D，按 F9（Mac：fn＋F9）切 2D／3D，選擇保留到下一天。F10 換鏡頭預設。
+## 不加參數也會掛上，先顯示 2D，按 F9 或 Ctrl＋9 切 2D／3D，選擇保留到下一天。F10 或 Ctrl＋0 換鏡頭預設。
 
 const StateScript = preload("res://scripts/game_state.gd")
 const Props = preload("res://scripts/view3d/view3d_props.gd")
@@ -71,6 +71,8 @@ func setup(day_host: Node) -> void:
 	host = day_host
 	_world = host._world
 	visible = false
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	print("[view3d] attached — F9 or Ctrl+9 toggles 2D/3D, F10 or Ctrl+0 cycles camera presets")
 	var want := show_pref == 1 if show_pref >= 0 else is_enabled()
 	if want:
 		_set_showing_3d(true)
@@ -99,6 +101,7 @@ func _exit_tree() -> void:
 
 
 func _process(delta: float) -> void:
+	_poll_dev_keys()
 	if _world == null or not is_instance_valid(_world) or not _world.is_inside_tree():
 		return
 	if not _showing_3d:
@@ -112,17 +115,26 @@ func _process(delta: float) -> void:
 	_sync_camera()
 
 
-func _input(event: InputEvent) -> void:
-	var k := event as InputEventKey
-	if k == null or not k.pressed or k.echo:
-		return
-	if k.keycode == KEY_F9:
+## Polled, not _input: gameplay / HUD input handlers mark key events handled before they reach us.
+## F9 or Ctrl+9 toggles 2D／3D; F10 or Ctrl+0 cycles camera presets (Ctrl+ works on Mac laptops without fn).
+var _dev_keys_down := {}
+
+
+func _poll_dev_keys() -> void:
+	var ctrl := Input.is_key_pressed(KEY_CTRL)
+	if _key_edge("toggle", Input.is_physical_key_pressed(KEY_F9) or (ctrl and Input.is_physical_key_pressed(KEY_9))):
 		_set_showing_3d(not _showing_3d)
 		show_pref = 1 if _showing_3d else 0
 		print("[view3d] %s" % ("3D" if _showing_3d else "2D"))
-	elif k.keycode == KEY_F10:
+	if _key_edge("preset", Input.is_physical_key_pressed(KEY_F10) or (ctrl and Input.is_physical_key_pressed(KEY_0))):
 		camera_preset = (camera_preset + 1) % CAMERA_PRESETS.size()
 		print("[view3d] camera preset %d pitch=%.0f fov=%.0f" % [camera_preset, CAMERA_PRESETS[camera_preset][0], CAMERA_PRESETS[camera_preset][1]])
+
+
+func _key_edge(id: String, down: bool) -> bool:
+	var was := bool(_dev_keys_down.get(id, false))
+	_dev_keys_down[id] = down
+	return down and not was
 
 
 func _set_showing_3d(on: bool) -> void:
