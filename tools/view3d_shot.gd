@@ -19,6 +19,9 @@ var _shots := [
 	[10.0, "3d_south_wall_solid", 1, true, "normal", 0.6],
 	[11.0, "3d_door_open", 1, true, "normal", 0.02],
 	[12.0, "2d_door_open", 1, false, "normal", 0.02],
+	## 7th field "pitch:<deg>": right-stick pitch adjustment (limits 35°–75°).
+	[12.6, "3d_pitch_min", 1, true, "normal", 0.45, "pitch:-30"],
+	[13.2, "3d_pitch_max", 1, true, "normal", 0.45, "pitch:40"],
 ]
 ## `-- --prep`: Prep world (staff lounge, layout mode 3D grid / ghost). 7th field: action before the shot.
 var _prep_shots := [
@@ -93,6 +96,8 @@ func _process(delta: float) -> void:
 	PlatformServices.set_camera_view(String(shot[4]))
 	var mirror = load("res://scripts/view3d/view3d_mirror.gd")
 	mirror.camera_preset = int(shot[2])
+	var tag := String(shot[6]) if shot.size() > 6 else ""
+	mirror.pitch_adjust = float(tag.trim_prefix("pitch:")) if tag.begins_with("pitch:") else 0.0
 	var v3 := _game.get_node_or_null("View3D")
 	if v3 != null and bool(v3.get("_showing_3d")) != bool(shot[3]):
 		if OS.get_cmdline_user_args().has("--start2d"):
