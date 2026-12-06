@@ -102,6 +102,7 @@ F11／Ctrl＋8 面板每 0.5 秒更新，截圖即可比較改前／改後：
 - **角色插值**（`view3d_smooth.gd`）：主角、客人在 60 Hz 物理格移動；鏡像在每個物理格最後（`process_physics_priority = 1000`）記下前一格／這一格位置，畫面幀用 `Engine.get_physics_interpolation_fraction()` 內插。看板、骨架 GLB、頭頂 UI 都用內插後的位置。一格移動超過 128 px 視為瞬移不內插；物理格之後才被移動的節點（tween、直接設位置）直接用原位置。只影響畫面，2D 模擬、碰撞、多人同步不變。
 - **3D 鏡頭**：不再抄 Camera2D 平滑後的畫面中心（它追的是一格一格跳的物理位置，和角色互相抖）。改成以 `Camera2D.get_target_position()` 為目標，鏡頭掛在角色上時加上內插位移，再用與幀率無關的指數平滑（速度沿用 Camera2D 的 `position_smoothing_speed`）；目標一幀跳超過 640 px（換場景、切 Overview、傳送）直接到位；震動 `offset` 在平滑後加上。
 - 鏡像 `process_priority = 1000`：同一幀先放角色、再放鏡頭和頭頂 UI。
+- **Shader 預熱**（`view3d_warmup.gd`，2026-12-06）：3D 場景第一次建好時，把所有傢俬／牆／門／商品／紙箱 GLB、骨架角色（含 X-ray pass）、半透明南牆材質、看板與地貼各放一個縮小版在地板正下方畫 4 幀再釋放，避免 GL Compatibility 第一次畫到新材質時現場編譯卡頓。一個執行階段只做一次。
 
 ## 美術資源需求
 

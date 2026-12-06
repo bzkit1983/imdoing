@@ -17,6 +17,7 @@ const XRay = preload("res://scripts/view3d/view3d_xray.gd")
 const Layout = preload("res://scripts/view3d/view3d_layout.gd")
 const Perf = preload("res://scripts/view3d/view3d_perf.gd")
 const Smooth = preload("res://scripts/view3d/view3d_smooth.gd")
+const Warmup = preload("res://scripts/view3d/view3d_warmup.gd")
 
 const PX := 64.0 ## 1 格 = 64 px = 1 m
 const RESCAN_SEC := 0.25
@@ -154,6 +155,14 @@ func _build() -> void:
 	add_child(_cam)
 	_rescan()
 	_sync_camera()
+	## Compile shaders for everything that may appear later, once per run (view3d_warmup.gd).
+	var fade_mat: Material = null
+	if not _south_segs.is_empty() and not (_south_segs[0]["mats"] as Array).is_empty():
+		fade_mat = _south_segs[0]["mats"][0]
+	## Look-at point on the floor: camera position along its forward (−basis.z) until y = 0.
+	var back := _cam.global_transform.basis.z
+	var look := _cam.global_position - back * (_cam.global_position.y / maxf(back.y, 0.1))
+	Warmup.start(self, look, fade_mat)
 
 
 func _exit_tree() -> void:
