@@ -971,9 +971,9 @@ fn: setup:15 note_dash:22 _process:27 _sync_stam:34 _draw:47 _draw_bar:59
 const: SkillIcons:4 Skills:5 HudChromeArt:6 ICON:10 GAP:11 Y:12
 fn: setup:15 _process:21 _draw:25 _draw_pip:90
 
-## godot/game/scripts/player/player_view.gd (234)
+## godot/game/scripts/player/player_view.gd (242)
 const: Tuning:5 Vox:6 SkinCatalog:7
-fn: bind:12 role_status_text:16 target_detail_fp:55 hud_fingerprint:82 emit_stats_if_changed:99 visual_anim:148 update_visuals:185 appearance_tint:226
+fn: bind:14 role_status_text:18 target_detail_fp:57 hud_fingerprint:84 emit_stats_if_changed:101 visual_anim:150 update_visuals:191 appearance_tint:234
 
 ## godot/game/scripts/player/skill_cannon_caster.gd (143)
 const: Tuning:4
@@ -1395,9 +1395,9 @@ fn: font:52 font_bold:56 font_black:60 _face_for_weight:64 fit:74 px:81 px_btn:8
 const: Tuning:3 UiFont:4 Shot:5 RADIUS:6
 fn: is_net_puppet:23 apply_net_pose:27 apply_net_ammo:31 _broadcast_ammo_state:43 capacity:54 interval:57 _ready:60 refresh:82 available_for:92 load_from:95 retrieve_to:108 reset_aim:117 _nearest:121 choose_target:144 _physics_process:158 tick_fire:171 dismiss:208
 
-## godot/game/scripts/view3d/view3d_actors.gd (159)
+## godot/game/scripts/view3d/view3d_actors.gd (164)
 const: GLB_BY_MODEL:9 FALLBACK_CLIP:30 CARRY_ANIMS:32 CARTON_GLB:33 TURN_SPEED:34 Poses:35
-fn: model_id_of:41 has_glb:45 make:51 sync:87 _scene:112 _find_player:118 _lock_root_motion:131
+fn: model_id_of:41 has_glb:45 make:51 sync:87 _scene:116 _find_player:122 _lock_root_motion:135
 
 ## godot/game/scripts/view3d/view3d_cartons.gd (85)
 const: LayeredRestock:8 LAYOUT:11
@@ -1419,9 +1419,9 @@ fn: is_enabled:77 attach_if_enabled:94 setup:104 _build:116 _exit_tree:135 _proc
 const: PX:6
 fn: sync:13 restore:55 _restore_one:60 _get_pos:71 _set_pos:79
 
-## godot/game/scripts/view3d/view3d_poses.gd (186)
-const: FPS:9 POSES:10 ARM_BONES:40
-fn: add_to:45 _pose_locals:91 _add:125 _bone:131 _short:139 _drop_tracks:148 _skeleton_path:157 _skeleton:167 _rel_basis:179
+## godot/game/scripts/view3d/view3d_poses.gd (193)
+const: FPS:10 POSES:11 OVERLAY_ON:45 ARM_BONES:46
+fn: add_to:51 _pose_locals:98 _add:132 _bone:138 _short:146 _drop_tracks:155 _skeleton_path:164 _skeleton:174 _rel_basis:186
 
 ## godot/game/scripts/view3d/view3d_props.gd (121)
 const: SHELF_HEIGHT:11 GLB_BY_ID:12 DOOR_GLB:21 DOOR_YAW:22 DOOR_LEAF_PREFIX:24 DOOR_SLIDE:25
@@ -1601,9 +1601,9 @@ const: Cannon:2 Shot:3 Shelf:4 Skills:5 Tuning:6 Sheet:7
 cls: LiveHost:9 TestPlayer:17 Guest:21
 fn: need:47 make_guest:51 flights:59 finish_flights:66 _ready:70 run:73
 
-## tools/view3d_shot.gd (152)
+## tools/view3d_shot.gd (165)
 const: OUT_DIR:6
-fn: _ready:39 _process:48 _tap_key:114 _stock_shelves:134
+fn: _ready:39 _process:48 _tap_key:116 _give_boxes:137 _stock_shelves:147
 
 ## tools/voxel_canvas_outline_check.gd (51)
 const: Vox:5

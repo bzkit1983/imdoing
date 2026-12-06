@@ -7,6 +7,8 @@ const Vox = preload("res://scripts/voxel_sprite.gd")
 const SkinCatalog = preload("res://scripts/session/skin_catalog.gd")
 
 var host: CharacterBody2D = null
+## Standing still with boxes: walk_carry held on its first frame (Jackson 12/6: the body keeps holding the box).
+var _carry_still := false
 
 
 func bind(player: CharacterBody2D) -> void:
@@ -148,6 +150,7 @@ func emit_stats_if_changed() -> void:
 func visual_anim() -> String:
 	var mid: String = host._model_id if host._model_id != "" else host.appearance_skin_id()
 	var anim := "idle"
+	_carry_still = false
 	if host._stun_left > 0.0:
 		anim = "down"
 	elif host._slip_left > 0.0:
@@ -178,6 +181,9 @@ func visual_anim() -> String:
 				anim = "walk_carry"
 			else:
 				anim = "walk"
+		elif not host.inventory.is_empty() and Vox.has_anim(mid, "walk_carry"):
+			anim = "walk_carry"
+			_carry_still = true
 		else:
 			anim = "idle"
 	return SkinCatalog.resolve_player_anim(mid, anim)
@@ -192,12 +198,14 @@ func update_visuals() -> void:
 	var anim: String = visual_anim()
 	var prev_face: int = int(host._body.get_meta("vox_anim_facing", -1)) if host._body is AnimatedSprite2D else -1
 	var face_k: int = Vox.k_from_facing_stable(host.facing, prev_face) if host._body is AnimatedSprite2D else Vox.k_from_facing(host.facing)
-	var anim_key: String = "%s_%s_%d_%.2f" % [host._model_id, anim, face_k, 1.25 if host._running else 1.0]
+	var spd: float = 0.0 if _carry_still else (1.25 if host._running else 1.0)
+	var anim_key: String = "%s_%s_%d_%.2f" % [host._model_id, anim, face_k, spd]
 	if host._body is AnimatedSprite2D:
 		if anim_key != host._shown_anim:
 			host._shown_anim = anim_key
-			var spd: float = 1.25 if host._running else 1.0
 			Vox.play_anim(host._body as AnimatedSprite2D, host._model_id, anim, host.facing, spd)
+			if _carry_still:
+				(host._body as AnimatedSprite2D).frame = 0
 	elif host._body is Sprite2D:
 		Vox.apply(host._body as Sprite2D, host._model_id, face_k)
 	var status: Color = Color.WHITE

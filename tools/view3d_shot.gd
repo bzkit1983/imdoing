@@ -79,6 +79,8 @@ func _process(delta: float) -> void:
 	_busy = true
 	if _i == 0:
 		_stock_shelves()
+		if OS.get_cmdline_user_args().has("--carry"):
+			_give_boxes()
 	if shot.size() > 6 and String(shot[6]) == "layout":
 		var ctrl = _game.get("_prep_world").get("layout_ctrl")
 		ctrl.enter_mode()
@@ -131,6 +133,17 @@ func _tap_key(key: Key, with_ctrl: bool) -> void:
 
 
 ## Fill every shelf with its category's first SKU so the 3D goods show up in the shots.
+## `-- --carry`: the player holds a few boxes (carry visuals on the character).
+func _give_boxes() -> void:
+	var T = load("res://scripts/tuning.gd")
+	var pl = _game.get("_player")
+	if pl == null:
+		return
+	for sku in [T.DRY_SKUS[0], T.DRY_SKUS[1], T.FROZEN_SKUS[0]]:
+		pl.get("inventory").take_box(String(sku))
+	print("[view3d_shot] carrying ", pl.get("inventory").count())
+
+
 func _stock_shelves() -> void:
 	var T = load("res://scripts/tuning.gd")
 	var shelves: Variant = _game.get("shelves")
