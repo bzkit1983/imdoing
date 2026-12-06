@@ -43,6 +43,9 @@ var _prep_shots := [
 	[5.6, "prep_layout_3d_b", 1, true, "normal", 0.25, ""],
 	[6.4, "prep_lounge_3d", 1, true, "normal", 0.5, "west"],
 	[6.6, "prep_lounge_2d", 1, false, "normal", 0.5, "west"],
+	## Overview follows the player into the lounge.
+	[8.0, "prep_lounge_overview_3d", 1, true, "overview", 0.5, "west_nolayout"],
+	[8.4, "prep_lounge_overview_2d", 1, false, "overview", 0.5, "west_nolayout"],
 ]
 var _i := 0
 var _started := false
@@ -101,7 +104,11 @@ func _process(delta: float) -> void:
 		ctrl.set("_held_rot", 0)
 	var pl = _game.get("_player")
 	if pl != null:
-		var fx := -0.12 if shot.size() > 6 and String(shot[6]) == "west" else 0.5
+		if shot.size() > 6 and String(shot[6]) == "west_nolayout":
+			var lc = _game.get("_prep_world").get("layout_ctrl")
+			if lc != null and lc.is_active():
+				lc.exit_mode()
+		var fx := -0.12 if shot.size() > 6 and String(shot[6]).begins_with("west") else 0.5
 		var fy := float(shot[5])
 		## 7th field "at:<fx>,<fy>": player at that floor fraction (camera follows).
 		if shot.size() > 6 and String(shot[6]).begins_with("at:"):
