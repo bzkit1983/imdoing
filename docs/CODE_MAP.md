@@ -1423,6 +1423,10 @@ fn: is_enabled:99 attach_if_enabled:116 setup:126 _build:140 _exit_tree:159 _phy
 const: PX:6
 fn: sync:14 restore:57 _restore_one:62 _get_pos:73 _set_pos:81
 
+## godot/game/scripts/view3d/view3d_perf.gd (128)
+const: WINDOW_SEC:5 FRAME_SAMPLES:6
+fn: set_active:23 begin:34 lap:39 frame:52 one_percent_low_fps:77 avg_frame_ms:86 sections_text:96 text:107
+
 ## godot/game/scripts/view3d/view3d_poses.gd (193)
 const: FPS:10 POSES:11 OVERLAY_ON:45 ARM_BONES:46
 fn: add_to:51 _pose_locals:98 _add:132 _bone:138 _short:146 _drop_tracks:155 _skeleton_path:164 _skeleton:174 _rel_basis:186
@@ -1430,6 +1434,10 @@ fn: add_to:51 _pose_locals:98 _add:132 _bone:138 _short:146 _drop_tracks:155 _sk
 ## godot/game/scripts/view3d/view3d_props.gd (121)
 const: SHELF_HEIGHT:11 GLB_BY_ID:12 DOOR_GLB:21 DOOR_YAW:22 DOOR_LEAF_PREFIX:24 DOOR_SLIDE:25
 fn: glb_for:30 load_scene:37 yaw_for_k:48 place_glb:63 merged_aabb:94 _local_to:114
+
+## godot/game/scripts/view3d/view3d_smooth.gd (53)
+const: SNAP_PX:10
+fn: physics_tick:18 pos:32 shift:47 clear:51
 
 ## godot/game/scripts/view3d/view3d_walls.gd (136)
 const: Props:8 STRAIGHT_GLB:10 CORNER_GLB:11 SCALE:13 STRAIGHT_LEN:14 STRAIGHT_FACE_Z:15 CORNER_ARM:16 HEIGHT:17 CORNER_Y:22 CORNER_XZ:23 STRAIGHT_PANEL_Z:24
