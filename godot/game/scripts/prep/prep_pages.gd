@@ -238,6 +238,7 @@ static func fill(menu: CanvasLayer, page: String) -> void:
 			menu._title.text = Loc.t("prep.minigames")
 			menu._info.text = menu._header()
 			menu._add_hub(Loc.t("prep.swiss_lung.title"), "swiss_lung_trial", null, "skills")
+			menu._add_hub(Loc.t("prep.thief_trial.title"), "thief_sniper_trial", null, "skills")
 			menu._add_hub(Loc.t("skill.let_there_be_light.name"), "go", "light_intro", "skills")
 			menu._add_hub(Loc.t("skill.dasher.name"), "dasher_trial", null, "skills")
 			menu._add_hub(Loc.t("skill.checkout_rush.name"), "cashier_duel", null, "skills")

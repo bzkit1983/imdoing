@@ -1,4 +1,21 @@
 key,zh_TW,en,zh_CN,ja
+prep.thief_trial.title,狙擊手（小偷）,Sniper: Shoplifters,狙击手（小偷）,スナイパー（万引き犯）
+prep.thief_trial.controls,滑鼠轉動視角｜右鍵開鏡｜左鍵射擊｜Esc 暫停\n留意藏貨、急速左右望或走路掉貨。誤射客人會扣分。,Mouse to look | Right click to zoom | Left click to shoot | Esc to pause\nWatch for tucked goods or quick glances or dropped items. Hitting customers costs points.,鼠标转动视角｜右键开镜｜左键射击｜Esc 暂停\n留意藏货、快速左右张望或走路掉货。误射顾客会扣分。,マウスで視点移動｜右クリックでズーム｜左クリックで発射｜Esc で一時停止\n上着に商品を入れる・すばやく左右を見る・商品を落とす動きに注目。お客さんに当てると減点。
+prep.thief_trial.start,開始試射,Practice,开始试射,試し撃ち
+prep.thief_trial.pad_controls,右搖桿瞄準｜LT 開鏡｜RT 射擊｜Menu / B 暫停\n方向鍵選擇｜A 確認,Right stick to aim | LT to zoom | RT to shoot | Menu / B to pause\nD-pad to select | A to confirm,右摇杆瞄准｜LT 开镜｜RT 射击｜Menu / B 暂停\n方向键选择｜A 确认,右スティックで照準｜LT でズーム｜RT で発射｜Menu / B で一時停止\n方向キーで選択｜A で決定
+prep.thief_trial.leave,返回小遊戲選單,Back to minigames,返回小游戏菜单,ミニゲーム一覧に戻る
+prep.thief_trial.paused,暫停,Paused,暂停,一時停止
+prep.thief_trial.resume,繼續,Resume,继续,再開
+prep.thief_trial.retry,再試一次,Retry,再试一次,もう一度
+prep.thief_trial.practice,試射｜瞄準紙板目標｜%d 秒,Practice | Aim at the target | %d s,试射｜瞄准纸板目标｜%d 秒,試し撃ち｜的を狙う｜残り %d 秒
+prep.thief_trial.practice_hit,試射命中！正式回合開始,Target hit! Round started,试射命中！正式回合开始,命中！本番開始
+prep.thief_trial.hud,%d 秒｜彈藥 %d｜分數 %d｜抓獲 %d/%d,%d s | Ammo %d | Score %d | Caught %d/%d,%d 秒｜弹药 %d｜分数 %d｜抓获 %d/%d,残り %d 秒｜残弾 %d｜得点 %d｜確保 %d/%d
+prep.thief_trial.caught,抓到小偷 +100,Shoplifter caught +100,抓到小偷 +100,万引き犯を確保 +100
+prep.thief_trial.mistake,誤射客人 −75,Customer hit −75,误射顾客 −75,お客さんに命中 −75
+prep.thief_trial.miss,未命中,Miss,未命中,はずれ
+prep.thief_trial.pass,過關,Passed,过关,クリア
+prep.thief_trial.fail,未達過關分數,Target score missed,未达过关分数,目標点に届かなかった
+prep.thief_trial.results,分數 %d／過關要求 %d\n抓獲 %d/%d｜誤射 %d｜剩餘彈藥 %d,Score %d / Target %d\nCaught %d/%d | Customers hit %d | Ammo left %d,分数 %d／过关要求 %d\n抓获 %d/%d｜误射 %d｜剩余弹药 %d,得点 %d／目標 %d\n確保 %d/%d｜誤射 %d｜残弾 %d
 pause.title,暫停,Paused,暂停,一時停止
 pause.body,遊戲已暫停。營運中進度不會另外存檔；掛起前會做安全 checkpoint。,Game paused. Mid-day progress is not auto-saved; a safe checkpoint runs before suspend.,游戏已暂停。营运中进度不会另外存档；挂起前会做安全 checkpoint。,ゲームを一時停止しました。営業中の進行は自動保存されません。サスペンド前に安全なチェックポイントを作成します。
 pause.body_suspend,系統掛起 — 已安全暫停。恢復後按「繼續遊戲」回到店舖。,App suspended — safely paused. Press Continue to return to the shop.,系统挂起 — 已安全暂停。恢复后按“继续游戏”回到店铺。,アプリがサスペンドされました — 安全に一時停止しています。「続ける」で店に戻れます。
