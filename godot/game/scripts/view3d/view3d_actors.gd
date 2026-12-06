@@ -103,6 +103,10 @@ static func sync(holder: Node3D, spr: AnimatedSprite2D, ground3: Vector3, delta:
 		return
 	var clip := String(spec[0])
 	var speed := float(spec[1]) * maxf(spr.speed_scale, 0.1)
+	## Standing with boxes: the 2D body holds walk_carry still; the GLB idles with carry arms.
+	if anim == "walk_carry" and spr.speed_scale < 0.01 and ap.has_animation("idle_carry"):
+		clip = "idle_carry"
+		speed = 1.0
 	if ap.current_animation != clip or String(holder.get_meta("anim", "")) != anim:
 		holder.set_meta("anim", anim)
 		ap.play(clip, 0.15)
@@ -153,7 +157,8 @@ static func _lock_root_motion(ap: AnimationPlayer, id: String) -> void:
 					var v: Vector3 = a.track_get_key_value(t, i)
 					a.track_set_key_value(t, i, Vector3(v0.x, v.y, v0.z))
 		## Actions without an embedded clip: authored on the same bones (view3d_poses.gd).
-		Poses.add_to(lib, ap.get_node(ap.root_node), String((GLB_BY_MODEL[id]["clips"] as Dictionary)["walk"][0]))
+		var clips: Dictionary = GLB_BY_MODEL[id]["clips"]
+		Poses.add_to(lib, ap.get_node(ap.root_node), String(clips["walk"][0]), String(clips["idle"][0]))
 		_anim_lib_cache[id] = lib
 	ap.remove_animation_library(lib_name)
 	ap.add_animation_library(lib_name, _anim_lib_cache[id])

@@ -107,6 +107,11 @@
 - **幀率**：F11 或 Ctrl＋8 顯示 fps／目前畫面／draw call（開發用）。雲端軟體渲染不準，要在桌面機量。
 - 截圖工具：`-- --prep` 拍 Prep 世界、休息室與擺放模式。
 
+## 之後的調整（2026-12-06）
+
+- 貨架、補貨架只縮高度 0.75 倍（`view3d_props.gd` 的 `SHELF_HEIGHT`，不重做模型）；層板、商品高度、紙箱位置跟著降，商品寬深不變。對照圖 [`../concepts/route-d/shelf_height_075.webp`](../concepts/route-d/shelf_height_075.webp)。
+- 手持貨箱不再在角色身上疊一列帶商品小圖示的箱子（`box_stack` 不畫，2D、3D 都是），只看腳下的數量條；角色本身照樣捧著貨箱：走路用 `walk_carry`，站著時 `walk_carry` 停在第 0 格（`player_view.gd`），骨架 GLB 站著用 `idle_carry`（站立片段＋捧箱手臂，`view3d_poses.gd`）。對照圖 [`../concepts/route-d/carry_no_icons.webp`](../concepts/route-d/carry_no_icons.webp)。
+
 ## Phase 0 原型結果（2026-12-05）
 
 - 截圖：[`../concepts/route-d/compare_overview.webp`](../concepts/route-d/compare_overview.webp)（總覽）、[`compare_follow.webp`](../concepts/route-d/compare_follow.webp)（跟隨）、[`camera_presets.webp`](../concepts/route-d/camera_presets.webp)（4 組鏡頭預設）、[`south_wall_fade.webp`](../concepts/route-d/south_wall_fade.webp)（南牆淡出）。

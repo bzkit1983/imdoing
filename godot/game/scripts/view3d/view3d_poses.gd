@@ -5,8 +5,9 @@ extends RefCounted
 ## 依次疊上去（子骨頭跟著父骨頭）。Blender 骨架空間（Z 上、角色面向 −Y）的 +X 軸 = Godot +X，
 ## +Y 軸 = Godot −Z。
 
-## 每秒幀數（ANIMS_FPS）與各動作姿勢（只列骨架 GLB 沒有片段的動作；walk_carry 只取手臂，腳用走路片段）。
-const FPS := {"clean": 8.0, "checkout": 6.0, "cast": 8.0, "restock": 6.0, "deliver": 6.0, "walk_carry": 8.0}
+## 每秒幀數（ANIMS_FPS）與各動作姿勢（只列骨架 GLB 沒有片段的動作；walk_carry／idle_carry 只取手臂，
+## 其餘用走路／站立片段）。
+const FPS := {"clean": 8.0, "checkout": 6.0, "cast": 8.0, "restock": 6.0, "deliver": 6.0, "walk_carry": 8.0, "idle_carry": 8.0}
 const POSES := {
 	"clean": [
 		{"lean": 6, "arm_r": -28, "arm_l": -8, "abd_r": 12, "abd_l": 4, "elb_r": -70, "elb_l": -24, "knee_l": 4, "knee_r": 4},
@@ -36,13 +37,18 @@ const POSES := {
 	"walk_carry": [
 		{"arm_l": -16, "arm_r": -16, "abd_l": 10, "abd_r": 10, "elb_l": -85, "elb_r": -85},
 	],
+	"idle_carry": [
+		{"arm_l": -16, "arm_r": -16, "abd_l": 10, "abd_r": 10, "elb_l": -85, "elb_r": -85},
+	],
 }
+## Arm-only poses laid over a body clip: action → which clip (walk or idle).
+const OVERLAY_ON := {"walk_carry": "walk", "idle_carry": "idle"}
 const ARM_BONES := ["LeftArm", "RightArm", "LeftForeArm", "RightForeArm"]
 
 
-## Adds authored animations to `lib` for the skeleton under `model`. `walk_clip` is copied into
-## walk_carry with its arm tracks replaced by the carry pose.
-static func add_to(lib: AnimationLibrary, model: Node, walk_clip: String) -> void:
+## Adds authored animations to `lib` for the skeleton under `model`. `walk_clip` / `idle_clip` are
+## copied into walk_carry / idle_carry with their arm tracks replaced by the carry pose.
+static func add_to(lib: AnimationLibrary, model: Node, walk_clip: String, idle_clip := "") -> void:
 	var sk := _skeleton(model)
 	if sk == null:
 		return
@@ -56,10 +62,11 @@ static func add_to(lib: AnimationLibrary, model: Node, walk_clip: String) -> voi
 		var fps := float(FPS[anim])
 		var a: Animation
 		var only: Array = []
-		if anim == "walk_carry":
-			if not lib.has_animation(walk_clip):
+		if OVERLAY_ON.has(anim):
+			var base_clip := walk_clip if OVERLAY_ON[anim] == "walk" else idle_clip
+			if base_clip == "" or not lib.has_animation(base_clip):
 				continue
-			a = lib.get_animation(walk_clip).duplicate(true)
+			a = lib.get_animation(base_clip).duplicate(true)
 			only = ARM_BONES
 			_drop_tracks(a, sk, only)
 		else:
@@ -78,7 +85,7 @@ static func add_to(lib: AnimationLibrary, model: Node, walk_clip: String) -> voi
 					a.track_set_path(t, NodePath("%s:%s" % [sk_path, bname]))
 					a.track_set_interpolation_type(t, Animation.INTERPOLATION_LINEAR)
 					tracks[bi] = t
-				if anim == "walk_carry":
+				if OVERLAY_ON.has(anim):
 					a.rotation_track_insert_key(tracks[bi], 0.0, locals[bi])
 				else:
 					a.rotation_track_insert_key(tracks[bi], float(fi) / fps, locals[bi])
