@@ -1411,9 +1411,9 @@ fn: signature:27 rebuild:36 _find_slot:91 _board_ratio:98 _board_gap:107 _goods_
 const: Props:6 StateScript:7 Vox:8 PX:10 LIFT:11 GRID_COLOR:12 TARGET_COLOR:13 OK_COLOR:14 BAD_COLOR:15
 fn: _init:24 controller_of:38 sync:49 _draw_grid:76 _sync_ghost:108 _model_id_for:129 _tint:139 _mat:151
 
-## godot/game/scripts/view3d/view3d_mirror.gd (946)
+## godot/game/scripts/view3d/view3d_mirror.gd (956)
 const: StateScript:8 Props:9 Vox:10 Goods:11 Overlays:12 Walls:13 Cartons:14 Actors:15 Layout:16 PX:18 RESCAN_SEC:19 WALL_H:20 SOUTH_FADE_ALPHA:22 SOUTH_FADE_SPEED:23 WALL_T:24 DOOR_W:25 CAMERA_PRESETS:27 PITCH_MIN:29 PITCH_MAX:30 PITCH_STICK_RATE:31 PITCH_STICK_DEAD:32 AMBIENT_ENERGY:35 SUN_ENERGY:36
-fn: is_enabled:84 attach_if_enabled:101 setup:111 _build:123 _exit_tree:142 _process:147 _poll_dev_keys:171 _toggle_fps:195 _key_edge:212 _set_showing_3d:218 _env_f:237 to3:244 _build_environment:250 _build_shell:271 _build_lounge:335 _build_box_walls:357 _hide_2d_shell:369 _door_leaves_of:386 _sync_door:400 _wall_run:413 _fade_south_wall:444 _floor_texture:477 _crop_tile:492 _flat_mat:507 _hide_named:517 _hide_tree:524 _hide_item:531 _restore_2d:541 _rescan:556 _try_placeholder:627 _try_prop:657 _sync_cartons:692 _sync_goods:710 _has_sprite_below:735 _has_body_child:742 _make_sprite_proxy:749 _sync_sprites:761 _copy_sprite:783 _ground_of:859 _effective_z:870 _global_modulate:883 pitch_deg:897 _tick_pitch_stick:903 _right_stick_busy:916 _sync_camera:928
+fn: is_enabled:84 attach_if_enabled:101 setup:111 _build:123 _exit_tree:142 _process:147 _poll_dev_keys:171 _toggle_fps:195 _key_edge:212 _set_showing_3d:218 _env_f:237 to3:244 _build_environment:250 _build_shell:271 _build_lounge:335 _build_box_walls:357 _hide_2d_shell:369 _door_leaves_of:386 _sync_door:400 _wall_run:413 _fade_south_wall:444 _floor_texture:477 _crop_tile:492 _flat_mat:507 _hide_named:517 _hide_tree:524 _hide_item:531 _restore_2d:541 _rescan:556 _try_placeholder:627 _try_prop:657 _sync_cartons:692 _sync_goods:710 _has_sprite_below:735 _has_body_child:742 _make_sprite_proxy:749 _sync_sprites:761 _copy_sprite:783 _is_logic_node:861 _ground_of:869 _effective_z:880 _global_modulate:893 pitch_deg:907 _tick_pitch_stick:913 _right_stick_busy:926 _sync_camera:938
 
 ## godot/game/scripts/view3d/view3d_overlays.gd (83)
 const: PX:6
