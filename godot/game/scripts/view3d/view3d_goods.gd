@@ -31,7 +31,9 @@ static func signature(shelf: Node, k: int) -> String:
 ## Fills `root` (a child of the GLB pivot: shelf-local frame, front = +Z, metres) with goods.
 ## `boards_m`: board top heights in metres (already scaled with the model).
 ## `goods_ratio` > 0 overrides the board-spacing ratio (chests whose two layers sit at almost the same height).
-static func rebuild(root: Node3D, shelf: Node, model_base: String, boards_m: Array, goods_ratio: float = 0.0) -> void:
+## `boards_unsquashed_m`: the same boards before a height-only squash (SHELF_HEIGHT); goods keep
+## their width / depth from it so a lower shelf does not shrink them sideways.
+static func rebuild(root: Node3D, shelf: Node, model_base: String, boards_m: Array, goods_ratio: float = 0.0, boards_unsquashed_m: Array = []) -> void:
 	for c in root.get_children():
 		c.queue_free()
 	var sku := String(shelf.get("sku"))
@@ -57,6 +59,10 @@ static func rebuild(root: Node3D, shelf: Node, model_base: String, boards_m: Arr
 	## grow goods by the same board-spacing ratio so they still fill a board.
 	var ratio := goods_ratio if goods_ratio > 0.0 else _board_ratio(boards, boards_m)
 	var box := Vector3(float(dims[0]), float(dims[2]), float(dims[1])) / VOX_PER_M * ratio
+	if goods_ratio <= 0.0 and not boards_unsquashed_m.is_empty():
+		var xz := _board_ratio(boards, boards_unsquashed_m)
+		box.x = float(dims[0]) / VOX_PER_M * xz
+		box.z = float(dims[1]) / VOX_PER_M * xz
 	var gap := _board_gap(boards_m)
 	if gap > 0.0 and goods_ratio <= 0.0:
 		box.y = minf(box.y, gap * 0.85)

@@ -33,6 +33,9 @@ func ready() -> void:
 	var stack: Variant = BoxStackScript.new()
 	stack.position = Vector2(0, -6)
 	stack.setup(host.inventory)
+	## Jackson 2026-12-06：手持貨箱時不在身上疊一列箱子，只看腳下的數量條（player_carry_strip）。
+	## 節點保留（stack 仍跟 inventory），只是不畫。
+	stack.visible = false
 	host.add_child(stack)
 	if host.inventory.has_signal("changed"):
 		host.inventory.changed.connect(host._mark_hud_dirty)
