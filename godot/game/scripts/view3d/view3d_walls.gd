@@ -21,10 +21,13 @@ static func available() -> bool:
 	return Props.load_scene(STRAIGHT_GLB) != null and Props.load_scene(CORNER_GLB) != null
 
 
-## Builds all four walls around the floor rect (o3 = north-west floor corner, w × d metres).
-## North keeps a centred gap of door_w. Returns the south-side pieces as fade segments:
-## [{"x", "z", "mats": [StandardMaterial3D], "alpha"}].
-static func build(parent: Node3D, o3: Vector3, w: float, d: float, door_w: float) -> Array:
+## Builds the walls around a floor rect (o3 = north-west floor corner, w × d metres).
+## `opts` (all optional):
+##   north_gap: width of a centred door gap in the north wall (default door_w).
+##   west_gap: [centre z, width] — a door gap in the west wall (prep staff door).
+##   east_skip: [z_from, z_to] — leave this part of the east wall out (a room joins there).
+## Returns the south-side pieces as fade segments: [{"x", "z", "mats": [StandardMaterial3D], "alpha"}].
+static func build(parent: Node3D, o3: Vector3, w: float, d: float, door_w: float, opts: Dictionary = {}) -> Array:
 	var south: Array = []
 	var arm := CORNER_ARM * SCALE
 	var x0 := o3.x
@@ -32,16 +35,32 @@ static func build(parent: Node3D, o3: Vector3, w: float, d: float, door_w: float
 	var z0 := o3.z
 	var z1 := o3.z + d
 	var mid := x0 + w * 0.5
+	var gap := float(opts.get("north_gap", door_w))
 	## Corners.
 	_corner(parent, Vector3(x0, 0, z0), 0.0)
 	_corner(parent, Vector3(x1, 0, z0), -90.0)
 	south.append(_seg(_corner(parent, Vector3(x0, 0, z1), 90.0)))
 	south.append(_seg(_corner(parent, Vector3(x1, 0, z1), 180.0)))
-	## North (door gap), west, east.
-	_run(parent, x0 + arm, mid - door_w * 0.5, z0, true, 0.0)
-	_run(parent, mid + door_w * 0.5, x1 - arm, z0, true, 0.0)
-	_run(parent, z0 + arm, z1 - arm, x0, false, 90.0)
-	_run(parent, z0 + arm, z1 - arm, x1, false, -90.0)
+	## North (door gap).
+	if gap > 0.0:
+		_run(parent, x0 + arm, mid - gap * 0.5, z0, true, 0.0)
+		_run(parent, mid + gap * 0.5, x1 - arm, z0, true, 0.0)
+	else:
+		_run(parent, x0 + arm, x1 - arm, z0, true, 0.0)
+	## West (optional gap).
+	var wg: Array = opts.get("west_gap", [])
+	if wg.size() == 2:
+		_run(parent, z0 + arm, float(wg[0]) - float(wg[1]) * 0.5, x0, false, 90.0)
+		_run(parent, float(wg[0]) + float(wg[1]) * 0.5, z1 - arm, x0, false, 90.0)
+	else:
+		_run(parent, z0 + arm, z1 - arm, x0, false, 90.0)
+	## East (optional skipped span).
+	var es: Array = opts.get("east_skip", [])
+	if es.size() == 2:
+		_run(parent, z0 + arm, maxf(z0 + arm, float(es[0])), x1, false, -90.0)
+		_run(parent, minf(z1 - arm, float(es[1])), z1 - arm, x1, false, -90.0)
+	else:
+		_run(parent, z0 + arm, z1 - arm, x1, false, -90.0)
 	## South: every module fades on its own.
 	for m in _run(parent, x0 + arm, x1 - arm, z1, true, 180.0):
 		south.append(_seg(m))

@@ -20,6 +20,17 @@ var _shots := [
 	[11.0, "3d_door_open", 1, true, "normal", 0.02],
 	[12.0, "2d_door_open", 1, false, "normal", 0.02],
 ]
+## `-- --prep`: Prep world (staff lounge, layout mode 3D grid / ghost). 7th field: action before the shot.
+var _prep_shots := [
+	[3.0, "prep_3d_overview", 1, true, "overview", 0.5, ""],
+	[3.2, "prep_2d_overview", 1, false, "overview", 0.5, ""],
+	[3.8, "prep_3d_normal", 1, true, "normal", 0.5, ""],
+	[4.6, "prep_layout_3d", 1, true, "normal", 0.5, "layout"],
+	[5.0, "prep_layout_2d", 1, false, "normal", 0.5, ""],
+	[5.6, "prep_layout_3d_b", 1, true, "normal", 0.25, ""],
+	[6.4, "prep_lounge_3d", 1, true, "normal", 0.5, "west"],
+	[6.6, "prep_lounge_2d", 1, false, "normal", 0.5, "west"],
+]
 var _i := 0
 var _started := false
 var _busy := false
@@ -43,6 +54,11 @@ func _process(delta: float) -> void:
 			if a.begins_with("--scenario="):
 				sc = int(a.get_slice("=", 1))
 		_game.get("state").apply_scenario(sc)
+		if OS.get_cmdline_user_args().has("--prep"):
+			_shots = _prep_shots
+			_game.get("_prep_world").enter()
+			_t = 0.0
+			return
 		for a in OS.get_cmdline_user_args():
 			if a.begins_with("--skin="):
 				_game.get("state").set("skin_id", a.get_slice("=", 1))
@@ -63,9 +79,15 @@ func _process(delta: float) -> void:
 	_busy = true
 	if _i == 0:
 		_stock_shelves()
+	if shot.size() > 6 and String(shot[6]) == "layout":
+		var ctrl = _game.get("_prep_world").get("layout_ctrl")
+		ctrl.enter_mode()
+		ctrl.set("_held_type", "shelf_dry_12")
+		ctrl.set("_held_rot", 0)
 	var pl = _game.get("_player")
 	if pl != null:
-		pl.global_position = _game.get("FLOOR_ORIGIN") + _game.get("FLOOR_SIZE") * Vector2(0.5, float(shot[5]))
+		var fx := -0.12 if shot.size() > 6 and String(shot[6]) == "west" else 0.5
+		pl.global_position = _game.get("FLOOR_ORIGIN") + _game.get("FLOOR_SIZE") * Vector2(fx, float(shot[5]))
 	PlatformServices.set_camera_view(String(shot[4]))
 	var mirror = load("res://scripts/view3d/view3d_mirror.gd")
 	mirror.camera_preset = int(shot[2])
