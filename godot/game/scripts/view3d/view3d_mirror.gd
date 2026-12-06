@@ -11,6 +11,7 @@ const Vox = preload("res://scripts/voxel_sprite.gd")
 const Goods = preload("res://scripts/view3d/view3d_goods.gd")
 const Overlays = preload("res://scripts/view3d/view3d_overlays.gd")
 const Walls = preload("res://scripts/view3d/view3d_walls.gd")
+const Cartons = preload("res://scripts/view3d/view3d_cartons.gd")
 
 const PX := 64.0 ## 1 格 = 64 px = 1 m
 const RESCAN_SEC := 0.25
@@ -526,7 +527,27 @@ func _try_prop(body: StaticBody2D, seen: Dictionary) -> bool:
 		(_prop_proxies[id] as Node3D).position = to3(body.global_position)
 	if entry.has("boards") and body.get("sku") != null:
 		_sync_goods(body, _prop_proxies[id] as Node3D, entry, int(spr.get_meta("vox_k", 0)))
+	elif body.has_node("LayeredRestock"):
+		_sync_cartons(body, _prop_proxies[id] as Node3D, int(spr.get_meta("vox_k", 0)))
 	return true
+
+
+## Rebuild the restock rack's 3D cartons when the 2D rack shows a different count.
+func _sync_cartons(body: Node, holder: Node3D, k: int) -> void:
+	var id := body.get_instance_id()
+	var sig := Cartons.signature(body, k)
+	if String(_goods_sig.get(id, "")) == sig:
+		return
+	_goods_sig[id] = sig
+	var pivot := holder.get_node_or_null("Pivot") as Node3D
+	if pivot == null or pivot.get_child_count() == 0:
+		return
+	var root := pivot.get_node_or_null("Cartons") as Node3D
+	if root == null:
+		root = Node3D.new()
+		root.name = "Cartons"
+		pivot.add_child(root)
+	Cartons.rebuild(root, body, (pivot.get_child(0) as Node3D).scale.y)
 
 
 ## Rebuild the shelf's 3D goods when its stock changes.
