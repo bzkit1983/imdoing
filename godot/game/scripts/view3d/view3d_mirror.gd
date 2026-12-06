@@ -17,6 +17,7 @@ const XRay = preload("res://scripts/view3d/view3d_xray.gd")
 const Layout = preload("res://scripts/view3d/view3d_layout.gd")
 const Perf = preload("res://scripts/view3d/view3d_perf.gd")
 const Smooth = preload("res://scripts/view3d/view3d_smooth.gd")
+const Warmup = preload("res://scripts/view3d/view3d_warmup.gd")
 
 const PX := 64.0 ## 1 格 = 64 px = 1 m
 const RESCAN_SEC := 0.25
@@ -130,7 +131,7 @@ func setup(day_host: Node) -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	process_priority = LATE_PRIORITY
 	process_physics_priority = LATE_PRIORITY
-	print("[view3d] attached — F9 or Ctrl+9 toggles 2D/3D, F10 or Ctrl+0 cycles camera presets, F11 or Ctrl+8 shows fps")
+	print("[view3d] attached — F9 or Ctrl+9 toggles 2D/3D, F10 or Ctrl+0 cycles camera presets, F11, ` or Ctrl+8 shows fps")
 	var want := show_pref == 1 if show_pref >= 0 else is_enabled()
 	if want:
 		_set_showing_3d(true)
@@ -154,6 +155,14 @@ func _build() -> void:
 	add_child(_cam)
 	_rescan()
 	_sync_camera()
+	## Compile shaders for everything that may appear later, once per run (view3d_warmup.gd).
+	var fade_mat: Material = null
+	if not _south_segs.is_empty() and not (_south_segs[0]["mats"] as Array).is_empty():
+		fade_mat = _south_segs[0]["mats"][0]
+	## Look-at point on the floor: camera position along its forward (−basis.z) until y = 0.
+	var back := _cam.global_transform.basis.z
+	var look := _cam.global_position - back * (_cam.global_position.y / maxf(back.y, 0.1))
+	Warmup.start(self, look, fade_mat)
 
 
 func _exit_tree() -> void:
@@ -209,7 +218,8 @@ func _poll_dev_keys() -> void:
 		_set_showing_3d(not _showing_3d)
 		show_pref = 1 if _showing_3d else 0
 		print("[view3d] %s" % ("3D" if _showing_3d else "2D"))
-	if _key_edge("fps", Input.is_physical_key_pressed(KEY_F11) or (ctrl and Input.is_physical_key_pressed(KEY_8))):
+	## ` (backtick, left of 1) also toggles it: Mac keyboards send F11 to the system (Show Desktop).
+	if _key_edge("fps", Input.is_physical_key_pressed(KEY_F11) or Input.is_physical_key_pressed(KEY_QUOTELEFT) or (ctrl and Input.is_physical_key_pressed(KEY_8))):
 		_toggle_fps()
 	if _fps_label != null and _perf.frame(get_process_delta_time()):
 		var counts := "proxies: %d sprite · %d actor · %d prop · %d overlay" % [_sprite_proxies.size(), _actor_proxies.size(), _prop_proxies.size(), _overlay_nodes.size()]
