@@ -67,7 +67,7 @@
 - 開發版（編輯器按播放、debug 匯出）不加參數也會掛上 3D 層，但先顯示 2D，第一次按 F9 才建 3D 場景；正式版沒有參數就完全不掛。
 - 開發用 F9 或 Ctrl＋9 在 3D／2D 之間即時切換（Mac 筆電用 Ctrl＋9 最方便；按鍵用輪詢讀取，不受玩法輸入吃掉事件影響；選擇保留到下一天；不進 InputMap，不給玩家）；F10 或 Ctrl＋0 循環 4 組鏡頭預設（俯角／FOV：55／32、50／28、60／36、45／24）。
 - 燈光調校：環境變數 `IMDOING_VIEW3D_AMB`、`IMDOING_VIEW3D_SUN` 覆寫環境光與太陽強度（預設 0.45／0.1；GL Compatibility 下太陽比數字看起來強很多，這組數值讓地板顏色接近現行 2D）。
-- 截圖工具（不進 CI）：`GODOT=… xvfb-run -a python3 tools/view3d_shot.py`，用 scenario 3 開一天，存 2D／3D、跟隨／總覽、各鏡頭預設截圖到 Godot user 目錄 `view3d_shots/`。
+- 截圖工具（不進 CI）：`GODOT=… xvfb-run -a python3 tools/view3d_shot.py`，用 scenario 3 開一天，存 2D／3D、跟隨／總覽、各鏡頭預設截圖到 Godot user 目錄 `view3d_shots/`。加 `-- --skin=player_glb` 可換主角外觀（看 3D 骨架角色）。
 
 ## 多人同步
 
@@ -95,7 +95,7 @@
 
 1. **Phase 0（原型）**：一間店，地板＋牆模組＋門＋有 GLB 的傢俬＋看板角色，跟隨鏡頭，開關切換。驗證視覺方向、幀率、多人不受影響。
 2. **Phase 1（可玩）**：頭頂 UI 對齊 ✓；分層商品 3D 化 ✓；門開關動畫 ✓；冷凍櫃／冰櫃／冷凍補架 GLB ✓（2026-12-05）。補貨架紙箱 3D 化 ✓（2026-12-06，`view3d_cartons.gd`：照 2D 分層補貨架顯示的箱數與 fill_order 放 `carton_kraft`／`carton_frozen`／`carton_ice` GLB；層板高度、欄、排是量 GLB 得出的模型單位）。剩：地板正式模組件、其餘傢俬 GLB（傳送門等，啟動時 console 會印 `no GLB for …`）。
-3. **Phase 2（定案）**：預設開啟 3D；角色決定看板或骨架 GLB；Prep 擺放頁改 3D 預覽（射線打地板取格子）；停用 2D 傢俬烘焙流程。
+3. **Phase 2（定案）**：預設開啟 3D；角色：**有 GLB 的用即時骨架模型，沒有的保留 16 向看板，之後逐個補 GLB**（Jackson 2026-12-06 定；`view3d_actors.gd` 的 `GLB_BY_MODEL` 加一行即換，已接 `player_glb`：片段對應沿用 `tools/glbkit/skinned.py`，臀部水平位移鎖住、面向跟 2D 的 16 向平滑轉身、搬運動作在胸前顯示紙箱；clean／checkout／cast／restock／deliver 暫用站姿，之後補片段或自寫）；Prep 擺放頁改 3D 預覽（射線打地板取格子）；停用 2D 傢俬烘焙流程。
 
 ## Phase 0 原型結果（2026-12-05）
 
@@ -109,7 +109,7 @@
 
 - ~~俯角與 FOV~~：已定 B 組（50°／28°）。
 - ~~南牆處理~~：已定全高、擋到人時淡出。
-- Phase 2 角色：繼續 16 向看板，還是改即時骨架 GLB。
+- ~~Phase 2 角色~~：已定有 GLB 用骨架、沒有用看板（2026-12-06）。
 
 ## 不做
 

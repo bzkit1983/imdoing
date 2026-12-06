@@ -1395,6 +1395,10 @@ fn: font:52 font_bold:56 font_black:60 _face_for_weight:64 fit:74 px:81 px_btn:8
 const: Tuning:3 UiFont:4 Shot:5 RADIUS:6
 fn: is_net_puppet:23 apply_net_pose:27 apply_net_ammo:31 _broadcast_ammo_state:43 capacity:54 interval:57 _ready:60 refresh:82 available_for:92 load_from:95 retrieve_to:108 reset_aim:117 _nearest:121 choose_target:144 _physics_process:158 tick_fire:171 dismiss:208
 
+## godot/game/scripts/view3d/view3d_actors.gd (150)
+const: GLB_BY_MODEL:8 FALLBACK_CLIP:24 CARRY_ANIMS:26 CARTON_GLB:27 TURN_SPEED:28
+fn: model_id_of:34 has_glb:38 make:44 sync:80 _scene:105 _find_player:111 _lock_root_motion:124
+
 ## godot/game/scripts/view3d/view3d_cartons.gd (85)
 const: LayeredRestock:8 LAYOUT:11
 fn: signature:21 rebuild:29 _scene:62 _fit:69
@@ -1403,9 +1407,9 @@ fn: signature:21 rebuild:29 _scene:62 _fit:69
 const: LayeredShelf:6 VOX_PER_M:8 MAX_SLOTS:9 GLB_BY_SKU:11
 fn: signature:27 rebuild:34 _find_slot:85 _board_ratio:92 _board_gap:101 _goods_scene:107 _fit:117
 
-## godot/game/scripts/view3d/view3d_mirror.gd (744)
-const: StateScript:8 Props:9 Vox:10 Goods:11 Overlays:12 Walls:13 Cartons:14 PX:16 RESCAN_SEC:17 WALL_H:18 SOUTH_FADE_ALPHA:20 SOUTH_FADE_SPEED:21 WALL_T:22 DOOR_W:23 CAMERA_PRESETS:25 AMBIENT_ENERGY:28 SUN_ENERGY:29
-fn: is_enabled:66 attach_if_enabled:75 setup:85 _build:97 _exit_tree:114 _process:119 _poll_dev_keys:141 _key_edge:152 _set_showing_3d:158 _env_f:177 to3:184 _build_environment:190 _build_shell:211 _build_box_walls:258 _hide_2d_shell:270 _collect_door_leaves:285 _sync_door:297 _wall_run:308 _fade_south_wall:339 _floor_texture:372 _crop_tile:387 _flat_mat:402 _hide_named:412 _hide_tree:419 _hide_item:426 _restore_2d:436 _rescan:446 _try_prop:501 _sync_cartons:536 _sync_goods:554 _has_sprite_below:577 _has_body_child:584 _make_sprite_proxy:591 _sync_sprites:603 _copy_sprite:613 _ground_of:689 _effective_z:700 _global_modulate:713 _sync_camera:726
+## godot/game/scripts/view3d/view3d_mirror.gd (769)
+const: StateScript:8 Props:9 Vox:10 Goods:11 Overlays:12 Walls:13 Cartons:14 Actors:15 PX:17 RESCAN_SEC:18 WALL_H:19 SOUTH_FADE_ALPHA:21 SOUTH_FADE_SPEED:22 WALL_T:23 DOOR_W:24 CAMERA_PRESETS:26 AMBIENT_ENERGY:29 SUN_ENERGY:30
+fn: is_enabled:69 attach_if_enabled:78 setup:88 _build:100 _exit_tree:117 _process:122 _poll_dev_keys:144 _key_edge:155 _set_showing_3d:161 _env_f:180 to3:187 _build_environment:193 _build_shell:214 _build_box_walls:261 _hide_2d_shell:273 _collect_door_leaves:288 _sync_door:300 _wall_run:311 _fade_south_wall:342 _floor_texture:375 _crop_tile:390 _flat_mat:405 _hide_named:415 _hide_tree:422 _hide_item:429 _restore_2d:439 _rescan:449 _try_prop:514 _sync_cartons:549 _sync_goods:567 _has_sprite_below:590 _has_body_child:597 _make_sprite_proxy:604 _sync_sprites:616 _copy_sprite:638 _ground_of:714 _effective_z:725 _global_modulate:738 _sync_camera:751
 
 ## godot/game/scripts/view3d/view3d_overlays.gd (83)
 const: PX:6
@@ -1423,9 +1427,9 @@ fn: available:20 build:27 _run:53 _corner:73 _instance:80 _seg:92
 const: VOXEL_METERS:5 _FACE_SHADE:7
 fn: load_mesh:17 _chunk:46 _build:55 _quad:87
 
-## godot/game/scripts/voxel_sprite.gd (468)
+## godot/game/scripts/voxel_sprite.gd (470)
 const: _DIR:9 _MANIFEST:10 _OUTLINE_SHADER_PATH:11 FACING_FADE_SEC:12 FACING_HYSTERESIS:14
-fn: facing_count:25 facing_cardinal_stride:36 k_from_rot:43 k_from_facing:56 facing_from_k:75 k_from_facing_stable:95 is_canvas_outline_enabled:118 set_canvas_outline_enabled:125 apply_canvas_outline:131 sprite:143 animated:153 play_anim:168 _has_anim_frames:201 _anim_key_with_frames:205 apply:223 fit:237 _apply_disp:251 anchor_info:265 texture:270 has_anim:274 _kick_facing_fade:279 _key:330 _anim_tex_key:358 _sprite_frames:362 _apply_anchor:417 _read_outline_env_once:429 _is_outline_material:438 _outline_material:445 _meta:454 _anim_manifest:461
+fn: facing_count:25 facing_cardinal_stride:36 k_from_rot:43 k_from_facing:56 facing_from_k:75 k_from_facing_stable:95 is_canvas_outline_enabled:118 set_canvas_outline_enabled:125 apply_canvas_outline:131 sprite:143 animated:153 play_anim:169 _has_anim_frames:203 _anim_key_with_frames:207 apply:225 fit:239 _apply_disp:253 anchor_info:267 texture:272 has_anim:276 _kick_facing_fade:281 _key:332 _anim_tex_key:360 _sprite_frames:364 _apply_anchor:419 _read_outline_env_once:431 _is_outline_material:440 _outline_material:447 _meta:456 _anim_manifest:463
 
 ## tools/clerk-move-lab/scripts/hud.gd (50)
 const: MoveTuning:3
@@ -1589,9 +1593,9 @@ const: Cannon:2 Shot:3 Shelf:4 Skills:5 Tuning:6 Sheet:7
 cls: LiveHost:9 TestPlayer:17 Guest:21
 fn: need:47 make_guest:51 flights:59 finish_flights:66 _ready:70 run:73
 
-## tools/view3d_shot.gd (127)
+## tools/view3d_shot.gd (130)
 const: OUT_DIR:6
-fn: _ready:28 _process:37 _tap_key:89 _stock_shelves:109
+fn: _ready:28 _process:37 _tap_key:92 _stock_shelves:112
 
 ## tools/voxel_canvas_outline_check.gd (51)
 const: Vox:5

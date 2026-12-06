@@ -12,6 +12,7 @@ const Goods = preload("res://scripts/view3d/view3d_goods.gd")
 const Overlays = preload("res://scripts/view3d/view3d_overlays.gd")
 const Walls = preload("res://scripts/view3d/view3d_walls.gd")
 const Cartons = preload("res://scripts/view3d/view3d_cartons.gd")
+const Actors = preload("res://scripts/view3d/view3d_actors.gd")
 
 const PX := 64.0 ## 1 格 = 64 px = 1 m
 const RESCAN_SEC := 0.25
@@ -59,6 +60,8 @@ var _built := false
 var _shell_2d: Array[Node] = []
 ## South wall segments: [{x, z, mats: [StandardMaterial3D], alpha}]
 var _south_segs: Array[Dictionary] = []
+## 2D AnimatedSprite2D id → GLB actor holder (characters with a GLB; others stay billboards).
+var _actor_proxies: Dictionary = {}
 ## Height used for the south-wall fade reach (GLB walls are taller than the box fallback).
 var _wall_h := WALL_H
 
@@ -343,7 +346,7 @@ func _fade_south_wall(delta: float) -> void:
 	## Floor depth hidden behind a WALL_H wall, plus a body height of margin.
 	var reach := (_wall_h + 1.2) / maxf(tan(pitch), 0.2)
 	var feet: Array[Vector3] = []
-	for id in _sprite_proxies.keys():
+	for id in _sprite_proxies.keys() + _actor_proxies.keys():
 		var src := instance_from_id(id) as Node2D
 		if src == null or not is_instance_valid(src):
 			continue
@@ -470,8 +473,12 @@ func _rescan() -> void:
 				_hide_item(ci) ## drawn by the GLB (body, layered goods, occluders)
 			else:
 				seen[ci.get_instance_id()] = true
-				if not _sprite_proxies.has(ci.get_instance_id()):
-					_sprite_proxies[ci.get_instance_id()] = _make_sprite_proxy(ci)
+				var sid := ci.get_instance_id()
+				if not _sprite_proxies.has(sid) and not _actor_proxies.has(sid):
+					if Actors.has_glb(ci):
+						_actor_proxies[sid] = Actors.make(ci as AnimatedSprite2D, _sprites_root)
+					else:
+						_sprite_proxies[sid] = _make_sprite_proxy(ci)
 				_hide_item(ci)
 		elif n != _world and n is CanvasItem and not (n is CollisionObject2D) and not _has_body_child(n) and not _has_sprite_below(n):
 			## Labels, rings, prompts: keep them 2D but follow the 3D position.
@@ -486,6 +493,12 @@ func _rescan() -> void:
 			if is_instance_valid(p):
 				p.queue_free()
 			_sprite_proxies.erase(id)
+	for id in _actor_proxies.keys():
+		if not seen.has(id):
+			var pa: Node = _actor_proxies[id]
+			if is_instance_valid(pa):
+				pa.queue_free()
+			_actor_proxies.erase(id)
 	for id in _goods_sig.keys():
 		if not seen.has(id):
 			_goods_sig.erase(id)
@@ -608,6 +621,18 @@ func _sync_sprites() -> void:
 		if src == null or not is_instance_valid(src) or not is_instance_valid(s):
 			continue
 		_copy_sprite(src, s, cam_back)
+	var dt := get_process_delta_time()
+	for id in _actor_proxies.keys():
+		var a := instance_from_id(id) as AnimatedSprite2D
+		var h: Node3D = _actor_proxies[id]
+		if a == null or not is_instance_valid(a) or not is_instance_valid(h):
+			continue
+		if Actors.model_id_of(a) != String(h.get_meta("model_id", "")):
+			## Skin changed: rebuild on the next rescan (GLB or billboard).
+			h.queue_free()
+			_actor_proxies.erase(id)
+			continue
+		Actors.sync(h, a, to3(_ground_of(a)), dt)
 
 
 func _copy_sprite(src: Node2D, s: Sprite3D, cam_back: Vector3) -> void:

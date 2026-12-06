@@ -1,0 +1,150 @@
+extends RefCounted
+## D 路線 Phase 2：有 GLB 的角色在 3D 畫面用即時骨架模型；沒有的照舊用 16 向看板（Jackson 2026-12-06）。
+## 只讀 2D 角色精靈的 meta（vox_anim_id／vox_anim_name／vox_anim_facing），不改玩法。
+## 加新角色：在 GLB_BY_MODEL 加一行（GLB 要有骨架與內建動畫），其餘自動。
+
+## model id → { glb, height（米，站姿）, clips：遊戲動作 → [片段, 速度, 循環] }。
+## 對應沿用 tools/glbkit/skinned.py（player_glb 的 10 段 human_0000xx）；沒有片段的動作先用站姿。
+const GLB_BY_MODEL := {
+	"player_glb": {
+		"glb": "res://art/src/glb/player_glb.glb",
+		"height": 1.3,
+		"clips": {
+			"idle": ["human_000093", 1.0, true],
+			"walk": ["human_000089", 1.0, true],
+			"walk_carry": ["human_000089", 1.0, true],
+			"run": ["human_000089", 1.4, true],
+			"dash": ["human_000089", 1.8, true],
+			"fight": ["human_000076", 1.0, true],
+			"down": ["human_000014", 1.0, false],
+			"slip": ["human_000014", 1.4, false],
+		},
+	},
+}
+const FALLBACK_CLIP := "idle"
+## Actions that show a carried carton in front of the chest (the 2D frames have it baked in).
+const CARRY_ANIMS := ["walk_carry", "restock", "deliver"]
+const CARTON_GLB := "res://art/src/glb/carton_kraft.glb"
+const TURN_SPEED := 14.0
+
+static var _scene_cache: Dictionary = {}
+static var _anim_lib_cache: Dictionary = {}
+
+
+static func model_id_of(spr: Node) -> String:
+	return String(spr.get_meta("vox_anim_id", "")) if spr is AnimatedSprite2D else ""
+
+
+static func has_glb(spr: Node) -> bool:
+	var id := model_id_of(spr)
+	return id != "" and GLB_BY_MODEL.has(id) and _scene(String(GLB_BY_MODEL[id]["glb"])) != null
+
+
+## Builds the 3D actor: holder (yaw, position) → model (scaled to stand height) + AnimationPlayer.
+static func make(spr: AnimatedSprite2D, parent: Node3D) -> Node3D:
+	var id := model_id_of(spr)
+	var entry: Dictionary = GLB_BY_MODEL[id]
+	var model := _scene(String(entry["glb"])).instantiate() as Node3D
+	var holder := Node3D.new()
+	holder.name = "Actor_%s" % id
+	holder.set_meta("model_id", id)
+	holder.add_child(model)
+	var Props = load("res://scripts/view3d/view3d_props.gd")
+	var box: AABB = Props.merged_aabb(model)
+	var s := float(entry["height"]) / maxf(box.size.y, 0.0001)
+	model.scale = Vector3.ONE * s
+	model.position = Vector3(0.0, -box.position.y * s, 0.0)
+	var ap := _find_player(model)
+	if ap != null:
+		_lock_root_motion(ap, id)
+	holder.set_meta("player", ap)
+	## Carried carton (hidden unless the action carries one).
+	var carton_ps := _scene(CARTON_GLB)
+	if carton_ps != null:
+		var carton := carton_ps.instantiate() as Node3D
+		var cb: AABB = Props.merged_aabb(carton)
+		var cs := 0.32 / maxf(maxf(cb.size.x, cb.size.z), 0.0001)
+		carton.scale = Vector3.ONE * cs
+		var c := Node3D.new()
+		c.name = "Carry"
+		c.add_child(carton)
+		carton.position = Vector3(-cb.get_center().x * cs, -cb.position.y * cs, -cb.get_center().z * cs)
+		c.position = Vector3(0.0, float(entry["height"]) * 0.42, 0.2)
+		c.visible = false
+		holder.add_child(c)
+	parent.add_child(holder)
+	return holder
+
+
+## Per frame: place on the 2D body's ground point, turn toward the 2D facing, play the mapped clip.
+static func sync(holder: Node3D, spr: AnimatedSprite2D, ground3: Vector3, delta: float) -> void:
+	holder.position = ground3
+	var k := int(spr.get_meta("vox_anim_facing", 0))
+	var n := 16
+	var target := float(posmod(k, n)) * TAU / float(n)
+	holder.rotation.y = lerp_angle(holder.rotation.y, target, clampf(delta * TURN_SPEED, 0.0, 1.0))
+	var anim := String(spr.get_meta("vox_anim_name", "idle"))
+	var carry := holder.get_node_or_null("Carry") as Node3D
+	if carry != null:
+		carry.visible = anim in CARRY_ANIMS
+	var ap: AnimationPlayer = holder.get_meta("player", null)
+	if ap == null:
+		return
+	var clips: Dictionary = GLB_BY_MODEL[String(holder.get_meta("model_id"))]["clips"]
+	var spec: Array = clips.get(anim, clips.get(FALLBACK_CLIP, []))
+	if spec.is_empty() or not ap.has_animation(String(spec[0])):
+		return
+	var clip := String(spec[0])
+	var speed := float(spec[1]) * maxf(spr.speed_scale, 0.1)
+	if ap.current_animation != clip or String(holder.get_meta("anim", "")) != anim:
+		holder.set_meta("anim", anim)
+		ap.play(clip, 0.15)
+	ap.speed_scale = speed
+
+
+static func _scene(path: String) -> PackedScene:
+	if not _scene_cache.has(path):
+		_scene_cache[path] = load(path) as PackedScene if ResourceLoader.exists(path) else null
+	return _scene_cache[path]
+
+
+static func _find_player(root: Node) -> AnimationPlayer:
+	var stack: Array[Node] = [root]
+	while not stack.is_empty():
+		var n: Node = stack.pop_back()
+		if n is AnimationPlayer:
+			return n
+		for c in n.get_children():
+			stack.append(c)
+	return null
+
+
+## Keeps the character in place: zero the hips' horizontal translation (the 2D body moves it),
+## and set loop modes from the clip table. Done once per model on a shared, duplicated library.
+static func _lock_root_motion(ap: AnimationPlayer, id: String) -> void:
+	var libs := ap.get_animation_library_list()
+	if libs.is_empty():
+		return
+	var lib_name: StringName = libs[0]
+	if not _anim_lib_cache.has(id):
+		var lib := ap.get_animation_library(lib_name).duplicate(true) as AnimationLibrary
+		var loops := {}
+		for spec in (GLB_BY_MODEL[id]["clips"] as Dictionary).values():
+			loops[String(spec[0])] = bool(spec[2]) or bool(loops.get(String(spec[0]), false))
+		for an in lib.get_animation_list():
+			var a := lib.get_animation(an)
+			a.loop_mode = Animation.LOOP_LINEAR if bool(loops.get(String(an), true)) else Animation.LOOP_NONE
+			for t in a.get_track_count():
+				if a.track_get_type(t) != Animation.TYPE_POSITION_3D:
+					continue
+				if not String(a.track_get_path(t)).to_lower().ends_with("hips"):
+					continue
+				if a.track_get_key_count(t) == 0:
+					continue
+				var v0: Vector3 = a.track_get_key_value(t, 0)
+				for i in a.track_get_key_count(t):
+					var v: Vector3 = a.track_get_key_value(t, i)
+					a.track_set_key_value(t, i, Vector3(v0.x, v.y, v0.z))
+		_anim_lib_cache[id] = lib
+	ap.remove_animation_library(lib_name)
+	ap.add_animation_library(lib_name, _anim_lib_cache[id])

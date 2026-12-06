@@ -43,6 +43,9 @@ func _process(delta: float) -> void:
 			if a.begins_with("--scenario="):
 				sc = int(a.get_slice("=", 1))
 		_game.get("state").apply_scenario(sc)
+		for a in OS.get_cmdline_user_args():
+			if a.begins_with("--skin="):
+				_game.get("state").set("skin_id", a.get_slice("=", 1))
 		_game.call("_begin_day")
 		_t = 0.0
 		return
