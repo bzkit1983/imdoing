@@ -15,6 +15,8 @@ const Cartons = preload("res://scripts/view3d/view3d_cartons.gd")
 const Actors = preload("res://scripts/view3d/view3d_actors.gd")
 const XRay = preload("res://scripts/view3d/view3d_xray.gd")
 const Layout = preload("res://scripts/view3d/view3d_layout.gd")
+const Perf = preload("res://scripts/view3d/view3d_perf.gd")
+const Smooth = preload("res://scripts/view3d/view3d_smooth.gd")
 
 const PX := 64.0 ## 1 格 = 64 px = 1 m
 const RESCAN_SEC := 0.25
@@ -33,6 +35,10 @@ const PITCH_MIN := 35.0
 const PITCH_MAX := 75.0
 const PITCH_STICK_RATE := 45.0 ## 搖桿推盡時每秒幾度
 const PITCH_STICK_DEAD := 0.25
+## 3D 鏡頭目標一幀跳超過這個距離（換場景、切 Overview、傳送）就直接到位，不平滑。
+const CAMERA_SNAP_PX := 640.0
+## 鏡像在所有角色移動之後才跑（物理格記位置、畫面幀先放角色再放鏡頭）；遊戲內最大的是砲台 110。
+const LATE_PRIORITY := 1000
 
 ## Compatibility renderer: the sun is much stronger than its number suggests; tuned against the 2D floor colour.
 const AMBIENT_ENERGY := 0.45
@@ -80,6 +86,12 @@ var _layout: Node3D
 var _self_mod: Dictionary = {}
 ## Height used for the south-wall fade reach (GLB walls are taller than the box fallback).
 var _wall_h := WALL_H
+## 角色位置物理插值（view3d_smooth.gd）與 F11 量測（view3d_perf.gd）。
+var _smooth = Smooth.new()
+var _perf = Perf.new()
+## 3D 鏡頭自己平滑後的注視點（2D px）與它跟的 Camera2D；id 0 = 下一幀直接到位。
+var _cam_center := Vector2.ZERO
+var _cam_follow_id := 0
 
 
 ## Phase 2: 3D is the default view. `-- --view2d` or IMDOING_VIEW3D=0 keeps the old 2D view;
@@ -116,6 +128,8 @@ func setup(day_host: Node) -> void:
 	_world = host._world
 	visible = false
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	process_priority = LATE_PRIORITY
+	process_physics_priority = LATE_PRIORITY
 	print("[view3d] attached — F9 or Ctrl+9 toggles 2D/3D, F10 or Ctrl+0 cycles camera presets, F11 or Ctrl+8 shows fps")
 	var want := show_pref == 1 if show_pref >= 0 else is_enabled()
 	if want:
@@ -147,23 +161,41 @@ func _exit_tree() -> void:
 	_restore_2d()
 
 
+func _physics_process(_delta: float) -> void:
+	if _showing_3d:
+		_smooth.physics_tick()
+
+
+## Section names shown on the F11 panel, in the order _process runs them.
+const PERF_SECTIONS := ["rescan", "sprites", "actors", "wall", "camera", "overlays", "door+layout"]
+
+
 func _process(delta: float) -> void:
 	_poll_dev_keys()
 	if _world == null or not is_instance_valid(_world) or not _world.is_inside_tree():
 		return
 	if not _showing_3d:
 		return
+	_perf.begin()
 	_rescan_in -= delta
 	if _rescan_in <= 0.0:
 		_rescan_in = RESCAN_SEC
 		_rescan()
+	_perf.lap("rescan")
 	_sync_sprites()
+	_perf.lap("sprites")
+	_sync_actors()
+	_perf.lap("actors")
 	_fade_south_wall(delta)
+	_perf.lap("wall")
 	_tick_pitch_stick(delta)
 	_sync_camera()
-	_overlays.sync(_overlay_nodes, _cam, get_viewport(), _ground_of)
+	_perf.lap("camera")
+	_overlays.sync(_overlay_nodes, _cam, get_viewport(), _ground_of, _shift_of)
+	_perf.lap("overlays")
 	_sync_door()
 	_layout.sync(host)
+	_perf.lap("door+layout")
 
 
 ## Polled, not _input: gameplay / HUD input handlers mark key events handled before they reach us.
@@ -179,26 +211,25 @@ func _poll_dev_keys() -> void:
 		print("[view3d] %s" % ("3D" if _showing_3d else "2D"))
 	if _key_edge("fps", Input.is_physical_key_pressed(KEY_F11) or (ctrl and Input.is_physical_key_pressed(KEY_8))):
 		_toggle_fps()
-	if _fps_label != null:
-		_fps_left -= get_process_delta_time()
-		if _fps_left <= 0.0:
-			_fps_left = 0.5
-			_fps_label.text = "%d fps · %s · %d draw" % [Engine.get_frames_per_second(), "3D" if _showing_3d else "2D", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)]
+	if _fps_label != null and _perf.frame(get_process_delta_time()):
+		var counts := "proxies: %d sprite · %d actor · %d prop · %d overlay" % [_sprite_proxies.size(), _actor_proxies.size(), _prop_proxies.size(), _overlay_nodes.size()]
+		_fps_label.text = _perf.text("3D" if _showing_3d else "2D", PERF_SECTIONS, counts, get_viewport())
 	if _key_edge("preset", Input.is_physical_key_pressed(KEY_F10) or (ctrl and Input.is_physical_key_pressed(KEY_0))):
 		camera_preset = (camera_preset + 1) % CAMERA_PRESETS.size()
 		pitch_adjust = 0.0
 		print("[view3d] camera preset %d pitch=%.0f fov=%.0f" % [camera_preset, CAMERA_PRESETS[camera_preset][0], CAMERA_PRESETS[camera_preset][1]])
 
 
-## Dev frame-rate readout (F11 or Ctrl+8): fps, view, draw calls; for measuring on a desktop GPU.
+## Dev frame-rate readout (F11 or Ctrl+8): frame times, 1% low, CPU per View3D section, GPU counts
+## (view3d_perf.gd); for measuring on a desktop GPU. Screenshot the panel to compare builds.
 var _fps_label: Label
-var _fps_left := 0.0
 
 
 func _toggle_fps() -> void:
 	if _fps_label != null:
 		_fps_label.get_parent().queue_free()
 		_fps_label = null
+		_perf.set_active(false)
 		return
 	var layer := CanvasLayer.new()
 	layer.layer = 99
@@ -209,7 +240,8 @@ func _toggle_fps() -> void:
 	_fps_label.add_theme_color_override("font_outline_color", Color("121212"))
 	_fps_label.add_theme_constant_override("outline_size", 4)
 	layer.add_child(_fps_label)
-	_fps_left = 0.0
+	_fps_label.text = "…"
+	_perf.set_active(true)
 
 
 func _key_edge(id: String, down: bool) -> bool:
@@ -226,6 +258,8 @@ func _set_showing_3d(on: bool) -> void:
 	if not _built:
 		return
 	if on:
+		_smooth.clear()
+		_cam_follow_id = 0
 		_cam.make_current()
 		for n in _shell_2d:
 			if is_instance_valid(n):
@@ -772,6 +806,9 @@ func _sync_sprites() -> void:
 			continue
 		_copy_sprite(src, s, cam_back)
 		XRay.sync_sprite_ghost(s)
+
+
+func _sync_actors() -> void:
 	var dt := get_process_delta_time()
 	for id in _actor_proxies.keys():
 		var a := instance_from_id(id) as AnimatedSprite2D
@@ -836,7 +873,8 @@ func _copy_sprite(src: Node2D, s: Sprite3D, cam_back: Vector3) -> void:
 	var gscale := src.global_transform.get_scale()
 	## Ground point: nearest physics body (actor / fixture), else the sprite's own origin.
 	var ground := _ground_of(src)
-	var origin := src.global_position
+	## Interpolated between physics ticks (view3d_smooth.gd): the sprite rides along with its body.
+	var origin := src.global_position + _shift_of(src)
 	## Oblique contract v = y − z: px above the ground point = height.
 	var lift_px := ground.y - origin.y
 	var flat := _effective_z(src) < 0
@@ -874,14 +912,33 @@ static func _is_logic_node(n: Node) -> bool:
 		or n is NavigationLink2D or n is Skeleton2D or n is Joint2D
 
 
-func _ground_of(n: Node) -> Vector2:
+## Nearest physics body above `n` (actor / fixture), or null.
+func _body_of(n: Node) -> Node2D:
 	var cur := n.get_parent()
 	while cur != null and cur != _world:
 		if cur is CollisionObject2D:
-			return (cur as Node2D).global_position
+			return cur as Node2D
 		cur = cur.get_parent()
+	return null
+
+
+## Floor point of `n` for this rendered frame; moving characters are interpolated between physics ticks.
+func _ground_of(n: Node) -> Vector2:
+	var body := _body_of(n)
+	if body is CharacterBody2D:
+		return _smooth.pos(body)
+	if body != null:
+		return body.global_position
 	if n is CanvasItem:
 		return (n as CanvasItem).get_global_transform().origin
+	return Vector2.ZERO
+
+
+## Drawn minus real position of the character `n` rides on (zero for fixtures and loose nodes).
+func _shift_of(n: Node) -> Vector2:
+	var body := _body_of(n)
+	if body is CharacterBody2D:
+		return _smooth.shift(body)
 	return Vector2.ZERO
 
 
@@ -948,7 +1005,7 @@ func _sync_camera() -> void:
 	var center := Vector2.ZERO
 	var zoom := 1.0
 	if cam2 != null:
-		center = cam2.get_screen_center_position()
+		center = _camera_center(cam2)
 		zoom = maxf(cam2.zoom.y, 0.05)
 	else:
 		center = host.FLOOR_ORIGIN + host.FLOOR_SIZE * 0.5
@@ -962,3 +1019,23 @@ func _sync_camera() -> void:
 	var eye := target + Vector3(0.0, sin(pitch), cos(pitch)) * dist
 	_cam.global_position = eye
 	_cam.look_at(target, Vector3.UP)
+
+
+## Where the 3D camera looks (2D px). Not Camera2D's own smoothed centre: that chases a target which
+## jumps once per physics tick, so camera and player moved on different beats and jittered against
+## each other. Here the target is the interpolated player (when the camera rides on a character) and
+## the smoothing is frame-rate independent, with the same speed as the 2D camera.
+func _camera_center(cam2: Camera2D) -> Vector2:
+	var target := cam2.get_target_position()
+	var parent := cam2.get_parent()
+	if not cam2.top_level and parent is CharacterBody2D:
+		target += _smooth.shift(parent as Node2D)
+	var id := cam2.get_instance_id()
+	if id != _cam_follow_id or not cam2.position_smoothing_enabled or target.distance_to(_cam_center) > CAMERA_SNAP_PX:
+		_cam_center = target
+		_cam_follow_id = id
+	else:
+		var k := 1.0 - exp(-cam2.position_smoothing_speed * get_process_delta_time())
+		_cam_center = _cam_center.lerp(target, k)
+	## offset = screen shake; Camera2D also adds it after smoothing.
+	return _cam_center + cam2.offset
