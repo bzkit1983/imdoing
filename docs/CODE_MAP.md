@@ -1415,13 +1415,13 @@ fn: signature:27 rebuild:36 _find_slot:91 _board_ratio:98 _board_gap:107 _goods_
 const: Props:6 StateScript:7 Vox:8 PX:10 LIFT:11 GRID_COLOR:12 TARGET_COLOR:13 OK_COLOR:14 BAD_COLOR:15
 fn: _init:24 controller_of:38 sync:49 _draw_grid:76 _sync_ghost:108 _model_id_for:129 _tint:139 _mat:151
 
-## godot/game/scripts/view3d/view3d_mirror.gd (964)
-const: StateScript:8 Props:9 Vox:10 Goods:11 Overlays:12 Walls:13 Cartons:14 Actors:15 XRay:16 Layout:17 PX:19 RESCAN_SEC:20 WALL_H:21 SOUTH_FADE_ALPHA:23 SHADOW_MAX_LIFT_PX:25 SOUTH_FADE_SPEED:26 WALL_T:27 DOOR_W:28 CAMERA_PRESETS:30 PITCH_MIN:32 PITCH_MAX:33 PITCH_STICK_RATE:34 PITCH_STICK_DEAD:35 AMBIENT_ENERGY:38 SUN_ENERGY:39
-fn: is_enabled:87 attach_if_enabled:104 setup:114 _build:126 _exit_tree:145 _process:150 _poll_dev_keys:174 _toggle_fps:198 _key_edge:215 _set_showing_3d:221 _env_f:240 to3:247 _build_environment:253 _build_shell:274 _build_lounge:338 _build_box_walls:360 _hide_2d_shell:372 _door_leaves_of:389 _sync_door:403 _wall_run:416 _fade_south_wall:447 _floor_texture:480 _crop_tile:495 _flat_mat:510 _hide_named:520 _hide_tree:527 _hide_item:534 _restore_2d:544 _rescan:559 _try_placeholder:632 _try_prop:662 _sync_cartons:697 _sync_goods:715 _has_sprite_below:740 _has_body_child:747 _make_sprite_proxy:754 _sync_sprites:766 _copy_sprite:789 _is_logic_node:869 _ground_of:877 _effective_z:888 _global_modulate:901 pitch_deg:915 _tick_pitch_stick:921 _right_stick_busy:934 _sync_camera:946
+## godot/game/scripts/view3d/view3d_mirror.gd (1041)
+const: StateScript:8 Props:9 Vox:10 Goods:11 Overlays:12 Walls:13 Cartons:14 Actors:15 XRay:16 Layout:17 Perf:18 Smooth:19 PX:21 RESCAN_SEC:22 WALL_H:23 SOUTH_FADE_ALPHA:25 SHADOW_MAX_LIFT_PX:27 SOUTH_FADE_SPEED:28 WALL_T:29 DOOR_W:30 CAMERA_PRESETS:32 PITCH_MIN:34 PITCH_MAX:35 PITCH_STICK_RATE:36 PITCH_STICK_DEAD:37 CAMERA_SNAP_PX:39 LATE_PRIORITY:41 AMBIENT_ENERGY:44 SUN_ENERGY:45 PERF_SECTIONS:170
+fn: is_enabled:99 attach_if_enabled:116 setup:126 _build:140 _exit_tree:159 _physics_process:164 _process:173 _poll_dev_keys:206 _toggle_fps:228 _key_edge:247 _set_showing_3d:253 _env_f:274 to3:281 _build_environment:287 _build_shell:308 _build_lounge:372 _build_box_walls:394 _hide_2d_shell:406 _door_leaves_of:423 _sync_door:437 _wall_run:450 _fade_south_wall:481 _floor_texture:514 _crop_tile:529 _flat_mat:544 _hide_named:554 _hide_tree:561 _hide_item:568 _restore_2d:578 _rescan:593 _try_placeholder:666 _try_prop:696 _sync_cartons:731 _sync_goods:749 _has_sprite_below:774 _has_body_child:781 _make_sprite_proxy:788 _sync_sprites:800 _sync_actors:811 _copy_sprite:826 _is_logic_node:907 _body_of:916 _ground_of:926 _shift_of:938 _effective_z:945 _global_modulate:958 pitch_deg:972 _tick_pitch_stick:978 _right_stick_busy:991 _sync_camera:1003 _camera_center:1028
 
-## godot/game/scripts/view3d/view3d_overlays.gd (83)
+## godot/game/scripts/view3d/view3d_overlays.gd (85)
 const: PX:6
-fn: sync:13 restore:55 _restore_one:60 _get_pos:71 _set_pos:79
+fn: sync:14 restore:57 _restore_one:62 _get_pos:73 _set_pos:81
 
 ## godot/game/scripts/view3d/view3d_poses.gd (193)
 const: FPS:10 POSES:11 OVERLAY_ON:45 ARM_BONES:46

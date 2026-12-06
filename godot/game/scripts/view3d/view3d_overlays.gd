@@ -9,8 +9,9 @@ const PX := 64.0
 var _state: Dictionary = {}
 
 
-## `nodes`: overlay roots collected by the mirror's rescan. `ground_of` maps a node to its floor point (2D px).
-func sync(nodes: Array, cam: Camera3D, vp: Viewport, ground_of: Callable) -> void:
+## `nodes`: overlay roots collected by the mirror's rescan. `ground_of` maps a node to its floor point (2D px);
+## `shift_of` gives how far its character is drawn from its physics position this frame (interpolation).
+func sync(nodes: Array, cam: Camera3D, vp: Viewport, ground_of: Callable, shift_of: Callable) -> void:
 	if cam == null or vp == null:
 		return
 	var canvas_inv := vp.get_canvas_transform().affine_inverse()
@@ -38,7 +39,8 @@ func sync(nodes: Array, cam: Camera3D, vp: Viewport, ground_of: Callable) -> voi
 		var base_global := parent_xf * base
 		var ground: Vector2 = ground_of.call(ci)
 		var lift := ground.y - base_global.y
-		var p3 := Vector3(base_global.x / PX, lift / PX, ground.y / PX)
+		var drawn_x := base_global.x + (shift_of.call(ci) as Vector2).x
+		var p3 := Vector3(drawn_x / PX, lift / PX, ground.y / PX)
 		var next := base
 		if not cam.is_position_behind(p3):
 			var want_global := canvas_inv * cam.unproject_position(p3)
