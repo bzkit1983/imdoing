@@ -662,7 +662,7 @@ func _try_prop(body: StaticBody2D, seen: Dictionary) -> bool:
 			if c is CollisionShape2D and (c as CollisionShape2D).shape is RectangleShape2D:
 				size = ((c as CollisionShape2D).shape as RectangleShape2D).size
 		var k := int(spr.get_meta("vox_k", 0))
-		var model := Props.place_glb(String(entry["glb"]), to3(body.global_position), size / PX, k, float(entry.get("yaw", 0.0)))
+		var model := Props.place_glb(String(entry["glb"]), to3(body.global_position), size / PX, k, float(entry.get("yaw", 0.0)), float(entry.get("height", 1.0)))
 		if model == null:
 			_prop_proxies[id] = null
 			return false
@@ -694,7 +694,7 @@ func _sync_cartons(body: Node, holder: Node3D, k: int) -> void:
 		root = Node3D.new()
 		root.name = "Cartons"
 		pivot.add_child(root)
-	Cartons.rebuild(root, body, (pivot.get_child(0) as Node3D).scale.y)
+	Cartons.rebuild(root, body, (pivot.get_child(0) as Node3D).scale)
 
 
 ## Rebuild the shelf's 3D goods when its stock changes.
@@ -712,11 +712,13 @@ func _sync_goods(body: Node, holder: Node3D, entry: Dictionary, k: int) -> void:
 		root = Node3D.new()
 		root.name = "Goods"
 		pivot.add_child(root)
-	var model_scale := (pivot.get_child(0) as Node3D).scale.y
+	var sc := (pivot.get_child(0) as Node3D).scale
 	var boards_m: Array = []
+	var boards_flat: Array = []
 	for h in entry["boards"]:
-		boards_m.append(float(h) * model_scale)
-	Goods.rebuild(root, body, String(entry.get("model_base", "")), boards_m, float(entry.get("goods_ratio", 0.0)))
+		boards_m.append(float(h) * sc.y)
+		boards_flat.append(float(h) * sc.x)
+	Goods.rebuild(root, body, String(entry.get("model_base", "")), boards_m, float(entry.get("goods_ratio", 0.0)), boards_flat)
 
 
 ## Containers of sprites (LayeredShelf, LayeredRestock, actor visual groups) are walked, not treated as

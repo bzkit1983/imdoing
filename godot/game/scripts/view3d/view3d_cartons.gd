@@ -25,8 +25,8 @@ static func signature(restock: Node, k: int) -> String:
 	return "%s|%s|%d" % [String(lr.get("_model_base")), String(lr.get("_last_sig")), k]
 
 
-## Fills `root` (child of the GLB pivot, unscaled; `model_scale` = the GLB's scale) with cartons.
-static func rebuild(root: Node3D, restock: Node, model_scale: float) -> void:
+## Fills `root` (child of the GLB pivot, unscaled; `model_scale` = the GLB's scale, y may be squashed) with cartons.
+static func rebuild(root: Node3D, restock: Node, model_scale: Vector3) -> void:
 	for c in root.get_children():
 		c.queue_free()
 	var lr := restock.get_node_or_null("LayeredRestock")
@@ -52,7 +52,7 @@ static func rebuild(root: Node3D, restock: Node, model_scale: float) -> void:
 		if b < 0 or b >= boards.size() or slot < 0 or slot >= xs.size():
 			continue
 		var row := String(fo.get("row", "front"))
-		var g := _fit(ps, float(lay["size"]) * model_scale)
+		var g := _fit(ps, float(lay["size"]) * model_scale.x)
 		if g == null:
 			continue
 		g.position = Vector3(float(xs[slot]), float(boards[b]), float(zs.get(row, 0.0))) * model_scale

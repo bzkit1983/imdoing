@@ -116,7 +116,7 @@ func _sync_ghost(host: Node, held: String, rot: int, center: Vector3, footprint:
 		_ghost = null
 		var entry := Props.glb_for(mid) if mid != "" else {}
 		if not entry.is_empty():
-			_ghost = Props.place_glb(String(entry["glb"]), Vector3.ZERO, footprint, k, float(entry.get("yaw", 0.0)))
+			_ghost = Props.place_glb(String(entry["glb"]), Vector3.ZERO, footprint, k, float(entry.get("yaw", 0.0)), float(entry.get("height", 1.0)))
 		if _ghost != null:
 			add_child(_ghost)
 	if _ghost == null:

@@ -4,16 +4,19 @@ extends RefCounted
 
 ## vox_id → { glb, yaw, boards }。yaw（度）把 GLB 正面轉到 +Z（南，k=0）。
 ## boards：分層貨架層板頂面高度（GLB 模型單位），給 view3d_goods.gd 放商品；model_base 對 art/layered_shelf/。
+## height：高度比例（見 SHELF_HEIGHT）。
 ## goods_ratio：商品放大倍數（不填就用層板間距比；冰櫃兩層幾乎同高，要手動給）。
 ## 沒有列在這裡的傢俬用烘焙圖立牌回退（view3d_mirror.gd）。
+## 貨架／補貨架高度比例（只改高度，不重做模型）。Jackson 2026-12-06：原比例太高。
+const SHELF_HEIGHT := 0.75
 const GLB_BY_ID := {
 	"register_glb": {"glb": "res://art/src/glb/cashier_glb.glb", "yaw": 0.0},
-	"restock_dry": {"glb": "res://art/src/glb/restock_dry_empty.glb", "yaw": 0.0},
-	"restock_frozen": {"glb": "res://art/glb3d/restock_frozen_empty.glb", "yaw": 0.0},
-	"restock_ice": {"glb": "res://art/glb3d/restock_ice_empty.glb", "yaw": 0.0},
-	"shelf_dry": {"glb": "res://art/glb3d/shelf_dry_empty.glb", "yaw": 0.0, "model_base": "shelf_dry", "boards": [0.13, 0.48, 0.83]},
-	"shelf_frozen": {"glb": "res://art/glb3d/shelf_frozen_empty.glb", "yaw": 0.0, "model_base": "shelf_frozen", "boards": [0.40, 0.65, 0.89]},
-	"shelf_ice": {"glb": "res://art/glb3d/shelf_ice_empty.glb", "yaw": 0.0, "model_base": "shelf_ice", "boards": [0.15, 0.16], "goods_ratio": 1.6},
+	"restock_dry": {"glb": "res://art/src/glb/restock_dry_empty.glb", "yaw": 0.0, "height": SHELF_HEIGHT},
+	"restock_frozen": {"glb": "res://art/glb3d/restock_frozen_empty.glb", "yaw": 0.0, "height": SHELF_HEIGHT},
+	"restock_ice": {"glb": "res://art/glb3d/restock_ice_empty.glb", "yaw": 0.0, "height": SHELF_HEIGHT},
+	"shelf_dry": {"glb": "res://art/glb3d/shelf_dry_empty.glb", "yaw": 0.0, "height": SHELF_HEIGHT, "model_base": "shelf_dry", "boards": [0.13, 0.48, 0.83]},
+	"shelf_frozen": {"glb": "res://art/glb3d/shelf_frozen_empty.glb", "yaw": 0.0, "height": SHELF_HEIGHT, "model_base": "shelf_frozen", "boards": [0.40, 0.65, 0.89]},
+	"shelf_ice": {"glb": "res://art/glb3d/shelf_ice_empty.glb", "yaw": 0.0, "height": SHELF_HEIGHT, "model_base": "shelf_ice", "boards": [0.15, 0.16], "goods_ratio": 1.6},
 }
 const DOOR_GLB := "res://art/src/glb/door_glb.glb"
 const DOOR_YAW := 180.0
@@ -56,7 +59,8 @@ static func yaw_for_k(k: int) -> float:
 
 ## Instance `path`, then scale it uniformly to sit inside `footprint` (m, x×z in world axes),
 ## centered on `center` with its bottom on the floor, facing `k`. Returns null if the GLB is missing.
-static func place_glb(path: String, center: Vector3, footprint: Vector2, k: int, yaw_offset: float) -> Node3D:
+## `height`：只縮放高度（1 = 原比例）；寬深仍貼合佔地。Jackson 2026-12-06：貨架、補貨架太高 → 0.75。
+static func place_glb(path: String, center: Vector3, footprint: Vector2, k: int, yaw_offset: float, height: float = 1.0) -> Node3D:
 	var ps := load_scene(path)
 	if ps == null:
 		return null
@@ -79,9 +83,9 @@ static func place_glb(path: String, center: Vector3, footprint: Vector2, k: int,
 	var fx := footprint.y if quarter else footprint.x
 	var fz := footprint.x if quarter else footprint.y
 	var s := minf(fx / box.size.x, fz / box.size.z)
-	model.scale = Vector3.ONE * s
+	model.scale = Vector3(s, s * height, s)
 	var c := box.get_center()
-	model.position = Vector3(-c.x * s, -box.position.y * s, -c.z * s)
+	model.position = Vector3(-c.x * s, -box.position.y * s * height, -c.z * s)
 	pivot.rotation_degrees = Vector3(0.0, yaw, 0.0)
 	holder.position = center
 	return holder
