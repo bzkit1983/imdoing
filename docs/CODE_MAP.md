@@ -1395,13 +1395,17 @@ fn: font:52 font_bold:56 font_black:60 _face_for_weight:64 fit:74 px:81 px_btn:8
 const: Tuning:3 UiFont:4 Shot:5 RADIUS:6
 fn: is_net_puppet:23 apply_net_pose:27 apply_net_ammo:31 _broadcast_ammo_state:43 capacity:54 interval:57 _ready:60 refresh:82 available_for:92 load_from:95 retrieve_to:108 reset_aim:117 _nearest:121 choose_target:144 _physics_process:158 tick_fire:171 dismiss:208
 
+## godot/game/scripts/view3d/view3d_cartons.gd (85)
+const: LayeredRestock:8 LAYOUT:11
+fn: signature:21 rebuild:29 _scene:62 _fit:69
+
 ## godot/game/scripts/view3d/view3d_goods.gd (132)
 const: LayeredShelf:6 VOX_PER_M:8 MAX_SLOTS:9 GLB_BY_SKU:11
 fn: signature:27 rebuild:34 _find_slot:85 _board_ratio:92 _board_gap:101 _goods_scene:107 _fit:117
 
-## godot/game/scripts/view3d/view3d_mirror.gd (723)
-const: StateScript:8 Props:9 Vox:10 Goods:11 Overlays:12 Walls:13 PX:15 RESCAN_SEC:16 WALL_H:17 SOUTH_FADE_ALPHA:19 SOUTH_FADE_SPEED:20 WALL_T:21 DOOR_W:22 CAMERA_PRESETS:24 AMBIENT_ENERGY:27 SUN_ENERGY:28
-fn: is_enabled:65 attach_if_enabled:74 setup:84 _build:96 _exit_tree:113 _process:118 _poll_dev_keys:140 _key_edge:151 _set_showing_3d:157 _env_f:176 to3:183 _build_environment:189 _build_shell:210 _build_box_walls:257 _hide_2d_shell:269 _collect_door_leaves:284 _sync_door:296 _wall_run:307 _fade_south_wall:338 _floor_texture:371 _crop_tile:386 _flat_mat:401 _hide_named:411 _hide_tree:418 _hide_item:425 _restore_2d:435 _rescan:445 _try_prop:500 _sync_goods:533 _has_sprite_below:556 _has_body_child:563 _make_sprite_proxy:570 _sync_sprites:582 _copy_sprite:592 _ground_of:668 _effective_z:679 _global_modulate:692 _sync_camera:705
+## godot/game/scripts/view3d/view3d_mirror.gd (744)
+const: StateScript:8 Props:9 Vox:10 Goods:11 Overlays:12 Walls:13 Cartons:14 PX:16 RESCAN_SEC:17 WALL_H:18 SOUTH_FADE_ALPHA:20 SOUTH_FADE_SPEED:21 WALL_T:22 DOOR_W:23 CAMERA_PRESETS:25 AMBIENT_ENERGY:28 SUN_ENERGY:29
+fn: is_enabled:66 attach_if_enabled:75 setup:85 _build:97 _exit_tree:114 _process:119 _poll_dev_keys:141 _key_edge:152 _set_showing_3d:158 _env_f:177 to3:184 _build_environment:190 _build_shell:211 _build_box_walls:258 _hide_2d_shell:270 _collect_door_leaves:285 _sync_door:297 _wall_run:308 _fade_south_wall:339 _floor_texture:372 _crop_tile:387 _flat_mat:402 _hide_named:412 _hide_tree:419 _hide_item:426 _restore_2d:436 _rescan:446 _try_prop:501 _sync_cartons:536 _sync_goods:554 _has_sprite_below:577 _has_body_child:584 _make_sprite_proxy:591 _sync_sprites:603 _copy_sprite:613 _ground_of:689 _effective_z:700 _global_modulate:713 _sync_camera:726
 
 ## godot/game/scripts/view3d/view3d_overlays.gd (83)
 const: PX:6
