@@ -6,7 +6,7 @@
 
 > 2026-12-05：美術透視感改善先走 [輕量 E](art-perspective-lite-e.md)（維持 Camera2D）；「2D 模擬＋3D 呈現」（D-lite）列為該文件的備用設計。
 >
-> 2026-12-05 晚：團隊改走 D 路線，見 [`art-route-d-3d-view.md`](art-route-d-3d-view.md)。該文件範圍內（2D 模擬＋`Camera3D` 呈現、執行期載入 GLB 傢俬）解除本延後決議；Skeleton3D 角色仍待 Phase 2 決定。
+> 2026-12-05 晚：團隊改走 D 路線，見 [`art-route-d-3d-view.md`](art-route-d-3d-view.md)。該文件範圍內（2D 模擬＋`Camera3D` 呈現、執行期載入 GLB 傢俬）解除本延後決議；Skeleton3D 角色已在 Phase 2 定案（有骨架 GLB 的用即時模型）。2026-12-06 D 路線結案、隨 v2.0.0 發佈。
 
 ## 決議
 
