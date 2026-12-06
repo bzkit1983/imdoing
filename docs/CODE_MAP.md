@@ -1399,9 +1399,9 @@ fn: is_net_puppet:23 apply_net_pose:27 apply_net_ammo:31 _broadcast_ammo_state:4
 const: LayeredShelf:6 VOX_PER_M:8 MAX_SLOTS:9 GLB_BY_SKU:11
 fn: signature:27 rebuild:34 _find_slot:85 _board_ratio:92 _board_gap:101 _goods_scene:107 _fit:117
 
-## godot/game/scripts/view3d/view3d_mirror.gd (707)
-const: StateScript:8 Props:9 Vox:10 Goods:11 Overlays:12 PX:14 RESCAN_SEC:15 WALL_H:16 SOUTH_FADE_ALPHA:18 SOUTH_FADE_SPEED:19 WALL_T:20 DOOR_W:21 CAMERA_PRESETS:23 AMBIENT_ENERGY:26 SUN_ENERGY:27
-fn: is_enabled:62 attach_if_enabled:71 setup:81 _build:93 _exit_tree:110 _process:115 _poll_dev_keys:137 _key_edge:148 _set_showing_3d:154 _env_f:173 to3:180 _build_environment:186 _build_shell:207 _collect_door_leaves:268 _sync_door:280 _wall_run:291 _fade_south_wall:322 _floor_texture:355 _crop_tile:370 _flat_mat:385 _hide_named:395 _hide_tree:402 _hide_item:409 _restore_2d:419 _rescan:429 _try_prop:484 _sync_goods:517 _has_sprite_below:540 _has_body_child:547 _make_sprite_proxy:554 _sync_sprites:566 _copy_sprite:576 _ground_of:652 _effective_z:663 _global_modulate:676 _sync_camera:689
+## godot/game/scripts/view3d/view3d_mirror.gd (723)
+const: StateScript:8 Props:9 Vox:10 Goods:11 Overlays:12 Walls:13 PX:15 RESCAN_SEC:16 WALL_H:17 SOUTH_FADE_ALPHA:19 SOUTH_FADE_SPEED:20 WALL_T:21 DOOR_W:22 CAMERA_PRESETS:24 AMBIENT_ENERGY:27 SUN_ENERGY:28
+fn: is_enabled:65 attach_if_enabled:74 setup:84 _build:96 _exit_tree:113 _process:118 _poll_dev_keys:140 _key_edge:151 _set_showing_3d:157 _env_f:176 to3:183 _build_environment:189 _build_shell:210 _build_box_walls:257 _hide_2d_shell:269 _collect_door_leaves:284 _sync_door:296 _wall_run:307 _fade_south_wall:338 _floor_texture:371 _crop_tile:386 _flat_mat:401 _hide_named:411 _hide_tree:418 _hide_item:425 _restore_2d:435 _rescan:445 _try_prop:500 _sync_goods:533 _has_sprite_below:556 _has_body_child:563 _make_sprite_proxy:570 _sync_sprites:582 _copy_sprite:592 _ground_of:668 _effective_z:679 _global_modulate:692 _sync_camera:705
 
 ## godot/game/scripts/view3d/view3d_overlays.gd (83)
 const: PX:6
@@ -1410,6 +1410,10 @@ fn: sync:13 restore:55 _restore_one:60 _get_pos:71 _set_pos:79
 ## godot/game/scripts/view3d/view3d_props.gd (117)
 const: GLB_BY_ID:9 DOOR_GLB:18 DOOR_YAW:19 DOOR_LEAF_PREFIX:21 DOOR_SLIDE:22
 fn: glb_for:27 load_scene:34 yaw_for_k:45 place_glb:59 merged_aabb:90 _local_to:110
+
+## godot/game/scripts/view3d/view3d_walls.gd (108)
+const: Props:8 STRAIGHT_GLB:10 CORNER_GLB:11 SCALE:13 STRAIGHT_LEN:14 STRAIGHT_FACE_Z:15 CORNER_ARM:16 HEIGHT:17
+fn: available:20 build:27 _run:53 _corner:73 _instance:80 _seg:92
 
 ## godot/game/scripts/vox_mesh.gd (91)
 const: VOXEL_METERS:5 _FACE_SHADE:7

@@ -10,6 +10,7 @@ const Props = preload("res://scripts/view3d/view3d_props.gd")
 const Vox = preload("res://scripts/voxel_sprite.gd")
 const Goods = preload("res://scripts/view3d/view3d_goods.gd")
 const Overlays = preload("res://scripts/view3d/view3d_overlays.gd")
+const Walls = preload("res://scripts/view3d/view3d_walls.gd")
 
 const PX := 64.0 ## 1 格 = 64 px = 1 m
 const RESCAN_SEC := 0.25
@@ -57,6 +58,8 @@ var _built := false
 var _shell_2d: Array[Node] = []
 ## South wall segments: [{x, z, mats: [StandardMaterial3D], alpha}]
 var _south_segs: Array[Dictionary] = []
+## Height used for the south-wall fade reach (GLB walls are taller than the box fallback).
+var _wall_h := WALL_H
 
 
 static func is_enabled() -> bool:
@@ -238,11 +241,22 @@ func _build_shell() -> void:
 	floor.material_override = fmat
 	add_child(floor)
 	_hide_named("Floor")
-	## Walls: 1 m modules from the grid edges (north keeps a door gap, south is a low cut-away).
-	var wall_mat := _flat_mat(Color("efe4d2"))
-	var trim_mat := _flat_mat(Color("8c6f55"))
+	## Walls: GLB modules (box fallback) on the grid edges; north keeps a door gap, south fades.
 	var mid := w * 0.5
 	var t := WALL_T
+	if Walls.available():
+		## Jackson's wall GLB modules (2026-12-06); the gap matches the door GLB's width.
+		_south_segs.assign(Walls.build(self, o3, w, d, DOOR_W * 1.25))
+		_wall_h = Walls.HEIGHT
+	else:
+		_build_box_walls(o3, w, d, mid, t)
+	## Hide the 2D wall sprites / door / south wall layer.
+	_hide_2d_shell(o3, mid, t)
+
+
+func _build_box_walls(o3: Vector3, w: float, d: float, mid: float, t: float) -> void:
+	var wall_mat := _flat_mat(Color("efe4d2"))
+	var trim_mat := _flat_mat(Color("8c6f55"))
 	_wall_run(Vector3(o3.x, 0, o3.z - t * 0.5), Vector3(o3.x + mid - DOOR_W * 0.5, 0, o3.z - t * 0.5), WALL_H, wall_mat, trim_mat)
 	_wall_run(Vector3(o3.x + mid + DOOR_W * 0.5, 0, o3.z - t * 0.5), Vector3(o3.x + w, 0, o3.z - t * 0.5), WALL_H, wall_mat, trim_mat)
 	_wall_run(Vector3(o3.x - t * 0.5, 0, o3.z - t), Vector3(o3.x - t * 0.5, 0, o3.z + d + t), WALL_H, wall_mat, trim_mat)
@@ -250,7 +264,9 @@ func _build_shell() -> void:
 	var south := _wall_run(Vector3(o3.x, 0, o3.z + d + t * 0.5), Vector3(o3.x + w, 0, o3.z + d + t * 0.5), WALL_H, wall_mat, trim_mat, true)
 	for seg in south:
 		_south_segs.append({"x": seg[0].position.x, "z": seg[0].position.z, "mats": [seg[0].material_override, seg[1].material_override], "alpha": 1.0})
-	## Hide the 2D wall sprites / door / south wall layer.
+
+
+func _hide_2d_shell(o3: Vector3, mid: float, t: float) -> void:
 	for c in _world.get_children():
 		if (c is Sprite2D and String(c.get_meta("vox_id", "")).begins_with("wall")) or c.name == "SouthWalls" or c.name == "StoreDoor":
 			_shell_2d.append(c)
@@ -324,7 +340,7 @@ func _fade_south_wall(delta: float) -> void:
 		return
 	var pitch := deg_to_rad(float(CAMERA_PRESETS[camera_preset][0]))
 	## Floor depth hidden behind a WALL_H wall, plus a body height of margin.
-	var reach := (WALL_H + 1.2) / maxf(tan(pitch), 0.2)
+	var reach := (_wall_h + 1.2) / maxf(tan(pitch), 0.2)
 	var feet: Array[Vector3] = []
 	for id in _sprite_proxies.keys():
 		var src := instance_from_id(id) as Node2D
