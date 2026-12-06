@@ -21,6 +21,8 @@ const RESCAN_SEC := 0.25
 const WALL_H := 1.5
 ## South wall is full height and fades per 1 m segment while it hides someone (Jackson 12/5).
 const SOUTH_FADE_ALPHA := 0.25
+## Billboards lifted more than this above their ground point (head icons, bubbles) cast no shadow.
+const SHADOW_MAX_LIFT_PX := 24.0
 const SOUTH_FADE_SPEED := 6.0
 const WALL_T := 18.0 / PX
 const DOOR_W := 90.0 / PX
@@ -851,6 +853,8 @@ func _copy_sprite(src: Node2D, s: Sprite3D, cam_back: Vector3) -> void:
 		## AXIS_Y maps texture +y to -Z, which matches 2D +y → +Z after the offset flip.
 		return
 	s.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	## Icons and bubbles above heads cast no shadow (Jackson 12/6); bodies on the floor do.
+	s.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if lift_px > SHADOW_MAX_LIFT_PX else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	s.axis = Vector3.AXIS_Z
 	s.offset = Vector2(local_c.x, -local_c.y)
 	s.scale = Vector3(absf(gscale.x) / absf(gscale.y), 1.0, 1.0)
