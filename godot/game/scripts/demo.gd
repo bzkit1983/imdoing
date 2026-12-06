@@ -32,6 +32,7 @@ const ProductVersion = preload("res://scripts/product_version.gd")
 const DaySettle = preload("res://scripts/host/day_settle.gd")
 const BranchSettle = preload("res://scripts/host/branch_settle.gd")
 const WorldBuildScript = preload("res://scripts/host/world_build.gd")
+const OverviewCamera = preload("res://scripts/host/overview_camera.gd")
 const BgmBusScript = preload("res://scripts/bgm_bus.gd")
 const NetWorldScript = preload("res://scripts/host/net_world.gd")
 const NetDayChromeScript = preload("res://scripts/host/net_day_chrome.gd")
@@ -1324,7 +1325,7 @@ func _maintain_overview_camera() -> void:
 	var cam: Camera2D = _player.camera
 	if not cam.top_level:
 		return
-	cam.global_position = shop_camera_center()
+	OverviewCamera.follow(cam, shop_camera_center(), _player.global_position, get_process_delta_time())
 
 
 func _maintain_coop_camera() -> void:
@@ -1462,6 +1463,7 @@ func customer_move_mult() -> float:
 func _process(delta: float) -> void:
 	if is_interactive_prep():
 		_prep_world.tick(delta)
+		_maintain_overview_camera()
 		return
 	if phase == "prep" or phase == "closed":
 		return
