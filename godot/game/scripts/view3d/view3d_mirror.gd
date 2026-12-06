@@ -592,7 +592,7 @@ func _rescan() -> void:
 					else:
 						_sprite_proxies[sid] = _make_sprite_proxy(ci)
 				_hide_item(ci)
-		elif n != _world and n is CanvasItem and not (n is CollisionObject2D) and not _has_body_child(n) and not _has_sprite_below(n):
+		elif n != _world and n is CanvasItem and not (n is CollisionObject2D) and not _is_logic_node(n) and not _has_body_child(n) and not _has_sprite_below(n):
 			## Labels, rings, prompts: keep them 2D but follow the 3D position.
 			_overlay_nodes.append(n)
 			continue
@@ -854,6 +854,16 @@ func _copy_sprite(src: Node2D, s: Sprite3D, cam_back: Vector3) -> void:
 	## Small nudge toward the camera by draw order so stacked parts (carried boxes, bubbles) do not z-fight.
 	p += cam_back * (0.004 * float(_effective_z(src) + src.get_index() % 8))
 	s.position = p
+
+
+## Node2D types that carry game logic, not visuals: never moved as overlays (moving a
+## customer's CollisionShape2D left its collider ~700 px away, so guests wedged at the door).
+static func _is_logic_node(n: Node) -> bool:
+	return n is CollisionShape2D or n is CollisionPolygon2D or n is Camera2D or n is RayCast2D \
+		or n is ShapeCast2D or n is Marker2D or n is RemoteTransform2D or n is AudioListener2D \
+		or n is AudioStreamPlayer2D or n is VisibleOnScreenNotifier2D or n is Path2D \
+		or n is PathFollow2D or n is NavigationObstacle2D or n is NavigationRegion2D \
+		or n is NavigationLink2D or n is Skeleton2D or n is Joint2D
 
 
 func _ground_of(n: Node) -> Vector2:
