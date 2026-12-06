@@ -25,6 +25,11 @@ const WALL_T := 18.0 / PX
 const DOOR_W := 90.0 / PX
 ## 鏡頭預設：[俯角°, 垂直 FOV°]。F10 循環。
 const CAMERA_PRESETS := [[55.0, 32.0], [50.0, 28.0], [60.0, 36.0], [45.0, 24.0]]
+## 右搖桿上下調俯角（Jackson 12/6）：上推升高、下推調低，限在 PITCH_MIN..PITCH_MAX。
+const PITCH_MIN := 35.0
+const PITCH_MAX := 75.0
+const PITCH_STICK_RATE := 45.0 ## 搖桿推盡時每秒幾度
+const PITCH_STICK_DEAD := 0.25
 
 ## Compatibility renderer: the sun is much stronger than its number suggests; tuned against the 2D floor colour.
 const AMBIENT_ENERGY := 0.45
@@ -32,6 +37,8 @@ const SUN_ENERGY := 0.1
 
 static var enabled_flag := -1 ## -1 未讀、0 關、1 開
 static var camera_preset := 1 ## B 組（Jackson 12/5）
+## 右搖桿加在預設俯角上的度數；跨天保留，F10 換預設時歸零。
+static var pitch_adjust := 0.0
 ## F9 的選擇跨天保留：-1 未切過（依 is_enabled()）、0 2D、1 3D。
 static var show_pref := -1
 
@@ -149,6 +156,7 @@ func _process(delta: float) -> void:
 		_rescan()
 	_sync_sprites()
 	_fade_south_wall(delta)
+	_tick_pitch_stick(delta)
 	_sync_camera()
 	_overlays.sync(_overlay_nodes, _cam, get_viewport(), _ground_of)
 	_sync_door()
@@ -175,6 +183,7 @@ func _poll_dev_keys() -> void:
 			_fps_label.text = "%d fps · %s · %d draw" % [Engine.get_frames_per_second(), "3D" if _showing_3d else "2D", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)]
 	if _key_edge("preset", Input.is_physical_key_pressed(KEY_F10) or (ctrl and Input.is_physical_key_pressed(KEY_0))):
 		camera_preset = (camera_preset + 1) % CAMERA_PRESETS.size()
+		pitch_adjust = 0.0
 		print("[view3d] camera preset %d pitch=%.0f fov=%.0f" % [camera_preset, CAMERA_PRESETS[camera_preset][0], CAMERA_PRESETS[camera_preset][1]])
 
 
@@ -435,7 +444,7 @@ func _wall_run(a: Vector3, b: Vector3, h: float, mat: Material, trim: Material, 
 func _fade_south_wall(delta: float) -> void:
 	if _south_segs.is_empty():
 		return
-	var pitch := deg_to_rad(float(CAMERA_PRESETS[camera_preset][0]))
+	var pitch := deg_to_rad(pitch_deg())
 	## Floor depth hidden behind a WALL_H wall, plus a body height of margin.
 	var reach := (_wall_h + 1.2) / maxf(tan(pitch), 0.2)
 	var feet: Array[Vector3] = []
@@ -882,6 +891,38 @@ func _global_modulate(n: Node) -> Color:
 
 # --- camera -------------------------------------------------------------------
 
+## Preset pitch plus the right-stick adjustment, clamped.
+static func pitch_deg() -> float:
+	return clampf(float(CAMERA_PRESETS[camera_preset][0]) + pitch_adjust, PITCH_MIN, PITCH_MAX)
+
+
+## Right stick up raises the view, down lowers it. Skipped while the right stick
+## belongs to something else: pause, Prep pages, the skill wheel.
+func _tick_pitch_stick(delta: float) -> void:
+	if get_tree().paused or _right_stick_busy():
+		return
+	var y := Controls.right_stick_vector().y
+	if absf(y) < PITCH_STICK_DEAD:
+		return
+	var amount := (absf(y) - PITCH_STICK_DEAD) / (1.0 - PITCH_STICK_DEAD)
+	var base := float(CAMERA_PRESETS[camera_preset][0])
+	## Stick up is negative y.
+	pitch_adjust -= signf(y) * amount * PITCH_STICK_RATE * delta
+	pitch_adjust = clampf(base + pitch_adjust, PITCH_MIN, PITCH_MAX) - base
+
+
+func _right_stick_busy() -> bool:
+	var pw = host.get("_prep_world")
+	if pw != null and is_instance_valid(pw) and pw.has_method("is_modal_open") and pw.is_modal_open():
+		return true
+	var players = host.get("_players")
+	if players is Array:
+		for p in players:
+			if is_instance_valid(p) and bool(p.get("skill_menu_open")):
+				return true
+	return false
+
+
 func _sync_camera() -> void:
 	var cam2 := get_viewport().get_camera_2d()
 	var center := Vector2.ZERO
@@ -893,7 +934,7 @@ func _sync_camera() -> void:
 		center = host.FLOOR_ORIGIN + host.FLOOR_SIZE * 0.5
 	var view_h := get_viewport().get_visible_rect().size.y / zoom / PX
 	var preset: Array = CAMERA_PRESETS[camera_preset]
-	var pitch := deg_to_rad(float(preset[0]))
+	var pitch := deg_to_rad(pitch_deg())
 	_cam.fov = float(preset[1])
 	## Same floor width in frame as the 2D camera at the look-at point.
 	var dist := view_h / (2.0 * tan(deg_to_rad(_cam.fov) * 0.5))
