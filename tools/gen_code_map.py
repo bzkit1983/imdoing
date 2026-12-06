@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate docs/CODE_MAP.md: per .gd file, line count + class_name/signal/const/func with line numbers.
-Usage: python3 tools/gen_code_map.py [--check]   (--check exits 1 if docs/CODE_MAP.md is stale)"""
+Usage: python3 tools/gen_code_map.py [--check]   (--check exits 1 if docs/CODE_MAP.md is stale)
+The output is not tracked in git (.gitignore): generate it locally when you need it."""
 from __future__ import annotations
 
 import re
