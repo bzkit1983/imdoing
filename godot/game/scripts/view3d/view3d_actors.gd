@@ -4,7 +4,8 @@ extends RefCounted
 ## 加新角色：在 GLB_BY_MODEL 加一行（GLB 要有骨架與內建動畫），其餘自動。
 
 ## model id → { glb, height（米，站姿）, clips：遊戲動作 → [片段, 速度, 循環] }。
-## 對應沿用 tools/glbkit/skinned.py（player_glb 的 10 段 human_0000xx）；沒有片段的動作先用站姿。
+## 對應沿用 tools/glbkit/skinned.py（player_glb 的 10 段 human_0000xx）；沒有片段的動作（清潔、收銀、
+## 施法、補貨、送貨、搬運手臂）由 view3d_poses.gd 照 POSES 生成。
 const GLB_BY_MODEL := {
 	"player_glb": {
 		"glb": "res://art/src/glb/player_glb.glb",
@@ -12,10 +13,15 @@ const GLB_BY_MODEL := {
 		"clips": {
 			"idle": ["human_000093", 1.0, true],
 			"walk": ["human_000089", 1.0, true],
-			"walk_carry": ["human_000089", 1.0, true],
+			"walk_carry": ["walk_carry", 1.0, true],
 			"run": ["human_000089", 1.4, true],
 			"dash": ["human_000089", 1.8, true],
 			"fight": ["human_000076", 1.0, true],
+			"clean": ["clean", 1.0, true],
+			"checkout": ["checkout", 1.0, true],
+			"cast": ["cast", 1.0, true],
+			"restock": ["restock", 1.0, true],
+			"deliver": ["deliver", 1.0, true],
 			"down": ["human_000014", 1.0, false],
 			"slip": ["human_000014", 1.4, false],
 		},
@@ -26,6 +32,7 @@ const FALLBACK_CLIP := "idle"
 const CARRY_ANIMS := ["walk_carry", "restock", "deliver"]
 const CARTON_GLB := "res://art/src/glb/carton_kraft.glb"
 const TURN_SPEED := 14.0
+const Poses = preload("res://scripts/view3d/view3d_poses.gd")
 
 static var _scene_cache: Dictionary = {}
 static var _anim_lib_cache: Dictionary = {}
@@ -145,6 +152,8 @@ static func _lock_root_motion(ap: AnimationPlayer, id: String) -> void:
 				for i in a.track_get_key_count(t):
 					var v: Vector3 = a.track_get_key_value(t, i)
 					a.track_set_key_value(t, i, Vector3(v0.x, v.y, v0.z))
+		## Actions without an embedded clip: authored on the same bones (view3d_poses.gd).
+		Poses.add_to(lib, ap.get_node(ap.root_node), String((GLB_BY_MODEL[id]["clips"] as Dictionary)["walk"][0]))
 		_anim_lib_cache[id] = lib
 	ap.remove_animation_library(lib_name)
 	ap.add_animation_library(lib_name, _anim_lib_cache[id])

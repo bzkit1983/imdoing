@@ -1395,9 +1395,9 @@ fn: font:52 font_bold:56 font_black:60 _face_for_weight:64 fit:74 px:81 px_btn:8
 const: Tuning:3 UiFont:4 Shot:5 RADIUS:6
 fn: is_net_puppet:23 apply_net_pose:27 apply_net_ammo:31 _broadcast_ammo_state:43 capacity:54 interval:57 _ready:60 refresh:82 available_for:92 load_from:95 retrieve_to:108 reset_aim:117 _nearest:121 choose_target:144 _physics_process:158 tick_fire:171 dismiss:208
 
-## godot/game/scripts/view3d/view3d_actors.gd (150)
-const: GLB_BY_MODEL:8 FALLBACK_CLIP:24 CARRY_ANIMS:26 CARTON_GLB:27 TURN_SPEED:28
-fn: model_id_of:34 has_glb:38 make:44 sync:80 _scene:105 _find_player:111 _lock_root_motion:124
+## godot/game/scripts/view3d/view3d_actors.gd (159)
+const: GLB_BY_MODEL:9 FALLBACK_CLIP:30 CARRY_ANIMS:32 CARTON_GLB:33 TURN_SPEED:34 Poses:35
+fn: model_id_of:41 has_glb:45 make:51 sync:87 _scene:112 _find_player:118 _lock_root_motion:131
 
 ## godot/game/scripts/view3d/view3d_cartons.gd (85)
 const: LayeredRestock:8 LAYOUT:11
@@ -1418,6 +1418,10 @@ fn: is_enabled:77 attach_if_enabled:94 setup:104 _build:116 _exit_tree:135 _proc
 ## godot/game/scripts/view3d/view3d_overlays.gd (83)
 const: PX:6
 fn: sync:13 restore:55 _restore_one:60 _get_pos:71 _set_pos:79
+
+## godot/game/scripts/view3d/view3d_poses.gd (186)
+const: FPS:9 POSES:10 ARM_BONES:40
+fn: add_to:45 _pose_locals:91 _add:125 _bone:131 _short:139 _drop_tracks:148 _skeleton_path:157 _skeleton:167 _rel_basis:179
 
 ## godot/game/scripts/view3d/view3d_props.gd (117)
 const: GLB_BY_ID:9 DOOR_GLB:18 DOOR_YAW:19 DOOR_LEAF_PREFIX:21 DOOR_SLIDE:22
