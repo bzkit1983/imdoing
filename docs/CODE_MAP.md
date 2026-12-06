@@ -1193,9 +1193,9 @@ fn: tint_color:42 blank:47 from_game_state:76 from_dict:113 to_dict:169 loadout:
 sig: changed:6
 fn: reset:12 personal_of:20 note_qualify:26 note_break_personal:33 _ensure_seat:41
 
-## godot/game/scripts/session/cultivation.gd (104)
-const: Merchant:3 Loadout:4 Tuning:5 CONSUMABLE_ODDS:7 REGION_REWARDS:8
-fn: start:20 _inventory:53 _adjust_inputs:57 _pick_result:63 _pick_consumable:76 harvest_special:87
+## godot/game/scripts/session/cultivation.gd (110)
+const: Merchant:3 Loadout:4 Season:5 Tuning:6 CONSUMABLE_ODDS:8 REGION_REWARDS:9
+fn: start:21 _inventory:54 _adjust_inputs:58 _pick_result:64 _pick_consumable:77 harvest_special:93
 
 ## godot/game/scripts/session/elite_clerk_catalog.gd (391)
 const: LEVEL_MAX_DEFAULT:5 GROWTH_BALANCED:8 GROWTH_BALANCED_SHORT:20 GROWTH_STR_LEAN:30 GROWTH_AGI_LEAN:42 GROWTH_INT_LEAN:54 COSTS_STANDARD:66 COSTS_PREMIUM:67 COSTS_LIGHT:68 ENTRIES:71 NPC_SKILLS:195

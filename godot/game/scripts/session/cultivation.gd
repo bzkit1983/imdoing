@@ -2,18 +2,19 @@ extends RefCounted
 
 const Merchant = preload("res://scripts/session/merchant.gd")
 const Loadout = preload("res://scripts/session/ops_loadout.gd")
+const Season = preload("res://scripts/session/season_cards.gd")
 const Tuning = preload("res://scripts/tuning.gd")
 
 const CONSUMABLE_ODDS := [3000, 3667, 4333, 5000]
 const REGION_REWARDS := {
-	"origin": ["comfort_bomb", "overtime_soda"],
-	"theme_break": ["villain_bomb", "no_elite_soda"],
-	"theme_historic": ["overtime_soda", "comfort_bomb"],
-	"theme_ritual": ["no_elite_soda", "villain_bomb"],
-	"theme_fantasy": ["comfort_bomb", Loadout.BLACK_FRIDAY],
-	"theme_tech": ["clean_soda", "clean_bomb"],
-	"theme_climate": ["clean_bomb", "clean_soda"],
-	"theme_mirror": [Loadout.BLACK_FRIDAY, "overtime_soda"],
+	"origin": ["comfort_bomb", "overtime_soda", Season.SUMMER],
+	"theme_break": ["villain_bomb", "no_elite_soda", Season.AUTUMN],
+	"theme_historic": ["overtime_soda", "comfort_bomb", Season.AUTUMN],
+	"theme_ritual": ["no_elite_soda", "villain_bomb", Season.WINTER],
+	"theme_fantasy": ["comfort_bomb", Loadout.BLACK_FRIDAY, Season.SPRING],
+	"theme_tech": ["clean_soda", "clean_bomb", Season.DESSERT],
+	"theme_climate": ["clean_bomb", "clean_soda", Season.WINTER],
+	"theme_mirror": [Loadout.BLACK_FRIDAY, "overtime_soda", Season.SUMMER],
 }
 
 
@@ -76,12 +77,17 @@ static func _pick_result(state, specialties: Array[String], goods: Array[String]
 static func _pick_consumable(region: String) -> String:
 	var featured: Array = REGION_REWARDS[region]
 	var roll := randi_range(1, 100)
-	if roll <= 60:
+	if roll <= 50:
 		return featured[0]
-	if roll <= 75:
+	if roll <= 65:
 		return featured[1]
-	var others := Loadout.catalog_ids().filter(func(id): return id not in featured)
-	return others.pick_random()
+	if roll <= 77:
+		return featured[2]
+	if roll <= 85:
+		var other_cards := Season.IDS.filter(func(id): return id != featured[2])
+		return other_cards.pick_random()
+	var other_items := Loadout.catalog_ids().filter(func(id): return id not in featured and id not in Season.IDS)
+	return other_items.pick_random()
 
 
 static func harvest_special(state, batch: Dictionary) -> Dictionary:
