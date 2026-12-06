@@ -8,6 +8,7 @@ const StateScript = preload("res://scripts/game_state.gd")
 const ProductVersion = preload("res://scripts/product_version.gd")
 const StoreDoorScript = preload("res://scripts/store_door.gd")
 const FloorTilesScript = preload("res://scripts/floor_tiles.gd")
+const View3DMirror = preload("res://scripts/view3d/view3d_mirror.gd")
 const SouthWallFadeScript = preload("res://scripts/south_wall_fade.gd")
 const PlaceShell = preload("res://scripts/session/place_shell.gd")
 const UiFont = preload("res://scripts/ui_font.gd")
@@ -258,6 +259,8 @@ func _build_prep_world(keep_player_pos: Vector2, keep_player_facing: Vector2 = V
 	host._players.append(p)
 	if host.has_method("apply_camera_view"):
 		host.apply_camera_view()
+	## D 路線 3D 呈現（docs/alpha/art-route-d-3d-view.md）：Prep 世界也用 3D 畫面。
+	View3DMirror.attach_if_enabled(host)
 
 	## 5. Spawn idle NPCs / clerks in lounge (no restock AI)
 	_spawn_prep_npcs(keep_npcs)

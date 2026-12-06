@@ -13,6 +13,7 @@ const Overlays = preload("res://scripts/view3d/view3d_overlays.gd")
 const Walls = preload("res://scripts/view3d/view3d_walls.gd")
 const Cartons = preload("res://scripts/view3d/view3d_cartons.gd")
 const Actors = preload("res://scripts/view3d/view3d_actors.gd")
+const Layout = preload("res://scripts/view3d/view3d_layout.gd")
 
 const PX := 64.0 ## 1 格 = 64 px = 1 m
 const RESCAN_SEC := 0.25
@@ -49,9 +50,10 @@ var _no_glb_logged: Dictionary = {}
 ## 2D overlay roots (labels, rings, prompts) re-placed over their 3D position each frame.
 var _overlay_nodes: Array = []
 var _overlays = Overlays.new()
-## Door: 2D StoreDoor (open_t) and the GLB leaves [[mesh, rest position, sign]].
+## Front door 2D StoreDoor (shop entrance).
 var _door_2d: Node
-var _door_leaves: Array = []
+## Sliding doors: [{"src": 2D StoreDoor (open_t), "leaves": [[mesh, rest position, sign], …]}]
+var _doors: Array = []
 ## 被隱藏的 2D CanvasItem instance id → 原本的 visibility_layer
 var _hidden: Dictionary = {}
 var _showing_3d := false
@@ -62,19 +64,33 @@ var _shell_2d: Array[Node] = []
 var _south_segs: Array[Dictionary] = []
 ## 2D AnimatedSprite2D id → GLB actor holder (characters with a GLB; others stay billboards).
 var _actor_proxies: Dictionary = {}
+## Prep layout mode grid / ghost in 3D.
+var _layout: Node3D
+## Bodies whose own drawing is hidden via self_modulate → original self_modulate.
+var _self_mod: Dictionary = {}
 ## Height used for the south-wall fade reach (GLB walls are taller than the box fallback).
 var _wall_h := WALL_H
 
 
+## Phase 2: 3D is the default view. `-- --view2d` or IMDOING_VIEW3D=0 keeps the old 2D view;
+## headless runs (CI checks, servers) stay 2D unless asked with `-- --view3d` / IMDOING_VIEW3D=1.
 static func is_enabled() -> bool:
 	if enabled_flag < 0:
-		var on := OS.get_cmdline_user_args().has("--view3d") or OS.get_environment("IMDOING_VIEW3D") == "1"
+		var args := OS.get_cmdline_user_args()
+		var env := OS.get_environment("IMDOING_VIEW3D")
+		var on := true
+		if args.has("--view2d") or env == "0":
+			on = false
+		elif args.has("--view3d") or env == "1":
+			on = true
+		elif DisplayServer.get_name() == "headless":
+			on = false
 		enabled_flag = 1 if on else 0
 	return enabled_flag == 1
 
 
 ## Called from host/day_begin.gd after the 2D world and Camera2D exist.
-## Release builds without the flag get nothing; debug builds always attach (hidden until F9).
+## Attaches when 3D is on (the default); debug builds also attach in 2D so F9 can switch.
 static func attach_if_enabled(day_host: Node) -> Node3D:
 	if not is_enabled() and not OS.is_debug_build():
 		return null
@@ -90,7 +106,7 @@ func setup(day_host: Node) -> void:
 	_world = host._world
 	visible = false
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	print("[view3d] attached — F9 or Ctrl+9 toggles 2D/3D, F10 or Ctrl+0 cycles camera presets")
+	print("[view3d] attached — F9 or Ctrl+9 toggles 2D/3D, F10 or Ctrl+0 cycles camera presets, F11 or Ctrl+8 shows fps")
 	var want := show_pref == 1 if show_pref >= 0 else is_enabled()
 	if want:
 		_set_showing_3d(true)
@@ -107,6 +123,8 @@ func _build() -> void:
 	_sprites_root = Node3D.new()
 	_sprites_root.name = "Sprites"
 	add_child(_sprites_root)
+	_layout = Layout.new()
+	add_child(_layout)
 	_cam = Camera3D.new()
 	_cam.name = "Camera3D"
 	add_child(_cam)
@@ -134,6 +152,7 @@ func _process(delta: float) -> void:
 	_sync_camera()
 	_overlays.sync(_overlay_nodes, _cam, get_viewport(), _ground_of)
 	_sync_door()
+	_layout.sync(host)
 
 
 ## Polled, not _input: gameplay / HUD input handlers mark key events handled before they reach us.
@@ -147,9 +166,38 @@ func _poll_dev_keys() -> void:
 		_set_showing_3d(not _showing_3d)
 		show_pref = 1 if _showing_3d else 0
 		print("[view3d] %s" % ("3D" if _showing_3d else "2D"))
+	if _key_edge("fps", Input.is_physical_key_pressed(KEY_F11) or (ctrl and Input.is_physical_key_pressed(KEY_8))):
+		_toggle_fps()
+	if _fps_label != null:
+		_fps_left -= get_process_delta_time()
+		if _fps_left <= 0.0:
+			_fps_left = 0.5
+			_fps_label.text = "%d fps · %s · %d draw" % [Engine.get_frames_per_second(), "3D" if _showing_3d else "2D", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)]
 	if _key_edge("preset", Input.is_physical_key_pressed(KEY_F10) or (ctrl and Input.is_physical_key_pressed(KEY_0))):
 		camera_preset = (camera_preset + 1) % CAMERA_PRESETS.size()
 		print("[view3d] camera preset %d pitch=%.0f fov=%.0f" % [camera_preset, CAMERA_PRESETS[camera_preset][0], CAMERA_PRESETS[camera_preset][1]])
+
+
+## Dev frame-rate readout (F11 or Ctrl+8): fps, view, draw calls; for measuring on a desktop GPU.
+var _fps_label: Label
+var _fps_left := 0.0
+
+
+func _toggle_fps() -> void:
+	if _fps_label != null:
+		_fps_label.get_parent().queue_free()
+		_fps_label = null
+		return
+	var layer := CanvasLayer.new()
+	layer.layer = 99
+	add_child(layer)
+	_fps_label = Label.new()
+	_fps_label.position = Vector2(12, 72)
+	_fps_label.add_theme_color_override("font_color", Color("fff4c2"))
+	_fps_label.add_theme_color_override("font_outline_color", Color("121212"))
+	_fps_label.add_theme_constant_override("outline_size", 4)
+	layer.add_child(_fps_label)
+	_fps_left = 0.0
 
 
 func _key_edge(id: String, down: bool) -> bool:
@@ -248,14 +296,53 @@ func _build_shell() -> void:
 	## Walls: GLB modules (box fallback) on the grid edges; north keeps a door gap, south fades.
 	var mid := w * 0.5
 	var t := WALL_T
+	## Prep world: staff door in the west wall and the staff lounge west of the shop.
+	var staff := _world.get_node_or_null("StaffDoor") as Node2D
+	var lounge := _world.get_node_or_null("LoungeFloor") as Node2D
 	if Walls.available():
 		## Jackson's wall GLB modules (2026-12-06); the gap matches the door GLB's width.
-		_south_segs.assign(Walls.build(self, o3, w, d, DOOR_W * 1.25))
+		var opts := {}
+		if staff != null:
+			opts["west_gap"] = [to3(staff.global_position).z, DOOR_W * 1.25]
+		_south_segs.assign(Walls.build(self, o3, w, d, DOOR_W * 1.25, opts))
 		_wall_h = Walls.HEIGHT
+		if lounge != null:
+			_build_lounge(lounge, o3, d)
 	else:
 		_build_box_walls(o3, w, d, mid, t)
 	## Hide the 2D wall sprites / door / south wall layer.
 	_hide_2d_shell(o3, mid, t)
+	if staff != null:
+		_shell_2d.append(staff)
+		_hide_tree(staff)
+		var sd := Props.place_glb(Props.DOOR_GLB, to3(staff.global_position), Vector2(DOOR_W * 1.25, t * 2.0), 1, Props.DOOR_YAW)
+		if sd != null:
+			sd.name = "StaffDoor"
+			add_child(sd)
+			_doors.append({"src": staff, "leaves": _door_leaves_of(sd)})
+
+
+## Prep staff lounge: floor plane + its own walls; the east side joins the shop's west wall.
+func _build_lounge(lounge: Node2D, shop_o3: Vector3, shop_d: float) -> void:
+	var lo := to3(lounge.get("_origin") as Vector2)
+	var ls: Vector2 = (lounge.get("_size") as Vector2) / PX
+	var f := MeshInstance3D.new()
+	f.name = "LoungeFloor"
+	var pm := PlaneMesh.new()
+	pm.size = ls
+	f.mesh = pm
+	f.position = lo + Vector3(ls.x * 0.5, 0.0, ls.y * 0.5)
+	var shop_floor := get_node_or_null("Floor") as MeshInstance3D
+	var mat: StandardMaterial3D = (shop_floor.material_override as StandardMaterial3D).duplicate() if shop_floor != null else _flat_mat(Color("e8dcc4"))
+	mat.uv1_scale = Vector3(ls.x, ls.y, 1.0)
+	mat.albedo_color = Color(0.92, 0.90, 0.86)
+	f.material_override = mat
+	add_child(f)
+	_shell_2d.append(lounge)
+	_hide_tree(lounge)
+	var segs := Walls.build(self, lo, ls.x, ls.y, 0.0, {"north_gap": 0.0, "east_skip": [shop_o3.z, shop_o3.z + shop_d]})
+	for seg in segs:
+		_south_segs.append(seg)
 
 
 func _build_box_walls(o3: Vector3, w: float, d: float, mid: float, t: float) -> void:
@@ -282,29 +369,35 @@ func _hide_2d_shell(o3: Vector3, mid: float, t: float) -> void:
 	if door != null:
 		door.name = "Door"
 		add_child(door)
-		_collect_door_leaves(door)
+		if _door_2d != null:
+			_doors.append({"src": _door_2d, "leaves": _door_leaves_of(door)})
 
 
-func _collect_door_leaves(root: Node) -> void:
+## [[leaf, rest position, slide sign], …] — leaves slide in their own model space, so any yaw works.
+func _door_leaves_of(root: Node) -> Array:
+	var out: Array = []
 	var stack: Array[Node] = [root]
 	while not stack.is_empty():
 		var n: Node = stack.pop_back()
 		if n is Node3D:
 			for prefix in Props.DOOR_LEAF_PREFIX.keys():
 				if String(n.name).begins_with(prefix):
-					_door_leaves.append([n, (n as Node3D).position, float(Props.DOOR_LEAF_PREFIX[prefix])])
+					out.append([n, (n as Node3D).position, float(Props.DOOR_LEAF_PREFIX[prefix])])
 		for c in n.get_children():
 			stack.append(c)
+	return out
 
 
 func _sync_door() -> void:
-	if _door_leaves.is_empty() or _door_2d == null or not is_instance_valid(_door_2d):
-		return
-	var t := clampf(float(_door_2d.get("open_t")), 0.0, 1.0)
-	for leaf in _door_leaves:
-		var n := leaf[0] as Node3D
-		if is_instance_valid(n):
-			n.position = (leaf[1] as Vector3) + Vector3(float(leaf[2]) * t * Props.DOOR_SLIDE, 0.0, 0.0)
+	for door in _doors:
+		var src: Node = door["src"]
+		if src == null or not is_instance_valid(src):
+			continue
+		var t := clampf(float(src.get("open_t")), 0.0, 1.0)
+		for leaf in door["leaves"]:
+			var n := leaf[0] as Node3D
+			if is_instance_valid(n):
+				n.position = (leaf[1] as Vector3) + Vector3(float(leaf[2]) * t * Props.DOOR_SLIDE, 0.0, 0.0)
 
 
 ## Returns [[segment, cap], …]. `own_mats` gives every segment its own materials (for fading).
@@ -437,6 +530,11 @@ func _hide_item(ci: CanvasItem) -> void:
 
 
 func _restore_2d() -> void:
+	for id in _self_mod.keys():
+		var b := instance_from_id(id) as CanvasItem
+		if b != null and is_instance_valid(b):
+			b.self_modulate = _self_mod[id]
+	_self_mod.clear()
 	for id in _hidden.keys():
 		var ci := instance_from_id(id) as CanvasItem
 		if ci != null and is_instance_valid(ci):
@@ -465,8 +563,13 @@ func _rescan() -> void:
 			continue
 		if shell.has(n.get_instance_id()):
 			continue
+		if n.name == "PrepLayoutGrid" or n.name == "PrepLayoutGhost":
+			_hide_tree(n) ## drawn in 3D by view3d_layout.gd
+			continue
 		if not in_prop and n is StaticBody2D and n.get_node_or_null("Body") is Sprite2D:
 			in_prop = _try_prop(n as StaticBody2D, seen)
+		elif n is StaticBody2D and n.get("shape") is String and n.get("color") is Color:
+			_try_placeholder(n as StaticBody2D, seen)
 		if n is Sprite2D or n is AnimatedSprite2D:
 			var ci := n as Node2D
 			if in_prop:
@@ -508,6 +611,37 @@ func _rescan() -> void:
 			if is_instance_valid(p2):
 				p2.queue_free()
 			_prop_proxies.erase(id)
+
+
+## Prep lounge props (computer, gacha, …) are drawn as flat 2D shapes: stand in a coloured
+## box / cylinder of the same footprint until they get GLBs. Their labels stay overlays.
+func _try_placeholder(body: StaticBody2D, seen: Dictionary) -> void:
+	var id := body.get_instance_id()
+	seen[id] = true
+	## self_modulate hides only the body's own _draw (visibility_layer would hide the label child too).
+	if not _self_mod.has(id):
+		_self_mod[id] = body.self_modulate
+	body.self_modulate = Color(1, 1, 1, 0)
+	if not _prop_proxies.has(id):
+		var mi := MeshInstance3D.new()
+		var round := String(body.get("shape")) in ["orb", "plant", "gacha"]
+		if round:
+			var cm := CylinderMesh.new()
+			cm.top_radius = 0.34
+			cm.bottom_radius = 0.34
+			cm.height = 0.7
+			mi.mesh = cm
+		else:
+			var bm := BoxMesh.new()
+			bm.size = Vector3(0.69, 0.9, 0.69)
+			mi.mesh = bm
+		mi.material_override = _flat_mat(body.get("color") as Color)
+		var h := Node3D.new()
+		h.add_child(mi)
+		mi.position.y = (mi.mesh.get_aabb().size.y) * 0.5
+		_props_root.add_child(h)
+		_prop_proxies[id] = h
+	(_prop_proxies[id] as Node3D).position = to3(body.global_position)
 
 
 ## Furniture with a GLB: replace the whole 2D subtree with the model. Returns true when handled.

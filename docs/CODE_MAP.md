@@ -815,10 +815,10 @@ const: StateScript:6 Tuning:7 UiFont:8 Vox:9
 cls: _GridOverlayNode:398 _GhostPreviewNode:419
 fn: bind:31 is_active:36 is_holding:40 toggle:44 enter_mode:51 exit_mode:62 cleanup:76 _clear_hold_vars:82 _set_other_actors_visible:91 _ensure_visuals:101 _destroy_visuals:153 show_toast:167 tick:175 target_cell:191 player_in_shop_area:216 handle_input:223 _try_pickup_at_target:272 _try_place_held:291 _store_held_item:306 _open_storage_picker:315 _try_open_restock_sku_picker:342 _try_resize:369 _refresh_hud:382 _redraw_preview:391
 
-## godot/game/scripts/host/prep_world.gd (754)
-const: StateScript:7 ProductVersion:8 StoreDoorScript:9 FloorTilesScript:10 SouthWallFadeScript:11 PlaceShell:12 UiFont:13 Vox:14 EliteClerkCatalog:15 PlayerScript:16 OverlayShellScript:17 LayoutCtrlScript:18 LOUNGE_W:20 LOUNGE_H:21 STAFF_DOOR_W:22 INTERACT_RANGE:23
-cls: _ClosedSignNode:645 _LoungePropNode:661 _PrepNpcNode:694
-fn: bind:39 is_active:45 is_modal_open:49 enter:57 exit_to_ops:71 open_legacy_prep_page:86 on_legacy_prep_closed:98 rebuild_shop_area:106 set_npcs_visible:130 _ensure_overlay:136 _ensure_status_banner:145 refresh_design_hint:202 _build_prep_world:209 _build_shop_walls_and_doors:276 _build_staff_lounge:350 _spawn_prep_npcs:415 _add_prep_npc:475 tick:493 _update_nearest_interactable:508 handle_input:535 _activate_interactable:556 _route_prop_page:619 _open_start_day_confirm:623 _try_start_day:631
+## godot/game/scripts/host/prep_world.gd (757)
+const: StateScript:7 ProductVersion:8 StoreDoorScript:9 FloorTilesScript:10 View3DMirror:11 SouthWallFadeScript:12 PlaceShell:13 UiFont:14 Vox:15 EliteClerkCatalog:16 PlayerScript:17 OverlayShellScript:18 LayoutCtrlScript:19 LOUNGE_W:21 LOUNGE_H:22 STAFF_DOOR_W:23 INTERACT_RANGE:24
+cls: _ClosedSignNode:648 _LoungePropNode:664 _PrepNpcNode:697
+fn: bind:40 is_active:46 is_modal_open:50 enter:58 exit_to_ops:72 open_legacy_prep_page:87 on_legacy_prep_closed:99 rebuild_shop_area:107 set_npcs_visible:131 _ensure_overlay:137 _ensure_status_banner:146 refresh_design_hint:203 _build_prep_world:210 _build_shop_walls_and_doors:279 _build_staff_lounge:353 _spawn_prep_npcs:418 _add_prep_npc:478 tick:496 _update_nearest_interactable:511 handle_input:538 _activate_interactable:559 _route_prop_page:622 _open_start_day_confirm:626 _try_start_day:634
 
 ## godot/game/scripts/host/skill_cast.gd (232)
 const: Fundraise:4 Skills:5 CustomerScript:6 ThreeVolleyVisualScript:7
@@ -1395,9 +1395,9 @@ fn: font:52 font_bold:56 font_black:60 _face_for_weight:64 fit:74 px:81 px_btn:8
 const: Tuning:3 UiFont:4 Shot:5 RADIUS:6
 fn: is_net_puppet:23 apply_net_pose:27 apply_net_ammo:31 _broadcast_ammo_state:43 capacity:54 interval:57 _ready:60 refresh:82 available_for:92 load_from:95 retrieve_to:108 reset_aim:117 _nearest:121 choose_target:144 _physics_process:158 tick_fire:171 dismiss:208
 
-## godot/game/scripts/view3d/view3d_actors.gd (150)
-const: GLB_BY_MODEL:8 FALLBACK_CLIP:24 CARRY_ANIMS:26 CARTON_GLB:27 TURN_SPEED:28
-fn: model_id_of:34 has_glb:38 make:44 sync:80 _scene:105 _find_player:111 _lock_root_motion:124
+## godot/game/scripts/view3d/view3d_actors.gd (159)
+const: GLB_BY_MODEL:9 FALLBACK_CLIP:30 CARRY_ANIMS:32 CARTON_GLB:33 TURN_SPEED:34 Poses:35
+fn: model_id_of:41 has_glb:45 make:51 sync:87 _scene:112 _find_player:118 _lock_root_motion:131
 
 ## godot/game/scripts/view3d/view3d_cartons.gd (85)
 const: LayeredRestock:8 LAYOUT:11
@@ -1407,21 +1407,29 @@ fn: signature:21 rebuild:29 _scene:62 _fit:69
 const: LayeredShelf:6 VOX_PER_M:8 MAX_SLOTS:9 GLB_BY_SKU:11
 fn: signature:27 rebuild:34 _find_slot:85 _board_ratio:92 _board_gap:101 _goods_scene:107 _fit:117
 
-## godot/game/scripts/view3d/view3d_mirror.gd (769)
-const: StateScript:8 Props:9 Vox:10 Goods:11 Overlays:12 Walls:13 Cartons:14 Actors:15 PX:17 RESCAN_SEC:18 WALL_H:19 SOUTH_FADE_ALPHA:21 SOUTH_FADE_SPEED:22 WALL_T:23 DOOR_W:24 CAMERA_PRESETS:26 AMBIENT_ENERGY:29 SUN_ENERGY:30
-fn: is_enabled:69 attach_if_enabled:78 setup:88 _build:100 _exit_tree:117 _process:122 _poll_dev_keys:144 _key_edge:155 _set_showing_3d:161 _env_f:180 to3:187 _build_environment:193 _build_shell:214 _build_box_walls:261 _hide_2d_shell:273 _collect_door_leaves:288 _sync_door:300 _wall_run:311 _fade_south_wall:342 _floor_texture:375 _crop_tile:390 _flat_mat:405 _hide_named:415 _hide_tree:422 _hide_item:429 _restore_2d:439 _rescan:449 _try_prop:514 _sync_cartons:549 _sync_goods:567 _has_sprite_below:590 _has_body_child:597 _make_sprite_proxy:604 _sync_sprites:616 _copy_sprite:638 _ground_of:714 _effective_z:725 _global_modulate:738 _sync_camera:751
+## godot/game/scripts/view3d/view3d_layout.gd (158)
+const: Props:6 StateScript:7 Vox:8 PX:10 LIFT:11 GRID_COLOR:12 TARGET_COLOR:13 OK_COLOR:14 BAD_COLOR:15
+fn: _init:24 controller_of:38 sync:49 _draw_grid:76 _sync_ghost:108 _model_id_for:129 _tint:139 _mat:151
+
+## godot/game/scripts/view3d/view3d_mirror.gd (903)
+const: StateScript:8 Props:9 Vox:10 Goods:11 Overlays:12 Walls:13 Cartons:14 Actors:15 Layout:16 PX:18 RESCAN_SEC:19 WALL_H:20 SOUTH_FADE_ALPHA:22 SOUTH_FADE_SPEED:23 WALL_T:24 DOOR_W:25 CAMERA_PRESETS:27 AMBIENT_ENERGY:30 SUN_ENERGY:31
+fn: is_enabled:77 attach_if_enabled:94 setup:104 _build:116 _exit_tree:135 _process:140 _poll_dev_keys:163 _toggle_fps:186 _key_edge:203 _set_showing_3d:209 _env_f:228 to3:235 _build_environment:241 _build_shell:262 _build_lounge:326 _build_box_walls:348 _hide_2d_shell:360 _door_leaves_of:377 _sync_door:391 _wall_run:404 _fade_south_wall:435 _floor_texture:468 _crop_tile:483 _flat_mat:498 _hide_named:508 _hide_tree:515 _hide_item:522 _restore_2d:532 _rescan:547 _try_placeholder:618 _try_prop:648 _sync_cartons:683 _sync_goods:701 _has_sprite_below:724 _has_body_child:731 _make_sprite_proxy:738 _sync_sprites:750 _copy_sprite:772 _ground_of:848 _effective_z:859 _global_modulate:872 _sync_camera:885
 
 ## godot/game/scripts/view3d/view3d_overlays.gd (83)
 const: PX:6
 fn: sync:13 restore:55 _restore_one:60 _get_pos:71 _set_pos:79
 
+## godot/game/scripts/view3d/view3d_poses.gd (186)
+const: FPS:9 POSES:10 ARM_BONES:40
+fn: add_to:45 _pose_locals:91 _add:125 _bone:131 _short:139 _drop_tracks:148 _skeleton_path:157 _skeleton:167 _rel_basis:179
+
 ## godot/game/scripts/view3d/view3d_props.gd (117)
 const: GLB_BY_ID:9 DOOR_GLB:18 DOOR_YAW:19 DOOR_LEAF_PREFIX:21 DOOR_SLIDE:22
 fn: glb_for:27 load_scene:34 yaw_for_k:45 place_glb:59 merged_aabb:90 _local_to:110
 
-## godot/game/scripts/view3d/view3d_walls.gd (108)
+## godot/game/scripts/view3d/view3d_walls.gd (127)
 const: Props:8 STRAIGHT_GLB:10 CORNER_GLB:11 SCALE:13 STRAIGHT_LEN:14 STRAIGHT_FACE_Z:15 CORNER_ARM:16 HEIGHT:17
-fn: available:20 build:27 _run:53 _corner:73 _instance:80 _seg:92
+fn: available:20 build:30 _run:72 _corner:92 _instance:99 _seg:111
 
 ## godot/game/scripts/vox_mesh.gd (91)
 const: VOXEL_METERS:5 _FACE_SHADE:7
@@ -1593,9 +1601,9 @@ const: Cannon:2 Shot:3 Shelf:4 Skills:5 Tuning:6 Sheet:7
 cls: LiveHost:9 TestPlayer:17 Guest:21
 fn: need:47 make_guest:51 flights:59 finish_flights:66 _ready:70 run:73
 
-## tools/view3d_shot.gd (130)
+## tools/view3d_shot.gd (152)
 const: OUT_DIR:6
-fn: _ready:28 _process:37 _tap_key:92 _stock_shelves:112
+fn: _ready:39 _process:48 _tap_key:114 _stock_shelves:134
 
 ## tools/voxel_canvas_outline_check.gd (51)
 const: Vox:5

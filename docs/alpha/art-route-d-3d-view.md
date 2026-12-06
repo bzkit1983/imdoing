@@ -1,6 +1,6 @@
 # 店內畫面 D 路線 — 2D 模擬＋3D 呈現
 
-- **狀態：** 方向已定（Jackson 團隊 2026-12-05 晚），Phase 0 原型完成待驗收
+- **狀態：** Phase 0、1 已合併；Phase 2 實作中（2026-12-06：預設開 3D、Prep 3D、骨架角色）
 - **活線：** `godot/game`
 - **取代：** [輕量 E](art-perspective-lite-e.md)（保留作參考）；草稿 PR 232 貨架透視烘焙試驗只作參考
 - **解除：** [`voxel-3d-play-deferred.md`](voxel-3d-play-deferred.md) 對「立體店」的延後決議（僅限本文件範圍）
@@ -62,9 +62,9 @@
 
 ### 開關
 
-- 預設**關閉**，2D 畫面不變。
-- 啟動參數 `-- --view3d` 或環境變數 `IMDOING_VIEW3D=1` 開啟。
-- 開發版（編輯器按播放、debug 匯出）不加參數也會掛上 3D 層，但先顯示 2D，第一次按 F9 才建 3D 場景；正式版沒有參數就完全不掛。
+- **Phase 2 起預設開啟 3D**（2026-12-06）。`-- --view2d` 或環境變數 `IMDOING_VIEW3D=0` 回到舊 2D 畫面；headless（CI 檢查、伺服器）預設仍是 2D，要 3D 就加 `-- --view3d` 或 `IMDOING_VIEW3D=1`。
+- 3D 關閉時：開發版仍掛上 3D 層（先顯示 2D，第一次按 F9 才建 3D 場景）；正式版完全不掛。
+- 開發用 F11 或 Ctrl＋8 顯示幀率。
 - 開發用 F9 或 Ctrl＋9 在 3D／2D 之間即時切換（Mac 筆電用 Ctrl＋9 最方便；按鍵用輪詢讀取，不受玩法輸入吃掉事件影響；選擇保留到下一天；不進 InputMap，不給玩家）；F10 或 Ctrl＋0 循環 4 組鏡頭預設（俯角／FOV：55／32、50／28、60／36、45／24）。
 - 燈光調校：環境變數 `IMDOING_VIEW3D_AMB`、`IMDOING_VIEW3D_SUN` 覆寫環境光與太陽強度（預設 0.45／0.1；GL Compatibility 下太陽比數字看起來強很多，這組數值讓地板顏色接近現行 2D）。
 - 截圖工具（不進 CI）：`GODOT=… xvfb-run -a python3 tools/view3d_shot.py`，用 scenario 3 開一天，存 2D／3D、跟隨／總覽、各鏡頭預設截圖到 Godot user 目錄 `view3d_shots/`。加 `-- --skin=player_glb` 可換主角外觀（看 3D 骨架角色）。
@@ -95,7 +95,17 @@
 
 1. **Phase 0（原型）**：一間店，地板＋牆模組＋門＋有 GLB 的傢俬＋看板角色，跟隨鏡頭，開關切換。驗證視覺方向、幀率、多人不受影響。
 2. **Phase 1（可玩）**：頭頂 UI 對齊 ✓；分層商品 3D 化 ✓；門開關動畫 ✓；冷凍櫃／冰櫃／冷凍補架 GLB ✓（2026-12-05）。補貨架紙箱 3D 化 ✓（2026-12-06，`view3d_cartons.gd`：照 2D 分層補貨架顯示的箱數與 fill_order 放 `carton_kraft`／`carton_frozen`／`carton_ice` GLB；層板高度、欄、排是量 GLB 得出的模型單位）。剩：地板正式模組件、其餘傢俬 GLB（傳送門等，啟動時 console 會印 `no GLB for …`）。
-3. **Phase 2（定案）**：預設開啟 3D；角色：**有 GLB 的用即時骨架模型，沒有的保留 16 向看板，之後逐個補 GLB**（Jackson 2026-12-06 定；`view3d_actors.gd` 的 `GLB_BY_MODEL` 加一行即換，已接 `player_glb`：片段對應沿用 `tools/glbkit/skinned.py`，臀部水平位移鎖住、面向跟 2D 的 16 向平滑轉身、搬運動作在胸前顯示紙箱；clean／checkout／cast／restock／deliver 暫用站姿，之後補片段或自寫）；Prep 擺放頁改 3D 預覽（射線打地板取格子）；停用 2D 傢俬烘焙流程。
+3. **Phase 2（定案）**：預設開啟 3D；角色：**有 GLB 的用即時骨架模型，沒有的保留 16 向看板，之後逐個補 GLB**（Jackson 2026-12-06 定；`view3d_actors.gd` 的 `GLB_BY_MODEL` 加一行即換，已接 `player_glb`：片段對應沿用 `tools/glbkit/skinned.py`，臀部水平位移鎖住、面向跟 2D 的 16 向平滑轉身、搬運動作在胸前顯示紙箱；clean／checkout／cast／restock／deliver 由姿勢表生成）✓；Prep 擺放頁改 3D 預覽 ✓（操作仍用角色面向選格）；停用 2D 傢俬烘焙流程 ✓。剩：休息室道具與傳送門 GLB、地板模組、桌面機量幀率。見下方「Phase 2 結果」。
+
+## Phase 2 結果（2026-12-06）
+
+- **預設開 3D**：見「開關」。
+- **Prep 世界 3D**：`prep_world.gd` 建好世界後也掛上 3D 層。西牆員工門留洞並放門 GLB（跟 2D 員工門一起滑開）；員工休息室有自己的地板與牆；休息室道具（電腦、扭蛋機……）還沒有 GLB，暫用同色方塊／圓柱，名稱標籤照舊。
+- **擺放模式 3D 預覽**（`view3d_layout.gd`）：讀 `prep_layout_controller` 的目標格、手上傢俬、朝向、能否放，在 3D 地板畫格線、目標格與佔地框（綠＝可放、紅＝不可），手上傢俬的 GLB 半透明放在目標位置。操作沒改（仍是角色面向選格，不用滑鼠）；2D 的格線與預覽圖在 3D 時藏起。
+- **骨架角色補齊動作**（`view3d_poses.gd`）：清潔、收銀、施法、補貨、送貨照 `tools/glbkit/constants.py` 的 POSES 在同一套 Mixamo 骨骼生成；搬運走路用走路片段的腳＋捧箱手臂。
+- **停用 2D 傢俬烘焙流程**：新傢俬只要 GLB＋`view3d_props.gd` 一行；4 向烘焙（`tools/glb_props/` 等）只為 2D 回退保留，不再是必經步驟。
+- **幀率**：F11 或 Ctrl＋8 顯示 fps／目前畫面／draw call（開發用）。雲端軟體渲染不準，要在桌面機量。
+- 截圖工具：`-- --prep` 拍 Prep 世界、休息室與擺放模式。
 
 ## Phase 0 原型結果（2026-12-05）
 
