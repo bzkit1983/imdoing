@@ -119,6 +119,8 @@
 - 牆角 GLB 與直身牆在程式裡對齊（不改 GLB）：牆角高度拉到 2.557、厚度 ×1.30、往外推 0.011 m 讓兩者牆面同一平面（`view3d_walls.gd`）。
 - 角色被貨架等擋住時，被擋的部分以 40% 半透明顯示（`view3d_xray.gd`）：骨架 GLB 用 stencil（只透出被擋的部分，自己手腳互擋不會透出），看板角色用不做深度測試的半透明副本。對照圖 [`../concepts/route-d/xray_behind_shelf.webp`](../concepts/route-d/xray_behind_shelf.webp)。
 
+- 全地圖鏡頭會跟主角：縮放照舊（看到整間店），鏡頭平時停在店中央；主角走近畫面邊緣（例如準備回合的休息室）時跟著推過去，回店內再慢慢回中央。2D、3D 和營業、準備回合都一樣（`host/overview_camera.gd`）。
+
 ## Phase 0 原型結果（2026-12-05）
 
 - 截圖：[`../concepts/route-d/compare_overview.webp`](../concepts/route-d/compare_overview.webp)（總覽）、[`compare_follow.webp`](../concepts/route-d/compare_follow.webp)（跟隨）、[`camera_presets.webp`](../concepts/route-d/camera_presets.webp)（4 組鏡頭預設）、[`south_wall_fade.webp`](../concepts/route-d/south_wall_fade.webp)（南牆淡出）。
