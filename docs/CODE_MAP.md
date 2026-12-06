@@ -1399,9 +1399,9 @@ fn: is_net_puppet:23 apply_net_pose:27 apply_net_ammo:31 _broadcast_ammo_state:4
 const: LayeredShelf:6 VOX_PER_M:8 MAX_SLOTS:9 GLB_BY_SKU:11
 fn: signature:27 rebuild:34 _find_slot:85 _board_ratio:92 _board_gap:101 _goods_scene:107 _fit:117
 
-## godot/game/scripts/view3d/view3d_mirror.gd (698)
+## godot/game/scripts/view3d/view3d_mirror.gd (707)
 const: StateScript:8 Props:9 Vox:10 Goods:11 Overlays:12 PX:14 RESCAN_SEC:15 WALL_H:16 SOUTH_FADE_ALPHA:18 SOUTH_FADE_SPEED:19 WALL_T:20 DOOR_W:21 CAMERA_PRESETS:23 AMBIENT_ENERGY:26 SUN_ENERGY:27
-fn: is_enabled:62 attach_if_enabled:71 setup:81 _build:93 _exit_tree:110 _process:115 _poll_dev_keys:137 _key_edge:148 _set_showing_3d:154 _env_f:173 to3:180 _build_environment:186 _build_shell:207 _collect_door_leaves:268 _sync_door:280 _wall_run:291 _fade_south_wall:322 _floor_texture:355 _crop_tile:370 _flat_mat:385 _hide_named:395 _hide_tree:402 _hide_item:409 _restore_2d:419 _rescan:429 _try_prop:484 _sync_goods:517 _has_body_child:538 _make_sprite_proxy:545 _sync_sprites:557 _copy_sprite:567 _ground_of:643 _effective_z:654 _global_modulate:667 _sync_camera:680
+fn: is_enabled:62 attach_if_enabled:71 setup:81 _build:93 _exit_tree:110 _process:115 _poll_dev_keys:137 _key_edge:148 _set_showing_3d:154 _env_f:173 to3:180 _build_environment:186 _build_shell:207 _collect_door_leaves:268 _sync_door:280 _wall_run:291 _fade_south_wall:322 _floor_texture:355 _crop_tile:370 _flat_mat:385 _hide_named:395 _hide_tree:402 _hide_item:409 _restore_2d:419 _rescan:429 _try_prop:484 _sync_goods:517 _has_sprite_below:540 _has_body_child:547 _make_sprite_proxy:554 _sync_sprites:566 _copy_sprite:576 _ground_of:652 _effective_z:663 _global_modulate:676 _sync_camera:689
 
 ## godot/game/scripts/view3d/view3d_overlays.gd (83)
 const: PX:6
