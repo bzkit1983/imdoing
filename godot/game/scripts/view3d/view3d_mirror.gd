@@ -456,7 +456,7 @@ func _rescan() -> void:
 				if not _sprite_proxies.has(ci.get_instance_id()):
 					_sprite_proxies[ci.get_instance_id()] = _make_sprite_proxy(ci)
 				_hide_item(ci)
-		elif n != _world and n is CanvasItem and not (n is CollisionObject2D) and n.name != "LayeredShelf" and not _has_body_child(n):
+		elif n != _world and n is CanvasItem and not (n is CollisionObject2D) and not _has_body_child(n) and not _has_sprite_below(n):
 			## Labels, rings, prompts: keep them 2D but follow the 3D position.
 			_overlay_nodes.append(n)
 			continue
@@ -533,6 +533,15 @@ func _sync_goods(body: Node, holder: Node3D, entry: Dictionary, k: int) -> void:
 	for h in entry["boards"]:
 		boards_m.append(float(h) * model_scale)
 	Goods.rebuild(root, body, String(entry.get("model_base", "")), boards_m, float(entry.get("goods_ratio", 0.0)))
+
+
+## Containers of sprites (LayeredShelf, LayeredRestock, actor visual groups) are walked, not treated as
+## overlays: their sprites must be mirrored or hidden, never left drawn in 2D.
+func _has_sprite_below(n: Node) -> bool:
+	for c in n.get_children():
+		if c is Sprite2D or c is AnimatedSprite2D or _has_sprite_below(c):
+			return true
+	return false
 
 
 func _has_body_child(n: Node) -> bool:
