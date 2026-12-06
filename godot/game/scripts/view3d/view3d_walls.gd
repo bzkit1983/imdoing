@@ -15,6 +15,13 @@ const STRAIGHT_LEN := 2.2
 const STRAIGHT_FACE_Z := 0.15
 const CORNER_ARM := 1.645
 const HEIGHT := 2.557 * SCALE
+## The two GLBs were modelled apart: the corner is lower (2.455 vs 2.557), thinner (0.26 vs
+## 0.339 behind the face) and its face sits on its origin, the straight face 0.02 inside the
+## module's front. Fitted in code (Jackson 12/6: no GLB change): stretch the corner to the
+## straight wall's height and thickness, and push it out so both faces share one plane.
+const CORNER_Y := 2.557 / 2.455
+const CORNER_XZ := 0.339 / 0.26
+const STRAIGHT_PANEL_Z := 0.13
 
 
 static func available() -> bool:
@@ -29,7 +36,9 @@ static func available() -> bool:
 ## Returns the south-side pieces as fade segments: [{"x", "z", "mats": [StandardMaterial3D], "alpha"}].
 static func build(parent: Node3D, o3: Vector3, w: float, d: float, door_w: float, opts: Dictionary = {}) -> Array:
 	var south: Array = []
-	var arm := CORNER_ARM * SCALE
+	var out := (STRAIGHT_FACE_Z - STRAIGHT_PANEL_Z) * SCALE
+	## Where the corner's arms end along the floor edge (the corner sits `out` outside it).
+	var arm := CORNER_ARM * CORNER_XZ * SCALE - out
 	var x0 := o3.x
 	var x1 := o3.x + w
 	var z0 := o3.z
@@ -37,10 +46,10 @@ static func build(parent: Node3D, o3: Vector3, w: float, d: float, door_w: float
 	var mid := x0 + w * 0.5
 	var gap := float(opts.get("north_gap", door_w))
 	## Corners.
-	_corner(parent, Vector3(x0, 0, z0), 0.0)
-	_corner(parent, Vector3(x1, 0, z0), -90.0)
-	south.append(_seg(_corner(parent, Vector3(x0, 0, z1), 90.0)))
-	south.append(_seg(_corner(parent, Vector3(x1, 0, z1), 180.0)))
+	_corner(parent, Vector3(x0 - out, 0, z0 - out), 0.0)
+	_corner(parent, Vector3(x1 + out, 0, z0 - out), -90.0)
+	south.append(_seg(_corner(parent, Vector3(x0 - out, 0, z1 + out), 90.0)))
+	south.append(_seg(_corner(parent, Vector3(x1 + out, 0, z1 + out), 180.0)))
 	## North (door gap).
 	if gap > 0.0:
 		_run(parent, x0 + arm, mid - gap * 0.5, z0, true, 0.0)
@@ -92,7 +101,7 @@ static func _run(parent: Node3D, a: float, b: float, edge: float, along_x: bool,
 static func _corner(parent: Node3D, p: Vector3, yaw: float) -> Node3D:
 	var m := _instance(parent, CORNER_GLB, p, yaw)
 	if m != null:
-		m.scale = Vector3.ONE * SCALE
+		m.scale = Vector3(CORNER_XZ, CORNER_Y, CORNER_XZ) * SCALE
 	return m
 
 

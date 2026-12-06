@@ -9,6 +9,11 @@ const SkinCatalog = preload("res://scripts/session/skin_catalog.gd")
 var host: CharacterBody2D = null
 ## Standing still with boxes: walk_carry held on its first frame (Jackson 12/6: the body keeps holding the box).
 var _carry_still := false
+## Footsteps follow the shown walk cycle (Jackson 12/6): 2D frame contacts, or the 3D
+## skeleton's foot plants when view3d_actors.gd reports them.
+const STEP_ANIMS := ["walk", "run", "walk_carry"]
+var _step_frame := -1
+var _step_seen_3d := -1
 
 
 func bind(player: CharacterBody2D) -> void:
@@ -175,7 +180,8 @@ func visual_anim() -> String:
 		if host.is_net_puppet():
 			moving = host._net_puppet_moving
 		if host._running and moving and not host.is_net_puppet():
-			anim = "run"
+			## Running with boxes keeps the carry pose and box (Jackson 12/6), played faster.
+			anim = "walk_carry" if not host.inventory.is_empty() and Vox.has_anim(mid, "walk_carry") else "run"
 		elif moving:
 			if not host.inventory.is_empty() and Vox.has_anim(mid, "walk_carry"):
 				anim = "walk_carry"
@@ -208,6 +214,7 @@ func update_visuals() -> void:
 				(host._body as AnimatedSprite2D).frame = 0
 	elif host._body is Sprite2D:
 		Vox.apply(host._body as Sprite2D, host._model_id, face_k)
+	_tick_steps(anim)
 	var status: Color = Color.WHITE
 	if host.ult_prep:
 		status = Color(1.0, 0.45, 0.4)
@@ -230,6 +237,31 @@ func update_visuals() -> void:
 	if tint != host._shown_tint:
 		host._shown_tint = tint
 		host._body.modulate = tint
+
+func _tick_steps(anim: String) -> void:
+	var spr := host._body as AnimatedSprite2D
+	if spr == null or spr.sprite_frames == null or not host.controls_locally():
+		return
+	var walking := anim in STEP_ANIMS and not _carry_still and host.velocity.length() > 8.0
+	var running := bool(host._running)
+	## 3D skeletal actor live: it counts foot plants on the GLB walk clip.
+	if Time.get_ticks_msec() - int(spr.get_meta("view3d_live_ms", -100000)) < 500:
+		var n := int(spr.get_meta("view3d_step_n", 0))
+		if n != _step_seen_3d:
+			if walking and _step_seen_3d >= 0:
+				SfxBus.play_foot_step(running)
+			_step_seen_3d = n
+		return
+	_step_seen_3d = -1
+	var f := spr.frame
+	if f == _step_frame:
+		return
+	_step_frame = f
+	var fc := spr.sprite_frames.get_frame_count(spr.animation)
+	## Contact frames of the 2D walk / run cycles: the first frame and the half-way frame.
+	if walking and fc > 1 and (f == 0 or f == fc / 2):
+		SfxBus.play_foot_step(running)
+
 
 func appearance_tint() -> Color:
 	if host.stats == null:

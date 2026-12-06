@@ -484,6 +484,9 @@ func _refresh_passive_checkout() -> void:
 func bind_visuals(body: CanvasItem, arrow: Polygon2D) -> void:
 	_body = body
 	_arrow = arrow
+	## No facing arrow under the player (Jackson 12/6); the node stays for code that rotates it.
+	if _arrow != null:
+		_arrow.visible = false
 	_model_id = appearance_skin_id()
 
 

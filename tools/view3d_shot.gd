@@ -22,6 +22,13 @@ var _shots := [
 	## 7th field "pitch:<deg>": right-stick pitch adjustment (limits 35°–75°).
 	[12.6, "3d_pitch_min", 1, true, "normal", 0.45, "pitch:-30"],
 	[13.2, "3d_pitch_max", 1, true, "normal", 0.45, "pitch:40"],
+	[13.8, "3d_corner_nw", 1, true, "normal", 0.0, "at:0.04,0.06"],
+	[14.4, "3d_corner_ne", 1, true, "normal", 0.0, "at:0.96,0.06"],
+	[15.0, "3d_corner_sw", 1, true, "normal", 0.0, "at:0.04,0.9"],
+	[15.6, "3d_corner_se", 1, true, "normal", 0.0, "at:0.96,0.9"],
+	## Behind the dry shelves (x-ray: hidden parts show through faintly).
+	[16.2, "3d_behind_shelf", 1, true, "normal", 0.0, "at:0.42,0.385"],
+	[16.8, "3d_behind_shelf_b", 1, true, "normal", 0.0, "at:0.42,0.40"],
 ]
 ## `-- --prep`: Prep world (staff lounge, layout mode 3D grid / ghost). 7th field: action before the shot.
 var _prep_shots := [
@@ -92,7 +99,13 @@ func _process(delta: float) -> void:
 	var pl = _game.get("_player")
 	if pl != null:
 		var fx := -0.12 if shot.size() > 6 and String(shot[6]) == "west" else 0.5
-		pl.global_position = _game.get("FLOOR_ORIGIN") + _game.get("FLOOR_SIZE") * Vector2(fx, float(shot[5]))
+		var fy := float(shot[5])
+		## 7th field "at:<fx>,<fy>": player at that floor fraction (camera follows).
+		if shot.size() > 6 and String(shot[6]).begins_with("at:"):
+			var xy := String(shot[6]).trim_prefix("at:").split(",")
+			fx = float(xy[0])
+			fy = float(xy[1])
+		pl.global_position = _game.get("FLOOR_ORIGIN") + _game.get("FLOOR_SIZE") * Vector2(fx, fy)
 	PlatformServices.set_camera_view(String(shot[4]))
 	var mirror = load("res://scripts/view3d/view3d_mirror.gd")
 	mirror.camera_preset = int(shot[2])

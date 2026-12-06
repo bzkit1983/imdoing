@@ -156,6 +156,15 @@ func play_foot(running: bool) -> void:
 		play("sfx_move_foot_walk")
 
 
+## One footstep at a foot contact of the shown walk / run cycle (player_view.gd). The short
+## gap only drops doubles; the animation sets the pace.
+func play_foot_step(running: bool) -> void:
+	if _foot_cd > 0.0:
+		return
+	_foot_cd = 0.12
+	play("sfx_move_foot_run" if running else "sfx_move_foot_walk")
+
+
 ## Clean scrub ticks — rate-limited.
 func play_scrub() -> void:
 	if _scrub_cd > 0.0:
