@@ -106,7 +106,7 @@ func setup(day_host: Node) -> void:
 	_world = host._world
 	visible = false
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	print("[view3d] attached — F9 or Ctrl+9 toggles 2D/3D, F10 or Ctrl+0 cycles camera presets")
+	print("[view3d] attached — F9 or Ctrl+9 toggles 2D/3D, F10 or Ctrl+0 cycles camera presets, F11 or Ctrl+8 shows fps")
 	var want := show_pref == 1 if show_pref >= 0 else is_enabled()
 	if want:
 		_set_showing_3d(true)
@@ -166,9 +166,38 @@ func _poll_dev_keys() -> void:
 		_set_showing_3d(not _showing_3d)
 		show_pref = 1 if _showing_3d else 0
 		print("[view3d] %s" % ("3D" if _showing_3d else "2D"))
+	if _key_edge("fps", Input.is_physical_key_pressed(KEY_F11) or (ctrl and Input.is_physical_key_pressed(KEY_8))):
+		_toggle_fps()
+	if _fps_label != null:
+		_fps_left -= get_process_delta_time()
+		if _fps_left <= 0.0:
+			_fps_left = 0.5
+			_fps_label.text = "%d fps · %s · %d draw" % [Engine.get_frames_per_second(), "3D" if _showing_3d else "2D", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)]
 	if _key_edge("preset", Input.is_physical_key_pressed(KEY_F10) or (ctrl and Input.is_physical_key_pressed(KEY_0))):
 		camera_preset = (camera_preset + 1) % CAMERA_PRESETS.size()
 		print("[view3d] camera preset %d pitch=%.0f fov=%.0f" % [camera_preset, CAMERA_PRESETS[camera_preset][0], CAMERA_PRESETS[camera_preset][1]])
+
+
+## Dev frame-rate readout (F11 or Ctrl+8): fps, view, draw calls; for measuring on a desktop GPU.
+var _fps_label: Label
+var _fps_left := 0.0
+
+
+func _toggle_fps() -> void:
+	if _fps_label != null:
+		_fps_label.get_parent().queue_free()
+		_fps_label = null
+		return
+	var layer := CanvasLayer.new()
+	layer.layer = 99
+	add_child(layer)
+	_fps_label = Label.new()
+	_fps_label.position = Vector2(12, 72)
+	_fps_label.add_theme_color_override("font_color", Color("fff4c2"))
+	_fps_label.add_theme_color_override("font_outline_color", Color("121212"))
+	_fps_label.add_theme_constant_override("outline_size", 4)
+	layer.add_child(_fps_label)
+	_fps_left = 0.0
 
 
 func _key_edge(id: String, down: bool) -> bool:

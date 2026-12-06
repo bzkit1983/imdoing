@@ -1,5 +1,9 @@
 # GLB 靜態道具烘焙（收銀機）
 
+> **D 路線 Phase 2 起（2026-12-06）停用為新傢俬的必經步驟。** 3D 畫面直接載入 GLB：新傢俬把 GLB 放進
+> `godot/game/art/glb3d/`，在 `scripts/view3d/view3d_props.gd` 的 `GLB_BY_ID` 加一行即可，不用烘 4 向圖。
+> 這裡的烘焙只在要維持 2D 回退畫面（`-- --view2d`）時才需要；詳見 `docs/alpha/art-route-d-3d-view.md`。
+
 本機 Blender 5.2.5 + numpy + PIL，不上網、不用第三方工具。**家具預設路徑是直接烘 GLB（平滑、平面材質），不再方格化。**
 
 ```

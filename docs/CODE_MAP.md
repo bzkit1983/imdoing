@@ -1411,9 +1411,9 @@ fn: signature:27 rebuild:34 _find_slot:85 _board_ratio:92 _board_gap:101 _goods_
 const: Props:6 StateScript:7 Vox:8 PX:10 LIFT:11 GRID_COLOR:12 TARGET_COLOR:13 OK_COLOR:14 BAD_COLOR:15
 fn: _init:24 controller_of:38 sync:49 _draw_grid:76 _sync_ghost:108 _model_id_for:129 _tint:139 _mat:151
 
-## godot/game/scripts/view3d/view3d_mirror.gd (874)
+## godot/game/scripts/view3d/view3d_mirror.gd (903)
 const: StateScript:8 Props:9 Vox:10 Goods:11 Overlays:12 Walls:13 Cartons:14 Actors:15 Layout:16 PX:18 RESCAN_SEC:19 WALL_H:20 SOUTH_FADE_ALPHA:22 SOUTH_FADE_SPEED:23 WALL_T:24 DOOR_W:25 CAMERA_PRESETS:27 AMBIENT_ENERGY:30 SUN_ENERGY:31
-fn: is_enabled:77 attach_if_enabled:94 setup:104 _build:116 _exit_tree:135 _process:140 _poll_dev_keys:163 _key_edge:174 _set_showing_3d:180 _env_f:199 to3:206 _build_environment:212 _build_shell:233 _build_lounge:297 _build_box_walls:319 _hide_2d_shell:331 _door_leaves_of:348 _sync_door:362 _wall_run:375 _fade_south_wall:406 _floor_texture:439 _crop_tile:454 _flat_mat:469 _hide_named:479 _hide_tree:486 _hide_item:493 _restore_2d:503 _rescan:518 _try_placeholder:589 _try_prop:619 _sync_cartons:654 _sync_goods:672 _has_sprite_below:695 _has_body_child:702 _make_sprite_proxy:709 _sync_sprites:721 _copy_sprite:743 _ground_of:819 _effective_z:830 _global_modulate:843 _sync_camera:856
+fn: is_enabled:77 attach_if_enabled:94 setup:104 _build:116 _exit_tree:135 _process:140 _poll_dev_keys:163 _toggle_fps:186 _key_edge:203 _set_showing_3d:209 _env_f:228 to3:235 _build_environment:241 _build_shell:262 _build_lounge:326 _build_box_walls:348 _hide_2d_shell:360 _door_leaves_of:377 _sync_door:391 _wall_run:404 _fade_south_wall:435 _floor_texture:468 _crop_tile:483 _flat_mat:498 _hide_named:508 _hide_tree:515 _hide_item:522 _restore_2d:532 _rescan:547 _try_placeholder:618 _try_prop:648 _sync_cartons:683 _sync_goods:701 _has_sprite_below:724 _has_body_child:731 _make_sprite_proxy:738 _sync_sprites:750 _copy_sprite:772 _ground_of:848 _effective_z:859 _global_modulate:872 _sync_camera:885
 
 ## godot/game/scripts/view3d/view3d_overlays.gd (83)
 const: PX:6
