@@ -33,6 +33,7 @@ const CARRY_ANIMS := ["walk_carry", "restock", "deliver"]
 const CARTON_GLB := "res://art/src/glb/carton_kraft.glb"
 const TURN_SPEED := 14.0
 const Poses = preload("res://scripts/view3d/view3d_poses.gd")
+const XRay = preload("res://scripts/view3d/view3d_xray.gd")
 
 static var _scene_cache: Dictionary = {}
 static var _anim_lib_cache: Dictionary = {}
@@ -65,6 +66,9 @@ static func make(spr: AnimatedSprite2D, parent: Node3D) -> Node3D:
 	if ap != null:
 		_lock_root_motion(ap, id)
 	holder.set_meta("player", ap)
+	_bind_feet(holder, model)
+	## Parts hidden behind shelves etc. show through faintly.
+	XRay.apply_to_model(model)
 	## Carried carton (hidden unless the action carries one).
 	var carton_ps := _scene(CARTON_GLB)
 	if carton_ps != null:
@@ -94,6 +98,7 @@ static func sync(holder: Node3D, spr: AnimatedSprite2D, ground3: Vector3, delta:
 	var carry := holder.get_node_or_null("Carry") as Node3D
 	if carry != null:
 		carry.visible = anim in CARRY_ANIMS
+	_count_steps(holder, spr)
 	var ap: AnimationPlayer = holder.get_meta("player", null)
 	if ap == null:
 		return
@@ -111,6 +116,46 @@ static func sync(holder: Node3D, spr: AnimatedSprite2D, ground3: Vector3, delta:
 		holder.set_meta("anim", anim)
 		ap.play(clip, 0.15)
 	ap.speed_scale = speed
+
+
+## Foot bones for step sounds: the player's footsteps follow this skeleton while it is shown.
+static func _bind_feet(holder: Node3D, model: Node) -> void:
+	var sk := Poses._skeleton(model)
+	if sk == null:
+		return
+	var lf := Poses._bone(sk, "LeftFoot")
+	var rf := Poses._bone(sk, "RightFoot")
+	var lu := Poses._bone(sk, "LeftUpLeg")
+	if lf < 0 or rf < 0 or lu < 0:
+		return
+	holder.set_meta("skel", sk)
+	holder.set_meta("feet", [lf, rf])
+	## Hysteresis: 3 % of the leg length, in skeleton units.
+	var leg := sk.get_bone_global_rest(lu).origin.distance_to(sk.get_bone_global_rest(lf).origin)
+	holder.set_meta("step_eps", leg * 0.03)
+
+
+## A step is each time the other foot becomes the lower (planted) one. Counted on the 2D
+## sprite's meta (view3d_step_n), which player_view.gd turns into footstep sounds.
+static func _count_steps(holder: Node3D, spr: AnimatedSprite2D) -> void:
+	var sk: Skeleton3D = holder.get_meta("skel", null)
+	if sk == null or not is_instance_valid(sk):
+		return
+	spr.set_meta("view3d_live_ms", Time.get_ticks_msec())
+	var feet: Array = holder.get_meta("feet")
+	var ly := sk.get_bone_global_pose(int(feet[0])).origin.y
+	var ry := sk.get_bone_global_pose(int(feet[1])).origin.y
+	var eps := float(holder.get_meta("step_eps", 0.0))
+	var lower := int(holder.get_meta("lower_foot", -1))
+	var now := lower
+	if ly < ry - eps:
+		now = 0
+	elif ry < ly - eps:
+		now = 1
+	if now != lower:
+		holder.set_meta("lower_foot", now)
+		if lower >= 0:
+			spr.set_meta("view3d_step_n", int(spr.get_meta("view3d_step_n", 0)) + 1)
 
 
 static func _scene(path: String) -> PackedScene:

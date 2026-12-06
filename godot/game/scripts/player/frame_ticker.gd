@@ -300,7 +300,6 @@ func tick_move(delta: float) -> void:
 	else:
 		host.velocity = axis * target_speed
 		if host.velocity.length() > 8.0:
-			SfxBus.play_foot(want_run)
 			if host.inventory.count() > host.carry_cap():
 				SfxBus.play_overcarry()
 	host.move_and_slide()

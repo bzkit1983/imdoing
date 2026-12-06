@@ -13,6 +13,7 @@ const Overlays = preload("res://scripts/view3d/view3d_overlays.gd")
 const Walls = preload("res://scripts/view3d/view3d_walls.gd")
 const Cartons = preload("res://scripts/view3d/view3d_cartons.gd")
 const Actors = preload("res://scripts/view3d/view3d_actors.gd")
+const XRay = preload("res://scripts/view3d/view3d_xray.gd")
 const Layout = preload("res://scripts/view3d/view3d_layout.gd")
 
 const PX := 64.0 ## 1 格 = 64 px = 1 m
@@ -591,6 +592,8 @@ func _rescan() -> void:
 						_actor_proxies[sid] = Actors.make(ci as AnimatedSprite2D, _sprites_root)
 					else:
 						_sprite_proxies[sid] = _make_sprite_proxy(ci)
+						if ci is AnimatedSprite2D and ci.get_parent() is CharacterBody2D:
+							XRay.add_sprite_ghost(_sprite_proxies[sid])
 				_hide_item(ci)
 		elif n != _world and n is CanvasItem and not (n is CollisionObject2D) and not _has_body_child(n) and not _has_sprite_below(n):
 			## Labels, rings, prompts: keep them 2D but follow the 3D position.
@@ -766,6 +769,7 @@ func _sync_sprites() -> void:
 		if src == null or not is_instance_valid(src) or not is_instance_valid(s):
 			continue
 		_copy_sprite(src, s, cam_back)
+		XRay.sync_sprite_ghost(s)
 	var dt := get_process_delta_time()
 	for id in _actor_proxies.keys():
 		var a := instance_from_id(id) as AnimatedSprite2D

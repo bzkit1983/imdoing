@@ -113,6 +113,12 @@
 - 貨架、補貨架只縮高度 0.75 倍（`view3d_props.gd` 的 `SHELF_HEIGHT`，不重做模型）；層板、商品高度、紙箱位置跟著降，商品寬深不變。對照圖 [`../concepts/route-d/shelf_height_075.webp`](../concepts/route-d/shelf_height_075.webp)。
 - 手持貨箱不再在角色身上疊一列帶商品小圖示的箱子（`box_stack` 不畫，2D、3D 都是），只看腳下的數量條；角色本身照樣捧著貨箱：走路用 `walk_carry`，站著時 `walk_carry` 停在第 0 格（`player_view.gd`），骨架 GLB 站著用 `idle_carry`（站立片段＋捧箱手臂，`view3d_poses.gd`）。對照圖 [`../concepts/route-d/carry_no_icons.webp`](../concepts/route-d/carry_no_icons.webp)。
 
+- 跑步時手持貨箱也用捧箱動作（`walk_carry` 加快）並顯示貨箱。
+- 玩家腳下的方向箭頭不再顯示（`player.gd` 的 `bind_visuals`）。
+- 腳步聲跟畫面上的走路動畫同步：3D 骨架角色在左右腳交替著地時發聲（`view3d_actors.gd` 的 `_count_steps`），其餘用 2D 走路幀的第 0 格和中間格（`player_view.gd`）。
+- 牆角 GLB 與直身牆在程式裡對齊（不改 GLB）：牆角高度拉到 2.557、厚度 ×1.30、往外推 0.011 m 讓兩者牆面同一平面（`view3d_walls.gd`）。
+- 角色被貨架等擋住時，被擋的部分以 40% 半透明顯示（`view3d_xray.gd`）：骨架 GLB 用 stencil（只透出被擋的部分，自己手腳互擋不會透出），看板角色用不做深度測試的半透明副本。對照圖 [`../concepts/route-d/xray_behind_shelf.webp`](../concepts/route-d/xray_behind_shelf.webp)。
+
 ## Phase 0 原型結果（2026-12-05）
 
 - 截圖：[`../concepts/route-d/compare_overview.webp`](../concepts/route-d/compare_overview.webp)（總覽）、[`compare_follow.webp`](../concepts/route-d/compare_follow.webp)（跟隨）、[`camera_presets.webp`](../concepts/route-d/camera_presets.webp)（4 組鏡頭預設）、[`south_wall_fade.webp`](../concepts/route-d/south_wall_fade.webp)（南牆淡出）。
