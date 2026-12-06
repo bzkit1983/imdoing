@@ -8,6 +8,10 @@ var scoped := false:
 	set(value):
 		scoped = value
 		queue_redraw()
+var scope_remaining := 0.0:
+	set(value):
+		scope_remaining = value
+		queue_redraw()
 
 
 func _draw() -> void:
@@ -33,3 +37,6 @@ func _draw() -> void:
 				draw_line(point - across * half_width, point + across * half_width, INK, 1.5, true)
 	draw_arc(Vector2.ZERO, 12.0, 0.0, TAU, 36, RED, 1.7, true)
 	draw_circle(Vector2.ZERO, 3.5, RED, true, -1.0, true)
+	draw_rect(Rect2(-31.0, 89.0, 62.0, 7.0), INK)
+	var timer_color := RED if scope_remaining <= 0.25 else Color("#fff2cf")
+	draw_rect(Rect2(-29.0, 91.0, 58.0 * scope_remaining, 3.0), timer_color)

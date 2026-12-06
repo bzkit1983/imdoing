@@ -1143,23 +1143,23 @@ const: UiFont:5 COPY:6 SPEAKERS:7 WITNESSES:8 INTERRUPTERS:9
 cls: CounterArt:13
 fn: _ready:80 _style:114 _label:126 _choice:136 restart:152 _text:167 _speaker:171 _locale_changed:176 _refresh:180 _advance_intro:257 _advance_offer:265 _ask:272 _answer_pending:283 _show_cards:290 _show_ask:295 _toggle_card:300 _challenge:312 _show_price:328 _advance_price:333 _finish:341 _restore_focus:346 _focus:351 _input:358 _exit:386
 
-## godot/game/scripts/prep/thief_sniper_aisles.gd (31)
+## godot/game/scripts/prep/thief_sniper_aisles.gd (39)
 const: COLUMNS:3 ROWS:4
-fn: _init:9 waypoint:20 pick_route:24
+fn: _init:9 waypoint:20 pick_route:24 route_to:31 _route_from:35
 
-## godot/game/scripts/prep/thief_sniper_reticle.gd (35)
+## godot/game/scripts/prep/thief_sniper_reticle.gd (42)
 const: INK:3 EDGE:4 RED:5
-fn: _draw:13
+fn: _draw:17
 
 ## godot/game/scripts/prep/thief_sniper_store.gd (282)
 const: Vox:4 Props:5 ShopGoods:6 Walls:7 SHOPPER_LOOKS:8 PRODUCTS:9 TINTS:10 COAT:11 GOODS:12
 fn: build:16 _shop_fixture:51 _build_ceiling:58 _promo_display:72 _shelf:80 _build_floor:96 _wall:122 _fit_model:130 _product:145 practice_target:154 shopper:161 animate_shopper:201 tucked_loot:217 drop_clue:221 impact:231 recover_goods:238 _solid:249 _collider:255 _shape:263 _box:272
 
-## godot/game/scripts/prep/thief_sniper_trial.gd (641)
+## godot/game/scripts/prep/thief_sniper_trial.gd (686)
 sig: exited:3
-const: Store:5 Reticle:6 Aisles:7 UiFont:8 AMMO:9 PASS_SCORE:10 ROUND_SECONDS:11 PRACTICE_SECONDS:12 PAD_DEAD_ZONE:13 PAD_AIM_SPEED:14 PAD_ZOOM_SPEED:15 TRIGGER_THRESHOLD:16 SCOPE_SWAY_LIMIT:17 SCOPE_SWAY_RESPONSE:18 THIEF_STARTS:19 THIEF_DURATIONS:20 GUEST_STARTS:21 GUEST_SPEEDS:22 TURN_PAUSE:23 QUEUE_SPEED:24
-cls: Shopper:29
-fn: _ready:85 _exit_tree:92 _build_view:96 _label:162 _show_panel:173 _primary_pressed:189 _capture:197 _start_round:206 _close:227 _notification:233 _pause_trial:238 _controls_text:244 _input:248 _handle_pad_menu:277 _update_zoom:293 _update_sway:303 _set_sway:314 _aim:322 _update_pad_aim:327 _physics_process:343 _advance_shoppers:369 _move_guest:386 _move_queue_guest:424 _move_thief:439 _animate_clues:458 _spawn_thief:471 _pick_thief_route:495 _spawn_guest:527 _spawn_finale_queue:541 _remove_shopper:551 _shoot:558 _shot_position:594 _show_feedback:602 _end_practice:620 _update_hud:626 _finish:634
+const: Store:5 Reticle:6 Aisles:7 UiFont:8 AMMO:9 PASS_SCORE:10 ROUND_SECONDS:11 PRACTICE_SECONDS:12 PAD_DEAD_ZONE:13 PAD_AIM_SPEED:14 PAD_ZOOM_SPEED:15 TRIGGER_THRESHOLD:16 SCOPE_DURATION:17 SCOPE_SWAY_LIMIT:18 SCOPE_SWAY_RESPONSE:19 THIEF_STARTS:20 THIEF_DURATIONS:21 HIDDEN_THIEF_SLOTS:22 FRONT_CROSSING:23 REAR_ENTRANCES:24 GUEST_STARTS:25 GUEST_SPEEDS:26 TURN_PAUSE:27 QUEUE_SPEED:28
+cls: Shopper:33
+fn: _ready:93 _exit_tree:100 _build_view:104 _label:170 _show_panel:181 _primary_pressed:197 _capture:205 _start_round:214 _close:236 _notification:242 _pause_trial:247 _controls_text:253 _input:257 _handle_pad_menu:286 _update_zoom:302 _advance_scope:320 _set_sway:337 _aim:345 _update_pad_aim:350 _physics_process:366 _advance_shoppers:392 _move_guest:409 _move_queue_guest:447 _move_thief:462 _animate_clues:481 _spawn_thief:494 _prepare_thief:511 _assign_hidden_thieves:528 _reveal_thief:539 _pick_covered_route:556 _spawn_guest:568 _spawn_finale_queue:586 _remove_shopper:596 _shoot:603 _shot_position:639 _show_feedback:647 _end_practice:665 _update_hud:671 _finish:679
 
 ## godot/game/scripts/prep_layout_probe.gd (185)
 const: DemoScript:6 ProductVersion:7 UiFont:8 PrepPages:9 CANVAS_H:11 CANVAS_W:12 PAGES:14

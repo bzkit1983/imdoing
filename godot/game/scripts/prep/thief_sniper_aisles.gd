@@ -25,6 +25,14 @@ func pick_route(from: Vector3, rng: RandomNumberGenerator) -> PackedVector3Array
 	var start := _paths.get_closest_point(from)
 	var destination := posmod(start + rng.randi_range(1, _paths.get_point_count() - 1),
 		_paths.get_point_count())
+	return _route_from(from, start, destination)
+
+
+func route_to(from: Vector3, destination: int) -> PackedVector3Array:
+	return _route_from(from, _paths.get_closest_point(from), destination)
+
+
+func _route_from(from: Vector3, start: int, destination: int) -> PackedVector3Array:
 	var route := _paths.get_point_path(start, destination)
 	if from.is_equal_approx(route[0]):
 		route.remove_at(0)

@@ -14,10 +14,14 @@ const PAD_DEAD_ZONE := 0.18
 const PAD_AIM_SPEED := 1.9
 const PAD_ZOOM_SPEED := 0.65
 const TRIGGER_THRESHOLD := 0.55
+const SCOPE_DURATION := 3.0
 const SCOPE_SWAY_LIMIT := Vector2(14.0, 11.0)
 const SCOPE_SWAY_RESPONSE := 5.0
 const THIEF_STARTS := [2.0, 26.0, 56.0, 75.0, 96.0, 124.0, 149.0]
 const THIEF_DURATIONS := [17.0, 16.0, 15.0, 14.0, 14.0, 15.0, 28.0]
+const HIDDEN_THIEF_SLOTS := [1, 3, 5]
+const FRONT_CROSSING := 4
+const REAR_ENTRANCES := [12, 14]
 const GUEST_STARTS := [4, 6, 8, 1, 9, 11, 0, 2]
 const GUEST_SPEEDS := [0.58, 0.58, 0.58, 1.05, 1.05, 1.05, 1.9, 1.9]
 const TURN_PAUSE := 0.65
@@ -43,6 +47,8 @@ class Shopper:
 	var turn_cooldown := 0.0
 	var first_turn := false
 	var queue_slot := -1
+	var reveal_slot := -1
+	var guest_index := -1
 
 var _phase := Phase.INTRO
 var _paused := false
@@ -77,6 +83,8 @@ var _caught := 0
 var _mistakes := 0
 var _pending_shot := false
 var _zoom := false
+var _scope_left := 0.0
+var _scope_needs_release := false
 var _mouse_zoom := false
 var _pad_zoom := false
 var _pad_trigger_held := false
@@ -220,6 +228,7 @@ func _start_round(practice: bool) -> void:
 		_look_offset = _rng.randi_range(0, Store.SHOPPER_LOOKS.size() - 1)
 		for index in GUEST_STARTS.size():
 			_spawn_guest(index)
+		_assign_hidden_thieves()
 	_capture()
 	_update_hud()
 
@@ -291,8 +300,16 @@ func _handle_pad_menu(button: JoyButton) -> void:
 
 
 func _update_zoom() -> void:
-	_zoom = _mouse_zoom or _pad_zoom
+	var held := _mouse_zoom or _pad_zoom
+	if not held:
+		_scope_needs_release = false
+	var next_zoom := held and not _scope_needs_release
+	if next_zoom == _zoom:
+		return
+	_zoom = next_zoom
+	_scope_left = SCOPE_DURATION if _zoom else 0.0
 	_camera.fov = 34 if _zoom else 70
+	_reticle.scope_remaining = 1.0 if _zoom else 0.0
 	_reticle.scoped = _zoom
 	if not _zoom:
 		_sway_target = Vector2.ZERO
@@ -300,9 +317,15 @@ func _update_zoom() -> void:
 		_set_sway(Vector2.ZERO)
 
 
-func _update_sway(delta: float) -> void:
+func _advance_scope(delta: float) -> void:
 	if not _zoom:
 		return
+	_scope_left = maxf(0.0, _scope_left - delta)
+	if _scope_left <= 0.000001:
+		_scope_needs_release = true
+		_update_zoom()
+		return
+	_reticle.scope_remaining = _scope_left / SCOPE_DURATION
 	_sway_time_left -= delta
 	if _sway_time_left <= 0.0:
 		_sway_time_left = _sway_rng.randf_range(0.32, 0.65)
@@ -362,7 +385,7 @@ func _physics_process(delta: float) -> void:
 		if _phase == Phase.ROUND and (_ammo == 0 or _caught == THIEF_STARTS.size()):
 			_finish()
 			return
-	_update_sway(delta)
+	_advance_scope(delta)
 	_update_hud()
 
 
@@ -469,69 +492,91 @@ func _animate_clues(shopper: Shopper) -> void:
 
 
 func _spawn_thief(index: int) -> void:
+	for guest in _shopper_list:
+		if not guest.is_thief and guest.reveal_slot == index:
+			_reveal_thief(guest, index)
+			return
 	var shopper := Shopper.new()
+	_prepare_thief(shopper, index)
+	if shopper.finale:
+		shopper.route = PackedVector3Array([Vector3(-3.85, 0, -8.2), Vector3(-0.6, 0, -8.2),
+			Vector3(-0.6, 0, -5.4), Vector3(5.1, 0, -5.4), Vector3(7.8, 0, -5.4)])
+		_spawn_finale_queue()
+	else:
+		shopper.route = _pick_covered_route(index)
+	shopper.body.position = shopper.route[0]
+	_shopper_list.append(shopper)
+
+
+func _prepare_thief(shopper: Shopper, index: int) -> void:
 	shopper.is_thief = true
+	shopper.age = 0.0
 	shopper.duration = THIEF_DURATIONS[index]
 	shopper.finale = index == THIEF_STARTS.size() - 1
 	# Each nonzero bit combination is playable. The finale always has loose goods.
 	shopper.clues = _rng.randi_range(1, 7)
 	if shopper.finale:
 		shopper.clues |= Clue.TUCK
-	var look := _rng.randi_range(0, Store.SHOPPER_LOOKS.size() - 1)
-	shopper.body = _store.shopper(look, _rng.randf() < 0.33)
+	if shopper.body == null:
+		var look := _rng.randi_range(0, Store.SHOPPER_LOOKS.size() - 1)
+		shopper.body = _store.shopper(look, _rng.randf() < 0.33)
 	if shopper.clues & Clue.TUCK:
 		shopper.loot = _store.tucked_loot(shopper.body)
 	shopper.next_drop = _rng.randf_range(3.0, 4.4)
-	if shopper.finale:
-		shopper.route = PackedVector3Array([Vector3(-7.9, 0, -8.2), Vector3(-0.6, 0, -8.2),
-			Vector3(-0.6, 0, -5.4), Vector3(5.1, 0, -5.4), Vector3(7.8, 0, -5.4)])
-		_spawn_finale_queue()
-	else:
-		shopper.route = _pick_thief_route(index)
-	shopper.body.position = shopper.route[0]
-	_shopper_list.append(shopper)
 
 
-func _pick_thief_route(index: int) -> PackedVector3Array:
+func _assign_hidden_thieves() -> void:
+	var candidates: Array[Shopper] = []
+	for shopper in _shopper_list:
+		if shopper.speed < 1.9:
+			candidates.append(shopper)
+	for slot in HIDDEN_THIEF_SLOTS:
+		var chosen := _rng.randi_range(0, candidates.size() - 1)
+		candidates[chosen].reveal_slot = slot
+		candidates.remove_at(chosen)
+
+
+func _reveal_thief(shopper: Shopper, index: int) -> void:
+	var at := shopper.body.position
+	var route := PackedVector3Array([at])
+	var junction := at
+	if shopper.route_step < shopper.route.size():
+		junction = shopper.route[shopper.route_step]
+		if not at.is_equal_approx(junction):
+			route.append(junction)
+	route.append_array(_aisles.route_to(junction, FRONT_CROSSING))
 	var side := -1.0 if _rng.randf() < 0.5 else 1.0
-	var cover_roll := _rng.randf()
-	if cover_roll < 0.55:
-		var depth := _rng.randf_range(-8.9, -7.9)
-		if index >= 2 and _rng.randf() < 0.4:
-			depth = _rng.randf_range(-11.8, -11.15)
-		var hide_at := Vector3(-side * _rng.randf_range(3.65, 4.15), 0, depth)
-		if _rng.randf() < 0.5:
-			hide_at.x = -hide_at.x
-		return PackedVector3Array([Vector3(-side * 7.8, 0, depth), hide_at, hide_at,
-			Vector3(0, 0, depth), Vector3(side * 7.8, 0, depth)])
-	if cover_roll < 0.95:
-		var guests: Array[Shopper] = []
-		for shopper in _shopper_list:
-			if not shopper.is_thief and absf(shopper.body.position.x) <= 4.2 and shopper.body.position.z > -4.75:
-				guests.append(shopper)
-		if not guests.is_empty():
-			var guest := guests[_rng.randi_range(0, guests.size() - 1)]
-			var observer := _camera.position
-			var depth := _rng.randf_range(-5.75, -5.45)
-			var hide_at := observer.lerp(guest.body.position,
-				(depth - observer.z) / (guest.body.position.z - observer.z))
-			hide_at.y = 0
-			guest.rest_left = maxf(guest.rest_left, THIEF_DURATIONS[index] * 0.64)
-			return PackedVector3Array([Vector3(-side * 7.8, 0, depth), hide_at, hide_at,
-				Vector3(side * 6.7, 0, depth), Vector3(side * 7.8, 0, depth)])
-	var depth := _rng.randf_range(-5.75, -5.38)
-	return PackedVector3Array([Vector3(-side * 7.8, 0, depth),
-		Vector3(_rng.randf_range(-1.5, 1.5), 0, depth), Vector3(side * 7.8, 0, depth)])
+	route.append(Vector3(side * 7.8, 0, _aisles.waypoint(FRONT_CROSSING).z))
+	_prepare_thief(shopper, index)
+	shopper.route = route
+	shopper.next_drop = 0.35
+	_spawn_guest(shopper.guest_index, true)
 
 
-func _spawn_guest(index: int) -> void:
+func _pick_covered_route(index: int) -> PackedVector3Array:
+	var side := -1.0 if _rng.randf() < 0.5 else 1.0
+	var depth := _rng.randf_range(-8.7, -8.05)
+	if index >= 2 and _rng.randf() < 0.4:
+		depth = _rng.randf_range(-11.8, -11.25)
+	var cover := _rng.randf_range(3.7, 4.0)
+	var emerge := _rng.randf_range(0.65, 1.4)
+	return PackedVector3Array([Vector3(side * cover, 0, depth),
+		Vector3(side * emerge, 0, depth), Vector3(-side * cover, 0, depth),
+		Vector3(-side * 7.8, 0, depth)])
+
+
+func _spawn_guest(index: int, rear_entry: bool = false) -> void:
 	var shopper := Shopper.new()
+	shopper.guest_index = index
 	shopper.speed = GUEST_SPEEDS[index]
 	var look := posmod(index + _look_offset, Store.SHOPPER_LOOKS.size())
 	shopper.body = _store.shopper(look, _rng.randf() < 0.33)
 	shopper.rest_left = _rng.randf_range(1.5, 5.5)
-	shopper.body.position = _aisles.waypoint(GUEST_STARTS[index])
-	if index == GUEST_STARTS.size() - 1:
+	var start: int = GUEST_STARTS[index]
+	if rear_entry:
+		start = REAR_ENTRANCES[_rng.randi_range(0, REAR_ENTRANCES.size() - 1)]
+	shopper.body.position = _aisles.waypoint(start)
+	if not rear_entry and index == GUEST_STARTS.size() - 1:
 		shopper.first_turn = true
 		shopper.rest_left = 0.5
 		shopper.route = PackedVector3Array([_aisles.waypoint(1)])
