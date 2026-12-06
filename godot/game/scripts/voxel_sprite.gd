@@ -159,6 +159,7 @@ static func animated(id: String) -> AnimatedSprite2D:
 	_apply_anchor(spr, id, "idle", 0, 0)
 	spr.set_meta("vox_anim_facing", 0)
 	spr.set_meta("vox_anim_name", "idle")
+	spr.set_meta("vox_anim_id", id)
 	apply_canvas_outline(spr)
 	spr.play()
 	return spr
@@ -168,6 +169,7 @@ static func animated(id: String) -> AnimatedSprite2D:
 static func play_anim(spr: AnimatedSprite2D, id: String, anim: String, facing: Vector2, speed_scale: float = 1.0) -> void:
 	if spr == null:
 		return
+	spr.set_meta("vox_anim_id", id)
 	var prev_k := int(spr.get_meta("vox_anim_facing", -1))
 	var prev_anim := String(spr.get_meta("vox_anim_name", ""))
 	var k := k_from_facing_stable(facing, prev_k)
