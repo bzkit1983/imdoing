@@ -53,6 +53,7 @@
 - [輸入三態與虛擬搖桿（VJ）— PM／測試說明](systemdesign/inputmodes-vj.md) — `docs/systemdesign/inputmodes-vj.md`
 - [行商人](systemdesign/merchant.md) — `docs/systemdesign/merchant.md`
 - [Imdoing 小遊戲設計原則](systemdesign/minigame-design.md) — `docs/systemdesign/minigame-design.md`
+- [小遊戲：狙擊手（小偷）](systemdesign/thief-sniper-trial.md)
 - [多人連線設計報告（本機二＋線上補滿至四人）](systemdesign/multiplayer.md) — `docs/systemdesign/multiplayer.md`
 - [營運回合貨品圖像介面（設計稿）](systemdesign/ops-sku-icon-ui.md) — `docs/systemdesign/ops-sku-icon-ui.md`
 - [營運道具（道具袋）](systemdesign/opsitems.md) — `docs/systemdesign/opsitems.md`

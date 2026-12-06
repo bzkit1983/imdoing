@@ -15,6 +15,7 @@ const CashierDuel = preload("res://scenes/cashier_duel.tscn")
 const BunDuel = preload("res://scenes/bun_duel.tscn")
 const HoopAceTrial = preload("res://scenes/hoop_ace_trial.tscn")
 const SwissLungTrial = preload("res://scenes/swiss_lung_trial.tscn")
+const ThiefSniperTrial = preload("res://scenes/thief_sniper_trial.tscn")
 const FishingTaroScript = preload("res://scripts/prep/fishing_taro.gd")
 const FishTankGalleryArt = preload("res://scripts/prep/fish_tank_gallery_art.gd")
 const MetalRushTrial = preload("res://scenes/metal_rush_trial.tscn")
@@ -1367,6 +1368,12 @@ func _activate() -> void:
 				game.exited.connect(_return_from_prep_minigame)
 				hide()
 				add_child(game)
+		"thief_sniper_trial":
+			if can_access_cultivation():
+				var trial := ThiefSniperTrial.instantiate()
+				trial.exited.connect(_return_from_prep_minigame)
+				hide()
+				add_sibling(trial)
 		"fishing_taro":
 			if can_access_cultivation():
 				var fish_game = FishingTaroScript.new()
