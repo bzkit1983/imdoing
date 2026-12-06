@@ -29,6 +29,9 @@ var _shots := [
 	## Behind the dry shelves (x-ray: hidden parts show through faintly).
 	[16.2, "3d_behind_shelf", 1, true, "normal", 0.0, "at:0.42,0.385"],
 	[16.8, "3d_behind_shelf_b", 1, true, "normal", 0.0, "at:0.42,0.40"],
+	[17.4, "3d_behind_cold_a", 1, true, "normal", 0.0, "at:0.12,0.155"],
+	[18.0, "3d_behind_cold_b", 1, true, "normal", 0.0, "at:0.12,0.175"],
+	[18.6, "3d_behind_cold_c", 1, true, "normal", 0.0, "at:0.12,0.195"],
 ]
 ## `-- --prep`: Prep world (staff lounge, layout mode 3D grid / ghost). 7th field: action before the shot.
 var _prep_shots := [

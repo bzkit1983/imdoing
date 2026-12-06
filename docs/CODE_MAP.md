@@ -1411,9 +1411,9 @@ fn: signature:27 rebuild:36 _find_slot:91 _board_ratio:98 _board_gap:107 _goods_
 const: Props:6 StateScript:7 Vox:8 PX:10 LIFT:11 GRID_COLOR:12 TARGET_COLOR:13 OK_COLOR:14 BAD_COLOR:15
 fn: _init:24 controller_of:38 sync:49 _draw_grid:76 _sync_ghost:108 _model_id_for:129 _tint:139 _mat:151
 
-## godot/game/scripts/view3d/view3d_mirror.gd (960)
-const: StateScript:8 Props:9 Vox:10 Goods:11 Overlays:12 Walls:13 Cartons:14 Actors:15 XRay:16 Layout:17 PX:19 RESCAN_SEC:20 WALL_H:21 SOUTH_FADE_ALPHA:23 SOUTH_FADE_SPEED:24 WALL_T:25 DOOR_W:26 CAMERA_PRESETS:28 PITCH_MIN:30 PITCH_MAX:31 PITCH_STICK_RATE:32 PITCH_STICK_DEAD:33 AMBIENT_ENERGY:36 SUN_ENERGY:37
-fn: is_enabled:85 attach_if_enabled:102 setup:112 _build:124 _exit_tree:143 _process:148 _poll_dev_keys:172 _toggle_fps:196 _key_edge:213 _set_showing_3d:219 _env_f:238 to3:245 _build_environment:251 _build_shell:272 _build_lounge:336 _build_box_walls:358 _hide_2d_shell:370 _door_leaves_of:387 _sync_door:401 _wall_run:414 _fade_south_wall:445 _floor_texture:478 _crop_tile:493 _flat_mat:508 _hide_named:518 _hide_tree:525 _hide_item:532 _restore_2d:542 _rescan:557 _try_placeholder:630 _try_prop:660 _sync_cartons:695 _sync_goods:713 _has_sprite_below:738 _has_body_child:745 _make_sprite_proxy:752 _sync_sprites:764 _copy_sprite:787 _is_logic_node:865 _ground_of:873 _effective_z:884 _global_modulate:897 pitch_deg:911 _tick_pitch_stick:917 _right_stick_busy:930 _sync_camera:942
+## godot/game/scripts/view3d/view3d_mirror.gd (964)
+const: StateScript:8 Props:9 Vox:10 Goods:11 Overlays:12 Walls:13 Cartons:14 Actors:15 XRay:16 Layout:17 PX:19 RESCAN_SEC:20 WALL_H:21 SOUTH_FADE_ALPHA:23 SHADOW_MAX_LIFT_PX:25 SOUTH_FADE_SPEED:26 WALL_T:27 DOOR_W:28 CAMERA_PRESETS:30 PITCH_MIN:32 PITCH_MAX:33 PITCH_STICK_RATE:34 PITCH_STICK_DEAD:35 AMBIENT_ENERGY:38 SUN_ENERGY:39
+fn: is_enabled:87 attach_if_enabled:104 setup:114 _build:126 _exit_tree:145 _process:150 _poll_dev_keys:174 _toggle_fps:198 _key_edge:215 _set_showing_3d:221 _env_f:240 to3:247 _build_environment:253 _build_shell:274 _build_lounge:338 _build_box_walls:360 _hide_2d_shell:372 _door_leaves_of:389 _sync_door:403 _wall_run:416 _fade_south_wall:447 _floor_texture:480 _crop_tile:495 _flat_mat:510 _hide_named:520 _hide_tree:527 _hide_item:534 _restore_2d:544 _rescan:559 _try_placeholder:632 _try_prop:662 _sync_cartons:697 _sync_goods:715 _has_sprite_below:740 _has_body_child:747 _make_sprite_proxy:754 _sync_sprites:766 _copy_sprite:789 _is_logic_node:869 _ground_of:877 _effective_z:888 _global_modulate:901 pitch_deg:915 _tick_pitch_stick:921 _right_stick_busy:934 _sync_camera:946
 
 ## godot/game/scripts/view3d/view3d_overlays.gd (83)
 const: PX:6
@@ -1431,9 +1431,9 @@ fn: glb_for:30 load_scene:37 yaw_for_k:48 place_glb:63 merged_aabb:94 _local_to:
 const: Props:8 STRAIGHT_GLB:10 CORNER_GLB:11 SCALE:13 STRAIGHT_LEN:14 STRAIGHT_FACE_Z:15 CORNER_ARM:16 HEIGHT:17 CORNER_Y:22 CORNER_XZ:23 STRAIGHT_PANEL_Z:24
 fn: available:27 build:37 _run:81 _corner:101 _instance:108 _seg:120
 
-## godot/game/scripts/view3d/view3d_xray.gd (86)
+## godot/game/scripts/view3d/view3d_xray.gd (89)
 const: ALPHA:7 STENCIL_REF:8
-fn: apply_to_model:12 _ghost_pass:33 add_sprite_ghost:51 sync_sprite_ghost:64
+fn: apply_to_model:12 _ghost_pass:33 add_sprite_ghost:54 sync_sprite_ghost:67
 
 ## godot/game/scripts/vox_mesh.gd (91)
 const: VOXEL_METERS:5 _FACE_SHADE:7
@@ -1605,9 +1605,9 @@ const: Cannon:2 Shot:3 Shelf:4 Skills:5 Tuning:6 Sheet:7
 cls: LiveHost:9 TestPlayer:17 Guest:21
 fn: need:47 make_guest:51 flights:59 finish_flights:66 _ready:70 run:73
 
-## tools/view3d_shot.gd (183)
+## tools/view3d_shot.gd (186)
 const: OUT_DIR:6
-fn: _ready:49 _process:58 _tap_key:134 _give_boxes:155 _stock_shelves:165
+fn: _ready:52 _process:61 _tap_key:137 _give_boxes:158 _stock_shelves:168
 
 ## tools/voxel_canvas_outline_check.gd (51)
 const: Vox:5

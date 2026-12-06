@@ -37,6 +37,9 @@ static func _ghost_pass(src: BaseMaterial3D) -> BaseMaterial3D:
 	g.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	g.no_depth_test = true
 	g.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+	## Without depth testing, back faces (the far side of the body) would win: GLB materials are
+	## often double-sided, which showed the character from the front while it faced away.
+	g.cull_mode = BaseMaterial3D.CULL_BACK
 	var c := g.albedo_color
 	c.a *= ALPHA
 	g.albedo_color = c
